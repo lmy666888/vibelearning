@@ -123,7 +123,7 @@ test('canvas responds to resizing and retina density without horizontal page ove
   try {
     const p = await retina.newPage();
     await p.route('**/api/health', route => route.fulfill({ json: { status: 'ok', service: 'vibelearning-api' } }));
-    await p.goto('/');
+    await p.goto('/?lab=physics');
     await expect.poll(() => p.locator('canvas').evaluate(canvas => {
       const node = canvas as HTMLCanvasElement;
       return Math.abs(node.width - Math.round(node.getBoundingClientRect().width * 2)) <= 1;

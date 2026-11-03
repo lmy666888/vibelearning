@@ -1,5 +1,6 @@
 import {useEffect, useReducer, useState} from 'react';
 import {useStore} from 'zustand';
+import {useShallow} from 'zustand/react/shallow';
 import {useLocale} from '../i18n/index';
 import type {Answer, Snapshot} from '../assistant/core';
 import {rules, analyzeEvidence} from '../intelligence/diagnosis';
@@ -20,10 +21,11 @@ export function useLearningLoop(answer: Answer, snapshot: Snapshot, onPractice: 
   const [practiceAt, setPracticeAt] = useState<number | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [practiceUnavailable, setPracticeUnavailable] = useState(false);
-  const events = useStore(evidence.store, s => s.events);
-  const sessions = useStore(reassessment.store, s => s.sessions);
-
   const rule = rules.find(r => r.conceptId === answer.conceptId);
+  // Equal references suppress unrelated renders; original source validation still runs.
+  // Eviction, expiry pruning, reset and changes to this lesson remain observable.
+  const events = useStore(evidence.store, useShallow(s => s.events.filter(e => e.lessonId === rule?.lesson)));
+  const sessions = useStore(reassessment.store, useShallow(s => s.sessions.filter(session => session.misconceptionId === rule?.id)));
   const rows = answer.conceptId
     ? rankResources(answer.recommendations, answer.conceptId,
         snapshot.request.context.topicId, locale, humanOnly)

@@ -1,3 +1,4 @@
+import {track,scopeFor} from '../analytics';
 import {ContentReviewNotice} from '../intelligence/ContentReviewNotice';
 import {projectLearningSession} from '../platform/adapters/learningSession';
 import {useEffect,useRef} from 'react';
@@ -12,6 +13,8 @@ export function LearningLoop({answer,snapshot,onPractice}:{answer:Answer;snapsho
   practiceAt,setSessionId,practiceUnavailable,events,rule,rows,session,feedback,
   eligible,observed,practice,assess}=useLearningLoop(answer,snapshot,onPractice);
  const say=(en:string,zh:string)=>locale==='zh-CN'?zh:en;
+ const scope=scopeFor(snapshot.request.context.topicId);
+ useEffect(()=>{if(scope)for(const row of rows)track('resource_recommended',{...scope,resourceId:row.resource.id});},[answer,locale,humanOnly]);
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus();},[phase]);
  if(!rule||!answer.conceptId)return null;

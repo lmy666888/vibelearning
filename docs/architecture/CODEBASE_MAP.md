@@ -146,3 +146,5 @@ flowchart TD
 - 不增加万能共享 engine / service locator。先在真实消费者间确认共享语义，尤其区分参考 trace、可观察学生输出、学习证据和官方 Verdict。
 
 M4.4更新：教学状态、资源治理、纯registry和portable snapshot详见 [M44 Portable Contracts](../M44_PORTABLE_CONTRACTS.md) 与 [M44 Registry](../M44_LAB_REGISTRY_DECOUPLING.md)。本图保留既有系统责任概览，新的单源关系以这两份文档为准。
+
+M4.5：`demo/Landing.tsx`为裸根首页，`demo/navigation.ts`只记录用户明确选择的允许入口；原Lab/deep links/legacy仍由App处理，LegacyApp改为lazy。`demo/DerivativePath.tsx`连接原图像/参数/课程锚点，`demo/Feedback.tsx`为固定选项本地反馈。`analytics/`只接收验证后的枚举/ID/桶与时间摘要，生产no-op，DEV显式inspection；不提供新评分/证据/网络authority。实现、范围和后续公开部署门槛见 [M45 Acceptance](../M45_ACCEPTANCE.md)。

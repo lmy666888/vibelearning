@@ -79,3 +79,5 @@ npm run build
 共享类型优先复用 `platform/contracts`、纯 `platform/domain/contracts`、原 engine contracts；不要把三种 Lab state 强制塞进一个万能 store。纯计算无 React/DOM/network，Hook 只管 UI 编排，API client 与 presentation 分开。新增局部文件采用可读多行格式；本次不批量格式化旧文件、不大范围改 import/public API。现有 scene 兼容导出为已有调用者保留。
 
 M4.4入口更新：纯元数据查询用 `platform/labMetadata.ts`，Web渲染绑定用 `webWorkspaces.ts`；原 `labs.ts` 是兼容facade。新增概念的审核队列与说明见 [内容审查](../M44_CONTENT_REVIEW.md)。
+
+M4.5维护边界：首页与可选本地反馈在`demo/`；语义统计经`analytics/index.ts`，禁止把问题/代码/答案、URL或任意DOM值传入。事件ID映射复用knowledge，客户端不会改变学习结果。LearningLoop只订阅当前原lesson/rule的对象引用；不得缓存或绕过source/expiry校验。新增首页测试与旧裸根Physics测试需使用各自明确入口，原`context=v1`仍兼容。

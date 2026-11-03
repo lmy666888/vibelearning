@@ -1,3 +1,4 @@
+import {track,scopeFor,meaningfulInteraction,lengthBucket,latencyBucket} from '../analytics';
 import {ContentReviewNotice} from '../intelligence/ContentReviewNotice';
 import {MockGatewayAccess} from './MockGatewayAccess';
 import {ExternalPreviewAccess} from './ExternalPreviewAccess';
@@ -18,10 +19,10 @@ export function Assistant({labId,topicId,readParameters,contextVersion}:Assistan
  function cancel(){serial.current++;active.current?.abort();active.current=null;setPending(false);}
  useEffect(()=>{cancel();setAnswer(null);setCaptured(null);setError(false);return()=>{serial.current++;active.current?.abort();};},[labId,topicId]);
  useEffect(()=>{cancel();setError(false);if(!captured||!answer){setAnswer(null);setCaptured(null);return;}const controller=new AbortController(),id=++serial.current;active.current=controller;const snapshot=buildSnapshot(labId,captured.request.context.topicId,language,captured.request.question,captured.parameters);void createExplanationProvider(snapshot).respond(snapshot.request,controller.signal).then(result=>{if(serial.current===id){setCaptured(snapshot);setAnswer(result);active.current=null;}}).catch(()=>{if(serial.current===id&&!controller.signal.aborted){setError(true);active.current=null;}});return()=>controller.abort();},[language]);
- useEffect(()=>{if(open)input.current?.focus();},[open]);
- async function submit(e:React.FormEvent){e.preventDefault();if(active.current||!topic)return;const controller=new AbortController(),id=++serial.current;active.current=controller;setPending(true);setError(false);setAnswer(null);
- try{const snapshot=buildSnapshot(labId,topic.id,language,question,readParameters());setCaptured(snapshot);const provider=createExplanationProvider(snapshot);const result=await withTutorDeadline(signal=>provider.respond(snapshot.request,signal),3000,controller.signal);if(serial.current===id&&!controller.signal.aborted)setAnswer(result);}
- catch{if(serial.current===id&&!controller.signal.aborted)setError(true);}
+ useEffect(()=>{if(open){input.current?.focus();const scope=topic&&scopeFor(topic.id);if(scope)track('concept_opened',scope);}},[open]);
+ async function submit(e:React.FormEvent){e.preventDefault();if(active.current||!topic)return;const controller=new AbortController(),id=++serial.current;active.current=controller;setPending(true);setError(false);setAnswer(null);const started=performance.now(),scope=scopeFor(topic.id);meaningfulInteraction();if(scope)track('tutor_prompt_submitted',{...scope,lengthBucket:lengthBucket(question.length)});
+ try{const snapshot=buildSnapshot(labId,topic.id,language,question,readParameters());setCaptured(snapshot);const provider=createExplanationProvider(snapshot);const result=await withTutorDeadline(signal=>provider.respond(snapshot.request,signal),3000,controller.signal);if(serial.current===id&&!controller.signal.aborted){setAnswer(result);if(scope)track('tutor_response_received',{...scope,result:result.kind==='reviewed'?'supported':result.kind==='clarification'?'clarification':'unsupported',latencyBucket:latencyBucket(performance.now()-started),provider:'local_deterministic'});}}
+ catch{if(serial.current===id&&!controller.signal.aborted){setError(true);if(scope)track('tutor_response_received',{...scope,result:'failure',latencyBucket:latencyBucket(performance.now()-started),provider:'local_deterministic'});}}
  finally{if(serial.current===id){active.current=null;setPending(false);}}
  }
 

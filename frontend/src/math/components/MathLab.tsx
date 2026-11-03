@@ -1,5 +1,7 @@
+import {DerivativePath} from '../../demo/DerivativePath';
+import {track,scopeFor,meaningfulInteraction} from '../../analytics';
 import {AssistantAccess} from '../../assistant/Access';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState,useRef} from 'react';
 import {useStore} from 'zustand';
 import {t,useLocale} from '../../i18n/index';
 import {LearningJourney} from '../../learning/Journey';
@@ -25,21 +27,26 @@ export function MathLab(){
  function selectTopic(id:TopicId){setPlaying(false);journey.store.setState(old=>({epoch:old.epoch+1}));change({topic:id});const url=new URL(location.href);url.searchParams.set('topic',id);history.replaceState(null,'',url.pathname+url.search);}
  function setup(practice=false){setPlaying(false);change(lessonSetup(s.topic,practice));}
  function record(practice=false){const state=workspace.store.getState().state;return state.topic===s.topic&&lessonEvidence(state,practice);}
+ const dirtyControl=useRef(false),analyticsScope=scopeFor(s.topic);
+ function commitControl(){if(dirtyControl.current){dirtyControl.current=false;interact('parameter_commit');}}
+ useEffect(()=>{if(loaded&&analyticsScope)track('concept_opened',analyticsScope);},[s.topic,loaded]);
+ function interact(action:'parameter_commit'|'graph_gesture'){meaningfulInteraction();if(analyticsScope){track('experiment_started',analyticsScope);track('experiment_interacted',{...analyticsScope,action});}}
  const n=(key:string)=>t(`math:${key}`),limitText=(value:ReturnType<typeof limitDisplay>)=>t(`math:${value.key}`,{value:value.value});
  if(!loaded)return <p role="status">{n('loading')}</p>;
  return <div className="math-lab"><header><h1>{n('lab')}</h1><p>{n('intro')}</p></header>
+ {s.topic==='math-derivatives'&&<DerivativePath/>}
  <section className="math-topics" aria-label={n('topics')}><label>{n('education_stage')}<select aria-label={n('education_stage')} value={s.stage} onChange={e=>change({stage:e.target.value as Stage|'unspecified'})}><option value="unspecified">{n('stage_unspecified')}</option>{stages.map(stage=><option key={stage} value={stage}>{n(`stage_${stage}`)}</option>)}</select></label><p>{n('stage_note')}</p>
  <nav aria-label={n('topics')}>{topics.map(item=><button key={item.id} aria-pressed={s.topic===item.id} onClick={()=>selectTopic(item.id)}>{t(item.titleKey)}</button>)}</nav><p>{n('stage_suggestions')}: {recommendedTopics(s.stage).map(item=>t(item.titleKey)).join(' · ')||n('no_stage_match')}</p><p>{t(current.descriptionKey)}</p><p>{n('prerequisites')}: {current.prerequisites.map(id=>t(topic(id).titleKey)).join(' · ')||n('none')}</p></section>
  <AssistantAccess contextVersion={JSON.stringify({...s.model,a:s.a,h:s.h,lower:s.lower,upper:s.upper,subdivisions:s.subdivisions,probe:s.probe})} labId="math" topicId={s.topic} readParameters={()=>{const current=workspace.store.getState().state;return {...current.model,a:current.a,h:current.h,lower:current.lower,upper:current.upper,subdivisions:current.subdivisions,probe:current.probe};}}/>
- <LearningJourney key={lesson} lesson={lesson} educationStage={s.stage} setup={()=>setup()} observe={record} practice={()=>{}} onPracticeSetup={()=>setup(true)} nextHref={`/?demo=local&lab=math&topic=${topics[(topics.findIndex(t=>t.id===s.topic)+1)%topics.length].id}`}/>
- <div className="math-layout"><section className="math-controls" aria-label={n('controls')}><h2>{n('controls')}</h2><label>{n('family')}<select aria-label={n('family')} value={s.model.family} onChange={e=>modelChange({family:e.target.value as FunctionModel['family']})}>{families.map(f=><option key={f} value={f}>{n(`family_${f}`)}</option>)}</select></label>
+ <div id="math-lesson"><LearningJourney key={lesson} lesson={lesson} educationStage={s.stage} setup={()=>setup()} observe={record} practice={()=>{}} onPracticeSetup={()=>setup(true)} nextHref={`/?demo=local&lab=math&topic=${topics[(topics.findIndex(t=>t.id===s.topic)+1)%topics.length].id}`}/></div>
+ <div className="math-layout"><section id="math-controls" onChangeCapture={()=>{dirtyControl.current=true;}} onBlur={commitControl} onPointerUp={commitControl} className="math-controls" aria-label={n('controls')}><h2>{n('controls')}</h2><label>{n('family')}<select aria-label={n('family')} value={s.model.family} onChange={e=>modelChange({family:e.target.value as FunctionModel['family']})}>{families.map(f=><option key={f} value={f}>{n(`family_${f}`)}</option>)}</select></label>
  {functionParameters.map(rule=><NumberControl key={rule.key} label={n(rule.key)} value={s.model[rule.key]} min={rule.min} max={rule.max} step={rule.step} onChange={value=>modelChange({[rule.key]:value})}/>)}
  <p>{n('transform_help')}</p><NumberControl label={n('probe')} value={s.probe} min={-20} max={20} step={.05} onChange={probe=>change({probe})}/>
  <button onClick={()=>setPlaying(!playing)} aria-pressed={playing}>{n(playing?'pause_animation':'animate')}</button>
  {s.topic==='math-derivatives'&&<><NumberControl label={n('point_a')} value={s.a} min={-20} max={20} step={.1} onChange={a=>change({a})}/><NumberControl label={n('interval_h')} value={s.h} min={-2} max={2} step={.01} onChange={h=>change({h})}/><label><input type="checkbox" checked={s.showDerivative} onChange={e=>change({showDerivative:e.target.checked})}/>{n('show_derivative')}</label></>}
  {s.topic==='math-integrals'&&<><NumberControl label={n('lower')} value={s.lower} min={-20} max={20} step={.1} onChange={lower=>change({lower})}/><NumberControl label={n('upper')} value={s.upper} min={-20} max={20} step={.1} onChange={upper=>change({upper})}/><NumberControl label={n('subdivisions')} value={s.subdivisions} min={1} max={256} step={1} onChange={subdivisions=>change({subdivisions})}/><label>{n('method')}<select aria-label={n('method')} value={s.method} onChange={e=>change({method:e.target.value as MathState['method']})}>{methods.map(method=><option key={method} value={method}>{n(`method_${method}`)}</option>)}</select></label></>}
  <button onClick={()=>setConfirm(true)}>{n('reset_workspace')}</button>{confirm&&<div role="group" aria-label={n('reset_workspace')}><p>{n('reset_note')}</p><button onClick={()=>{setPlaying(false);workspace.reset();setConfirm(false);}}>{n('confirm_reset')}</button><button onClick={()=>setConfirm(false)}>{n('cancel')}</button></div>}
- </section><section className="math-visual" aria-label={n('visualization')}><h2>{t(current.titleKey)}</h2><code className="math-formula">{results.formula}</code>
+ </section><section id="math-visual" onPointerUp={e=>{if((e.target as Element).closest('svg,.math-buttons'))interact('graph_gesture');}} onKeyUp={e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key))interact('graph_gesture');}} className="math-visual" aria-label={n('visualization')}><h2>{t(current.titleKey)}</h2><code className="math-formula">{results.formula}</code>
  {error&&<p role="alert">{n(error)}</p>}{blocked&&<p role="note">{n('storage_readonly')}</p>}
  <div className="math-buttons"><button onClick={()=>change({viewport:zoom(s.viewport,.8)})}>{n('zoom_in')}</button><button onClick={()=>change({viewport:zoom(s.viewport,1.25)})}>{n('zoom_out')}</button><button onClick={()=>change({viewport:pan(s.viewport,-.2,0)})}>{n('pan_left')}</button><button onClick={()=>change({viewport:pan(s.viewport,.2,0)})}>{n('pan_right')}</button><button onClick={()=>change({viewport:{...initialViewport}})}>{n('reset_view')}</button></div>
  <CartesianGraph scene={scene} viewport={s.viewport} label={n('graph')} help={n('graph_help')} readoutLabel={n('coordinate_readout')} onViewport={viewport=>change({viewport})} onInspect={x=>change({probe:Math.max(-20,Math.min(20,x))})}/>
