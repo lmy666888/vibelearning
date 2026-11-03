@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "authority": "client-reported-only",
+  "maxBatch": 20,
+  "scopes": [
+    {"labId":"math","topicId":"math-functions","conceptId":"function-translations","activityId":"mathFunctions"},
+    {"labId":"math","topicId":"math-derivatives","conceptId":"secant-derivative","activityId":"mathDerivatives"},
+    {"labId":"math","topicId":"math-integrals","conceptId":"signed-area","activityId":"mathIntegrals"},
+    {"labId":"physics","topicId":"uniform-electric-field","conceptId":"charge-direction","activityId":"physics"},
+    {"labId":"cs","topicId":"reverse-linked-list","conceptId":"saved-successor","activityId":"cs"}
+  ],
+  "eventTypes": ["activity_opened","interaction_recorded","practice_attempted","completion_reported"]
+}
