@@ -1,8 +1,9 @@
+import {t,l,useLocale,errorText} from '../../i18n/index';
 import {useEffect,useRef,useState} from 'react';
 import {useSimulationStore} from '../../stores/simulationStore';
 import {calculateParticleState,calculateTrajectory} from '../../simulations/physics/uniform-electric-field/physics';
 import {physicalToScreen,inViewport} from '../../simulations/core/coordinates';
-export function SimulationCanvas(){
+export function SimulationCanvas(){useLocale();
  const ref=useRef<HTMLCanvasElement>(null);const [outside,setOutside]=useState(false);
  useEffect(()=>{
  const canvas=ref.current!;const ctx=canvas.getContext('2d')!;let width=0,height=0,renderDpr=0,last:number|null=null,frame=0,wasOutside=false;
@@ -43,5 +44,5 @@ export function SimulationCanvas(){
  return()=>{cancelAnimationFrame(frame);observer.disconnect();
  resolutionQuery?.removeEventListener('change',onResolutionChange);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);};
  },[]);
- return <section className="panel canvas-panel"><div className="panel-heading"><div><span className="eyebrow">LIVE SIMULATION</span><h2>二维匀强电场</h2></div><span className="tag">Canvas 2D · SI units</span></div><div className="canvas-wrap"><canvas ref={ref} aria-label="匀强电场、带电粒子和运动轨迹"/>{outside&&<div className="offscreen" role="status">粒子已离开视野 · 物理计算继续进行</div>}</div><div className="legend"><span><i className="dot blue"/>粒子</span><span><i className="line purple"/>运动轨迹</span><span><i className="line mint"/>速度方向</span><span className="viewport">视野 x ∈ [−10, 50] m · y ∈ [−15, 25] m</span></div></section>;
+ return <section className="panel canvas-panel"><div className="panel-heading"><div><span className="eyebrow">{t("physics:live_simulation")}</span><h2>{t("physics:uniform_electric_field_in_2d")}</h2></div><span className="tag">{t("physics:canvas_2d_si_units")}</span></div><div className="canvas-wrap"><canvas ref={ref} aria-label={t("physics:uniform_electric_field_charged_particle_and_trajectory")}/>{outside&&<div className="offscreen" role="status">{t("physics:particle_outside_viewport_physics_continues")}</div>}</div><div className="legend"><span><i className="dot blue"/>{t("physics:particle")}</span><span><i className="line purple"/>{t("physics:trajectory")}</span><span><i className="line mint"/>{t("physics:velocity_direction")}</span><span className="viewport">{t("physics:view_x_10_50_m_y_15_25_m")}</span></div></section>;
 }

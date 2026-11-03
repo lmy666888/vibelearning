@@ -9,11 +9,19 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "practice:assets": "node scripts/sync-practice-assets.mjs",
+    "predev": "npm run practice:assets",
+    "prebuild": "npm run practice:assets"
   },
   "dependencies": {
+    "@monaco-editor/react": "4.7.0",
+    "i18next": "^26.5.11",
+    "monaco-editor": "0.57.0",
+    "pyodide": "0.29.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-i18next": "^17.1.9",
     "zustand": "5.0.15"
   },
   "devDependencies": {
@@ -28,5 +36,9 @@
     "typescript": "7.0.2",
     "vite": "8.3.4",
     "vitest": "5.0.4"
+  },
+  "overrides": {
+    "dompurify": "3.4.17",
+    "undici": "8.12.3"
   }
 }

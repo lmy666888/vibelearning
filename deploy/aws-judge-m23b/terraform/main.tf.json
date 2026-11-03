@@ -1,0 +1,558 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10.0, < 2.0.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "= 6.71.0"
+      }
+    }
+  },
+  "provider": {
+    "aws": {
+      "region": "${var.aws_region}",
+      "default_tags": [
+        {
+          "tags": {
+            "Project": "VibeLearning",
+            "Milestone": "M2.3B",
+            "Owner": "${var.owner}",
+            "CostCenter": "${var.cost_center}",
+            "Environment": "invitation-mvp-preparation"
+          }
+        }
+      ]
+    }
+  },
+  "variable": {
+    "enable_infrastructure": {
+      "type": "bool",
+      "default": false,
+      "description": "Preparation default OFF. Not human approval. Never apply without separate authorization.",
+      "validation": [
+        {
+          "condition": "${!var.enable_infrastructure || (length(trimspace(var.approval_reference)) > 0 && length(trimspace(var.owner)) > 0 && length(var.invitation_ipv4_cidrs) > 0 && can(regex(\"^ami-[0-9a-f]{8,17}$\", var.app_ami_id)) && can(regex(\"^ami-[0-9a-f]{8,17}$\", var.worker_ami_id)))}",
+          "error_message": "Reviewed AMIs, invite CIDRs, owner and separate approval reference are required; this check is not approval."
+        }
+      ]
+    },
+    "approval_reference": {
+      "type": "string",
+      "default": "",
+      "description": "Nonsecret reference to a separately recorded approval; does not grant authorization."
+    },
+    "aws_region": {
+      "type": "string",
+      "default": "us-east-1",
+      "description": "Provisional cost region, not a user selection."
+    },
+    "availability_zone": {
+      "type": "string",
+      "default": "us-east-1a",
+      "description": "Provisional single AZ; reverify availability and account mapping before approval."
+    },
+    "owner": {
+      "type": "string",
+      "default": "",
+      "description": "Nonsecret accountable owner/cost tracking tag."
+    },
+    "cost_center": {
+      "type": "string",
+      "default": "vibelearning-mvp"
+    },
+    "app_instance_type": {
+      "type": "string",
+      "default": "t3.medium",
+      "validation": [
+        {
+          "condition": "${contains([\"t3.medium\", \"m7i.large\"], var.app_instance_type)}",
+          "error_message": "Use a reviewed x86 application size."
+        }
+      ]
+    },
+    "worker_instance_type": {
+      "type": "string",
+      "default": "c7i.large",
+      "validation": [
+        {
+          "condition": "${contains([\"c7i.large\", \"c7i.xlarge\", \"m7i.xlarge\", \"c7i.2xlarge\"], var.worker_instance_type)}",
+          "error_message": "Worker must use one of the explicitly modeled x86 sizes."
+        }
+      ]
+    },
+    "worker_count": {
+      "type": "number",
+      "default": 0,
+      "validation": [
+        {
+          "condition": "${var.worker_count >= 0 && floor(var.worker_count) == var.worker_count && var.worker_count <= var.max_worker_count}",
+          "error_message": "Worker count must be an integer within the reviewed cap."
+        }
+      ]
+    },
+    "max_worker_count": {
+      "type": "number",
+      "default": 1,
+      "validation": [
+        {
+          "condition": "${var.max_worker_count >= 1 && var.max_worker_count <= 4 && floor(var.max_worker_count) == var.max_worker_count}",
+          "error_message": "Preparation cap 1..4; changing it still requires a new budget/security approval."
+        }
+      ]
+    },
+    "app_ami_id": {
+      "type": "string",
+      "default": null,
+      "nullable": true
+    },
+    "worker_ami_id": {
+      "type": "string",
+      "default": null,
+      "nullable": true
+    },
+    "app_root_gib": {
+      "type": "number",
+      "default": 30,
+      "validation": [
+        {
+          "condition": "${var.app_root_gib >= 8 && var.app_root_gib <= 200 && floor(var.app_root_gib) == var.app_root_gib}",
+          "error_message": "Storage must be 8..200 integer GiB within this review envelope."
+        }
+      ]
+    },
+    "app_data_gib": {
+      "type": "number",
+      "default": 20,
+      "validation": [
+        {
+          "condition": "${var.app_data_gib >= 8 && var.app_data_gib <= 200 && floor(var.app_data_gib) == var.app_data_gib}",
+          "error_message": "Storage must be 8..200 integer GiB within this review envelope."
+        }
+      ]
+    },
+    "worker_root_gib": {
+      "type": "number",
+      "default": 60,
+      "validation": [
+        {
+          "condition": "${var.worker_root_gib >= 8 && var.worker_root_gib <= 200 && floor(var.worker_root_gib) == var.worker_root_gib}",
+          "error_message": "Storage must be 8..200 integer GiB within this review envelope."
+        }
+      ]
+    },
+    "invitation_ipv4_cidrs": {
+      "type": "list(string)",
+      "default": [],
+      "validation": [
+        {
+          "condition": "${alltrue([for cidr in var.invitation_ipv4_cidrs : can(cidrnetmask(cidr)) && cidr != \"0.0.0.0/0\"])}",
+          "error_message": "MVP HTTPS requires explicit IPv4 invite networks, no global CIDR."
+        }
+      ]
+    },
+    "app_secret_arns": {
+      "type": "list(string)",
+      "default": [],
+      "description": "ARN identifiers only, never secret values. Worker receives no IAM profile.",
+      "validation": [
+        {
+          "condition": "${alltrue([for arn in var.app_secret_arns : can(regex(\"^arn:aws:secretsmanager:[^:]+:[0-9]{12}:secret:[^*?]+$\", arn))])}",
+          "error_message": "Only exact Secrets Manager secret ARNs; wildcards forbidden."
+        }
+      ]
+    }
+  },
+  "resource": {
+    "aws_vpc": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "cidr_block": "10.40.0.0/16",
+        "enable_dns_support": true,
+        "enable_dns_hostnames": true,
+        "tags": {
+          "Name": "vibelearning-application"
+        }
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "cidr_block": "10.50.0.0/16",
+        "enable_dns_support": false,
+        "enable_dns_hostnames": false,
+        "tags": {
+          "Name": "vibelearning-disposable-judge"
+        }
+      }
+    },
+    "aws_subnet": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.application[0].id}",
+        "cidr_block": "10.40.1.0/24",
+        "availability_zone": "${var.availability_zone}",
+        "map_public_ip_on_launch": false
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.worker[0].id}",
+        "cidr_block": "10.50.1.0/24",
+        "availability_zone": "${var.availability_zone}",
+        "map_public_ip_on_launch": false
+      }
+    },
+    "aws_route_table": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.application[0].id}"
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.worker[0].id}"
+      }
+    },
+    "aws_route_table_association": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "subnet_id": "${aws_subnet.application[0].id}",
+        "route_table_id": "${aws_route_table.application[0].id}"
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "subnet_id": "${aws_subnet.worker[0].id}",
+        "route_table_id": "${aws_route_table.worker[0].id}"
+      }
+    },
+    "aws_security_group": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "name_prefix": "vibelearning-application-",
+        "vpc_id": "${aws_vpc.application[0].id}",
+        "description": "Explicit rules only; worker has no initiated egress.",
+        "ingress": [],
+        "egress": []
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "name_prefix": "vibelearning-worker-",
+        "vpc_id": "${aws_vpc.worker[0].id}",
+        "description": "Explicit rules only; worker has no initiated egress.",
+        "ingress": [],
+        "egress": []
+      }
+    },
+    "aws_internet_gateway": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.application[0].id}"
+      }
+    },
+    "aws_route": {
+      "application_internet": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "route_table_id": "${aws_route_table.application[0].id}",
+        "destination_cidr_block": "0.0.0.0/0",
+        "gateway_id": "${aws_internet_gateway.application[0].id}"
+      },
+      "app_to_each_worker": {
+        "count": "${var.enable_infrastructure ? var.worker_count : 0}",
+        "route_table_id": "${aws_route_table.application[0].id}",
+        "destination_cidr_block": "${format(\"%s/32\", aws_instance.worker[count.index].private_ip)}",
+        "vpc_peering_connection_id": "${aws_vpc_peering_connection.judge[0].id}"
+      },
+      "worker_return_to_controller": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "route_table_id": "${aws_route_table.worker[0].id}",
+        "destination_cidr_block": "${format(\"%s/32\", aws_instance.application[0].private_ip)}",
+        "vpc_peering_connection_id": "${aws_vpc_peering_connection.judge[0].id}"
+      }
+    },
+    "aws_vpc_peering_connection": {
+      "judge": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "vpc_id": "${aws_vpc.application[0].id}",
+        "peer_vpc_id": "${aws_vpc.worker[0].id}",
+        "auto_accept": true
+      }
+    },
+    "aws_vpc_security_group_ingress_rule": {
+      "invitation_https": {
+        "count": "${var.enable_infrastructure ? length(var.invitation_ipv4_cidrs) : 0}",
+        "security_group_id": "${aws_security_group.application[0].id}",
+        "ip_protocol": "tcp",
+        "from_port": 443,
+        "to_port": 443,
+        "cidr_ipv4": "${var.invitation_ipv4_cidrs[count.index]}"
+      },
+      "private_worker_control": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "security_group_id": "${aws_security_group.worker[0].id}",
+        "referenced_security_group_id": "${aws_security_group.application[0].id}",
+        "ip_protocol": "tcp",
+        "from_port": 8443,
+        "to_port": 8443,
+        "description": "Future reviewed mTLS control API, never public Judge0 admin.",
+        "depends_on": [
+          "aws_vpc_peering_connection.judge"
+        ]
+      }
+    },
+    "aws_vpc_security_group_egress_rule": {
+      "application_https": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "security_group_id": "${aws_security_group.application[0].id}",
+        "ip_protocol": "tcp",
+        "from_port": 443,
+        "to_port": 443,
+        "cidr_ipv4": "0.0.0.0/0"
+      },
+      "application_to_worker": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "security_group_id": "${aws_security_group.application[0].id}",
+        "referenced_security_group_id": "${aws_security_group.worker[0].id}",
+        "ip_protocol": "tcp",
+        "from_port": 8443,
+        "to_port": 8443,
+        "depends_on": [
+          "aws_vpc_peering_connection.judge"
+        ]
+      }
+    },
+    "aws_cloudwatch_log_group": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "name": "/vibelearning/mvp/application",
+        "retention_in_days": 7
+      }
+    },
+    "aws_s3_bucket": {
+      "backups": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket_prefix": "vibelearning-mvp-backups-",
+        "force_destroy": false,
+        "lifecycle": {
+          "prevent_destroy": true
+        }
+      }
+    },
+    "aws_s3_bucket_public_access_block": {
+      "backups": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket": "${aws_s3_bucket.backups[0].id}",
+        "block_public_acls": true,
+        "block_public_policy": true,
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      }
+    },
+    "aws_s3_bucket_server_side_encryption_configuration": {
+      "backups": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket": "${aws_s3_bucket.backups[0].id}",
+        "rule": [
+          {
+            "apply_server_side_encryption_by_default": [
+              {
+                "sse_algorithm": "AES256"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "aws_s3_bucket_versioning": {
+      "backups": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket": "${aws_s3_bucket.backups[0].id}",
+        "versioning_configuration": [
+          {
+            "status": "Enabled"
+          }
+        ]
+      }
+    },
+    "aws_s3_bucket_policy": {
+      "tls_only": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket": "${aws_s3_bucket.backups[0].id}",
+        "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"${aws_s3_bucket.backups[0].arn}\", \"${aws_s3_bucket.backups[0].arn}/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+      }
+    },
+    "aws_iam_role": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "name_prefix": "vibelearning-app-",
+        "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\"}]}"
+      }
+    },
+    "aws_iam_instance_profile": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "name_prefix": "vibelearning-app-",
+        "role": "${aws_iam_role.application[0].name}"
+      }
+    },
+    "aws_iam_role_policy": {
+      "application_runtime": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "role": "${aws_iam_role.application[0].id}",
+        "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"logs:CreateLogStream\", \"logs:PutLogEvents\"], \"Resource\": \"${aws_cloudwatch_log_group.application[0].arn}:*\"}, {\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\", \"s3:GetObject\"], \"Resource\": \"${aws_s3_bucket.backups[0].arn}/app-backups/*\"}]}"
+      },
+      "application_secrets": {
+        "count": "${var.enable_infrastructure && length(var.app_secret_arns) > 0 ? 1 : 0}",
+        "role": "${aws_iam_role.application[0].id}",
+        "policy": "${jsonencode({Version=\"2012-10-17\", Statement=[{Effect=\"Allow\", Action=[\"secretsmanager:GetSecretValue\"], Resource=var.app_secret_arns}]})}"
+      }
+    },
+    "aws_instance": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "ami": "${var.app_ami_id}",
+        "instance_type": "${var.app_instance_type}",
+        "subnet_id": "${aws_subnet.application[0].id}",
+        "vpc_security_group_ids": [
+          "${aws_security_group.application[0].id}"
+        ],
+        "associate_public_ip_address": false,
+        "metadata_options": [
+          {
+            "http_endpoint": "enabled",
+            "http_tokens": "required",
+            "http_put_response_hop_limit": 1,
+            "instance_metadata_tags": "disabled"
+          }
+        ],
+        "root_block_device": [
+          {
+            "volume_type": "gp3",
+            "volume_size": "${var.app_root_gib}",
+            "encrypted": true,
+            "delete_on_termination": true
+          }
+        ],
+        "tags": {
+          "Name": "${\"vibelearning-application\"}"
+        },
+        "iam_instance_profile": "${aws_iam_instance_profile.application[0].name}",
+        "dynamic": {
+          "credit_specification": {
+            "for_each": "${startswith(var.app_instance_type, \"t3.\") ? [1] : []}",
+            "content": {
+              "cpu_credits": "standard"
+            }
+          }
+        }
+      },
+      "worker": {
+        "count": "${var.enable_infrastructure ? var.worker_count : 0}",
+        "ami": "${var.worker_ami_id}",
+        "instance_type": "${var.worker_instance_type}",
+        "subnet_id": "${aws_subnet.worker[0].id}",
+        "vpc_security_group_ids": [
+          "${aws_security_group.worker[0].id}"
+        ],
+        "associate_public_ip_address": false,
+        "metadata_options": [
+          {
+            "http_endpoint": "disabled",
+            "instance_metadata_tags": "disabled"
+          }
+        ],
+        "root_block_device": [
+          {
+            "volume_type": "gp3",
+            "volume_size": "${var.worker_root_gib}",
+            "encrypted": true,
+            "delete_on_termination": true
+          }
+        ],
+        "tags": {
+          "Name": "${format(\"vibelearning-judge-%d\", count.index)}"
+        }
+      }
+    },
+    "aws_eip": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "domain": "vpc"
+      }
+    },
+    "aws_eip_association": {
+      "application": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "instance_id": "${aws_instance.application[0].id}",
+        "allocation_id": "${aws_eip.application[0].id}"
+      }
+    },
+    "aws_ebs_volume": {
+      "application_data": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "availability_zone": "${var.availability_zone}",
+        "size": "${var.app_data_gib}",
+        "type": "gp3",
+        "encrypted": true,
+        "lifecycle": {
+          "prevent_destroy": true
+        }
+      }
+    },
+    "aws_volume_attachment": {
+      "application_data": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "device_name": "/dev/sdf",
+        "volume_id": "${aws_ebs_volume.application_data[0].id}",
+        "instance_id": "${aws_instance.application[0].id}"
+      }
+    },
+    "aws_s3_bucket_lifecycle_configuration": {
+      "backups": {
+        "count": "${var.enable_infrastructure ? 1 : 0}",
+        "bucket": "${aws_s3_bucket.backups[0].id}",
+        "depends_on": [
+          "aws_s3_bucket_versioning.backups"
+        ],
+        "rule": [
+          {
+            "id": "app-backup-retention",
+            "status": "Enabled",
+            "filter": [
+              {
+                "prefix": "app-backups/"
+              }
+            ],
+            "expiration": [
+              {
+                "days": 30
+              }
+            ],
+            "noncurrent_version_expiration": [
+              {
+                "noncurrent_days": 7
+              }
+            ],
+            "abort_incomplete_multipart_upload": [
+              {
+                "days_after_initiation": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "output": {
+    "preparation_only": {
+      "value": true
+    },
+    "application_public_ipv4": {
+      "value": "${var.enable_infrastructure ? aws_eip.application[0].public_ip : null}"
+    },
+    "worker_private_ips": {
+      "value": "${[for instance in aws_instance.worker : instance.private_ip]}"
+    },
+    "student_execution_enabled": {
+      "value": false
+    },
+    "application_role_arn": {
+      "value": "${var.enable_infrastructure ? aws_iam_role.application[0].arn : null}"
+    }
+  }
+}

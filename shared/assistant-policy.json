@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "provider": "gemini",
+  "model": "gemini-2.5-flash-lite",
+  "destination": "https://generativelanguage.googleapis.com",
+  "topics": {
+    "math-functions": {
+      "lab": "math",
+      "concept": "function-translations",
+      "resources": [
+        "ka-shifts",
+        "cn-transformations"
+      ]
+    },
+    "math-derivatives": {
+      "lab": "math",
+      "concept": "secant-derivative",
+      "resources": [
+        "3b1b-derivative"
+      ]
+    },
+    "math-integrals": {
+      "lab": "math",
+      "concept": "signed-area",
+      "resources": [
+        "3b1b-integration"
+      ]
+    },
+    "uniform-electric-field": {
+      "lab": "physics",
+      "concept": "charge-direction",
+      "resources": [
+        "ka-electric-field"
+      ]
+    },
+    "reverse-linked-list": {
+      "lab": "cs",
+      "concept": "saved-successor",
+      "resources": [
+        "neetcode-reverse"
+      ]
+    }
+  },
+  "parameters": {
+    "math": [
+      "family",
+      "amplitude",
+      "scale",
+      "shift",
+      "offset",
+      "a",
+      "h",
+      "lower",
+      "upper",
+      "subdivisions",
+      "probe"
+    ],
+    "physics": [
+      "charge",
+      "mass",
+      "fieldX",
+      "fieldY"
+    ],
+    "cs": [
+      "algorithmId",
+      "stepIndex",
+      "nodeCount"
+    ]
+  }
+}

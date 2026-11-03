@@ -18,12 +18,12 @@ test('proposal previews without mutation, confirm applies and resets a running e
   await expect(card).toContainText('Confirmation required');
   await expect(card).toContainText('+0.2000');await expect(card).toContainText('+0.4000');
   await expect(page.locator('#ey')).toHaveValue('100');
-  await page.getByRole('button',{name:'▶ 播放',exact:true}).click();
+  await page.getByRole('button',{name:'▶ Play',exact:true}).click();
   await expect(page.getByTestId('simulation-time').locator('strong')).not.toHaveText('0.000 s');
   await card.getByRole('button',{name:'Confirm experiment change',exact:true}).click();
   await expect(page.locator('#ey')).toHaveValue('200');
   await expect(page.getByTestId('simulation-time').locator('strong')).toHaveText('0.000 s');
-  await expect(page.getByRole('button',{name:'▶ 播放',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'▶ Play',exact:true})).toBeVisible();
   await expect(page.getByText(/Experiment updated/)).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -45,7 +45,7 @@ test('late proposal cannot apply after parameters change during planning; playba
   let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});
   await page.route('**/api/ai/plan-action',async route=>{const data=route.request().postDataJSON();await gate;await route.fulfill({json:proposalFor(data)});});
   await submit(page);await expect(page.getByRole('button',{name:'Planning…',exact:true})).toBeDisabled();
-  await page.getByRole('button',{name:'▶ 播放',exact:true}).click();
+  await page.getByRole('button',{name:'▶ Play',exact:true}).click();
   await expect(page.getByTestId('simulation-time').locator('strong')).not.toHaveText('0.000 s');
   await page.locator('#ey').fill('150');release();
   await expect(page.getByText(/Stale proposal:/)).toBeVisible();

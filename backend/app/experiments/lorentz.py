@@ -35,6 +35,7 @@ class LorentzPlugin:
         if type(time) not in (float,int) or not math.isfinite(time) or not 0<=time<=p['duration']:raise ValueError('Unsupported duration')
         s=dict(time=0,position=p['initialPosition'].copy(),velocity=p['initialVelocity'].copy())
         n=math.floor(time/p['timeStep'])
+
         for _ in range(n):s=boris(p,s,p['timeStep'])
         rest=time-n*p['timeStep']
         if rest>1e-12:s=boris(p,s,rest)

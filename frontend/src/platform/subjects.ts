@@ -1,0 +1,32 @@
+/** Single production registration source is still labs. This is a portable, read-only facade. */
+import {labs,validateLabs} from './labs';
+import type {LabId,LabDefinition} from './contracts';
+import {knowledgeTopics} from '../intelligence/knowledge';
+import {i18n} from '../i18n/index';
+import {interactions} from './domain/interactions';
+import {createSubjectRegistry} from './domain/registry';
+import type {LearningCatalog,Localized} from './domain/contracts';
+function localized(key:string):Localized{
+ const result={en:i18n.t(key,{lng:'en'}),'zh-CN':i18n.t(key,{lng:'zh-CN'})};
+ if(Object.values(result).some(value=>!value||value===key))throw Error('missing_domain_translation');return result;
+}
+/** Organizational modules/paths project existing Lab/lesson order; no new educational prerequisites. */
+export function projectExistingCatalog(entries:readonly LabDefinition[]=labs):LearningCatalog{
+ validateLabs(entries);
+ const topics=knowledgeTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id)));
+ const availability=(id:string,active=true)=>active&&entries.some(l=>l.id===id&&l.availability==='implemented')?'implemented' as const:'supported-unavailable' as const;
+ return {
+  schemaVersion:1,interactions,
+  subjects:entries.map(l=>({schemaVersion:1,id:l.id,name:localized(l.titleKey),description:localized(l.descriptionKey),languages:['en','zh-CN'],conceptIds:topics.filter(t=>l.topicIds.includes(t.id)).flatMap(t=>[...t.conceptIds]),moduleIds:[`${l.id}:module`],pathIds:[`${l.id}:existing-lessons`],interactionIds:[l.primaryInteraction!,...(l.capabilities.includes('guided-learning')?['guided-practice' as const]:[]),...(l.capabilities.includes('reassessment')?['reassessment' as const]:[])],availability:l.availability==='implemented'?'implemented':'supported-unavailable',resources:'curated-local',assessment:'deterministic-local',clients:{web:l.availability==='implemented'?'implemented':'supported-unavailable',ios:'planned'}})),
+  modules:entries.map(l=>({id:`${l.id}:module`,subjectId:l.id,name:localized(l.titleKey),topicIds:l.topicIds,availability:availability(l.id)})),
+  topics:topics.map(t=>({id:t.id,subjectId:t.subject,moduleId:`${t.subject}:module`,name:localized(t.titleKey),description:localized(t.descriptionKey),conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)})),
+  concepts:topics.flatMap(t=>t.conceptIds.map(id=>({id,subjectId:t.subject,topicId:t.id,name:localized(t.titleKey),prerequisiteIds:[],objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)}))),
+  objectives:topics.flatMap(t=>t.objectiveKeys.map(id=>({id,subjectId:t.subject,conceptIds:t.conceptIds,description:localized(id)}))),
+  activities:topics.flatMap(t=>t.lessonIds.map(id=>({id,subjectId:t.subject,topicId:t.id,conceptIds:t.conceptIds,objectiveIds:t.objectiveKeys,interactionId:'guided-practice' as const,availability:availability(t.subject,t.available)}))),
+  paths:entries.map(l=>({id:`${l.id}:existing-lessons`,subjectId:l.id,name:localized(l.titleKey),activityIds:topics.filter(t=>t.subject===l.id).flatMap(t=>[...t.lessonIds]),optional:true,availability:availability(l.id,topics.filter(t=>t.subject===l.id).every(t=>t.available))}))
+ };
+}
+export const subjectRegistry=createSubjectRegistry(projectExistingCatalog());
+export const webLearningCatalog=subjectRegistry.catalog;
+/** Runtime bindings remain in the original registry. Portable contracts never contain render functions. */
+export function availableWebSubjects(){return labs.flatMap(l=>{const subject=subjectRegistry.get(l.id);return subject.availability==='implemented'&&subject.clients.web==='implemented'?[{subject,labId:l.id as LabId}]:[];});}

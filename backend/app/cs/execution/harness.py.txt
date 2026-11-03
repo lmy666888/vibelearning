@@ -1,0 +1,43 @@
+# Trusted harness v1. Only transported to an independently isolated execution service.
+# User source is stdin data, never imported/evaluated by FastAPI.
+import sys, json, io, contextlib
+class _OutputLimit(Exception): pass
+class _Capture(io.StringIO):
+    def write(self, value):
+        if self.tell()+len(value)>4096: raise _OutputLimit()
+        return super().write(value)
+_data=json.loads(sys.stdin.read(65537))
+_out=_Capture();_result=None;_error=None
+def _error_info(kind, exc):
+    tb=exc.__traceback__;line=getattr(exc,'lineno',None) if isinstance(exc,SyntaxError) else None
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename=='solution.py': line=tb.tb_lineno
+        tb=tb.tb_next
+    return {'kind':kind,'type':type(exc).__name__,'line':line}
+
+try:
+    with contextlib.redirect_stdout(_out), contextlib.redirect_stderr(_out):
+        _scope={'__name__':'__student__','ListNode':ListNode,'TreeNode':TreeNode}
+        _compiled=compile(_data['source'],'solution.py','exec')
+        exec(_compiled,_scope,_scope)
+        _solution=_scope['Solution']()
+        _problem=_data['problem']
+        if _problem=='reverse-linked-list':
+            _result=serialize_list(_solution.reverseList(build_list(_data['input'])))
+        elif _problem.startswith('tree-'):
+            _result=getattr(_solution,_problem[5:]+'Traversal')(build_tree(_data['input']))
+        else:
+            _result=_solution.buildMinHeap(list(_data['input']))
+        if type(_result) is not list or len(_result)>64:
+            raise ValueError('Invalid returned sequence')
+        for _v in _result: integer(_v)
+except SyntaxError as _exc:
+    _error=_error_info('syntax',_exc)
+except MemoryError as _exc:
+    _error=_error_info('memory',_exc)
+except (ValueError,_OutputLimit) as _exc:
+    _error=_error_info('invalid_result',_exc)
+except BaseException as _exc:
+    _error=_error_info('runtime',_exc)
+# This is untrusted data to the server. It can never confer a verdict/authorization.
+print(json.dumps({'protocol':1,'output':None if _error else _result,'stdout':_out.getvalue()[:4096],'error':_error},allow_nan=False))

@@ -1,0 +1,18 @@
+{
+  "enable_infrastructure": false,
+  "approval_reference": "",
+  "aws_region": "us-east-1",
+  "availability_zone": "us-east-1a",
+  "owner": "",
+  "app_ami_id": null,
+  "worker_ami_id": null,
+  "app_instance_type": "t3.medium",
+  "worker_instance_type": "c7i.large",
+  "worker_count": 0,
+  "max_worker_count": 1,
+  "app_root_gib": 30,
+  "app_data_gib": 20,
+  "worker_root_gib": 60,
+  "invitation_ipv4_cidrs": [],
+  "app_secret_arns": []
+}

@@ -1,0 +1,7 @@
+scenario,delta_usd_month_estimate,total_usd_month_estimate,caveat
+one_vpc_same_az,0,118.0465,Separate subnets/SG; worker shares VPC DNS setting
+two_vpc_same_az,0,118.0465,Preferred conditional design; private peering; no NAT
+two_vpc_cross_az_10gb_each_direction,0.4,118.4465,Assume total 20GB wire traffic; 0.01 per GB at each EC2 endpoint
+two_vpc_optional_nat_20gb,37.4,155.4465,NOT required or approved; single-AZ NAT plus IPv4 and processing
+two_vpc_8gib_worker_sensitivity,65.1525,183.199,c7i.xlarge not approved; requires memory tests and re-quote
+two_vpc_conditional_egress_allowance,-2.25,115.7965,Only if 25GB fits account remaining aggregate 100GB allowance

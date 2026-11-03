@@ -1,0 +1,9 @@
+.universal-assistant{position:fixed;right:1rem;bottom:1rem;z-index:30;max-width:calc(100vw - 2rem);color:#e2e8f0;background:#122032;border:1px solid #64748b;border-radius:.75rem;box-shadow:0 4px 18px #0006}
+.universal-assistant>div{width:min(46rem,calc(100vw - 4rem));max-height:70dvh;overflow:auto;padding:1rem;overscroll-behavior:contain}
+.universal-assistant textarea{display:block;width:100%;box-sizing:border-box;max-width:46rem;color:inherit;background:transparent;border:1px solid #94a3b8;padding:.6rem}
+.universal-assistant button{margin:.3rem;padding:.5rem .8rem;min-height:2.75rem;cursor:pointer}
+.universal-assistant button:focus-visible,.universal-assistant textarea:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.universal-assistant article{margin-top:1rem;padding:.6rem;border-left:2px solid #64748b;overflow-wrap:anywhere}
+.universal-assistant pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.universal-assistant iframe{width:100%;max-width:48rem;aspect-ratio:16/9;border:0}
+@media(max-width:600px){.universal-assistant{right:.5rem;bottom:.5rem;max-width:calc(100vw - 1rem)}.universal-assistant>div{width:calc(100vw - 2.5rem);padding:.6rem;max-height:65dvh}}

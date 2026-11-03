@@ -56,6 +56,10 @@ class OpenAICompatibleProvider:
     async def _request(self, messages, completion_limit):
         from app.governance.gateway import dispatch_authorized
         if not dispatch_authorized.get():raise ProviderError(503,'quota_unavailable','Provider dispatch requires governance admission.')
+        # M4.2B.0: code-level network kill switch; env/keys cannot authorize transport.
+        # Existing explicitly injected in-process MockTransport fixtures remain compatible.
+        if type(self.transport) is not httpx.MockTransport:
+            raise ProviderError(503, 'PROVIDER_DISABLED', 'External AI transport is disabled pending separate authorization.')
         settings = self.settings
         try:
             async with httpx.AsyncClient(timeout=settings.timeout, transport=self.transport,

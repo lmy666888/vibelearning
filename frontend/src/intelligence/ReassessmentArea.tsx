@@ -1,0 +1,37 @@
+import {useEffect,useState} from 'react';
+import {useStore} from 'zustand';
+import {t,useLocale} from '../i18n/index';
+import type {Lesson} from '../learning/progress';
+import {rules,type MisconceptionId} from './diagnosis';
+import {evidence} from './evidence';
+import {reassessment,sourceEvidence,MAX_ATTEMPTS,MAX_RETRIES} from './reassessment';
+import {assessmentItem,itemsFor,type AnswerId} from './reassessmentItems';
+import {learningFeedback} from './learningFeedback';
+export function ReassessmentArea({lesson,misconceptionId,onReturn,onResources,resourcesAvailable,onSessionChange}:{onSessionChange?:(id:string|null)=>void;lesson:Lesson;misconceptionId?:MisconceptionId;onReturn:()=>void;onResources:()=>void;resourcesAvailable:boolean}){
+ const language=useLocale(),state=useStore(reassessment.store),events=useStore(evidence.store,s=>s.events),[selectedId,setSelectedId]=useState<string|null>(null),[confirm,setConfirm]=useState(false),[review,setReview]=useState(false);
+ useEffect(()=>{evidence.load();reassessment.load();},[]);useEffect(()=>{setSelectedId(null);setConfirm(false);setReview(false);},[state.epoch,lesson]);
+ const sessions=state.sessions.filter(s=>rules.find(r=>r.id===s.misconceptionId)?.lesson===lesson),session=sessions.find(s=>s.id===selectedId)??sessions.at(-1),item=session?assessmentItem(session.currentItemId):null,feedback=session?learningFeedback(session,events):null,linked=session?sourceEvidence(session,events):[];
+ useEffect(()=>{onSessionChange?.(session?.id??null);},[session?.id,onSessionChange]);
+ const frozen=state.blocked||state.conflict,active=session?.status==='active',answerable=!frozen&&active&&feedback?.signal!=='insufficient',rule=rules.find(r=>r.id===(session?.misconceptionId??misconceptionId));
+ const retry=!!session&&session.attempts.length<MAX_ATTEMPTS&&session.attempts.filter(a=>a.itemId===session.currentItemId).length<MAX_RETRIES,transfer=!!session&&item?.role==='targeted'&&itemsFor(session.misconceptionId).some(q=>q.role==='transfer'&&!session.attempts.some(a=>a.itemId===q.id));
+ return <section className="reassessment" aria-label={t('intelligence:ra_title')}><h3>{t('intelligence:ra_title')}</h3><p>{t('intelligence:ra_disclosure')}</p><p>{t('intelligence:ra_retention')}</p>
+ {state.blocked&&<p role="alert">{t('intelligence:ra_blocked')}</p>}{state.conflict&&<p role="alert">{t('intelligence:ra_conflict')}</p>}{state.saveError&&<p role="alert">{t('intelligence:ra_save_error')}</p>}{state.actionError&&<p role="alert">{t('intelligence:ra_action_error')}</p>}
+ <div className="intelligence-actions">{misconceptionId&&itemsFor(misconceptionId).length>0?<button disabled={frozen||active} onClick={()=>{const id=reassessment.start(misconceptionId);if(id)setSelectedId(id);}}>{t('intelligence:ra_start')}</button>:<p>{t(misconceptionId?'intelligence:ra_unavailable':session?'intelligence:ra_recovered':'intelligence:ra_no_diagnosis')}</p>}<button onClick={()=>setConfirm(true)}>{t('intelligence:ra_reset')}</button></div>
+ {session&&<p>{t('intelligence:ra_new_note')}</p>}
+ {confirm&&<div role="group" aria-label={t('intelligence:ra_reset')}><p>{t('intelligence:ra_reset_note')}</p><button onClick={()=>{reassessment.reset();setConfirm(false);}}>{t('intelligence:ra_confirm_reset')}</button><button onClick={()=>setConfirm(false)}>{t('intelligence:ra_cancel')}</button></div>}
+ {sessions.length>0&&<label>{t('intelligence:ra_session_select')}<select value={session?.id} onChange={e=>{setSelectedId(e.target.value);setReview(false);}}>{sessions.map((s,i)=><option key={s.id} value={s.id}>{i+1} · {new Date(s.createdAt).toLocaleString(language)} · {t(`intelligence:ra_${s.status}`)}</option>)}</select></label>}
+ {session&&item&&feedback&&<><p role="status">{t(`intelligence:ra_${session.status}`)}</p><h4>{t(item.role==='targeted'?'intelligence:ra_question':'intelligence:ra_transfer')}</h4><p>{item.prompt[language]}</p><p><code>{item.id}</code> · v{item.version} · {t(`intelligence:misconception_${item.misconceptionId}`)}</p>
+ <fieldset disabled={!answerable||session.phase!=='question'}><legend>{t('intelligence:ra_choose')}</legend>{(['a','b','c'] as const).map(id=><label key={id}><input type="radio" name={`reassessment-${session.id}`} checked={session.selection===id} onChange={()=>reassessment.select(session.id,id as AnswerId)}/>{item.options[id][language]}</label>)}</fieldset>
+ {session.phase==='question'&&active&&<button disabled={!answerable||!session.selection} onClick={()=>reassessment.submit(session.id)}>{t('intelligence:ra_submit')}</button>}
+ <div className="evidence-comparison"><section><h4>{t('intelligence:ra_before')}</h4>{rule&&<p>{t(rule.explanationKey)}</p>}{linked.length?linked.map(e=>{const math=e.lessonId.startsWith('math'),key=`${e.lessonId}_${e.source==='prediction'?'prediction':'check'}`;return <p key={e.id}>{t(`intelligence:ra_${e.outcome}`)} · {t(`${math?'math':'common'}:${math?'':'journey_'}${key}`)}<br/><code>{e.checkpointId}</code></p>;}):<p>{t('intelligence:ra_missing')}</p>}</section><section><h4>{t('intelligence:ra_after')}</h4><p role="status" data-testid="reassessment-feedback">{t(`intelligence:ra_signal_${feedback.signal}`)}</p>{feedback.mixedHistory&&<p>{t('intelligence:ra_mixed')}</p>}{!session.attempts.length&&<p>{t('intelligence:ra_no_attempts')}</p>}</section></div>
+ {session.phase==='feedback'&&<div role="status"><h4>{t('intelligence:ra_explanation')}</h4><p>{t(`intelligence:ra_${session.attempts.at(-1)!.outcome}`)} · {session.attempts.at(-1)!.outcome==='correct'?item.correctExplanation[language]:item.incorrectExplanation[language]}</p></div>}
+ <h4>{t('intelligence:ra_next')}</h4><p>{t(`intelligence:ra_next_${feedback.next}`)}</p><p>{t('intelligence:ra_retry_note')}</p>
+ <div className="intelligence-actions"><button onClick={()=>setReview(!review)} aria-expanded={review}>{t('intelligence:ra_review')}</button>{resourcesAvailable?<button onClick={onResources}>{t('intelligence:ra_resources')}</button>:<p>{t('intelligence:ra_no_resources')}</p>}
+ {session.status==='exited'&&<button disabled={frozen} onClick={()=>reassessment.resume(session.id)}>{t('intelligence:ra_resume')}</button>}
+ {active&&session.phase==='feedback'&&<>{retry&&<button disabled={!answerable} onClick={()=>reassessment.retry(session.id)}>{t('intelligence:ra_retry')}</button>}{transfer&&<button disabled={!answerable} onClick={()=>reassessment.transfer(session.id)}>{t('intelligence:ra_try_transfer')}</button>}{!retry&&!transfer&&<p>{t('intelligence:ra_exhausted')}</p>}<button disabled={frozen} onClick={()=>reassessment.finish(session.id)}>{t('intelligence:ra_finish')}</button></>}
+ {active&&<button disabled={frozen} onClick={()=>{if(reassessment.exit(session.id))onReturn();}}>{t('intelligence:ra_exit')}</button>}<button onClick={onReturn}>{t('intelligence:ra_return')}</button></div>
+ {review&&rule&&<div><p>{t(rule.explanationKey)}</p><p>{t(rule.objectiveKey)}</p></div>}
+ <details><summary>{t('intelligence:ra_history')}</summary><p><code>{session.id}</code> · {new Date(session.diagnosedAt).toLocaleString(language)}</p>{session.sourceEvidenceIds.map(id=><p key={id}><code>{id}</code></p>)}<ol>{session.attempts.map(a=>{const q=assessmentItem(a.itemId);return <li key={a.id}>{q.prompt[language]} · {q.options[a.answer][language]} · {t(`intelligence:ra_${a.outcome}`)}<br/><code>{a.id} · {a.itemId} · v{a.itemVersion}</code> · <time dateTime={new Date(a.submittedAt).toISOString()}>{new Date(a.submittedAt).toLocaleString(language)}</time></li>;})}</ol></details>
+ </>}
+ </section>;
+}

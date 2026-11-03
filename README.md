@@ -1,8 +1,26 @@
 # VibeLearning AI
 
-An interactive STEM learning platform with analytical electric-field simulation, controlled experiments, immutable baseline comparison, authored guided learning, and a context-aware AI Tutor. Day 3 preserves the Day 1/2 simulation and introduces a validated backend provider path.
+VibeLearning is one interactive learning application with **Physics Lab** and **Computer Science Lab**. Physics retains six independently tested scientific models and its existing governed AI workflows. CS includes three deterministic algorithm activities plus an M2 Python coding workspace with Monaco, per-problem drafts, FastAPI Judge contracts and a private Judge0 adapter. **Live judging is disabled and M2 remains incomplete until a secure real execution backend is validated.**
 
-The simulator uses deterministic analytical equations. AI explanations use a server-verified immutable simulation snapshot and require backend provider configuration. Without credentials, the API returns a clear configuration error and simulation remains available. No authentication, database or Docker is included.
+## Current learning workspaces
+
+- `/`: Physics Lab — electric field, Lorentz force, multi-zone electromagnetic fields, double-slit interference, Kepler orbits and two-body collisions.
+- `/?lab=cs`: Computer Science Lab — Reverse Linked List, Binary Tree Traversal (three orders), Min Heap / Heapify. Play/pause, step both directions, seek/reset/speed, inspect code/references/stack and restore a validated setup after refresh.
+- `/?context=v1`: preserved classic electric-field interface.
+
+Use the shared subject navigation; browser back/forward and refreshed CS URLs are supported. Physics and CS persist separate bounded local setups. There are no cloud accounts or cross-device learning history.
+
+**CS live AI is explicitly disabled.** Its Trace Tutor provides deterministic explanations, invariants, hints and prediction checks without model requests. The physics AI adapter/governance remains available when correctly configured. Generated physics prose is advisory, not automatically scientifically verified. CS requires server-side replay and governed contextual contracts before live generation can be enabled. Reference source displays remain read-only. My Solution edits Python; Run/Submit are unavailable until a private isolated executor is configured and validated. FastAPI never executes submitted code itself.
+
+See [CS architecture](docs/CS_LAB_ARCHITECTURE.md), [implementation plan](docs/CS_LAB_IMPLEMENTATION_PLAN.md), [roadmap](docs/CS_LAB_DEVELOPMENT_ROADMAP.md) and [current milestone verification](docs/development/2026-10-28-cs-lab.md). Docker/Nginx/Redis templates exist under `deploy/`; see [deployment guide](docs/release/deployment.md). Their existence does not establish a verified public deployment.
+
+The day-by-day sections below preserve earlier implementation context; historical test totals are not the current acceptance result. M1 added no runtime dependency; M2 adds locally bundled Monaco/@monaco-editor/react, with exact security overrides for DOMPurify/undici.
+
+## M2 Python coding / Judge status
+
+Open CS Lab and choose **My Solution**; edit Python, choose a traversal variant, retain per-problem drafts or return to **Reference Visualization**. Execution buttons clearly remain disabled when the backend capability is unavailable. No browser reference trace is represented as user-code execution. Supported interfaces and visible examples are in the coding panel.
+
+See [Judge implementation plan](docs/CS_ONLINE_JUDGE_IMPLEMENTATION_PLAN.md), [Judge architecture/API/limits](docs/CS_ONLINE_JUDGE_ARCHITECTURE.md), [security model and blocked real tests](docs/CS_ONLINE_JUDGE_SECURITY.md), and [M2 verification log](docs/development/2026-10-28-m2-online-judge.md). Docker daemon was unavailable during implementation; do not interpret Mock ACCEPTED results as real Python execution or a validated sandbox. No production execution/deployment is authorized.
 
 ## Requirements and stack
 
@@ -249,3 +267,82 @@ Six experiments now share one workspace. `momentum-collisions` adds exact1D and 
 ### Milestone5 — release integration and hardening
 
 PR6–9 are integrated by normal merge commits; main baseline ee31ae64c6cb5aeae10dda2f068ccfff69b6d49a. Hardening adds per-experiment machine-readable scientific validation,336labeled offline AI cases, privacy-safe aggregate metrics, liveness/readiness, a server AI kill switch, production configuration and cross-browser/state-isolation QA. No public deployment/billing/model evaluation is implied. See [deployment and rollback](docs/release/deployment.md), [AI evaluation limits](docs/release/ai-evaluation.md), [UX audit](docs/release/ux-audit.md), [science report](docs/release/scientific-validation.json) and [daily log](docs/development/2026-10-16-m5-release-hardening.md). Production defaults AI off; real provider and deployment image checks remain operator gates.
+
+### Global language and coordinated CS workspace (2026-10-28)
+
+The shared navigation now selects English or Simplified Chinese across Physics, classic Physics, CS reference learning and the existing Judge UI. Preference persists independently of saved experiment setup. Selecting a language does not reset parameters, trace position, drafts or result state. Existing model prose keeps its original language with an explicit mismatch/old-lesson warning; it is not silently translated or scientifically certified.
+
+Desktop CS pairs the diagram and active reference code line above one playback bar. Tablet retains coordinated views; compact phones switch diagram/code tabs without changing the selected trace. On short phones, controls and inspectors are reached by vertical scrolling and do not cover the diagram. Reference visualization remains distinct from submitted Python execution. The real Judge stays disabled pending private sandbox verification.
+
+- [UI audit and terminology](docs/UI_LOCALIZATION_AND_WORKSPACE_AUDIT.md)
+- [Internationalization architecture](docs/INTERNATIONALIZATION_ARCHITECTURE.md)
+- [CS workspace UX architecture](docs/CS_WORKSPACE_UX_ARCHITECTURE.md)
+- [Development and actual verification log](docs/development/2026-10-28-localization-workspace.md)
+- [Actual English/Chinese screenshots](docs/screenshots/localization/)
+
+### M2.1 — Partial Delivery / Secure Runtime Blocked (2026-10-29)
+
+The configurable private Judge0 adapter now requires actual expiring smoke readiness in addition to operator isolation attestation. Unconfigured/unverified execution keeps **Run / Submit disabled**; local editing and reference visualization remain available. No usable private service is currently available: real Python verdicts, resource enforcement, security isolation and execution latency are **not verified**. Same-interpreter harness return provenance is an unresolved acceptance gate. Mock passing results do not certify a secure Online Judge.
+
+- [Runtime architecture and API](docs/CS_JUDGE_RUNTIME_ARCHITECTURE.md)
+- [Actual security verification and skipped gates](docs/CS_JUDGE_RUNTIME_SECURITY_VERIFICATION.md)
+- [Local setup and concrete unblocking steps](docs/CS_JUDGE_LOCAL_SETUP.md)
+- [2026-10-29 delivery log](docs/development/2026-10-29-judge-runtime.md)
+
+No privileged containers, host security changes, Git commit/push/merge or deployment are included.
+
+### M2.2 — isolated Judge preparation (2026-10-29)
+
+Environment assessment and review-only deployment assets are prepared; no VM, worker, privileged container, network change or deployment was performed. The existing same-interpreter Judge0 harness now has a hard **result_unverified** gate: even an operational Python smoke cannot enable Run/Submit until function-return extraction has a reviewed trust boundary. Official POST authentication/authorization with empty success bodies, separate authorization token configuration, configurable reviewed Python version and exit-code validation are covered by mocks. No actual remote Python version, verdict or isolation result is claimed.
+
+- [Actual environment](docs/CS_JUDGE_M22_ENVIRONMENT_ASSESSMENT.md)
+- [Options, deployment preparation and explicit approval checkpoint](docs/CS_JUDGE_M22_DEPLOYMENT_PLAN.md)
+- [Trusted verdict and unresolved return provenance](docs/CS_JUDGE_TRUSTED_VERDICT_DESIGN.md)
+- [Real acceptance and security test plan](docs/CS_JUDGE_M22_SECURITY_TEST_PLAN.md)
+- [Current verification log](docs/development/2026-10-29-judge-m22.md)
+
+M2.1 test results above are historical; use the M2.2 log for current counts. No M3, Git commit/push/merge or public deployment.
+
+### M2.3A — Trusted I/O contract candidate (2026-10-29)
+
+The offline `cs-stdio-v1` candidate grades observable program output, without claiming Python function-return provenance. Five existing problem IDs and Solution editor conventions are retained in the migration design. A pure bounded codec and typed observation decoder are tested; no new provider, API revision, launcher or runtime is activated. Active v1, the Judge0 adapter and `result_unverified` gate remain unchanged. UTM/VM/infrastructure approval was declined for this stage.
+
+- [Old/new contracts and exact I/O specification](docs/CS_JUDGE_M23A_IO_CONTRACT.md)
+- [Versioned migration and implementation inventory](docs/CS_JUDGE_M23A_MIGRATION_PLAN.md)
+- [Security boundaries and remaining acceptance gates](docs/CS_JUDGE_M23A_SECURITY_BOUNDARIES.md)
+- [Current tests and development log](docs/development/2026-10-29-judge-m23a.md)
+
+No infrastructure operations, credentials access, Git commit/push/merge/reset, deployment or M3 work are included.
+
+M2.3A full-spec supplement: explicit descriptive provider capabilities, pre-decode JSON depth=1 enforcement, five opt-in v2 standalone stdin/stdout starter assets, and expanded hidden-path/owner tests are included. Active v1 templates/drafts and readiness remain unchanged; no provider is registered or enabled. See [security review and acceptance checklist](docs/CS_JUDGE_M23A_SECURITY_REVIEW.md).
+
+### M2.3B — AWS Judge worker deployment preparation (2026-10-29)
+
+Review-only AWS architecture, default-off Terraform JSON, offline cost/capacity CSV models and structural policy checks are prepared. The provisional invitation MVP is one trusted t3.medium application EC2 plus one private c7i.large x86_64 worker, in separate VPCs. No AWS account/resource/credential operation, deployment, privileged runtime or student execution occurred. Current pricing, Terraform/provider validation, reviewed AMIs, private credential bootstrap, cloud stdio provider and real isolation/load acceptance remain blockers.
+
+- [Architecture and M2.3A dependencies](docs/CS_JUDGE_M23B_AWS_ARCHITECTURE.md)
+- [Cost and capacity assumptions / CSVs](docs/CS_JUDGE_M23B_COST_AND_CAPACITY.md)
+- [Security review and unverified controls](docs/CS_JUDGE_M23B_SECURITY_REVIEW.md)
+- [Deployment/operations runbook](docs/CS_JUDGE_M23B_DEPLOYMENT_RUNBOOK.md)
+- [Approval package; no authorization implied](docs/CS_JUDGE_M23B_APPROVAL_CHECKPOINT.md)
+- [Actual verification and file inventory](docs/development/2026-10-29-judge-m23b.md)
+
+No M3 or Git commit/push/merge/reset. Run/Submit remain disabled.
+
+## M2.4 — Zero-cost local MVP
+
+Use the existing local dependencies (Pyodide 0.29.3 installation was explicitly approved).
+From the repository root:
+
+```bash
+python3 scripts/start_local_mvp.py --check
+python3 scripts/start_local_mvp.py
+```
+
+Open **http://127.0.0.1:5173/?demo=local**. The launcher disables dotenv loading and live AI credentials for its child processes, binds both development servers to loopback, and preserves existing processes if a port is occupied. Use `--backend-port 8002 --frontend-port 5175` when needed; Ctrl+C stops only the servers it started.
+
+Physics uses deterministic offline learning guidance. In CS Lab, select **My Solution → Practice Run** to run real Python 3.13.2 locally in an opaque iframe/Worker. Practice uses separate stdin/stdout drafts and public samples; **Official Submit remains unavailable**. Browser practice is not a production sandbox or an official verdict. The ordinary URL without `demo=local` retains the existing platform behavior; the zero-cost guarantee applies to this launcher and demo path.
+
+Core WASM assets are copied locally from the pinned npm package by `predev`/`prebuild`; no runtime CDN or package-install fallback. `vite preview` includes the required local response headers; other static hosts need an independently reviewed equivalent configuration and currently fail closed.
+
+See [M2.4 acceptance](docs/CS_JUDGE_M24_MVP_ACCEPTANCE.md), [architecture](docs/CS_JUDGE_M24_LOCAL_MVP_ARCHITECTURE.md), and [practice security boundaries](docs/CS_JUDGE_M24_PRACTICE_RUN_SECURITY.md).

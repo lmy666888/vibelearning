@@ -1,0 +1,53 @@
+{
+  "contractId": "cs-stdio-v1",
+  "status": "offline-candidate-not-activated",
+  "proposedProblemVersion": "2",
+  "activeApiProblemVersion": "1",
+  "encoding": "utf-8",
+  "stdin": "one JSON array followed by LF; one process per test case",
+  "stdout": "exactly one JSON integer array; surrounding JSON whitespace permitted",
+  "limits": {
+    "inputBytes": 2048,
+    "stdoutBytes": 4096,
+    "stderrBytes": 4096,
+    "elements": 64,
+    "minValue": -999,
+    "maxValue": 999,
+    "treeDepth": 16,
+    "jsonDepth": 1
+  },
+  "editorCompatibility": "explicit opt-in problemVersion 2 stdin/stdout mode; version 1 Solution drafts preserved without execution or silent conversion",
+  "problems": {
+    "reverse-linked-list": {
+      "input": "list values",
+      "output": "reversed values",
+      "comparison": "exact sequence",
+      "nodeIdentityRequired": false,
+      "starterTemplate": "io-templates/reverse-linked-list.py"
+    },
+    "tree-preorder": {
+      "input": "compact queue-based level order with null children",
+      "output": "root-left-right values",
+      "comparison": "exact sequence",
+      "starterTemplate": "io-templates/tree-preorder.py"
+    },
+    "tree-inorder": {
+      "input": "compact queue-based level order with null children",
+      "output": "left-root-right values",
+      "comparison": "exact sequence",
+      "starterTemplate": "io-templates/tree-inorder.py"
+    },
+    "tree-postorder": {
+      "input": "compact queue-based level order with null children",
+      "output": "left-right-root values",
+      "comparison": "exact sequence",
+      "starterTemplate": "io-templates/tree-postorder.py"
+    },
+    "min-heap": {
+      "input": "integer array",
+      "output": "any min-heap with identical length and multiset",
+      "comparison": "heap property and multiset; no unique layout",
+      "starterTemplate": "io-templates/min-heap.py"
+    }
+  }
+}
