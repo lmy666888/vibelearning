@@ -1,6 +1,6 @@
 import {createStore} from 'zustand/vanilla';
-export const LESSONS=['cs','physics','mathFunctions','mathDerivatives','mathIntegrals'] as const;
-export type Lesson=typeof LESSONS[number];
+import {LESSONS,type Lesson} from './contracts';
+export {LESSONS,type Lesson} from './contracts';
 export const PROGRESS_KEY='vibelearning.learning-progress.v1';
 export interface LessonProgress {step:number;prediction:boolean;observed:boolean;practice:boolean;check:boolean;completed:boolean}
 export interface Progress {version:2;mode:'guided'|'free';lessons:Record<Lesson,LessonProgress>}

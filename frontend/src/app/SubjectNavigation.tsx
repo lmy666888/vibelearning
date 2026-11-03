@@ -2,7 +2,7 @@ import {t,l,useLocale,errorText} from '../i18n/index';
 import {useLanguageStore,type Language} from '../stores/languageStore';
 import type {MouseEvent} from 'react';
 import './navigation.css';
-import {labFromSearch,labHref} from '../platform/labs';
+import {labFromSearch,labHref} from '../platform/labMetadata';
 import {availableWebSubjects} from '../platform/subjects';
 import type {LabId} from '../platform/contracts';
 export type Subject=LabId;

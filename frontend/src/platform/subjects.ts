@@ -1,6 +1,6 @@
-/** Single production registration source is still labs. This is a portable, read-only facade. */
-import {labs,validateLabs} from './labs';
-import type {LabId,LabDefinition} from './contracts';
+/** Read-only catalog projection from the single pure Lab metadata source. */
+import {labMetadata as labs,validateLabMetadata as validateLabs} from './labMetadata';
+import type {LabId,LabMetadata} from './labContracts';
 import {knowledgeTopics} from '../intelligence/knowledge';
 import {i18n} from '../i18n/index';
 import {interactions} from './domain/interactions';
@@ -11,7 +11,7 @@ function localized(key:string):Localized{
  if(Object.values(result).some(value=>!value||value===key))throw Error('missing_domain_translation');return result;
 }
 /** Organizational modules/paths project existing Lab/lesson order; no new educational prerequisites. */
-export function projectExistingCatalog(entries:readonly LabDefinition[]=labs):LearningCatalog{
+export function projectExistingCatalog(entries:readonly LabMetadata[]=labs):LearningCatalog{
  validateLabs(entries);
  const topics=knowledgeTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id)));
  const availability=(id:string,active=true)=>active&&entries.some(l=>l.id===id&&l.availability==='implemented')?'implemented' as const:'supported-unavailable' as const;
@@ -28,5 +28,5 @@ export function projectExistingCatalog(entries:readonly LabDefinition[]=labs):Le
 }
 export const subjectRegistry=createSubjectRegistry(projectExistingCatalog());
 export const webLearningCatalog=subjectRegistry.catalog;
-/** Runtime bindings remain in the original registry. Portable contracts never contain render functions. */
+/** Web availability reads metadata only; renderer bindings live in webWorkspaces. */
 export function availableWebSubjects(){return labs.flatMap(l=>{const subject=subjectRegistry.get(l.id);return subject.availability==='implemented'&&subject.clients.web==='implemented'?[{subject,labId:l.id as LabId}]:[];});}

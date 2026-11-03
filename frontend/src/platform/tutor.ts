@@ -1,7 +1,7 @@
 import {knowledgeTopic,concepts} from '../intelligence/knowledge';
 import {validateEvidence,type LearningEvidence,RETENTION_MS} from '../intelligence/evidence';
 import {resources} from '../intelligence/resources';
-import {lab,requireCapability} from './labs';
+import {lab,requireCapability} from './labMetadata';
 import {PlatformContractError,type LabId,type TopicId,type ConceptId,type ActivityId} from './contracts';
 import {learningActivities} from './learning';
 export type TutorPermission='inspect-context'|'list-curated-resources'|'mutate-simulation'|'execute-code'|'network-search'|'live-ai';

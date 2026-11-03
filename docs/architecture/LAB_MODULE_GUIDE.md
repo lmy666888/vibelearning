@@ -6,9 +6,9 @@
 
 |Lab|运行登记 / UI 入口|纯逻辑入口|状态、呈现、测试|
 |---|---|---|---|
-|Math|platform/labs.ts → math/components/MathLab.tsx|math/core/functions.ts、calculus.ts、analysis.ts、viewport.ts；models.ts::computeMath|state.ts::createMathWorkspace → models/scene → CartesianGraph；core/math.test.ts、e2e/math.spec.ts|
-|Physics|platform/labs.ts → experiments/components/PhysicsLab.tsx::ExperimentPlatform|experiments/registry.ts、contract.ts、六个 experiment 文件；旧 electric 还复用 simulations/physics|runtime.ts::createRuntime → workspace/presentations / 各 Canvas；experiments/*.test.ts、e2e/platform/workspace/各实验，scripts/validate_science.py|
-|CS|platform/labs.ts → cs/components/CSWorkspace.tsx|cs/algorithms/registry.ts → list/tree/heap；cs/core/trace.ts|cs/playback/store.ts → renderers/Visualization；core/algorithms.test.ts、playback/store.test.ts、components/workspace.test.tsx、e2e/cs.spec.ts|
+|Math|platform/webWorkspaces.ts → math/components/MathLab.tsx|math/core/functions.ts、calculus.ts、analysis.ts、viewport.ts；models.ts::computeMath|state.ts::createMathWorkspace → models/scene → CartesianGraph；core/math.test.ts、e2e/math.spec.ts|
+|Physics|platform/webWorkspaces.ts → experiments/components/PhysicsLab.tsx::ExperimentPlatform|experiments/registry.ts、contract.ts、六个 experiment 文件；旧 electric 还复用 simulations/physics|runtime.ts::createRuntime → workspace/presentations / 各 Canvas；experiments/*.test.ts、e2e/platform/workspace/各实验，scripts/validate_science.py|
+|CS|platform/webWorkspaces.ts → cs/components/CSWorkspace.tsx|cs/algorithms/registry.ts → list/tree/heap；cs/core/trace.ts|cs/playback/store.ts → renderers/Visualization；core/algorithms.test.ts、playback/store.test.ts、components/workspace.test.tsx、e2e/cs.spec.ts|
 
 ### 数学如何计算
 
@@ -77,3 +77,5 @@ npm run build
 ## 边界与风格
 
 共享类型优先复用 `platform/contracts`、纯 `platform/domain/contracts`、原 engine contracts；不要把三种 Lab state 强制塞进一个万能 store。纯计算无 React/DOM/network，Hook 只管 UI 编排，API client 与 presentation 分开。新增局部文件采用可读多行格式；本次不批量格式化旧文件、不大范围改 import/public API。现有 scene 兼容导出为已有调用者保留。
+
+M4.4入口更新：纯元数据查询用 `platform/labMetadata.ts`，Web渲染绑定用 `webWorkspaces.ts`；原 `labs.ts` 是兼容facade。新增概念的审核队列与说明见 [内容审查](../M44_CONTENT_REVIEW.md)。

@@ -37,3 +37,14 @@ export interface LearningOutcome {schemaVersion:1;assessment:AssessmentRecord;us
 export interface LearningSession {schemaVersion:1;subjectId:string;activityId:string;progress:LearningProgress;durability:'derived-in-memory'}
 /** Recommendations reference catalog IDs, never URLs, executable actions or authority grants. */
 export interface NextActivityRecommendation {schemaVersion:1;subjectId:string;activityId:string;reason:'existing-feedback';evidenceIds:readonly string[];authority:'advisory'}
+
+/** Review states are claims backed by the host's reviewed content registry, never self-approval. */
+export type EducationalReviewState='unreviewed'|'automated_checked'|'human_review_required'|'human_approved';
+export interface LearningResourceReference {
+ schemaVersion:1;id:string;subjectId:string;conceptId:string;language:Locale;
+ sourceVersion:1;reviewStatus:EducationalReviewState;metadataVerification:'historical-metadata-record'|'unverified';
+}
+/** Read-only resume hint. It contains no DOM state, engine state, code, question or new persistence authority. */
+export interface LearningSessionSnapshot extends LearningSession {
+ contentVersion:1;capturedAt:number;resourceIds:readonly string[];
+}

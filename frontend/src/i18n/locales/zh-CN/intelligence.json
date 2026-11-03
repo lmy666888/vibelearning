@@ -33,7 +33,7 @@
   "outcome_observed": "已观察",
   "outcome_incomplete": "未完成",
   "recommendations": "推荐学习资源",
-  "ranking_note": "离线固定资源目录，按误解与主题相关性、语言及学段偏好排序。不进行实时搜索，也不提供热度或教学效果评分。",
+  "ranking_note": "本地固定目录：先匹配概念与目标主题，再按语言、学段偏好、元数据和明确审核状态排序。难度未知；无热度或个性化评分。",
   "loading_resources": "正在匹配本地目录……",
   "resource_error": "本地资源匹配失败，可返回活动或再次分析。",
   "no_resources": "当前目录没有合适且来源已核对的资源，不会编造推荐。",
@@ -144,5 +144,10 @@
   "ra_action_error": "此操作不可用或证据已失效，请先检查保存的状态。",
   "ra_missing": "原证据不可用，不会生成替代的虚构证据。",
   "ra_retention": "本地最多保留 20 个会话，每个 6 次尝试，期限 30 天。不收集账号、代码、个人信息或视频历史。",
-  "ra_recovered": "已恢复保存的再评估。如需新诊断可再次分析；没有自动创建新会话。"
+  "ra_recovered": "已恢复保存的再评估。如需新诊断可再次分析；没有自动创建新会话。",
+  "content_unreviewed": "教学内容尚未审核，不代表教学认可。",
+  "content_automated_checked": "概念示例已通过自动核验，仍需人工教学审核。",
+  "content_human_review_required": "教学内容待人工审核；元数据匹配不等于教学批准。",
+  "content_human_approved": "已有可追溯的人工教学批准记录。",
+  "reason_concept": "精确概念匹配"
 }

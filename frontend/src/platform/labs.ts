@@ -1,25 +1,3 @@
-import {knowledgeTopics} from '../intelligence/knowledge';
-import {PlatformContractError,builtInId,type LabDefinition,type LabId,type Capability,type WorkspaceModule} from './contracts';
-const topicIds=(id:LabId)=>knowledgeTopics.filter(t=>t.subject===id).map(t=>t.id);
-const common:readonly Capability[]=['guided-learning','local-evidence','curated-resources','reassessment','tutor-context'];
-/** Only reviewed repository-local imports. Metadata/capabilities cannot load a URL or authorize code execution. */
-export const labs:readonly LabDefinition[]=Object.freeze([
- Object.freeze({primaryInteraction:'scientific-experiment' as const,id:'physics' as const,titleKey:'common:physics_lab',descriptionKey:'platform:physics_description',availability:'implemented' as const,capabilities:Object.freeze([...common,'simulation'] as const),topicIds:Object.freeze(topicIds('physics')),assessmentProviderId:'local-reassessment-v1',loadWorkspace:()=>import('../experiments/components/PhysicsLab').then(m=>({default:m.ExperimentPlatform}))}),
- Object.freeze({primaryInteraction:'algorithm-visualization' as const,id:'cs' as const,titleKey:'common:computer_science_lab',descriptionKey:'platform:cs_description',availability:'implemented' as const,capabilities:Object.freeze([...common,'browser-practice'] as const),topicIds:Object.freeze(topicIds('cs')),assessmentProviderId:'local-reassessment-v1',loadWorkspace:()=>import('../cs/components/CSWorkspace').then(m=>({default:m.CSWorkspace}))}),
- Object.freeze({primaryInteraction:'numeric-simulation' as const,id:'math' as const,titleKey:'math:lab',descriptionKey:'platform:math_description',availability:'implemented' as const,capabilities:Object.freeze([...common,'simulation'] as const),topicIds:Object.freeze(topicIds('math')),simulationAdapterId:'math-function-inspection-v1',assessmentProviderId:'local-reassessment-v1',loadWorkspace:()=>import('../math/components/MathLab').then(m=>({default:m.MathLab}))})
-]);
-const capabilities:readonly Capability[]=[...common,'simulation','browser-practice'];
-export function validateLabs(entries:readonly LabDefinition[]){const ids=new Set<string>();for(const lab of entries){if(!['physics','cs','math'].includes(lab.id)||ids.has(lab.id)||typeof lab.titleKey!=='string'||!lab.titleKey||typeof lab.descriptionKey!=='string'||!lab.descriptionKey||!['implemented','disabled'].includes(lab.availability)||typeof lab.loadWorkspace!=='function'||!Array.isArray(lab.topicIds)||!Array.isArray(lab.capabilities)||!lab.topicIds.length||new Set(lab.topicIds).size!==lab.topicIds.length||lab.topicIds.some(id=>!knowledgeTopics.some(t=>t.id===id&&t.subject===lab.id))||new Set(lab.capabilities).size!==lab.capabilities.length||lab.capabilities.some(c=>!capabilities.includes(c))||!lab.capabilities.includes('guided-learning')||lab.capabilities.includes('reassessment')&&lab.assessmentProviderId!=='local-reassessment-v1'||lab.assessmentProviderId!==undefined&&(!lab.capabilities.includes('reassessment')||lab.assessmentProviderId!=='local-reassessment-v1')||lab.simulationAdapterId!==undefined&&lab.simulationAdapterId!=='math-function-inspection-v1'||lab.simulationAdapterId!==undefined&&(!lab.capabilities.includes('simulation')||lab.id!=='math'))throw new PlatformContractError('invalid_lab_registration');ids.add(lab.id);}}
-validateLabs(labs);
-export function lab(id:unknown):LabDefinition{if(!builtInId(id))throw new PlatformContractError('unknown_lab');const found=labs.find(l=>l.id===id);if(!found)throw new PlatformContractError('unknown_lab');return found;}
-export function availableLabs(){return labs.filter(l=>l.availability==='implemented');}
-export function requireCapability(id:unknown,capability:Capability){const entry=lab(id);if(entry.availability!=='implemented'||!entry.capabilities.includes(capability))throw new PlatformContractError('capability_unavailable');return entry;}
-/** Preserve historical URL semantics: missing/unknown lab query means Physics, retaining the URL itself. */
-export function labFromSearch(search:string):LabId{const id=new URLSearchParams(search).get('lab');return id==='math'||id==='cs'?id:'physics';}
-export function labHref(current:string,next:LabId):string{lab(next);const url=new URL(current,'http://local.invalid');url.searchParams.delete('context');if(next==='physics')url.searchParams.delete('lab');else url.searchParams.set('lab',next);return url.pathname+url.search+url.hash;}
-export async function loadLabWorkspace(entry:LabDefinition):Promise<WorkspaceModule>{
- if(entry.availability!=='implemented')throw new PlatformContractError('lab_unavailable');try{const module=await entry.loadWorkspace();if(!module||typeof module.default!=='function')throw Error();return module;}catch{throw new PlatformContractError('workspace_load_failed');}
-}
-/** Adapter implementations remain separate lazy chunks, not eagerly imported engines. */
-export async function loadSimulationAdapter(id:unknown){const entry=requireCapability(id,'simulation');if(entry.simulationAdapterId!=='math-function-inspection-v1')throw new PlatformContractError('adapter_unavailable');return (await import('./adapters/mathSimulation')).mathSimulation;}
-export async function loadAssessmentProvider(id:unknown){requireCapability(id,'reassessment');return (await import('./adapters/localAssessment')).localAssessmentProvider;}
+/** Compatibility facade. New pure consumers use labMetadata; Web UI uses webWorkspaces. */
+export {labs,lab,requireCapability,availableLabs,validateLabs,loadLabWorkspace,loadSimulationAdapter,loadAssessmentProvider} from './webWorkspaces';
+export {labFromSearch,labHref} from './labMetadata';

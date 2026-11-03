@@ -1505,6 +1505,116 @@
           "const": "advisory"
         }
       }
+    },
+    "ResourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "language": {
+          "enum": [
+            "en",
+            "zh-CN"
+          ]
+        },
+        "sourceVersion": {
+          "const": 1
+        },
+        "reviewStatus": {
+          "enum": [
+            "unreviewed",
+            "automated_checked",
+            "human_review_required",
+            "human_approved"
+          ]
+        },
+        "metadataVerification": {
+          "enum": [
+            "historical-metadata-record",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "subjectId",
+        "conceptId",
+        "language",
+        "sourceVersion",
+        "reviewStatus",
+        "metadataVerification"
+      ]
+    },
+    "SessionSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        },
+        "durability": {
+          "const": "derived-in-memory"
+        },
+        "contentVersion": {
+          "const": 1
+        },
+        "capturedAt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resourceIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "subjectId",
+        "activityId",
+        "progress",
+        "durability",
+        "contentVersion",
+        "capturedAt"
+      ]
     }
   },
   "oneOf": [
@@ -1525,6 +1635,12 @@
     },
     {
       "$ref": "#/$defs/Recommendation"
+    },
+    {
+      "$ref": "#/$defs/ResourceReference"
+    },
+    {
+      "$ref": "#/$defs/SessionSnapshot"
     }
   ]
 }

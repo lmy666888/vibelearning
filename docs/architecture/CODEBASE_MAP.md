@@ -5,7 +5,7 @@
 ## 从哪里开始读
 
 1. `frontend/src/main.tsx` → `app/App.tsx` → `app/SubjectNavigation.tsx`、`platform/LabWorkspace.tsx`。
-2. `platform/labs.ts::labs` 是三个 Web Lab 的唯一运行登记；`platform/subjects.ts` 从该登记、knowledge、i18n 投影跨学科目录，不另手写课程表。
+2. M4.4 后 `platform/labMetadata.ts::labMetadata` 是唯一手写元数据源；`platform/webWorkspaces.ts` 按它绑定三个 Web Lab，旧 `labs.ts` 保留兼容导出；`platform/subjects.ts` 从该登记、knowledge、i18n 投影跨学科目录，不另手写课程表。
 3. 找数学：`math/components/MathLab.tsx`；找物理：`experiments/components/PhysicsLab.tsx::ExperimentPlatform`；找 CS：`cs/components/CSWorkspace.tsx`。
 4. 学习流程从 `learning/Journey.tsx` 读；浮动助教从 `assistant/Access.tsx` / `Assistant.tsx` 读；助教下一步闭环从 `learningLoop/LearningLoop.tsx` / `useLearningLoop.ts` 读。
 5. 后端入口 `backend/app/main.py`；Mock 专用启动 `backend/app/mock_dev.py`。本地实践与正式 Judge、确定性助教与生成式 AI 是不同能力。
@@ -17,7 +17,7 @@ frontend/
   src/
     main.tsx
     app/                 App、URL 导航、旧版 LegacyApp
-    platform/            Lab 登记、Web contracts、受约束的适配器
+    platform/            labMetadata纯登记、webWorkspaces懒绑定、contracts与适配器
       domain/            无 React 的跨学科 wire contracts / 校验 / Registry
       adapters/          Math inspection、原再评估、只读进度投影
     math/
@@ -100,10 +100,12 @@ reports/                    2026-10-27 项目审计（历史快照）
 
 ```mermaid
 flowchart TD
-  App[App / URL navigation] --> Labs[platform/labs + subjects]
-  Labs -->|static local lazy imports| Math[MathLab]
-  Labs -->|static local lazy imports| Physics[PhysicsLab / ExperimentPlatform]
-  Labs -->|static local lazy imports| CS[CSWorkspace]
+  App[App / URL navigation] --> Labs[platform/labMetadata + subjects]
+  App --> Bindings[platform/webWorkspaces]
+  Bindings --> Labs
+  Bindings -->|static local lazy imports| Math[MathLab]
+  Bindings -->|static local lazy imports| Physics[PhysicsLab / ExperimentPlatform]
+  Bindings -->|static local lazy imports| CS[CSWorkspace]
   Math --> MS[Math workspace store]
   MS --> Core[Math core + viewport]
   Math --> Models[computeMath / scene]
@@ -142,3 +144,5 @@ flowchart TD
 - `PhysicsLab.tsx` 是真实入口重命名，导出的 `ExperimentPlatform` 未重命名；历史里程碑文档中的 `Platform.tsx` 路径保留作为历史事实。
 - 不把旧 `LegacyApp` / `simulations` 当作无用代码删除：`context=v1` 路径及电场 Runtime 仍依赖它们。
 - 不增加万能共享 engine / service locator。先在真实消费者间确认共享语义，尤其区分参考 trace、可观察学生输出、学习证据和官方 Verdict。
+
+M4.4更新：教学状态、资源治理、纯registry和portable snapshot详见 [M44 Portable Contracts](../M44_PORTABLE_CONTRACTS.md) 与 [M44 Registry](../M44_LAB_REGISTRY_DECOUPLING.md)。本图保留既有系统责任概览，新的单源关系以这两份文档为准。

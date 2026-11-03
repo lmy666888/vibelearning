@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Synthetic mathematical conformance cases for a future native port. Not a course, assessment history or human approval.",
+  "cases": [
+    {
+      "id": "quadratic-small-positive",
+      "model": {
+        "family": "quadratic"
+      },
+      "a": 1,
+      "h": 0.01,
+      "secant": 2.01,
+      "derivative": 2
+    },
+    {
+      "id": "quadratic-negative-h",
+      "model": {
+        "family": "quadratic"
+      },
+      "a": 1,
+      "h": -0.01,
+      "secant": 1.99,
+      "derivative": 2
+    },
+    {
+      "id": "quadratic-zero-h",
+      "model": {
+        "family": "quadratic"
+      },
+      "a": 1,
+      "h": 0,
+      "secant": null,
+      "derivative": 2
+    },
+    {
+      "id": "cubic-transfer",
+      "model": {
+        "family": "cubic"
+      },
+      "a": 1,
+      "h": 1,
+      "secant": 7,
+      "derivative": 3
+    },
+    {
+      "id": "shift-scale",
+      "model": {
+        "family": "quadratic",
+        "amplitude": 2,
+        "shift": 1
+      },
+      "a": 2,
+      "h": 0.5,
+      "secant": 5,
+      "derivative": 4
+    },
+    {
+      "id": "absolute-cusp",
+      "model": {
+        "family": "absolute"
+      },
+      "a": 0,
+      "h": 0.1,
+      "secant": 1,
+      "derivative": null
+    }
+  ]
+}

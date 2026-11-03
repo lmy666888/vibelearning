@@ -1,4 +1,5 @@
-import {projectLearningProgress} from '../platform/adapters/learningProgress';
+import {ContentReviewNotice} from '../intelligence/ContentReviewNotice';
+import {projectLearningSession} from '../platform/adapters/learningSession';
 import {useEffect,useRef} from 'react';
 import {t} from '../i18n/index';
 import type {Answer,Snapshot} from '../assistant/core';
@@ -14,8 +15,8 @@ export function LearningLoop({answer,snapshot,onPractice}:{answer:Answer;snapsho
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus();},[phase]);
  if(!rule||!answer.conceptId)return null;
- const domainProgress=projectLearningProgress(rule.lesson,events,session);
- return <section aria-label={say('Learning loop','学习闭环')} data-testid="learning-loop" data-phase={phase} data-domain-subject={domainProgress.subjectId} data-progress-state={domainProgress.state}>
+ const {progress:domainProgress,snapshot:portableSession}=projectLearningSession(rule.lesson,events,session,rows.map(row=>row.resource.id));
+ return <section aria-label={say('Learning loop','学习闭环')} data-testid="learning-loop" data-phase={phase} data-domain-subject={domainProgress.subjectId} data-progress-state={domainProgress.state} data-session-schema={portableSession?.schemaVersion}>
  {practiceUnavailable&&<p role="status">{say('This page has no existing lesson activity. Use local demo mode for guided practice; the current experiment has been preserved.','当前页面没有课程活动。请在本地演示模式使用引导练习；当前实验已保留。')}</p>}
  <h3 ref={heading} tabIndex={-1}>{say('Your next learning action','下一步学习行动')}</h3><p role="status">{say('Stage','阶段')}: <span>{say(({ResourcesAvailable:'Recommended resources',WatchingOrNavigating:'Resource opened',ReadyToPractice:'Ready to practice',Practicing:'Practicing',Reassessing:'Reassessing',Completed:'Assessment workflow completed',NeedsReview:'Review needed'} as Partial<Record<typeof phase,string>>)[phase]??phase,({ResourcesAvailable:'推荐资源',WatchingOrNavigating:'资源已打开',ReadyToPractice:'准备练习',Practicing:'练习中',Reassessing:'再评估中',Completed:'评估流程已完成',NeedsReview:'需要复习'} as Partial<Record<typeof phase,string>>)[phase]??'学习中')}</span></p>
  <p>{say('Explore → Ask → Understand → Watch (optional) → Practice → Reassess → Next step','探索 → 提问 → 理解 → 观看（可选）→ 练习 → 再评估 → 下一步')}</p>
@@ -24,7 +25,7 @@ export function LearningLoop({answer,snapshot,onPractice}:{answer:Answer;snapsho
  <label><input type="checkbox" checked={humanOnly} onChange={e=>setHumanOnly(e.target.checked)}/>{say('Only human-reviewed resources','仅显示完成人工教学审核的资源')}</label>
  {answer.resourcesFailed&&<p role="alert">{say('Resource lookup failed; explanation and practice remain available.','资源读取失败，讲解和练习仍可使用。')}</p>}
  {!rows.length&&<p>{say('No suitable reviewed resource is available. Continue with the local explanation and practice.','暂无符合筛选条件的已审核资源，可继续本地讲解和练习。')}</p>}
- {rows.map(row=><article key={row.canonicalId} data-testid={`loop-resource-${row.resource.id}`}><h4>{row.resource.title}</h4><p>{row.resource.creator} · {row.resource.language}</p><p>{t(row.resource.reasonKey)}</p><p>{say('Ranking: exact concept and objective/topic, then available language; no popularity score. Difficulty metadata is unavailable.','排序依据：精确概念和目标主题，其次语言；无热度评分。目录未提供难度信息。')}</p><p>{say('Source metadata checked; instructional human review:','来源元数据已核验；教学人工审核：')} {row.resource.humanReview==='reviewed'?say('reviewed','已审核'):say('pending','待完成')}</p>{row.crossLanguage&&<p>{t('intelligence:cross_language')}</p>}<p>{t('intelligence:metadata_note',{date:row.resource.verifiedAt})}</p><VideoArea resource={row.resource} onNavigate={()=>send('navigate')}/></article>)}
+ {rows.map(row=><article key={row.canonicalId} data-testid={`loop-resource-${row.resource.id}`}><h4>{row.resource.title}</h4><ContentReviewNotice review={row.resource.review}/><p>{row.resource.creator} · {row.resource.language}</p><p>{t(row.resource.reasonKey)}</p><p>{say('Ranking: exact concept and objective/topic, then available language; no popularity score. Difficulty metadata is unavailable.','排序依据：精确概念和目标主题，其次语言；无热度评分。目录未提供难度信息。')}</p><p>{say('Source metadata checked; instructional human review:','来源元数据已核验；教学人工审核：')} {row.resource.humanReview==='reviewed'?say('reviewed','已审核'):say('pending','待完成')}</p>{row.crossLanguage&&<p>{t('intelligence:cross_language')}</p>}<p>{t('intelligence:metadata_note',{date:row.resource.verifiedAt})}</p><VideoArea resource={row.resource} onNavigate={()=>send('navigate')}/></article>)}
  <button onClick={practice}>{say('Go to existing lesson','前往现有课程')}</button></>}
  {['ReadyToPractice','Practicing','Completed','NeedsReview'].includes(phase)&&<><p>{say('Use the existing lesson prediction and experiment controls. The loop does not grade your activity.','使用现有课程预测题和实验控件；闭环协调器不对活动另行评分。')}</p><button onClick={practice}>{say('Continue Practicing','继续练习')}</button>{practiceAt!==null&&<p>{observed?say('A new lesson interaction was recorded by the existing engine.','现有引擎已记录新的课程交互。'):say('No new lesson evidence yet. Return to the lesson and submit or record an observation.','尚无新的课程证据，请回到课程作答或记录观察。')}</p>}<button disabled={!observed} onClick={assess}>{say('Continue to reassessment','继续再评估')}</button></>}
  <p>{say('Reassessment uses existing items and requires genuine prior learning evidence. Asking a question does not diagnose a misconception.','再评估沿用现有题目，并需要真实的先前学习证据；提问不会自动诊断误解。')}</p>

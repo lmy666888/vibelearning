@@ -1,9 +1,10 @@
+import {resourceContentReview,validateContentReview,type ContentReview} from './contentReview';
 import {knowledgeTopics,knowledgeTopic,concepts,type KnowledgeTopicId,type Concept} from './knowledge';
 import {rules,type MisconceptionId} from './diagnosis';
 import {stages,type Stage} from '../math/curriculum';
 export type ResourceLanguage='en'|'zh-CN';
-export interface LearningResource {id:string;provider:'youtube'|'bilibili';videoId:string;canonicalUrl:string;title:string;creator:string;language:ResourceLanguage;educationStages:readonly Stage[];topicIds:readonly KnowledgeTopicId[];conceptIds:readonly Concept[];misconceptionTags:readonly MisconceptionId[];humanReview:'pending'|'reviewed'|'rejected';instructionalReview:'metadata_topic_match'|'human_reviewed'|'unreviewed';sourceVerification:'primary_metadata_checked'|'unverified';verificationMethod:'primary_page_and_index';verifiedAt:string;sourceUrls:readonly string[];embedding:'youtube_official'|'external_only';playbackVerification:'not_tested'|'observed'|'blocked';reasonKey:string}
-const common={humanReview:'pending',instructionalReview:'metadata_topic_match',sourceVerification:'primary_metadata_checked',verificationMethod:'primary_page_and_index',verifiedAt:'2026-10-29',playbackVerification:'not_tested'} as const;
+export interface LearningResource {review:ContentReview;id:string;provider:'youtube'|'bilibili';videoId:string;canonicalUrl:string;title:string;creator:string;language:ResourceLanguage;educationStages:readonly Stage[];topicIds:readonly KnowledgeTopicId[];conceptIds:readonly Concept[];misconceptionTags:readonly MisconceptionId[];humanReview:'pending'|'reviewed'|'rejected';instructionalReview:'metadata_topic_match'|'human_reviewed'|'unreviewed';sourceVerification:'primary_metadata_checked'|'unverified';verificationMethod:'primary_page_and_index';verifiedAt:string;sourceUrls:readonly string[];embedding:'youtube_official'|'external_only';playbackVerification:'not_tested'|'observed'|'blocked';reasonKey:string}
+const common={review:resourceContentReview,humanReview:'pending',instructionalReview:'metadata_topic_match',sourceVerification:'primary_metadata_checked',verificationMethod:'primary_page_and_index',verifiedAt:'2026-10-29',playbackVerification:'not_tested'} as const;
 /** Metadata manually checked against a finite set of primary pages/search indexes. No live search, scraping, subtitles or popularity fields. */
 export const resources:readonly LearningResource[]=[
  {...common,id:'ka-shifts',provider:'youtube',videoId:'RttvubuBhAE',canonicalUrl:'https://www.youtube.com/watch?v=RttvubuBhAE',title:'Shifting functions introduction | Transformations of functions | Algebra 2 | Khan Academy',creator:'Khan Academy',language:'en',educationStages:['middle','high','undergraduate'],topicIds:['math-functions'],conceptIds:['function-translations'],misconceptionTags:['translation-sign'],sourceUrls:['https://www.youtube.com/watch?v=RttvubuBhAE','https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:transformations/x2ec2f6f830c9fb89:shift/v/shifting-functions-intro'],embedding:'youtube_official',reasonKey:'intelligence:resource_translation'},
@@ -24,19 +25,39 @@ export function embedURL(resource:LearningResource):string{
  canonicalURL(resource);const registered=resources.find(r=>r.id===resource.id);if(!registered||registered.videoId!==resource.videoId||registered.provider!==resource.provider||registered.canonicalUrl!==resource.canonicalUrl)throw Error('unregistered_embed');if(resource.provider!=='youtube'||resource.embedding!=='youtube_official'||resource.sourceVerification!=='primary_metadata_checked')throw Error('embedding_unavailable');
  return `https://www.youtube-nocookie.com/embed/${resource.videoId}?playsinline=1&rel=0`;
 }
-export function validateResources(catalog:readonly LearningResource[]){if(catalog.length>24||new Set(catalog.map(r=>r.id)).size!==catalog.length)throw Error('invalid_catalog');for(const r of catalog){canonicalURL(r);if(!r.title.trim()||!r.creator.trim()||r.title.length>240||r.creator.length>100||!['en','zh-CN'].includes(r.language)||r.educationStages.some(s=>!stages.includes(s))||!r.topicIds.length||r.topicIds.some(id=>!knowledgeTopic(id).resourceIds.includes(r.id))||r.conceptIds.some(c=>!concepts.includes(c)||!r.topicIds.some(id=>knowledgeTopic(id).conceptIds.includes(c)))||r.misconceptionTags.some(id=>!rules.some(rule=>rule.id===id&&r.conceptIds.includes(rule.conceptId)))||!['pending','reviewed','rejected'].includes(r.humanReview)||!['metadata_topic_match','human_reviewed','unreviewed'].includes(r.instructionalReview)||!['primary_metadata_checked','unverified'].includes(r.sourceVerification)||!/^\d{4}-\d{2}-\d{2}$/.test(r.verifiedAt)||!r.sourceUrls.includes(r.canonicalUrl))throw Error('invalid_resource_reference');}}
+export function validateResources(catalog:readonly LearningResource[]){if(catalog.length>24||new Set(catalog.map(r=>r.id)).size!==catalog.length)throw Error('invalid_catalog');for(const r of catalog){canonicalURL(r);validateContentReview(r.review);if(r.humanReview==='reviewed'&&r.review.status!=='human_approved'||r.review.status==='human_approved'&&(r.humanReview!=='reviewed'||r.instructionalReview!=='human_reviewed')||/[<>\x00-\x1f]/.test(r.title+r.creator)||!r.sourceUrls.length||r.sourceUrls.some(value=>{try{const u=new URL(value);return u.protocol!=='https:'||!!u.username||!!u.password||!!u.port||!!u.hash||!['www.youtube.com','www.bilibili.com','www.khanacademy.org','www.3blue1brown.com','neetcode.io'].includes(u.hostname);}catch{return true;}}))throw Error('invalid_resource_review');if(!r.title.trim()||!r.creator.trim()||r.title.length>240||r.creator.length>100||!['en','zh-CN'].includes(r.language)||r.educationStages.some(s=>!stages.includes(s))||!r.topicIds.length||r.topicIds.some(id=>!knowledgeTopic(id).resourceIds.includes(r.id))||r.conceptIds.some(c=>!concepts.includes(c)||!r.topicIds.some(id=>knowledgeTopic(id).conceptIds.includes(c)))||r.misconceptionTags.some(id=>!rules.some(rule=>rule.id===id&&r.conceptIds.includes(rule.conceptId)))||!['pending','reviewed','rejected'].includes(r.humanReview)||!['metadata_topic_match','human_reviewed','unreviewed'].includes(r.instructionalReview)||!['primary_metadata_checked','unverified'].includes(r.sourceVerification)||!/^\d{4}-\d{2}-\d{2}$/.test(r.verifiedAt)||!r.sourceUrls.includes(r.canonicalUrl))throw Error('invalid_resource_reference');}}
 validateResources(resources);
 for(const topic of knowledgeTopics)if(topic.resourceIds.some(id=>!resources.some(r=>r.id===id&&r.topicIds.includes(topic.id))))throw Error('dangling_resource');
+/** Shared eligibility policy used by recommendation, loop filtering and the reviewer inventory. */
+export function isRecommendableResource(resource:LearningResource):boolean {
+ return resource.sourceVerification==='primary_metadata_checked'&&resource.humanReview!=='rejected'
+  &&resource.instructionalReview!=='unreviewed'&&resource.review.status!=='unreviewed';
+}
 export interface RecommendationInput {topicId:KnowledgeTopicId;conceptIds:readonly Concept[];misconceptionIds:readonly MisconceptionId[];language:ResourceLanguage;educationStage?:Stage|'unspecified'}
-export interface Recommendation {resource:LearningResource;reasons:readonly ('misconception'|'topic'|'language'|'stage'|'verified'|'reviewed_suitability')[];crossLanguage:boolean}
+export interface Recommendation {resource:LearningResource;reasons:readonly ('concept'|'misconception'|'topic'|'language'|'stage'|'verified'|'reviewed_suitability')[];crossLanguage:boolean}
 export interface LearningResourceProvider {recommend(input:RecommendationInput):Promise<readonly Recommendation[]>}
 /** Lexicographic relevance; no composite quality, popularity or ability scores. Stage is a soft preference. */
-export class CuratedResourceProvider implements LearningResourceProvider{
- constructor(private catalog:readonly LearningResource[]=resources){validateResources(catalog);}
- async recommend(input:RecommendationInput):Promise<readonly Recommendation[]>{knowledgeTopic(input.topicId);
-  const rows=this.catalog.filter(r=>r.sourceVerification==='primary_metadata_checked'&&r.humanReview!=='rejected'&&r.instructionalReview!=='unreviewed'&&(r.topicIds.includes(input.topicId)||r.conceptIds.some(c=>input.conceptIds.includes(c)))).map(resource=>{
-   const flags=[resource.misconceptionTags.some(t=>input.misconceptionIds.includes(t)),resource.topicIds.includes(input.topicId),resource.language===input.language,!!input.educationStage&&resource.educationStages.includes(input.educationStage as Stage),true,resource.humanReview==='reviewed'&&resource.instructionalReview==='human_reviewed'];
-   const names=['misconception','topic','language','stage','verified','reviewed_suitability'] as const;return {resource,flags,reasons:names.filter((_,i)=>flags[i]),crossLanguage:resource.language!==input.language};
-  });rows.sort((a,b)=>{for(let i=0;i<a.flags.length;i++)if(a.flags[i]!==b.flags[i])return a.flags[i]?-1:1;return a.resource.id.localeCompare(b.resource.id);});return rows.slice(0,4).map(({resource,reasons,crossLanguage})=>({resource,reasons,crossLanguage}));
- }
+export class CuratedResourceProvider implements LearningResourceProvider {
+  constructor(private catalog:readonly LearningResource[]=resources){validateResources(catalog);}
+  async recommend(input:RecommendationInput):Promise<readonly Recommendation[]> {
+    const topic=knowledgeTopic(input.topicId);
+    if (!['en','zh-CN'].includes(input.language)
+      || input.conceptIds.some(c=>!topic.conceptIds.includes(c))
+      || input.misconceptionIds.some(id=>!rules.some(r=>r.id===id&&input.conceptIds.includes(r.conceptId)&&topic.lessonIds.includes(r.lesson)))) {
+      throw Error('invalid_recommendation_context');
+    }
+    const rows=this.catalog.filter(r=>isRecommendableResource(r)
+      && r.topicIds.includes(topic.id)&&r.conceptIds.some(c=>input.conceptIds.includes(c)))
+      .map(resource=>{
+        // Topic membership is the existing objective association, not a new educational equivalence.
+        // Stage is an explicit soft preference; difficulty is unknown and is never invented.
+        const flags=[resource.conceptIds.some(c=>input.conceptIds.includes(c)),resource.topicIds.includes(topic.id),
+          resource.language===input.language,!!input.educationStage&&resource.educationStages.includes(input.educationStage as Stage),
+          true,resource.review.status==='human_approved',resource.misconceptionTags.some(t=>input.misconceptionIds.includes(t))];
+        const names=['concept','topic','language','stage','verified','reviewed_suitability','misconception'] as const;
+        return {resource,flags,reasons:names.filter((_,i)=>flags[i]),crossLanguage:resource.language!==input.language};
+      });
+    rows.sort((a,b)=>{for(let i=0;i<a.flags.length;i++)if(a.flags[i]!==b.flags[i])return a.flags[i]?-1:1;return a.resource.id.localeCompare(b.resource.id);});
+    return rows.slice(0,4).map(({resource,reasons,crossLanguage})=>({resource,reasons,crossLanguage}));
+  }
 }

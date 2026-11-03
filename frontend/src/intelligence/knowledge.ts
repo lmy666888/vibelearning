@@ -1,5 +1,5 @@
 import {topics as mathTopics,type Stage} from '../math/curriculum';
-import {LESSONS,type Lesson} from '../learning/progress';
+import {LESSONS,type Lesson} from '../learning/contracts';
 export type Subject='physics'|'cs'|'math';
 export type Concept='function-translations'|'secant-derivative'|'signed-area'|'charge-direction'|'saved-successor';
 export type KnowledgeTopicId='math-functions'|'math-derivatives'|'math-integrals'|'uniform-electric-field'|'reverse-linked-list';

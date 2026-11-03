@@ -4,7 +4,7 @@ import {render,screen,waitFor,cleanup,fireEvent} from '@testing-library/react';
 import {Suspense,Component,useState,type ReactNode} from 'react';
 const {calls}=vi.hoisted(()=>({calls:vi.fn()}));
 // Contract-only loader fixture. Primary browser journeys always use the actual engines.
-vi.mock('./labs',()=>({labs:[{id:'math'},{id:'physics'},{id:'cs'}],lab:(id:string)=>({id}),loadLabWorkspace:async(entry:{id:string})=>{calls(entry.id);if(entry.id==='cs')throw Error('workspace_load_failed');return {default:()=>{const [count,setCount]=useState(0);return <button onClick={()=>setCount(count+1)}>{entry.id} fixture {count}</button>;}};}}));
+vi.mock('./webWorkspaces',()=>({labs:[{id:'math'},{id:'physics'},{id:'cs'}],lab:(id:string)=>({id}),loadLabWorkspace:async(entry:{id:string})=>{calls(entry.id);if(entry.id==='cs')throw Error('workspace_load_failed');return {default:()=>{const [count,setCount]=useState(0);return <button onClick={()=>setCount(count+1)}>{entry.id} fixture {count}</button>;}};}}));
 import {LabWorkspace} from './LabWorkspace';
 class Boundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<p role="alert">Local workspace failed; existing data is retained.</p>:this.props.children;}}
 afterEach(()=>cleanup());

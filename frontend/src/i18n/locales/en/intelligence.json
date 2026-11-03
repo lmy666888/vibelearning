@@ -33,7 +33,7 @@
   "outcome_observed": "observed",
   "outcome_incomplete": "incomplete",
   "recommendations": "Recommended learning resources",
-  "ranking_note": "Curated offline catalog, ordered by misconception/topic relevance, language and stage preference. No live search, popularity score or teaching-effectiveness claim.",
+  "ranking_note": "Fixed local catalog: exact concept and objective/topic, language, then stage preference, metadata and explicit review status. Difficulty is unknown; no popularity or personalization score.",
   "loading_resources": "Matching the local catalog…",
   "resource_error": "Local resource matching failed. Return to the activity or try analysis again.",
   "no_resources": "No suitable verified resource in this catalog. No recommendation has been invented.",
@@ -144,5 +144,10 @@
   "ra_action_error": "That action is unavailable or its evidence is no longer valid. Review the saved state before continuing.",
   "ra_missing": "Original evidence unavailable; no synthetic replacement is created.",
   "ra_retention": "At most 20 sessions, 6 attempts each, retained for 30 days locally. No account, code, personal data or video history is collected.",
-  "ra_recovered": "Saved reassessment recovered. Analyze again only to obtain a new diagnosis; no new session was created."
+  "ra_recovered": "Saved reassessment recovered. Analyze again only to obtain a new diagnosis; no new session was created.",
+  "content_unreviewed": "Educational content is unreviewed; no instructional endorsement.",
+  "content_automated_checked": "Concept examples have automated checks. Human educational review is still required.",
+  "content_human_review_required": "Human educational review pending. Metadata matching is not instructional approval.",
+  "content_human_approved": "Human educational approval is recorded.",
+  "reason_concept": "exact concept match"
 }
