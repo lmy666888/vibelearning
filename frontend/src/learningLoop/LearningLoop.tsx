@@ -1,31 +1,20 @@
 import {projectLearningProgress} from '../platform/adapters/learningProgress';
-import {useEffect,useReducer,useRef,useState} from 'react';
-import {useStore} from 'zustand';
-import {useLocale,t} from '../i18n/index';
+import {useEffect,useRef} from 'react';
+import {t} from '../i18n/index';
 import type {Answer,Snapshot} from '../assistant/core';
-import {rules,analyzeEvidence} from '../intelligence/diagnosis';
-import {evidence} from '../intelligence/evidence';
-import {reassessment} from '../intelligence/reassessment';
-import {learningFeedback} from '../intelligence/learningFeedback';
 import {VideoArea} from '../intelligence/VideoArea';
 import {ReassessmentArea} from '../intelligence/ReassessmentArea';
-import {rankResources,transition} from './coordinator';
-import {PRACTICE_EVENT} from './ports';
-/** Ephemeral coordinator only. Original engines own practice, correctness and persistence. */
+import {useLearningLoop} from './useLearningLoop';
+/** Presentation of the existing loop; coordination is feature-local in useLearningLoop. */
 export function LearningLoop({answer,snapshot,onPractice}:{answer:Answer;snapshot:Snapshot;onPractice:()=>void}){
- const locale=useLocale(),say=(en:string,zh:string)=>locale==='zh-CN'?zh:en;
- const [phase,send]=useReducer(transition,'ResourcesAvailable'),[humanOnly,setHumanOnly]=useState(false),[showAssessment,setAssessment]=useState(false),[practiceAt,setPracticeAt]=useState<number|null>(null),[sessionId,setSessionId]=useState<string|null>(null),[practiceUnavailable,setPracticeUnavailable]=useState(false);
- const events=useStore(evidence.store,s=>s.events),sessions=useStore(reassessment.store,s=>s.sessions),heading=useRef<HTMLHeadingElement>(null);
- const rule=rules.find(r=>r.conceptId===answer.conceptId),rows=answer.conceptId?rankResources(answer.recommendations,answer.conceptId,snapshot.request.context.topicId,locale,humanOnly):[];
- const session=rule?sessions.filter(s=>s.misconceptionId===rule.id).find(s=>s.id===sessionId)??sessions.filter(s=>s.misconceptionId===rule.id).at(-1):undefined,feedback=session?learningFeedback(session,events):null;
- const eligible=rule?analyzeEvidence(events,rule.lesson).hypotheses.some(h=>h.misconceptionId===rule.id):false;
- const observed=!!rule&&practiceAt!==null&&events.some(e=>e.lessonId===rule.lesson&&e.recordedAt>=practiceAt);
+ const {locale,phase,send,humanOnly,setHumanOnly,showAssessment,setAssessment,
+  practiceAt,setSessionId,practiceUnavailable,events,rule,rows,session,feedback,
+  eligible,observed,practice,assess}=useLearningLoop(answer,snapshot,onPractice);
+ const say=(en:string,zh:string)=>locale==='zh-CN'?zh:en;
+ const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus();},[phase]);
- useEffect(()=>{if(showAssessment&&phase==='Completed'&&(!session||feedback?.signal==='insufficient'))send('review');if(showAssessment&&session?.status==='completed'&&feedback?.signal!=='insufficient')send(feedback?.signal==='repeated_correct'?'correct':'review');},[showAssessment,session?.status,session?.updatedAt,feedback?.signal,phase]);
  if(!rule||!answer.conceptId)return null;
  const domainProgress=projectLearningProgress(rule.lesson,events,session);
- function practice(){if(!document.querySelector(`[data-learning-lesson="${rule!.lesson}"]`)){setPracticeUnavailable(true);return;}setPracticeUnavailable(false);evidence.load();reassessment.load();setPracticeAt(Date.now());send('practice');document.dispatchEvent(new CustomEvent(PRACTICE_EVENT,{detail:rule!.lesson}));onPractice();}
- function assess(){evidence.load();reassessment.load();send('reassess');setAssessment(true);}
  return <section aria-label={say('Learning loop','学习闭环')} data-testid="learning-loop" data-phase={phase} data-domain-subject={domainProgress.subjectId} data-progress-state={domainProgress.state}>
  {practiceUnavailable&&<p role="status">{say('This page has no existing lesson activity. Use local demo mode for guided practice; the current experiment has been preserved.','当前页面没有课程活动。请在本地演示模式使用引导练习；当前实验已保留。')}</p>}
  <h3 ref={heading} tabIndex={-1}>{say('Your next learning action','下一步学习行动')}</h3><p role="status">{say('Stage','阶段')}: <span>{say(({ResourcesAvailable:'Recommended resources',WatchingOrNavigating:'Resource opened',ReadyToPractice:'Ready to practice',Practicing:'Practicing',Reassessing:'Reassessing',Completed:'Assessment workflow completed',NeedsReview:'Review needed'} as Partial<Record<typeof phase,string>>)[phase]??phase,({ResourcesAvailable:'推荐资源',WatchingOrNavigating:'资源已打开',ReadyToPractice:'准备练习',Practicing:'练习中',Reassessing:'再评估中',Completed:'评估流程已完成',NeedsReview:'需要复习'} as Partial<Record<typeof phase,string>>)[phase]??'学习中')}</span></p>

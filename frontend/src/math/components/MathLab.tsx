@@ -9,7 +9,7 @@ import {createMathWorkspace,lessonSetup,lessonEvidence,animatedProbe,type MathSt
 import {families,functionParameters,type FunctionModel} from '../core/functions';
 import {methods} from '../core/calculus';
 import {display,limitDisplay} from '../core/analysis';
-import {initialViewport,pan,zoom} from '../visualization/scene';
+import {initialViewport,pan,zoom} from '../core/viewport';
 import {CartesianGraph} from '../visualization/CartesianGraph';
 import {computeMath} from '../models';
 import {useAnimationFrames} from '../visualization/animation';

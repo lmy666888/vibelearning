@@ -1,6 +1,6 @@
 import {formula,valueAt,rootsIn,limitAt,type Limit} from './functions';
 import {slopes,integrate,convergence} from './calculus';
-import {bounds} from '../visualization/scene';
+import {bounds} from './viewport';
 import type {MathState} from '../state';
 export const display=(n:number|null)=>n===null?'—':Number.isFinite(n)?Number(n.toPrecision(8)).toString():'—';
 export function limitDisplay(l:Limit):{key:string;value?:string}{return l.kind==='finite'?{key:'finite_limit',value:display(l.value)}:{key:l.kind};}

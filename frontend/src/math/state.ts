@@ -1,7 +1,7 @@
 import {createStore} from 'zustand/vanilla';
 import {validateFunction,defaultFunction,finite,type FunctionModel} from './core/functions';
 import {methods,type Method} from './core/calculus';
-import {initialViewport,boundViewport,type Viewport} from './visualization/scene';
+import {initialViewport,boundViewport,type Viewport} from './core/viewport';
 import {topic,stages,type TopicId,type Stage} from './curriculum';
 export interface MathState {version:1;topic:TopicId;model:FunctionModel;viewport:Viewport;probe:number;a:number;h:number;lower:number;upper:number;subdivisions:number;method:Method;showDerivative:boolean;stage:Stage|'unspecified'}
 export const MATH_KEY='vibelearning.math.workspace.v1';

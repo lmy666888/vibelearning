@@ -1,5 +1,6 @@
 import {useId,useRef,useState,useLayoutEffect} from 'react';
-import {bounds,niceTicks,pan,zoom,type Point,type Scene,type Viewport} from './scene';
+import {niceTicks,type Point,type Scene} from './scene';
+import {bounds,pan,zoom,type Viewport} from '../core/viewport';
 const W=900,H=500,P=46;
 export function project(p:Point,v:Viewport,width=W,height=H):Point{const b=bounds(v);const clamp=(n:number)=>Math.max(-1e7,Math.min(1e7,n));return {x:clamp(P+(p.x-b.left)/v.spanX*(width-2*P)),y:clamp(height-P-(p.y-b.bottom)/v.spanY*(height-2*P))};}
 export function unproject(p:Point,v:Viewport,width=W,height=H):Point{const b=bounds(v);return {x:b.left+(p.x-P)/(width-2*P)*v.spanX,y:b.bottom+(height-P-p.y)/(height-2*P)*v.spanY};}
