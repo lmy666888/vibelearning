@@ -14,6 +14,7 @@ from app.request_limits import TutorBodyLimit
 from app.cs.api import router as cs_router, service as judge_service, runtime_readiness as judge_readiness
 from app.cs.governance import JudgeBoundary
 from app.observability import TelemetryMiddleware,router as telemetry_router
+from app.learning_sync.api import router as learning_router, LearningBodyBoundary
 from app.readiness import router as readiness_router
 from app.governance.middleware import AIGovernanceMiddleware
 
@@ -33,10 +34,12 @@ if "*" in origins:
     raise RuntimeError("Configure explicit frontend origins; wildcard CORS is not permitted")
 app.state.frontend_origins = origins
 app.add_middleware(TutorBodyLimit)
+app.add_middleware(LearningBodyBoundary)
 app.add_middleware(AIGovernanceMiddleware)
 app.add_middleware(JudgeBoundary)
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, expose_headers=["Retry-After","X-AI-Remaining-Daily","X-AI-Remaining-Minute"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 app.add_middleware(TelemetryMiddleware)
+app.include_router(learning_router,prefix="/api")
 app.include_router(cs_router,prefix="/api")
 app.include_router(assistant_router, prefix="/api")
 app.include_router(health_router, prefix="/api")
@@ -52,6 +55,8 @@ async def validation_error(request: Request, exc: RequestValidationError):
         {"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
         for error in exc.errors()
     ]
+    if request.url.path.startswith("/api/v1/learning/"):
+        return JSONResponse(status_code=422, content={"detail":{"code":"invalid_learning_request"}})
     if request.url.path.startswith("/api/v2/cs/"):
         return JSONResponse(status_code=422, content={"detail": {"code": "invalid_submission", "verdict": "INVALID_SUBMISSION", "message": "Judge request validation failed.", "errors": errors}})
     return JSONResponse(status_code=422, content={"detail": errors})
