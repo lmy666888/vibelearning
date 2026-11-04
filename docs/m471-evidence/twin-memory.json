@@ -1,0 +1,323 @@
+{
+  "browser": "156.0.8078.4",
+  "cyclesPerScenario": 64,
+  "results": [
+    {
+      "scenario": "twin",
+      "samples": [
+        {
+          "cycles": 8,
+          "heap": {
+            "usedSize": 7722248,
+            "totalSize": 9256960,
+            "embedderHeapUsedSize": 1376704,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 8,
+            "explicitLossCalls": 8
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 16,
+          "heap": {
+            "usedSize": 8378388,
+            "totalSize": 9256960,
+            "embedderHeapUsedSize": 1427760,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 16,
+            "explicitLossCalls": 16
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 24,
+          "heap": {
+            "usedSize": 8480384,
+            "totalSize": 9519104,
+            "embedderHeapUsedSize": 1446632,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 24,
+            "explicitLossCalls": 24
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 32,
+          "heap": {
+            "usedSize": 8556772,
+            "totalSize": 9781248,
+            "embedderHeapUsedSize": 1459960,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 32,
+            "explicitLossCalls": 32
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 40,
+          "heap": {
+            "usedSize": 8581860,
+            "totalSize": 9519104,
+            "embedderHeapUsedSize": 1467320,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 40,
+            "explicitLossCalls": 40
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 48,
+          "heap": {
+            "usedSize": 8612512,
+            "totalSize": 9519104,
+            "embedderHeapUsedSize": 1470600,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 48,
+            "explicitLossCalls": 48
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 56,
+          "heap": {
+            "usedSize": 8636496,
+            "totalSize": 9519104,
+            "embedderHeapUsedSize": 1473832,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 56,
+            "explicitLossCalls": 56
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 64,
+          "heap": {
+            "usedSize": 8650644,
+            "totalSize": 9781248,
+            "embedderHeapUsedSize": 1478184,
+            "backingStorageSize": 1540818
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 189
+          },
+          "gpu": {
+            "created": 64,
+            "explicitLossCalls": 64
+          },
+          "workers": 0
+        }
+      ],
+      "finalDetachedCount": 0
+    },
+    {
+      "scenario": "mixed",
+      "samples": [
+        {
+          "cycles": 8,
+          "heap": {
+            "usedSize": 7605372,
+            "totalSize": 8208384,
+            "embedderHeapUsedSize": 1470984,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 2,
+            "explicitLossCalls": 2
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 16,
+          "heap": {
+            "usedSize": 8339624,
+            "totalSize": 9256960,
+            "embedderHeapUsedSize": 1519064,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 4,
+            "explicitLossCalls": 4
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 24,
+          "heap": {
+            "usedSize": 8807396,
+            "totalSize": 9781248,
+            "embedderHeapUsedSize": 1556224,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 6,
+            "explicitLossCalls": 6
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 32,
+          "heap": {
+            "usedSize": 8909980,
+            "totalSize": 9781248,
+            "embedderHeapUsedSize": 1572576,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 8,
+            "explicitLossCalls": 8
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 40,
+          "heap": {
+            "usedSize": 9374304,
+            "totalSize": 10305536,
+            "embedderHeapUsedSize": 1591704,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 10,
+            "explicitLossCalls": 10
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 48,
+          "heap": {
+            "usedSize": 9420628,
+            "totalSize": 10567680,
+            "embedderHeapUsedSize": 1603064,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 12,
+            "explicitLossCalls": 12
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 56,
+          "heap": {
+            "usedSize": 9464356,
+            "totalSize": 10567680,
+            "embedderHeapUsedSize": 1615296,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 14,
+            "explicitLossCalls": 14
+          },
+          "workers": 0
+        },
+        {
+          "cycles": 64,
+          "heap": {
+            "usedSize": 9499892,
+            "totalSize": 10567680,
+            "embedderHeapUsedSize": 1617792,
+            "backingStorageSize": 1667795
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 337,
+            "jsEventListeners": 193
+          },
+          "gpu": {
+            "created": 16,
+            "explicitLossCalls": 16
+          },
+          "workers": 0
+        }
+      ],
+      "finalDetachedCount": 0
+    }
+  ],
+  "limitations": "Synthetic Chromium; wrapper records explicit context-loss requests, not GPU-driver memory. Detached-node query runs once at end to avoid inspector retention. No physical-device or leak-free proof."
+}

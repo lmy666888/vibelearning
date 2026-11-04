@@ -1,0 +1,15 @@
+{
+  "provider": "Google Gemini",
+  "model": "gemini-2.5-flash-lite",
+  "countRequests": 1,
+  "generationRequests": 0,
+  "successfulGenerations": 0,
+  "upstreamStatus": 404,
+  "localStatus": 502,
+  "error": "MODEL_UNAVAILABLE",
+  "callsReserved": 1,
+  "reservedMicroUsd": 1024,
+  "active": false,
+  "killed": true,
+  "accountBilledAmount": "unverified"
+}
