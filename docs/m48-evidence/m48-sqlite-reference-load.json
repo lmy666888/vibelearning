@@ -1,0 +1,73 @@
+{
+  "scope": "loopback HTTP, synthetic fixed test identity, SQLite WAL local substitute; 4 operations/client plus bounded overload retries; not PostgreSQL, IdP, distributed admission, 100-real-learner or public capacity proof",
+  "machine": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.15",
+    "rssUnit": "bytes on macOS, KiB on Linux"
+  },
+  "results": [
+    {
+      "clients": 10,
+      "requests": 40,
+      "durationSeconds": 0.13795079200644977,
+      "rps": 289.9584657558895,
+      "p50Ms": 3.255124989664182,
+      "p95Ms": 102.20970900263637,
+      "p99Ms": null,
+      "non2xx": 0,
+      "errorRate": 0.0,
+      "statusCounts": {
+        "200": 40
+      },
+      "completedClients": 10,
+      "storedEvents": 10,
+      "duplicateKeys": 0,
+      "peakSqliteConnections": 8,
+      "rssHighWaterBefore": 57802752,
+      "rssHighWaterAfter": 73023488
+    },
+    {
+      "clients": 50,
+      "requests": 202,
+      "durationSeconds": 0.32021133400849067,
+      "rps": 630.8333857871621,
+      "p50Ms": 52.92212500353344,
+      "p95Ms": 79.98408300045412,
+      "p99Ms": 253.91379099164624,
+      "non2xx": 2,
+      "errorRate": 0.009900990099009901,
+      "statusCounts": {
+        "200": 200,
+        "503": 2
+      },
+      "completedClients": 50,
+      "storedEvents": 50,
+      "duplicateKeys": 0,
+      "peakSqliteConnections": 8,
+      "rssHighWaterBefore": 73023488,
+      "rssHighWaterAfter": 112902144
+    },
+    {
+      "clients": 100,
+      "requests": 413,
+      "durationSeconds": 0.5713833329937188,
+      "rps": 722.8072226680439,
+      "p50Ms": 99.25904199189972,
+      "p95Ms": 144.25958400534,
+      "p99Ms": 340.907874997356,
+      "non2xx": 13,
+      "errorRate": 0.031476997578692496,
+      "statusCounts": {
+        "200": 400,
+        "503": 13
+      },
+      "completedClients": 100,
+      "storedEvents": 100,
+      "duplicateKeys": 0,
+      "peakSqliteConnections": 8,
+      "rssHighWaterBefore": 112902144,
+      "rssHighWaterAfter": 168427520
+    }
+  ]
+}

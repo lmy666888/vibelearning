@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "packagesQueried": 234,
+  "findings": [
+    {
+      "package": "certifi",
+      "version": "2026.7.22",
+      "ecosystem": "PyPI",
+      "ids": [
+        "GHSA-6q48-6c7w-9gw2",
+        "PYSEC-2026-4320"
+      ],
+      "paginationPending": false
+    }
+  ],
+  "scope": "OSV public package-name/version metadata only; no code, secrets, prompts or user records sent; no claim about undisclosed vulnerabilities"
+}

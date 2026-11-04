@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "packagesQueried": 234,
+  "findings": [],
+  "certifiVersion": "2026.10.19",
+  "tlsChecks": {
+    "verifyRequired": true,
+    "hostnameChecked": true,
+    "trustedCAcount": 120
+  },
+  "scope": "public name/version queries; no user data; local SSL configuration check, not real provider connection or unknown-vulnerability proof"
+}

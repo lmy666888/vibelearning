@@ -1,0 +1,32 @@
+{
+  "users": 10,
+  "requests": 40,
+  "completedClients": 10,
+  "durationSeconds": 0.1232372079975903,
+  "rps": 324.5772981223506,
+  "p50Ms": 26.372833002824336,
+  "p95Ms": 36.67208399565425,
+  "p99Ms": null,
+  "statusCounts": {
+    "200": 40
+  },
+  "errorRate": 0.0,
+  "duplicateKeys": 0,
+  "poolStats": {
+    "requests_num": 120,
+    "requests_queued": 76,
+    "connections_num": 8,
+    "connections_ms": 8,
+    "requests_wait_ms": 66,
+    "usage_ms": 612,
+    "pool_min": 0,
+    "pool_max": 8,
+    "pool_size": 8,
+    "pool_available": 8,
+    "requests_waiting": 0
+  },
+  "rssHighWaterBefore": 120356864,
+  "rssHighWaterAfter": 133660672,
+  "scope": "loopback HTTP + synthetic RS256 identities + real private PostgreSQL17; four operations/user plus bounded retries; not public capacity",
+  "rssUnit": "bytes on macOS; KiB on Linux"
+}

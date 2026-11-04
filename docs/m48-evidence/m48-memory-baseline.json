@@ -1,0 +1,389 @@
+{
+  "browser": "156.0.8078.4",
+  "scenarios": [
+    {
+      "scenario": "math",
+      "cycles": 24,
+      "samples": [
+        {
+          "heap": {
+            "usedSize": 2385404,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 702984,
+            "backingStorageSize": 721858
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 302,
+            "jsEventListeners": 167
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 4969512,
+            "totalSize": 5586944,
+            "embedderHeapUsedSize": 1045984,
+            "backingStorageSize": 861077
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 317,
+            "jsEventListeners": 186
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 5160200,
+            "totalSize": 5849088,
+            "embedderHeapUsedSize": 1020208,
+            "backingStorageSize": 861077
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 317,
+            "jsEventListeners": 186
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 5212436,
+            "totalSize": 5849088,
+            "embedderHeapUsedSize": 1034184,
+            "backingStorageSize": 861077
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 317,
+            "jsEventListeners": 186
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        }
+      ],
+      "finalDetached": 0,
+      "limitations": "Chromium synthetic fresh context; scheduler wrappers; workerTargets process-global; detached command support recorded; no physical device or absence-of-leak proof"
+    },
+    {
+      "scenario": "physics",
+      "cycles": 24,
+      "samples": [
+        {
+          "heap": {
+            "usedSize": 2385312,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 702440,
+            "backingStorageSize": 721859
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 302,
+            "jsEventListeners": 167
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 5241328,
+            "totalSize": 6111232,
+            "embedderHeapUsedSize": 1408792,
+            "backingStorageSize": 906233
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 880,
+            "jsEventListeners": 242
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 5658724,
+            "totalSize": 6635520,
+            "embedderHeapUsedSize": 1453288,
+            "backingStorageSize": 906233
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 880,
+            "jsEventListeners": 242
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 5723508,
+            "totalSize": 6373376,
+            "embedderHeapUsedSize": 1486176,
+            "backingStorageSize": 906233
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 880,
+            "jsEventListeners": 242
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        }
+      ],
+      "finalDetached": 3,
+      "limitations": "Chromium synthetic fresh context; scheduler wrappers; workerTargets process-global; detached command support recorded; no physical device or absence-of-leak proof"
+    },
+    {
+      "scenario": "cs",
+      "cycles": 24,
+      "samples": [
+        {
+          "heap": {
+            "usedSize": 2385140,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 701896,
+            "backingStorageSize": 721862
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 302,
+            "jsEventListeners": 167
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 14012008,
+            "totalSize": 15876096,
+            "embedderHeapUsedSize": 3122544,
+            "backingStorageSize": 3839539
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 548,
+            "jsEventListeners": 218
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 15161140,
+            "totalSize": 16662528,
+            "embedderHeapUsedSize": 2746600,
+            "backingStorageSize": 3839540
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 548,
+            "jsEventListeners": 218
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 15477352,
+            "totalSize": 16400384,
+            "embedderHeapUsedSize": 2313560,
+            "backingStorageSize": 3839531
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 548,
+            "jsEventListeners": 218
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        }
+      ],
+      "finalDetached": 1,
+      "limitations": "Chromium synthetic fresh context; scheduler wrappers; workerTargets process-global; detached command support recorded; no physical device or absence-of-leak proof"
+    },
+    {
+      "scenario": "cross",
+      "cycles": 24,
+      "samples": [
+        {
+          "heap": {
+            "usedSize": 2385128,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 702440,
+            "backingStorageSize": 721859
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 302,
+            "jsEventListeners": 167
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 13318300,
+            "totalSize": 14827520,
+            "embedderHeapUsedSize": 2978520,
+            "backingStorageSize": 3954989
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 904,
+            "jsEventListeners": 260
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 14238316,
+            "totalSize": 15351808,
+            "embedderHeapUsedSize": 3078544,
+            "backingStorageSize": 3954989
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 904,
+            "jsEventListeners": 260
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        },
+        {
+          "heap": {
+            "usedSize": 14867132,
+            "totalSize": 15876096,
+            "embedderHeapUsedSize": 2717304,
+            "backingStorageSize": 3954980
+          },
+          "dom": {
+            "documents": 2,
+            "nodes": 904,
+            "jsEventListeners": 260
+          },
+          "detached": "deferred until final sample to avoid inspector retention",
+          "schedulers": {
+            "raf": 0,
+            "timeouts": 0,
+            "intervals": 0
+          },
+          "workers": 0,
+          "serviceWorkers": 0,
+          "workerTargets": 0
+        }
+      ],
+      "finalDetached": 1,
+      "limitations": "Chromium synthetic fresh context; scheduler wrappers; workerTargets process-global; detached command support recorded; no physical device or absence-of-leak proof"
+    }
+  ]
+}
