@@ -1,11 +1,11 @@
 import {CuratedResourceProvider,canonicalURL,type Recommendation,type ResourceLanguage} from '../intelligence/resources';
 import {knowledgeTopics} from '../intelligence/knowledge';
-import type {ActivityId} from './context';
+import {baseContext,validateContext,type ActivityId,type LearningContext} from './context';
 export class ContextResources {
  private cache=new Map<string,{until:number;rows:readonly Recommendation[]}>();
  constructor(private clock=()=>Date.now(),private provider=new CuratedResourceProvider()){}
  readonly external={youtube:'disabled',bilibili:'disabled',requestsPerDay:0,concurrency:0,timeoutMs:2000,retries:0,maxResults:4} as const;
- async retrieve(activityId:ActivityId,locale:ResourceLanguage,crossLanguageOptIn=false){const key=JSON.stringify([1,activityId,locale,crossLanguageOptIn]),hit=this.cache.get(key);if(hit&&hit.until>this.clock())return hit.rows;const topic=knowledgeTopics.find(x=>x.id===activityId);const candidates=topic?await this.provider.recommend({topicId:topic.id,conceptIds:topic.conceptIds,misconceptionIds:[],language:locale,crossLanguageOptIn}):[];
+ async retrieve(activityId:ActivityId,locale:ResourceLanguage,crossLanguageOptIn=false,context?:LearningContext){if(context&&(validateContext(context).activityId!==activityId||context.locale!==locale))throw Error('Invalid resource owner');const key=JSON.stringify([1,activityId,locale,crossLanguageOptIn,context?.selectedComponent,context?.selectedConnection]),hit=this.cache.get(key);if(hit&&hit.until>this.clock())return hit.rows;const topic=knowledgeTopics.find(x=>x.id===activityId);const candidates=topic?await this.provider.recommend({topicId:topic.id,conceptIds:topic.conceptIds,misconceptionIds:[],language:locale,crossLanguageOptIn}):await this.provider.recommendActivity(context??baseContext(activityId,locale,{}),crossLanguageOptIn);
  const seen=new Set<string>(),rows=candidates.filter(r=>{canonicalURL(r.resource);const id=`${r.resource.provider}:${r.resource.videoId}`;if(seen.has(id)||!crossLanguageOptIn&&r.resource.language!==locale)return false;seen.add(id);return true;}).slice(0,4);for(const [k,v] of this.cache)if(v.until<=this.clock())this.cache.delete(k);if(this.cache.size>=64)this.cache.delete(this.cache.keys().next().value!);this.cache.set(key,{until:this.clock()+300000,rows});return rows;
  }
  get cacheSize(){return this.cache.size;}

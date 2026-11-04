@@ -2,11 +2,11 @@ import {it,expect} from 'vitest';
 import {educationalCoverage,educationalReviewQueue} from './coverage';
 import {concepts} from './knowledge';
 import {CuratedResourceProvider} from './resources';
-it('coverage and review queue trace the existing five concepts, explanations, ten items and six resources',()=>{
+it('coverage and review queue trace the existing five concepts, explanations, ten items and twelve resources',()=>{
  const coverage=educationalCoverage(),queue=educationalReviewQueue();
  expect(coverage.map(c=>c.conceptId).sort()).toEqual([...concepts].sort());
  expect(coverage.flatMap(c=>c.reassessment)).toHaveLength(10);
- expect(queue.filter(r=>r.kind==='resource')).toHaveLength(6);
+ expect(queue.filter(r=>r.kind==='resource')).toHaveLength(12);
  expect(queue.filter(r=>r.review.status==='human_approved')).toHaveLength(0);
  for(const c of coverage){expect(c.title.en).toBeTruthy();expect(c.title['zh-CN']).toBeTruthy();expect(c.objectives.length).toBeGreaterThan(0);
   expect(c.practice.lessonIds).toHaveLength(1);expect(c.gaps).toContain('human-approved-resource-missing');}

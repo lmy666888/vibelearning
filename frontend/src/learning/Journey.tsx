@@ -8,8 +8,9 @@ import {evidence} from '../intelligence/evidence';
 import type {Stage} from '../math/curriculum';
 import {journey,type Lesson} from './progress';
 import './journey.css';
+import type {LearningContext} from '../learningContext/context';
 const stages=['objective','concept','prediction','activity','practice','feedback','completion'];
-export function LearningJourney({lesson,setup,observe,practice,nextHref,onPracticeSetup,educationStage,activitySlot,practiceSlot,reviewSlot,tutorSlot,onProcess,onReset}:{lesson:Lesson;educationStage?:Stage|'unspecified';nextHref?:string;onPracticeSetup?:()=>void;setup:(double?:boolean)=>void;observe:(double?:boolean)=>boolean;practice:()=>void;activitySlot?:ReactNode;practiceSlot?:ReactNode;reviewSlot?:ReactNode;tutorSlot?:ReactNode;onReset?:()=>void;onProcess?:(kind:'prediction'|'exploration'|'practice',outcome:'correct'|'incorrect'|'observed',value?:'correct'|'wrong')=>void}){
+export function LearningJourney({lesson,setup,observe,practice,nextHref,onPracticeSetup,educationStage,activitySlot,practiceSlot,reviewSlot,tutorSlot,onProcess,onReset,analysisContext}:{lesson:Lesson;analysisContext?:LearningContext;educationStage?:Stage|'unspecified';nextHref?:string;onPracticeSetup?:()=>void;setup:(double?:boolean)=>void;observe:(double?:boolean)=>boolean;practice:()=>void;activitySlot?:ReactNode;practiceSlot?:ReactNode;reviewSlot?:ReactNode;tutorSlot?:ReactNode;onReset?:()=>void;onProcess?:(kind:'prediction'|'exploration'|'practice',outcome:'correct'|'incorrect'|'observed',value?:'correct'|'wrong')=>void}){
  useLocale();const {progress,blocked,saveError}=useStore(journey.store),p=progress.lessons[lesson];
  const heading=useRef<HTMLHeadingElement>(null);
  const [answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(''),[confirm,setConfirm]=useState(false);
@@ -42,6 +43,6 @@ export function LearningJourney({lesson,setup,observe,practice,nextHref,onPracti
  {feedback&&<p role="status">{feedback.startsWith('math')?t(`math:${feedback}`):text(feedback)}</p>}
  <div className="journey-actions"><button disabled={p.step===0} onClick={()=>journey.update(lesson,{step:p.step-1})}>{text('back')}</button><button disabled={p.step===6||!canNext||blocked} onClick={()=>journey.update(lesson,{step:p.step+1})}>{text('continue')}</button></div>
  </>}
- <LearningIntelligenceAccess lesson={lesson} educationStage={educationStage} onReturn={()=>heading.current?.focus()}/>
+ <LearningIntelligenceAccess context={analysisContext} lesson={lesson} educationStage={educationStage} onReturn={()=>heading.current?.focus()}/>
  </section>;
 }

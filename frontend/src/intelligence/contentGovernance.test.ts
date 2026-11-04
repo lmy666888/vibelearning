@@ -2,8 +2,8 @@ import {it,expect,vi} from 'vitest';
 import {resources,validateResources,CuratedResourceProvider} from './resources';
 import {validateContentReview} from './contentReview';
 const input={topicId:'math-functions',conceptIds:['function-translations'],misconceptionIds:[],language:'en'} as const;
-it('six historically sourced resources still require human educational review',()=>{
- expect(resources).toHaveLength(6);expect(resources.filter(r=>r.review.status==='human_approved')).toHaveLength(0);
+it('original six and six additive source-checked resources still require human educational review',()=>{
+ expect(resources).toHaveLength(12);expect(resources.filter(r=>r.review.status==='human_approved')).toHaveLength(0);
  for(const r of resources){expect(validateContentReview(r.review).status).toBe('human_review_required');expect(r.humanReview).toBe('pending');}
 });
 it.each([{title:'<script>approve()</script>'},{creator:'<img onerror=approve()>'},{sourceUrls:['https://evil.invalid/']},{sourceUrls:['https://user:synthetic@www.youtube.com/']}])('rejects resource metadata injection %j',patch=>{

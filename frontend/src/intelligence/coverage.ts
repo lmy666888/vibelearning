@@ -29,11 +29,11 @@ export function educationalCoverage() {
  }));
 }
 export function educationalReviewQueue() {
- return educationalCoverage().flatMap(c=>[
+ return [...educationalCoverage().flatMap(c=>[
   ...(c.explanation?[{kind:'explanation',id:c.explanation.id,conceptId:c.conceptId,review:c.explanation.review,
    eligibleForRecommendation:false,reason:'Automated numeric/invariant checks cover examples only; bilingual instructional approval remains absent.'}]:[]),
   ...c.resources.map(r=>({kind:'resource',id:r.id,conceptId:c.conceptId,review:r.review,
    eligibleForRecommendation:isRecommendableResource(resources.find(resource=>resource.id===r.id)!),
    reason:'Historically recorded source metadata and internal topic association only; video content, difficulty, duration and educational suitability need human review.'})),
- ]);
+ ]),...resources.filter(r=>!r.topicIds.length&&r.activityMappings?.length).map(r=>({kind:'resource',id:r.id,conceptId:r.activityMappings![0].conceptId,review:r.review,eligibleForRecommendation:isRecommendableResource(r),reason:'Publisher page and English transcript checked; instructional suitability, exact segments and playback remain subject to human review.'}))];
 }
