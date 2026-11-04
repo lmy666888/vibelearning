@@ -1,3 +1,5 @@
+import {PrivacyChoices} from '../analytics/PrivacyChoices';
+import {PublicationNotice} from '../intelligence/PublicationNotice';
 import {localMvp} from '../local/mode';
 import {LocalMvpBanner} from '../local/LocalMvp';
 import {t,useLocale} from '../i18n/index';
@@ -20,6 +22,6 @@ export default function App(){
  const navigate=(next:string)=>{if(next===url)return;history.pushState(null,'',next);setURL(next);};
  return <><a className="demo-skip" href="#demo-main">{zh?'跳至学习内容':'Skip to learning'}</a><SubjectNavigation subject={subject} navigate={navigate}/>
  {landing?<Landing navigate={navigate}/>:<><a className="demo-home" href="/?view=welcome" onClick={e=>{if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();navigate('/?view=welcome');}}>{zh?'← 演示首页':'← Demo home'}</a>
- {localMvp()&&<LocalMvpBanner/>}<div id="demo-main" tabIndex={-1}><Suspense fallback={<p role="status">{t('common:loading_learning_workspace')}</p>}>{subject==='physics'&&!localMvp()&&new URLSearchParams(location.search).get('context')==='v1'?<LegacyApp/>:<LabWorkspace id={subject}/>}</Suspense></div><DemoPrivacy/><Feedback/></>}
- </>;
+ {localMvp()&&<LocalMvpBanner/>}<div id="demo-main" tabIndex={-1}><Suspense fallback={<p role="status">{t('common:loading_learning_workspace')}</p>}>{subject==='physics'&&!localMvp()&&new URLSearchParams(location.search).get('context')==='v1'?<LegacyApp/>:<LabWorkspace id={subject}/>}</Suspense></div><DemoPrivacy/><PrivacyChoices/><Feedback/></>}
+ <PublicationNotice/></>;
 }
