@@ -1,3 +1,4 @@
+import {createCuratedPlatformProvider,type PlatformResourceReference} from '../platform/resourceProvider';
 import {useEffect, useReducer, useState} from 'react';
 import {useStore} from 'zustand';
 import {useShallow} from 'zustand/react/shallow';
@@ -17,6 +18,9 @@ export function useLearningLoop(answer: Answer, snapshot: Snapshot, onPractice: 
   const locale = useLocale();
   const [phase, send] = useReducer(transition, 'ResourcesAvailable');
   const [humanOnly, setHumanOnly] = useState(false);
+  const [crossLanguage, setCrossLanguage] = useState(false);
+  const [extraRows,setExtraRows]=useState<readonly PlatformResourceReference[]|null>(null);
+  useEffect(()=>{let active=true;setExtraRows(null);if(answer.conceptId&&(crossLanguage||locale!==snapshot.request.language))createCuratedPlatformProvider().recommend({topicId:snapshot.request.context.topicId,conceptIds:[answer.conceptId],misconceptionIds:[],language:locale,crossLanguageOptIn:crossLanguage}).then(rows=>{if(active)setExtraRows(rows);}).catch(()=>{if(active)setExtraRows([]);});return()=>{active=false;};},[answer,locale,crossLanguage,snapshot]);
   const [showAssessment, setAssessment] = useState(false);
   const [practiceAt, setPracticeAt] = useState<number | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -27,8 +31,8 @@ export function useLearningLoop(answer: Answer, snapshot: Snapshot, onPractice: 
   const events = useStore(evidence.store, useShallow(s => s.events.filter(e => e.lessonId === rule?.lesson)));
   const sessions = useStore(reassessment.store, useShallow(s => s.sessions.filter(session => session.misconceptionId === rule?.id)));
   const rows = answer.conceptId
-    ? rankResources(answer.recommendations, answer.conceptId,
-        snapshot.request.context.topicId, locale, humanOnly)
+    ? rankResources(extraRows??answer.recommendations, answer.conceptId,
+        snapshot.request.context.topicId, locale, humanOnly,crossLanguage)
     : [];
   const session = rule
     ? sessions.filter(s => s.misconceptionId === rule.id).find(s => s.id === sessionId)
@@ -73,7 +77,7 @@ export function useLearningLoop(answer: Answer, snapshot: Snapshot, onPractice: 
   }
 
   return {
-    locale, phase, send, humanOnly, setHumanOnly, showAssessment, setAssessment,
+    locale, phase, send, humanOnly, setHumanOnly, crossLanguage, setCrossLanguage, showAssessment, setAssessment,
     practiceAt, setSessionId, practiceUnavailable, events, rule, rows, session, feedback,
     eligible, observed, practice, assess,
   };

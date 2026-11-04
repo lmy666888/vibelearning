@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "activities": {
+    "quick-sort": {
+      "lab": "cs",
+      "concept": "partition-recursion",
+      "resources": [],
+      "facts": [
+        "operation",
+        "nextOperation",
+        "line",
+        "array",
+        "stackDepth",
+        "comparisons",
+        "writes",
+        "cache"
+      ]
+    },
+    "heap-sort": {
+      "lab": "cs",
+      "concept": "heap-order",
+      "resources": [],
+      "facts": [
+        "operation",
+        "nextOperation",
+        "line",
+        "array",
+        "stackDepth",
+        "comparisons",
+        "writes",
+        "cache"
+      ]
+    },
+    "binary-search": {
+      "lab": "cs",
+      "concept": "search-invariant",
+      "resources": [],
+      "facts": [
+        "operation",
+        "nextOperation",
+        "line",
+        "array",
+        "stackDepth",
+        "comparisons",
+        "writes",
+        "cache"
+      ]
+    },
+    "bst": {
+      "lab": "cs",
+      "concept": "bst-order",
+      "resources": [],
+      "facts": [
+        "operation",
+        "nextOperation",
+        "line",
+        "array",
+        "stackDepth",
+        "comparisons",
+        "writes",
+        "cache"
+      ]
+    },
+    "hash-table": {
+      "lab": "cs",
+      "concept": "hash-collisions",
+      "resources": [],
+      "facts": [
+        "operation",
+        "nextOperation",
+        "line",
+        "array",
+        "stackDepth",
+        "comparisons",
+        "writes",
+        "cache"
+      ]
+    },
+    "unit-circle": {
+      "lab": "math",
+      "concept": "unit-circle-coordinates",
+      "resources": [],
+      "facts": [
+        "angle",
+        "x",
+        "y"
+      ]
+    },
+    "harmonic-motion": {
+      "lab": "physics",
+      "concept": "restoring-force",
+      "resources": [],
+      "facts": [
+        "time",
+        "amplitude",
+        "mass",
+        "spring",
+        "x",
+        "velocity",
+        "acceleration",
+        "energy"
+      ]
+    },
+    "math-functions": {
+      "lab": "math",
+      "concept": "function-translations",
+      "resources": [
+        "ka-shifts",
+        "cn-transformations"
+      ],
+      "facts": [
+        "family",
+        "amplitude",
+        "scale",
+        "shift",
+        "offset",
+        "a",
+        "h",
+        "lower",
+        "upper",
+        "subdivisions",
+        "probe"
+      ]
+    },
+    "math-derivatives": {
+      "lab": "math",
+      "concept": "secant-derivative",
+      "resources": [
+        "3b1b-derivative"
+      ],
+      "facts": [
+        "family",
+        "amplitude",
+        "scale",
+        "shift",
+        "offset",
+        "a",
+        "h",
+        "lower",
+        "upper",
+        "subdivisions",
+        "probe"
+      ]
+    },
+    "math-integrals": {
+      "lab": "math",
+      "concept": "signed-area",
+      "resources": [
+        "3b1b-integration"
+      ],
+      "facts": [
+        "family",
+        "amplitude",
+        "scale",
+        "shift",
+        "offset",
+        "a",
+        "h",
+        "lower",
+        "upper",
+        "subdivisions",
+        "probe"
+      ]
+    },
+    "uniform-electric-field": {
+      "lab": "physics",
+      "concept": "charge-direction",
+      "resources": [
+        "ka-electric-field"
+      ],
+      "facts": [
+        "charge",
+        "mass",
+        "fieldX",
+        "fieldY"
+      ]
+    },
+    "reverse-linked-list": {
+      "lab": "cs",
+      "concept": "saved-successor",
+      "resources": [
+        "neetcode-reverse"
+      ],
+      "facts": [
+        "algorithmId",
+        "stepIndex",
+        "nodeCount"
+      ]
+    }
+  },
+  "components": [
+    "case",
+    "motherboard",
+    "cpu",
+    "core",
+    "pc",
+    "ir",
+    "registers",
+    "l1",
+    "l2",
+    "l3",
+    "memory-controller",
+    "ram",
+    "storage-controller",
+    "ssd",
+    "firmware",
+    "input",
+    "display-controller",
+    "display"
+  ],
+  "connections": [
+    "input>core",
+    "ssd>storage-controller",
+    "storage-controller>memory-controller",
+    "memory-controller>ram",
+    "ram>memory-controller",
+    "pc>ir",
+    "ir>core",
+    "core>registers",
+    "registers>l1",
+    "l1>registers",
+    "l1>l2",
+    "l2>l1",
+    "l2>l3",
+    "l3>l2",
+    "l3>memory-controller",
+    "memory-controller>l3",
+    "registers>memory-controller",
+    "core>display-controller",
+    "display-controller>display",
+    "firmware>storage-controller"
+  ],
+  "operations": [
+    "input",
+    "initialize",
+    "frame-push",
+    "pivot",
+    "compare",
+    "swap",
+    "partition",
+    "frame-pop",
+    "read",
+    "insert",
+    "collision",
+    "found",
+    "complete"
+  ],
+  "factNames": [
+    "operation",
+    "nextOperation",
+    "line",
+    "array",
+    "stackDepth",
+    "comparisons",
+    "writes",
+    "cache",
+    "family",
+    "amplitude",
+    "scale",
+    "shift",
+    "offset",
+    "a",
+    "h",
+    "lower",
+    "upper",
+    "subdivisions",
+    "probe",
+    "charge",
+    "mass",
+    "fieldX",
+    "fieldY",
+    "algorithmId",
+    "stepIndex",
+    "nodeCount",
+    "angle",
+    "x",
+    "y",
+    "time",
+    "spring",
+    "velocity",
+    "acceleration",
+    "energy"
+  ],
+  "capabilities": [
+    "explain",
+    "inspect",
+    "predict",
+    "resources",
+    "review"
+  ]
+}

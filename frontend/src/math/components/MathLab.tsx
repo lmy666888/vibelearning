@@ -1,3 +1,4 @@
+import {VisualModuleAccess} from '../../visualModules/Access';
 import {DerivativePath} from '../../demo/DerivativePath';
 import {track,scopeFor,meaningfulInteraction} from '../../analytics';
 import {AssistantAccess} from '../../assistant/Access';
@@ -34,7 +35,7 @@ export function MathLab(){
  const n=(key:string)=>t(`math:${key}`),limitText=(value:ReturnType<typeof limitDisplay>)=>t(`math:${value.key}`,{value:value.value});
  if(!loaded)return <p role="status">{n('loading')}</p>;
  return <div className="math-lab"><header><h1>{n('lab')}</h1><p>{n('intro')}</p></header>
- {s.topic==='math-derivatives'&&<DerivativePath/>}
+ <VisualModuleAccess kind="unit-circle"/>{s.topic==='math-derivatives'&&<DerivativePath/>}
  <section className="math-topics" aria-label={n('topics')}><label>{n('education_stage')}<select aria-label={n('education_stage')} value={s.stage} onChange={e=>change({stage:e.target.value as Stage|'unspecified'})}><option value="unspecified">{n('stage_unspecified')}</option>{stages.map(stage=><option key={stage} value={stage}>{n(`stage_${stage}`)}</option>)}</select></label><p>{n('stage_note')}</p>
  <nav aria-label={n('topics')}>{topics.map(item=><button key={item.id} aria-pressed={s.topic===item.id} onClick={()=>selectTopic(item.id)}>{t(item.titleKey)}</button>)}</nav><p>{n('stage_suggestions')}: {recommendedTopics(s.stage).map(item=>t(item.titleKey)).join(' · ')||n('no_stage_match')}</p><p>{t(current.descriptionKey)}</p><p>{n('prerequisites')}: {current.prerequisites.map(id=>t(topic(id).titleKey)).join(' · ')||n('none')}</p></section>
  <AssistantAccess contextVersion={JSON.stringify({...s.model,a:s.a,h:s.h,lower:s.lower,upper:s.upper,subdivisions:s.subdivisions,probe:s.probe})} labId="math" topicId={s.topic} readParameters={()=>{const current=workspace.store.getState().state;return {...current.model,a:current.a,h:current.h,lower:current.lower,upper:current.upper,subdivisions:current.subdivisions,probe:current.probe};}}/>

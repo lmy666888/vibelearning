@@ -1,3 +1,5 @@
+import {legacyContext} from '../learningContext/context';
+import {ProcessReview} from '../learningContext/ProcessReview';
 import {track,scopeFor,meaningfulInteraction,lengthBucket,latencyBucket} from '../analytics';
 import {ContentReviewNotice} from '../intelligence/ContentReviewNotice';
 import {MockGatewayAccess} from './MockGatewayAccess';
@@ -37,6 +39,7 @@ export function Assistant({labId,topicId,readParameters,contextVersion}:Assistan
  {pending&&<p role="status">{say('Looking up reviewed knowledge…','正在匹配本地知识…')}</p>}{error&&<p role="alert">{say('Could not process this request. Check the question or try again.','本次处理失败，请检查问题或重试。')}</p>}
  {answer&&captured&&<article data-testid="assistant-answer"><h3>{answer.label}</h3><p>{say('Submitted snapshot; later parameter edits do not change this answer.','基于提交时快照；后续参数修改不会改变本次回答。')}</p><p>{captured.request.question}</p><p>{answer.text}</p>{answer.review&&<ContentReviewNotice review={answer.review}/>}
  {answer.conceptId&&<p>{say('Matched concept','匹配概念')}: <code>{answer.conceptId}</code> · <code>{answer.explanationId}</code></p>}
+ <ProcessReview/><details><summary>{say('Shared learning context','共享学习上下文')}</summary><pre>{JSON.stringify(legacyContext(captured),null,2)}</pre></details>
  <details><summary>{say('Approved context snapshot','白名单上下文快照')}</summary><pre data-testid="assistant-context">{JSON.stringify(captured,null,2)}</pre></details>
  {answer.kind==='reviewed'&&<LearningLoop key={answer.conceptId} answer={answer} snapshot={captured} onPractice={()=>setMinimized(true)}/>}
  </article>}

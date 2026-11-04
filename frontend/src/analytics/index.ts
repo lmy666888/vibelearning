@@ -19,3 +19,6 @@ export function installActivity(){
   return()=>{summarize();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',summarize);window.removeEventListener('pageshow',resume);};
 }
 export function inspectLocally(){const debug=localDebug();client=createAnalytics(debug.provider);return {events:debug.events,stop:()=>{client=createAnalytics(noop);}};}
+
+/** Read-only review projection of the existing per-document activity clock. */
+export function activitySummary(){return session?.summary()??null;}

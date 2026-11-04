@@ -5,7 +5,7 @@ import {localMvp} from '../../local/mode';
 import {t,l,useLocale,errorText} from '../../i18n/index';
 import {CodingPanel,CodingProblemDetails,JudgeGuide} from '../judge/CodingPanel';
 import type {ProblemId} from '../judge/contracts';
-import {useEffect,useMemo,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useState} from 'react';
 import {useStore} from 'zustand';
 import {algorithms,algorithm} from '../algorithms/registry';
 import type {AlgorithmInput,TraversalOrder} from '../core/contracts';
@@ -16,8 +16,12 @@ import {CodeView,Inspectors} from './Inspectors';
 import {DeterministicTutor} from './DeterministicTutor';
 import '../../workspace/workspace.css';
 import '../cs.css';
-export function CSWorkspace() {useLocale();
- const [recovery]=useState(()=>restoreCS({getItem:key=>localStorage.getItem(key)}));return <Workspace store={recovery.store} initialNotice={recovery.notice} storageBlocked={recovery.writeBlocked}/>;
+const ComputerTwin=lazy(()=>import('../../computerTwin/ComputerTwin'));
+export function CSWorkspace() {const locale=useLocale();
+ const [recovery]=useState(()=>restoreCS({getItem:key=>localStorage.getItem(key)}));
+ const [twin,setTwin]=useState(()=>new URLSearchParams(location.search).get('activity')==='computer-twin');
+ function choose(value:boolean){setTwin(value);const url=new URL(location.href);if(value)url.searchParams.set('activity','computer-twin');else url.searchParams.delete('activity');history.replaceState(null,'',url);}
+ return <><nav className="cs-twin-entry" aria-label={locale==='zh-CN'?'CS 活动':'CS activities'}><button aria-pressed={!twin} onClick={()=>choose(false)}>{locale==='zh-CN'?'原算法与 Python 练习':'Original algorithms & Python practice'}</button><button aria-pressed={twin} onClick={()=>choose(true)}>{locale==='zh-CN'?'3D 计算机数字孪生':'3D Computer Digital Twin'}</button></nav>{twin?<Suspense fallback={<p>Loading Computer Lab…</p>}><ComputerTwin/></Suspense>:<Workspace store={recovery.store} initialNotice={recovery.notice} storageBlocked={recovery.writeBlocked}/>}</>;
 }
 export function Workspace({store,initialNotice='',storageBlocked=false}:{store:PlaybackStore;initialNotice?:string;storageBlocked?:boolean}) {useLocale();
  const s=useStore(store),trace=s.trace,d=algorithm(trace.algorithmId),step=trace.steps[s.stepIndex],exampleResult=useMemo(()=>d.generateTrace(d.defaultInput).result,[d]);

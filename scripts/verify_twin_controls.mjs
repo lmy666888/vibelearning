@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+const {chromium,expect}=await import(new URL('../frontend/node_modules/@playwright/test/index.mjs',import.meta.url));
+const base=process.env.M46_TWIN_URL??'http://127.0.0.1:18062';if(!['127.0.0.1','localhost'].includes(new URL(base).hostname))throw Error('loopback_only');
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:1000}}),results={};
+try{
+ await page.route('**/*',r=>['127.0.0.1','localhost'].includes(new URL(r.request().url()).hostname)?r.continue():r.abort());await page.goto(base+'/?demo=local&lab=cs&activity=computer-twin');const twin=page.getByTestId('computer-twin'),canvas=twin.locator('canvas');await expect(canvas).toBeVisible();await canvas.scrollIntoViewIfNeeded();
+ const rect=await canvas.boundingBox();for(const [x,y] of [[.5,.5],[.4,.5],[.6,.5],[.5,.65]]){await page.mouse.click(rect.x+rect.width*x,rect.y+rect.height*y);if(await twin.locator('.twin-inspection').count())break;}await expect(twin.locator('.twin-inspection')).toBeVisible();results.raycastSelection=true;
+ let before=await canvas.screenshot();await twin.getByRole('checkbox',{name:'Exploded',exact:true}).check();await page.waitForTimeout(50);expect((await canvas.screenshot()).equals(before)).toBe(false);results.exploded=true;
+ before=await canvas.screenshot();await twin.getByRole('checkbox',{name:'Transparent case',exact:true}).uncheck();await page.waitForTimeout(50);expect((await canvas.screenshot()).equals(before)).toBe(false);results.transparent=true;
+ await twin.getByText('Select hardware / accessible inspection',{exact:true}).click();await twin.getByRole('button',{name:'RAM',exact:true}).click();await twin.getByRole('checkbox',{name:'Isolate selection',exact:true}).check();await expect.poll(async()=>Number(await page.getByTestId('twin-scene').getAttribute('data-draw-calls'))).toBe(1);results.isolation=true;
+ await twin.getByRole('checkbox',{name:'Isolate selection',exact:true}).uncheck();before=await canvas.screenshot();await canvas.focus();await canvas.press('Shift+ArrowRight');await page.waitForTimeout(50);expect((await canvas.screenshot()).equals(before)).toBe(false);results.keyboardOrbit=true;
+ await twin.getByRole('button',{name:'Reset camera',exact:true}).click();results.cameraReset=true;
+ if(await page.evaluate(()=>document.fullscreenEnabled)){await twin.getByRole('button',{name:'Fullscreen',exact:true}).click();await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true);await twin.getByRole('button',{name:'Fullscreen',exact:true}).click();await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false);results.fullscreen=true;}else results.fullscreen='unsupported';
+ // Hold one context only for this final disposal assertion; not used in heap benchmarks.
+ await page.evaluate(()=>{window.__heldTwinContext=document.querySelector('[data-testid=twin-scene] canvas').getContext('webgl2');});await page.getByRole('link',{name:'← Demo home',exact:true}).click();await expect.poll(()=>page.evaluate(()=>window.__heldTwinContext?.isContextLost())).toBe(true);results.contextLostOnUnmount=true;await expect(page.locator('canvas')).toHaveCount(0);results.canvasRemoved=true;
+ fs.writeFileSync(process.argv[2]??'/tmp/m46-twin-controls.json',JSON.stringify({browser:browser.version(),results,limitations:'Local Chromium only; not a physical GPU driver memory guarantee.'},null,2));
+}finally{await browser.close();}

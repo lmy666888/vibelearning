@@ -33,7 +33,7 @@ export function isRecommendableResource(resource:LearningResource):boolean {
  return resource.sourceVerification==='primary_metadata_checked'&&resource.humanReview!=='rejected'
   &&resource.instructionalReview!=='unreviewed'&&resource.review.status!=='unreviewed';
 }
-export interface RecommendationInput {topicId:KnowledgeTopicId;conceptIds:readonly Concept[];misconceptionIds:readonly MisconceptionId[];language:ResourceLanguage;educationStage?:Stage|'unspecified'}
+export interface RecommendationInput {topicId:KnowledgeTopicId;conceptIds:readonly Concept[];misconceptionIds:readonly MisconceptionId[];language:ResourceLanguage;crossLanguageOptIn?:boolean;educationStage?:Stage|'unspecified'}
 export interface Recommendation {resource:LearningResource;reasons:readonly ('concept'|'misconception'|'topic'|'language'|'stage'|'verified'|'reviewed_suitability')[];crossLanguage:boolean}
 export interface LearningResourceProvider {recommend(input:RecommendationInput):Promise<readonly Recommendation[]>}
 /** Lexicographic relevance; no composite quality, popularity or ability scores. Stage is a soft preference. */
@@ -47,6 +47,7 @@ export class CuratedResourceProvider implements LearningResourceProvider {
       throw Error('invalid_recommendation_context');
     }
     const rows=this.catalog.filter(r=>isRecommendableResource(r)
+      && (r.language===input.language||input.crossLanguageOptIn===true)
       && r.topicIds.includes(topic.id)&&r.conceptIds.some(c=>input.conceptIds.includes(c)))
       .map(resource=>{
         // Topic membership is the existing objective association, not a new educational equivalence.

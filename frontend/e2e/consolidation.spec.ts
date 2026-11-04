@@ -60,7 +60,7 @@ test('cold route, history and Chinese question retain actual state and lazy work
  await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('zh-CN');const a=page.getByRole('region',{name:'学习助手',exact:true});
  await a.getByRole('button',{name:'学习助手',exact:true}).click();await a.getByRole('textbox').fill('为什么有限割线斜率和导数不同？');
  await a.getByRole('button',{name:'本地提问',exact:true}).click();await expect(a.getByTestId('assistant-answer')).toContainText('自动核验');
- await expect(a).toContainText('教学内容待人工审核');await page.locator('nav.subject-navigation a[href*="lab=cs"]').click();await expect(page.locator('.cs-shell')).toBeVisible();
+ await expect(a).toContainText('暂无符合筛选条件');await a.getByRole('checkbox',{name:'包含其他语言资源（主动选择）',exact:true}).check();await expect(a).toContainText('教学内容待人工审核');await page.locator('nav.subject-navigation a[href*="lab=cs"]').click();await expect(page.locator('.cs-shell')).toBeVisible();
  await page.goBack();await expect(page.getByRole('spinbutton',{name:'割线间隔 h',exact:true})).toHaveValue('0.02');
  await page.goForward();await expect(page.locator('.cs-shell')).toBeVisible();await page.goto('/?demo=local&lab=unknown');await expect(page.locator('.lab-experiment-label')).toBeVisible();
 });
