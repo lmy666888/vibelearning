@@ -120,5 +120,6 @@
   "journey_physics_mistakes": "Common mistakes: treating a negative charge as positive; mixing mg with kg; confusing velocity direction with acceleration; comparing trajectories at different times. This is an ideal uniform field model without collisions or drag.",
   "journey_physics_completion": "You predicted the sign, observed two field strengths, and checked the scaling law. Next, switch charge sign or explore the linked-list lesson. Completion records these activities, not demonstrated long-term understanding.",
   "journey_cs_check_retry": "Try again: reversal changes the output order. The head value 1 becomes the last value, while every value is preserved.",
-  "journey_physics_check_retry": "Try again: with q and m fixed, a = qE/m is proportional to E. The negative sign remains, and the magnitude doubles."
+  "journey_physics_check_retry": "Try again: with q and m fixed, a = qE/m is proportional to E. The negative sign remains, and the magnitude doubles.",
+  "machine_learning_lab": "Machine Learning Lab"
 }

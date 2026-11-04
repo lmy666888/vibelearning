@@ -10,7 +10,7 @@ const schemas:Record<string,readonly string[]>={
   learning_loop_completed:[...scope,'activityId','kind'],feedback_submitted:['destination'],
   session_activity_summary:['pageOpenSeconds','activeSeconds','completedActivities'],
 };
-const choices:Record<string,readonly string[]>={labId:['math','physics','cs'],source:['direct','douyin','instagram','other'],
+const choices:Record<string,readonly string[]>={labId:['math','physics','cs','ml'],source:['direct','douyin','instagram','other'],
   action:['parameter_commit','graph_gesture','reference_step','simulation_play'],lengthBucket:['short','medium','long'],
   latencyBucket:['under100ms','under1s','over1s'],provider:['local_deterministic'],destination:['local_only'],
   kind:['ordinary_lesson','source_linked_reassessment']};

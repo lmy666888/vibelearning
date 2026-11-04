@@ -9,7 +9,7 @@ import type {LabId} from '../platform/contracts';
 export type Language='en'|'zh-CN';
 export type Parameter=number|string|boolean;
 export interface Snapshot {readonly request:TutorQuestion;readonly parameters:Readonly<Record<string,Parameter>>;readonly version:1}
-const allowed:Record<LabId,readonly string[]>={math:['family','amplitude','scale','shift','offset','a','h','lower','upper','subdivisions','probe'],physics:['charge','mass','fieldX','fieldY'],cs:['algorithmId','stepIndex','nodeCount']};
+const allowed:Record<LabId,readonly string[]>={ml:[],math:['family','amplitude','scale','shift','offset','a','h','lower','upper','subdivisions','probe'],physics:['charge','mass','fieldX','fieldY'],cs:['algorithmId','stepIndex','nodeCount']};
 function freeze<T>(value:T):T{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;}
 /** No storage inspection, code, tool execution, evidence inference or transport. */
 export function buildSnapshot(labId:LabId,topicId:unknown,language:Language,question:string,parameters:unknown):Snapshot{

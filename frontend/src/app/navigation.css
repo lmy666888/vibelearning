@@ -3,3 +3,5 @@
 
 @media(max-width:600px){.subject-navigation a{padding:8px 6px}}
 .subject-navigation a,.subject-navigation select{min-height:44px;font-size:.9rem}.subject-navigation label{min-width:0}@media(max-width:600px){.subject-navigation>a{flex:1 1 28%;font-size:.9rem}.subject-navigation .global-language{margin-left:auto}}
+
+@media(min-width:1000px) and (max-width:1100px){.subject-navigation{gap:8px;padding:10px 16px}.subject-navigation small{display:none}.subject-navigation a{padding:8px}.subject-navigation>span{gap:5px}}

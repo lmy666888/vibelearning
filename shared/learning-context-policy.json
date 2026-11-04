@@ -186,6 +186,68 @@
         "stepIndex",
         "nodeCount"
       ]
+    },
+    "math-surfaces": {
+      "lab": "math",
+      "concept": "multivariable-gradient",
+      "resources": [],
+      "facts": [
+        "surface",
+        "x",
+        "y",
+        "scale"
+      ]
+    },
+    "math-vectors": {
+      "lab": "math",
+      "concept": "matrix-transform",
+      "resources": [],
+      "facts": [
+        "x",
+        "y",
+        "u",
+        "v",
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "math-probability": {
+      "lab": "math",
+      "concept": "discrete-statistics",
+      "resources": [],
+      "facts": [
+        "samples",
+        "p"
+      ]
+    },
+    "ml-gradient-descent": {
+      "lab": "ml",
+      "concept": "ml-gradient",
+      "resources": [],
+      "facts": [
+        "surface",
+        "x",
+        "y",
+        "scale",
+        "learningRate",
+        "iteration"
+      ]
+    },
+    "ml-neural-network": {
+      "lab": "ml",
+      "concept": "ml-network",
+      "resources": [],
+      "facts": [
+        "x",
+        "y",
+        "target",
+        "weights",
+        "learningRate",
+        "phase",
+        "iteration"
+      ]
     }
   },
   "components": [
@@ -279,7 +341,20 @@
     "spring",
     "velocity",
     "acceleration",
-    "energy"
+    "energy",
+    "surface",
+    "u",
+    "v",
+    "b",
+    "c",
+    "d",
+    "samples",
+    "p",
+    "learningRate",
+    "iteration",
+    "target",
+    "weights",
+    "phase"
   ],
   "capabilities": [
     "explain",
@@ -287,5 +362,24 @@
     "predict",
     "resources",
     "review"
+  ],
+  "mlComponents": [
+    "input-0",
+    "input-1",
+    "hidden-0",
+    "hidden-1",
+    "output-0"
+  ],
+  "mlConnections": [
+    "w00",
+    "w01",
+    "w10",
+    "w11",
+    "v0",
+    "v1"
+  ],
+  "floatArrayActivities": [
+    "math-probability",
+    "ml-neural-network"
   ]
 }

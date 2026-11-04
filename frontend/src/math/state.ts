@@ -26,7 +26,7 @@ export function lessonSetup(id:TopicId,practice=false):Partial<MathState>{
 export function lessonEvidence(s:MathState,practice=false):boolean{
  const p=s.model;if(p.family!=='quadratic'||p.amplitude!==1||p.scale!==1||p.offset!==0)return false;
  if(s.topic==='math-functions')return p.shift===(practice?-2:2)&&Math.abs(s.probe-p.shift)<1e-10;
- if(p.shift!==0)return false;if(s.topic==='math-derivatives')return s.a===1&&(practice?s.h>0&&s.h<=.01:s.h===.5);
+ if(p.shift!==0)return false;if(s.topic==='math-derivatives')return practice?s.a===1&&s.h>=1e-7&&s.h<=.01:Math.abs(s.h)>=1e-7&&Math.abs(s.h)<=.5;
  return s.lower===0&&s.upper===1&&s.method==='midpoint'&&s.subdivisions===(practice?64:4);
 }
 /** Bounded platform-owned inspection animation. */

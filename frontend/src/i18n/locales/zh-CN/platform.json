@@ -1,5 +1,6 @@
 {
   "physics_description": "探索现有确定性物理实验与引导课程。",
   "cs_description": "查看算法轨迹并使用现有本地浏览器练习。",
-  "math_description": "探索白名单函数、导数和积分。"
+  "math_description": "探索白名单函数、导数和积分。",
+  "ml_description": "确定性回归、梯度下降和可检查的小型神经网络。"
 }

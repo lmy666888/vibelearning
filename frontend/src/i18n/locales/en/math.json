@@ -146,14 +146,14 @@
   "mathFunctions_mistakes": "Do not read the inner minus sign as a left shift. Try negative A to reflect vertically; changing k also changes horizontal scale, not b.",
   "mathFunctions_completion": "You inspected two translated vertices and checked the equation. This records an activity, not mastery. Next explore secants and derivatives.",
   "mathDerivatives_title": "From secant to tangent",
-  "mathDerivatives_objective": "Compare finite difference quotients with the analytical derivative of x² at a=1.",
+  "mathDerivatives_objective": "Calculate secant and tangent slopes of x², explain the nonzero-h quotient and its limiting behavior, and interpret f′(a)=2a at a selected point.",
   "mathDerivatives_concept": "For f(x)=x², (f(a+h)−f(a))/h=2a+h when h≠0. As h tends to 0, the slope tends to 2a. At a=1 the analytical tangent slope is 2.",
   "mathDerivatives_prediction": "As h tends to 0 at a=1 for x², what slope is approached?",
   "mathDerivatives_prediction_wrong": "0",
   "mathDerivatives_prediction_correct": "2",
   "mathDerivatives_retry": "Use f′(x)=2x. At x=1 this is 2, not the function value 1.",
-  "mathDerivatives_activity": "Apply lesson setup, then change Secant interval h from 1 to 0.5. Compare the secant 2.5 with the analytical tangent 2; record the state.",
-  "mathDerivatives_observe_help": "Use unshifted x² with A=k=1, c=0, a=1. Exploration needs h=0.5; practice needs 0<h≤0.01.",
+  "mathDerivatives_activity": "Apply lesson setup, then use the graph and controls in this stage. Drag point a (or edit Point a) and set a 10⁻⁷≤|h|≤0.5. Compare the displayed secant and tangent slopes, then record. At a=1, h=0.5 gives 2.5 versus 2.",
+  "mathDerivatives_observe_help": "Use unshifted x² with A=k=1, c=0. Exploration: 10⁻⁷≤|h|≤0.5 at your selected point. Practice: a=1 and 10⁻⁷≤h≤0.01. The values and record button are in this stage.",
   "mathDerivatives_practice": "Load practice baseline h=0.1, then change h to 0.01. Compare the new slope 2.01 against 2 and record. This approximation does not itself prove differentiability.",
   "mathDerivatives_check": "For x² at a=1, what is the secant slope when h=0.01?",
   "mathDerivatives_check_wrong": "Exactly 2 for this finite h",
@@ -180,5 +180,7 @@
   "mathIntegrals_mistakes": "Signed area can cancel across the axis. ∫|f| differs from |∫f|. Refinement across a pole or missing domain is not allowed, even if a sampled sum looks finite.",
   "mathIntegrals_completion": "You compared two resolutions, checked the reference and distinguished orientation from geometric area. Completion is not proof of mastery.",
   "math_setup_done": "Lesson baseline applied. Adjust the requested Math controls below, inspect the graph and values, then record. Other Labs and code drafts are preserved.",
-  "undefined_secant": "Secant withheld: a or a+h has an undefined or non-finite function value. Choose two points within the domain."
+  "undefined_secant": "Secant withheld: a or a+h has an undefined or non-finite function value. Choose two points within the domain.",
+  "revisit_exploration": "Revisit exploration",
+  "return_lab": "Return to free Lab exploration"
 }

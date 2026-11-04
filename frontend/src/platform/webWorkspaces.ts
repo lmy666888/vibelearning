@@ -5,6 +5,7 @@ import type {LabDefinition,WorkspaceModule} from './contracts';
 const loaders:Record<LabDefinition['id'],LabDefinition['loadWorkspace']>={
  physics:()=>import('../experiments/components/PhysicsLab').then(m=>({default:m.ExperimentPlatform})),
  cs:()=>import('../cs/components/CSWorkspace').then(m=>({default:m.CSWorkspace})),
+ ml:()=>import('../machineLearning/MLLab').then(m=>({default:m.MLLab})),
  math:()=>import('../math/components/MathLab').then(m=>({default:m.MathLab}))
 };
 export const labs:readonly LabDefinition[]=Object.freeze(labMetadata.map(entry=>Object.freeze({...entry,loadWorkspace:loaders[entry.id]})));

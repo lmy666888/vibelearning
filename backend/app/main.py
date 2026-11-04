@@ -8,6 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.api.routes.assistant import router as assistant_router
 from app.api.routes.learning_context import router as learning_context_router
+from app.api.routes.gemini_dev import router as gemini_dev_router
+from app.api.routes.exercises import router as exercise_router
 from app.api.routes.health import router as health_router
 from app.api.routes.ai import router as ai_router
 from app.experiments.ai import router as experiment_ai_router
@@ -48,6 +50,8 @@ app.include_router(learning_router,prefix="/api")
 app.include_router(cs_router,prefix="/api")
 app.include_router(assistant_router, prefix="/api")
 app.include_router(learning_context_router, prefix="/api")
+app.include_router(gemini_dev_router, prefix="/api")
+app.include_router(exercise_router, prefix="/api")
 app.include_router(health_router, prefix="/api")
 app.include_router(telemetry_router,prefix="/api")
 app.include_router(readiness_router,prefix="/api")

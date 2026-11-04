@@ -120,5 +120,6 @@
   "journey_physics_mistakes": "常见错误：忽略负电荷符号、混淆 mg 和 kg、混淆速度方向与加速度、比较不同时刻的轨迹。本模型为理想匀强电场，不含碰撞或阻力。",
   "journey_physics_completion": "你已预测方向、观察两种场强并检查比例关系。接下来改变电荷正负号，或体验链表课程。完成记录仅代表这些活动，不证明长期理解。",
   "journey_cs_check_retry": "再试一次：反转会改变顺序。表头的值 1 移到末尾，所有值仍须保留。",
-  "journey_physics_check_retry": "再试一次：q 和 m 不变时，a = qE/m 与 E 成正比。负号保持不变，大小加倍。"
+  "journey_physics_check_retry": "再试一次：q 和 m 不变时，a = qE/m 与 E 成正比。负号保持不变，大小加倍。",
+  "machine_learning_lab": "机器学习实验室"
 }

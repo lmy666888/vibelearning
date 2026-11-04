@@ -1,0 +1,5 @@
+import {surface,type SurfaceId,type Point} from './core';
+export function Contours({id,point,scale,path=[],onSelect}:{id:SurfaceId;point:Point;scale:number;path?:readonly Point[];onSelect:(p:Point)=>void}){
+ const n=24,cells=Array.from({length:n*n},(_,i)=>{const x=-3+6*(i%n)/n,y=3-6*Math.floor(i/n)/n,z=surface(id,x,y,scale).value;return {x,y,z};}),range=Math.max(1,...cells.map(c=>Math.abs(c.z))),pos=(p:Point)=>`${(p[0]+3)*50},${(3-p[1])*50}`;
+ return <svg viewBox="0 0 300 300" role="img" aria-label="2D loss contours" style={{width:'100%',maxWidth:450}} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();onSelect([Math.max(-3,Math.min(3,(e.clientX-r.left)/r.width*6-3)),Math.max(-3,Math.min(3,3-(e.clientY-r.top)/r.height*6))]);}}>{cells.map((c,i)=><rect key={i} x={(c.x+3)*50} y={(3-c.y)*50} width={300/n+1} height={300/n+1} fill={`hsl(${220-150*Math.round((c.z/range+1)*4)/8} 55% 35%)`}/>)}<polyline points={path.map(pos).join(' ')} fill="none" stroke="white" strokeWidth="2"/><circle cx={(point[0]+3)*50} cy={(3-point[1])*50} r="5" fill="#ffe38f"/><text x="5" y="295" fill="white">x / w: −3 → 3 · y / b: −3 → 3</text></svg>;
+}

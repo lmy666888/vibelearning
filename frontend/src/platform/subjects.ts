@@ -1,6 +1,7 @@
 /** Read-only catalog projection from the single pure Lab metadata source. */
 import {labMetadata as labs,validateLabMetadata as validateLabs} from './labMetadata';
 import type {LabId,LabMetadata} from './labContracts';
+import {extensionTopics} from './extensionCurriculum';
 import {knowledgeTopics} from '../intelligence/knowledge';
 import {i18n} from '../i18n/index';
 import {interactions} from './domain/interactions';
@@ -13,15 +14,16 @@ function localized(key:string):Localized{
 /** Organizational modules/paths project existing Lab/lesson order; no new educational prerequisites. */
 export function projectExistingCatalog(entries:readonly LabMetadata[]=labs):LearningCatalog{
  validateLabs(entries);
- const topics=knowledgeTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id)));
+ const original=knowledgeTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id)));
+ const topics=[...original.map(t=>({id:t.id,subject:t.subject,name:localized(t.titleKey),description:localized(t.descriptionKey),conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveKeys:t.objectiveKeys,objectives:t.objectiveKeys.map(id=>localized(id)),lessonIds:t.lessonIds,available:t.available})),...extensionTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id))).map(t=>({id:t.id,subject:t.subject,name:t.name,description:t.description,conceptIds:t.conceptIds,prerequisiteIds:[],objectiveKeys:[`${t.id}:objective`],objectives:[t.objective],lessonIds:[t.id],available:true}))];
  const availability=(id:string,active=true)=>active&&entries.some(l=>l.id===id&&l.availability==='implemented')?'implemented' as const:'supported-unavailable' as const;
  return {
   schemaVersion:1,interactions,
   subjects:entries.map(l=>({schemaVersion:1,id:l.id,name:localized(l.titleKey),description:localized(l.descriptionKey),languages:['en','zh-CN'],conceptIds:topics.filter(t=>l.topicIds.includes(t.id)).flatMap(t=>[...t.conceptIds]),moduleIds:[`${l.id}:module`],pathIds:[`${l.id}:existing-lessons`],interactionIds:[l.primaryInteraction!,...(l.capabilities.includes('guided-learning')?['guided-practice' as const]:[]),...(l.capabilities.includes('reassessment')?['reassessment' as const]:[])],availability:l.availability==='implemented'?'implemented':'supported-unavailable',resources:'curated-local',assessment:'deterministic-local',clients:{web:l.availability==='implemented'?'implemented':'supported-unavailable',ios:'planned'}})),
   modules:entries.map(l=>({id:`${l.id}:module`,subjectId:l.id,name:localized(l.titleKey),topicIds:l.topicIds,availability:availability(l.id)})),
-  topics:topics.map(t=>({id:t.id,subjectId:t.subject,moduleId:`${t.subject}:module`,name:localized(t.titleKey),description:localized(t.descriptionKey),conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)})),
-  concepts:topics.flatMap(t=>t.conceptIds.map(id=>({id,subjectId:t.subject,topicId:t.id,name:localized(t.titleKey),prerequisiteIds:[],objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)}))),
-  objectives:topics.flatMap(t=>t.objectiveKeys.map(id=>({id,subjectId:t.subject,conceptIds:t.conceptIds,description:localized(id)}))),
+  topics:topics.map(t=>({id:t.id,subjectId:t.subject,moduleId:`${t.subject}:module`,name:t.name,description:t.description,conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)})),
+  concepts:topics.flatMap(t=>t.conceptIds.map(id=>({id,subjectId:t.subject,topicId:t.id,name:t.name,prerequisiteIds:[],objectiveIds:t.objectiveKeys,availability:availability(t.subject,t.available)}))),
+  objectives:topics.flatMap(t=>t.objectiveKeys.map((id,i)=>({id,subjectId:t.subject,conceptIds:t.conceptIds,description:t.objectives[i]}))),
   activities:topics.flatMap(t=>t.lessonIds.map(id=>({id,subjectId:t.subject,topicId:t.id,conceptIds:t.conceptIds,objectiveIds:t.objectiveKeys,interactionId:'guided-practice' as const,availability:availability(t.subject,t.available)}))),
   paths:entries.map(l=>({id:`${l.id}:existing-lessons`,subjectId:l.id,name:localized(l.titleKey),activityIds:topics.filter(t=>t.subject===l.id).flatMap(t=>[...t.lessonIds]),optional:true,availability:availability(l.id,topics.filter(t=>t.subject===l.id).every(t=>t.available))}))
  };

@@ -1,0 +1,7 @@
+import {useEffect,useState} from 'react';
+import {contextResources} from './resources';
+import {VideoArea} from '../intelligence/VideoArea';
+import type {Recommendation} from '../intelligence/resources';
+import type {LearningContext} from './context';
+/** Same catalog, strict locale and embedding authority as the original learning loop. */
+export function ReviewResources({context}:{context:LearningContext}){const [cross,setCross]=useState(false),[rows,setRows]=useState<readonly Recommendation[]>([]),[failed,setFailed]=useState(false),zh=context.locale==='zh-CN';useEffect(()=>{let active=true;setRows([]);setFailed(false);contextResources.retrieve(context.activityId,context.locale,cross).then(r=>{if(active)setRows(r);}).catch(()=>{if(active)setFailed(true);});return()=>{active=false;};},[context.activityId,context.locale,cross]);return <details><summary>{zh?'相关学习视频':'Relevant learning videos'}</summary><label><input type="checkbox" checked={cross} onChange={e=>setCross(e.target.checked)}/>{zh?'主动包含其他语言':'Explicitly include other languages'}</label>{failed&&<p role="alert">{zh?'资源查询失败；可继续本地学习。':'Resource lookup failed; local learning remains available.'}</p>}{!rows.length&&<p>{zh?'暂无此概念和语言的已核验目录资源，不编造视频。外部搜索关闭。':'No verified catalog resource matches this concept and language. No video is invented. External search is disabled.'}</p>}{rows.map(row=><article key={row.resource.id}><h6>{row.resource.title}</h6><p>{row.resource.language} · {zh?'人工教学审核待完成':'Human instructional review pending'}</p><VideoArea resource={row.resource}/></article>)}</details>;}

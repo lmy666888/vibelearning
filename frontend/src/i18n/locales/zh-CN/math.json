@@ -146,14 +146,14 @@
   "mathFunctions_mistakes": "不要把内部减号误读为左移。可以尝试负 A 来竖直翻折；更改 k 还会改变水平缩放，而不是平移量 b。",
   "mathFunctions_completion": "你检查了两个平移后的顶点并核对了方程。这是活动记录，不代表掌握。接下来探索割线与导数。",
   "mathDerivatives_title": "从割线到切线",
-  "mathDerivatives_objective": "比较 x² 在 a=1 处的有限差商与解析导数。",
+  "mathDerivatives_objective": "计算 x² 的割线和切线斜率，解释非零 h 的差商及其极限行为，并在所选点解读 f′(a)=2a。",
   "mathDerivatives_concept": "f(x)=x² 时，h≠0 的差商为 2a+h。h 趋于 0 时斜率趋于 2a。在 a=1 处解析切线斜率为 2。",
   "mathDerivatives_prediction": "x² 在 a=1 处，h 趋于 0 时斜率趋于多少？",
   "mathDerivatives_prediction_wrong": "0",
   "mathDerivatives_prediction_correct": "2",
   "mathDerivatives_retry": "使用 f′(x)=2x，在 x=1 处为 2，而不是函数值 1。",
-  "mathDerivatives_activity": "应用课程设置，将割线间隔 h 从 1 改为 0.5。比较割线斜率 2.5 与解析切线斜率 2，再记录。",
-  "mathDerivatives_observe_help": "使用未平移的 x²，A=k=1、c=0、a=1。探索阶段要求 h=0.5；练习阶段要求 0<h≤0.01。",
+  "mathDerivatives_activity": "应用课程设置，直接使用本阶段图像和控件。拖动 a 点（或编辑 a），将 h 设为10⁻⁷≤|h|≤0.5，比较显示的割线和切线斜率，再记录。a=1、h=0.5 时为 2.5 与 2。",
+  "mathDerivatives_observe_help": "使用未平移的 x²，A=k=1、c=0。探索：当前选点、10⁻⁷≤|h|≤0.5；练习：a=1 且 10⁻⁷≤h≤0.01。本阶段内即可操作和记录。",
   "mathDerivatives_practice": "载入 h=0.1 的练习初始设置，再将 h 改为 0.01。比较新斜率 2.01 与 2，并记录。该近似本身不能证明可导。",
   "mathDerivatives_check": "x² 在 a=1、h=0.01 时的割线斜率是多少？",
   "mathDerivatives_check_wrong": "在此有限 h 下恰为 2",
@@ -180,5 +180,7 @@
   "mathIntegrals_mistakes": "带符号面积可能在坐标轴两侧抵消；∫|f| 不等于 |∫f|。即使采样和看似有限，也不允许跨极点或缺失定义域细化积分。",
   "mathIntegrals_completion": "你比较了两种分辨率、核对了解析参考，并区分方向与几何面积。课程完成不代表已经掌握。",
   "math_setup_done": "已应用课程初始设置。请调整下方指定数学控件，检查图像与数值后再记录；其他实验室与代码草稿保留。",
-  "undefined_secant": "不显示割线：a 或 a+h 的函数值未定义或不是有限值。请选择定义域内的两个点。"
+  "undefined_secant": "不显示割线：a 或 a+h 的函数值未定义或不是有限值。请选择定义域内的两个点。",
+  "revisit_exploration": "重新探索",
+  "return_lab": "返回实验室自由探索"
 }
