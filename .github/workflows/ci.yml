@@ -54,6 +54,9 @@ jobs:
       run:
         working-directory: backend
     env:
+      PYTHON_DOTENV_DISABLED: '1'
+      # Legacy tests exercise governed MockTransport with their own kill-switch cases.
+      # Real transport remains code-level denied; no live credentials are configured.
       REDIS_TEST_URL: redis://127.0.0.1:6379/15
       LLM_API_KEY: ''
       LLM_MODEL: ''
@@ -74,6 +77,17 @@ jobs:
         run: uv sync --python 3.13 --locked
       - name: Run mocked backend tests
         run: uv run --locked pytest --junitxml=/tmp/release-pytest.xml
+      - name: Verify closed M48 release gates
+        run: uv run --locked python ../scripts/check_m48_release.py
+
+      - name: Verify real local PostgreSQL integration when runner CLI is available
+        run: |
+          if command -v pg_config >/dev/null; then
+            export PATH="$(pg_config --bindir):$PATH"
+          fi
+          command -v initdb
+          command -v pg_ctl
+          uv run --locked pytest -p no:cacheprovider -q tests/test_m48_postgres.py
       - name: Reproduce scientific and offline AI reports
         run: |
           uv run --locked python ../scripts/validate_science.py

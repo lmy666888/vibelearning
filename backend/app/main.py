@@ -15,6 +15,7 @@ from app.request_limits import TutorBodyLimit
 from app.cs.api import router as cs_router, service as judge_service, runtime_readiness as judge_readiness
 from app.cs.governance import JudgeBoundary
 from app.observability import TelemetryMiddleware,router as telemetry_router
+from app.operations import RequestRecordMiddleware
 from app.learning_sync.api import router as learning_router, LearningBodyBoundary
 from app.readiness import router as readiness_router
 from app.governance.middleware import AIGovernanceMiddleware
@@ -26,6 +27,8 @@ async def lifespan(app):
     await judge_readiness.start()
     try:yield
     finally:
+        runtime=getattr(app.state,'learning_runtime',None)
+        if runtime is not None:runtime.close()
         await judge_service.close()
         await judge_readiness.close()
 
@@ -38,8 +41,9 @@ app.add_middleware(TutorBodyLimit)
 app.add_middleware(LearningBodyBoundary)
 app.add_middleware(AIGovernanceMiddleware)
 app.add_middleware(JudgeBoundary)
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, expose_headers=["Retry-After","X-AI-Remaining-Daily","X-AI-Remaining-Minute"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, expose_headers=["Retry-After","X-AI-Remaining-Daily","X-AI-Remaining-Minute","X-Request-ID"], allow_methods=["GET", "POST"], allow_headers=["Content-Type","Authorization"])
 app.add_middleware(TelemetryMiddleware)
+app.add_middleware(RequestRecordMiddleware)
 app.include_router(learning_router,prefix="/api")
 app.include_router(cs_router,prefix="/api")
 app.include_router(assistant_router, prefix="/api")

@@ -1,19 +1,24 @@
 """Fail-closed production API. No test identity switch or credential parser exists here."""
 import asyncio
 import json
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from .contracts import SessionCreate,Batch,Deletion,Preferences,Feedback
 from .service import LearningService,Principal,SyncError
 router=APIRouter(prefix='/v1/learning',tags=['learning'])
 
-def require_principal()->Principal:
-    # Mature verifier/issuer/audience/JWKS/revocation integration requires approval.
-    # Headers, cookies and environment flags cannot grant an identity in this build.
-    raise HTTPException(401,detail={'code':'authentication_unavailable'},headers={'WWW-Authenticate':'Bearer'})
+def require_identity(request:Request):
+    runtime=getattr(request.app.state,'learning_runtime',None)
+    if runtime is None:raise HTTPException(401,detail={'code':'authentication_unavailable'},headers={'WWW-Authenticate':'Bearer'})
+    return invoke(lambda:runtime.identity.authenticate(request.headers.get('authorization','')))
 
-def require_service()->LearningService:
-    raise HTTPException(503,detail={'code':'persistence_unavailable'},headers={'Retry-After':'60'})
+def require_principal(identity=Depends(require_identity))->Principal:
+    return identity.principal
+
+def require_service(request:Request)->LearningService:
+    runtime=getattr(request.app.state,'learning_runtime',None)
+    if runtime is None:raise HTTPException(503,detail={'code':'persistence_unavailable'},headers={'Retry-After':'60'})
+    return runtime.learning
 
 def invoke(fn):
     try:return fn()
@@ -21,8 +26,25 @@ def invoke(fn):
         raise HTTPException(exc.status,detail={'code':exc.code},headers={'Retry-After':'60' if exc.status==429 else '1'} if exc.status in (429,503) else None) from None
 
 @router.get('/readiness')
-def readiness():
-    return {'version':1,'ready':False,'identityReady':False,'postgresRepositoryReady':False,'distributedAdmissionReady':False,'registrationEnabled':False,'anonymousLearning':'local-only','blockers':['reviewed_identity_provider','approved_postgres_driver_and_repository','distributed_admission']}
+def readiness(request:Request):
+    runtime=getattr(request.app.state,'learning_runtime',None)
+    if runtime is None:
+        return {'version':1,'ready':False,'identityReady':False,'postgresRepositoryReady':False,'distributedAdmissionReady':False,'registrationEnabled':False,'anonymousLearning':'local-only','blockers':['reviewed_identity_provider','configured_postgres_runtime','distributed_admission']}
+    return invoke(runtime.readiness)
+
+@router.get('/profile')
+def profile(identity=Depends(require_identity)):
+    return {'version':1,'tenantId':identity.principal.tenant_id,'userId':identity.principal.user_id,'generation':identity.generation,'expiresAt':identity.expires,'registrationEnabled':False}
+
+@router.post('/signout')
+def signout(request:Request,identity=Depends(require_identity)):
+    invoke(lambda:request.app.state.learning_runtime.identity.signout(identity))
+    return {'signedOut':True}
+
+@router.post('/account/delete')
+def delete_account(request:Request,body:Deletion,identity=Depends(require_identity)):
+    runtime=request.app.state.learning_runtime
+    return invoke(lambda:runtime.identity.delete_account(identity,body,runtime.learning))
 @router.post('/sessions')
 def create(body:SessionCreate,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
     return invoke(lambda:s.create(p,body))
@@ -48,6 +70,13 @@ def feedback(body:Feedback,p:Principal=Depends(require_principal),s:LearningServ
 class LearningBodyBoundary:
     def __init__(self,app):self.app=app
     async def __call__(self,scope,receive,send):
+        if scope['type']=='http' and scope['path'].startswith('/api/v1/learning/'):
+            original_send=send
+            async def no_store(message):
+                if message['type']=='http.response.start':
+                    message={**message,'headers':[(k,v) for k,v in message.get('headers',[]) if k.lower() not in (b'cache-control',b'pragma')]+[(b'cache-control',b'no-store'),(b'pragma',b'no-cache')]}
+                await original_send(message)
+            send=no_store
         if scope['type']!='http' or not scope['path'].startswith('/api/v1/learning/') or scope['method']!='POST':
             return await self.app(scope,receive,send)
         async def error(code,status):return await JSONResponse({'detail':{'code':code}},status)(scope,receive,send)
