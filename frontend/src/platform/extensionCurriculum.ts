@@ -21,3 +21,6 @@ export const futureMathCatalog=[
  {id:'fermats-last-theorem',en:'Fermat’s Last Theorem — proven by Wiles, completed with Taylor (1994–1995)',zh:'费马大定理——怀尔斯证明，泰勒协作完成（1994–1995）',status:'proven-not-implemented'}
 ] as const;
 export const futureMLPath=[['Tokenization','分词'],['Embeddings','嵌入'],['Attention','注意力'],['Transformer layers','Transformer 层'],['Next-token prediction','下一 token 预测'],['Training versus inference','训练与推理'],['Fine-tuning','微调'],['Retrieval-augmented generation','检索增强生成'],['Evaluation and hallucinations','评估与幻觉']] as const;
+
+/** Clearly unavailable curriculum; never registered as runnable models or Context owners. */
+export const plannedMLCourses=[['ml-cnn','CNNs','卷积神经网络'],['ml-transformers','Transformers','Transformer'],['ml-attention','Attention','注意力'],['ml-embeddings','Embeddings','嵌入'],['ml-tokenization','Tokenization','分词'],['ml-rag','RAG','检索增强生成'],['ml-inference','LLM inference','大模型推理'],['ml-evaluation','Model evaluation','模型评估']].map(([id,en,zh])=>({id,lab:'ml' as const,name:{en,'zh-CN':zh},availability:'planned' as const,model:null}));

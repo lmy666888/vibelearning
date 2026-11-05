@@ -1,3 +1,4 @@
+import {courses} from '../learning/courses/catalog';
 /** Read-only catalog projection from the single pure Lab metadata source. */
 import {labMetadata as labs,validateLabMetadata as validateLabs} from './labMetadata';
 import type {LabId,LabMetadata} from './labContracts';
@@ -15,7 +16,9 @@ function localized(key:string):Localized{
 export function projectExistingCatalog(entries:readonly LabMetadata[]=labs):LearningCatalog{
  validateLabs(entries);
  const original=knowledgeTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id)));
- const topics=[...original.map(t=>({id:t.id,subject:t.subject,name:localized(t.titleKey),description:localized(t.descriptionKey),conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveKeys:t.objectiveKeys,objectives:t.objectiveKeys.map(id=>localized(id)),lessonIds:t.lessonIds,available:t.available})),...extensionTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id))).map(t=>({id:t.id,subject:t.subject,name:t.name,description:t.description,conceptIds:t.conceptIds,prerequisiteIds:[],objectiveKeys:[`${t.id}:objective`],objectives:[t.objective],lessonIds:[t.id],available:true}))];
+ const topics:{id:string;subject:LabId;name:Localized;description:Localized;conceptIds:readonly string[];prerequisiteIds:readonly string[];objectiveKeys:readonly string[];objectives:readonly Localized[];lessonIds:readonly string[];available:boolean}[]=[...original.map(t=>({id:t.id,subject:t.subject,name:localized(t.titleKey),description:localized(t.descriptionKey),conceptIds:t.conceptIds,prerequisiteIds:t.prerequisiteIds,objectiveKeys:t.objectiveKeys,objectives:t.objectiveKeys.map(id=>localized(id)),lessonIds:t.lessonIds,available:t.available})),...extensionTopics.filter(t=>entries.some(l=>l.id===t.subject&&l.topicIds.includes(t.id))).map(t=>({id:t.id,subject:t.subject,name:t.name,description:t.description,conceptIds:t.conceptIds,prerequisiteIds:[],objectiveKeys:[`${t.id}:objective`],objectives:[t.objective],lessonIds:[t.id],available:true}))];
+ const known=new Set(topics.map(t=>t.id));
+ for(const c of courses)if(!known.has(c.id)&&entries.some(l=>l.id===c.lab&&l.topicIds.includes(c.id)))topics.push({id:c.id,subject:c.lab,name:c.name,description:c.explanation,conceptIds:c.conceptIds,prerequisiteIds:c.prerequisites,objectiveKeys:c.objectives.map((_,i)=>`${c.id}:objective:${i}`),objectives:c.objectives,lessonIds:[c.id],available:true});
  const availability=(id:string,active=true)=>active&&entries.some(l=>l.id===id&&l.availability==='implemented')?'implemented' as const:'supported-unavailable' as const;
  return {
   schemaVersion:1,interactions,

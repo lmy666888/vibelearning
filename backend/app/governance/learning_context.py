@@ -37,8 +37,9 @@ class LearningContext(Strict):
         if type(self.version) is not int or type(self.modelVersion) is not int or not owner or self.lab!=owner['lab'] or self.conceptId!=owner['concept']:raise ValueError('context_reference')
         twin=self.activityId in {'quick-sort','heap-sort','binary-search','bst','hash-table'}
         network=self.activityId=='ml-neural-network'
-        components=POLICY['mlComponents'] if network else POLICY['components'] if twin else []
-        connections=POLICY['mlConnections'] if network else POLICY['connections'] if twin else []
+        system=self.activityId in POLICY.get('systemActivities',[])
+        components=POLICY['systemComponents'] if system else POLICY['mlComponents'] if network else POLICY['components'] if twin else []
+        connections=POLICY['systemConnections'] if system else POLICY['mlConnections'] if network else POLICY['connections'] if twin else []
         if self.selectedComponent is not None and self.selectedComponent not in components or self.selectedConnection is not None and self.selectedConnection not in connections:raise ValueError('inspection_reference')
         for key,value in self.facts.items():
             if key not in owner['facts'] or isinstance(value,str) and len(value)>80 or type(value) in {int,float} and abs(value)>1e9 or isinstance(value,tuple) and (len(value)>16 or any(abs(x)>999 or self.activityId not in POLICY['floatArrayActivities'] and type(x) is not int for x in value)):raise ValueError('context_fact')
@@ -62,6 +63,15 @@ class LearningContext(Strict):
             if self.lab=='ml':
                 num('learningRate',.001,1)
                 if type(f['iteration']) is not int or not 0<=f['iteration']<=256:raise ValueError('model_iteration')
+        if system:
+            f=self.facts
+            if set(f)!=set(owner['facts']) or f['systemOperation'] not in POLICY['systemOperations'] or f['source'] not in POLICY['systemNodes'] or f['destination'] not in POLICY['systemNodes'] or f['layer'] not in ['hardware','firmware','kernel','user','runtime'] or f['mode'] not in ['user','kernel','firmware'] or type(f['variant']) is not int or f['variant'] not in [0,1,2] or type(f['value']) is not int or not 0<=f['value']<=255:raise ValueError('system_projection')
+            for key,value in f.items():
+                if key not in {'systemOperation','source','destination','layer','mode'} and (type(value) is not int or not -1<=value<=65535):raise ValueError('system_bound')
+        if self.activityId in POLICY.get('physicsActivities',[]):
+            if set(self.facts)!=set(owner['facts']) or any(type(v) not in {int,float} for v in self.facts.values()):raise ValueError('scientific_projection')
+            for key in ['massMG','massA','massB','wavelengthNM','slitSeparationMM','slitWidthMM','screenDistance','axisAU','centralMassSolar']:
+                if key in self.facts and self.facts[key]<=0:raise ValueError('scientific_bound')
         if any(x not in owner['resources'] for x in self.resourceIds) or any(x not in POLICY['capabilities'] for x in self.capabilities) or any(not re.fullmatch(r'[a-zA-Z0-9:._-]{1,100}',x) for x in self.evidenceIds):raise ValueError('context_reference')
         if len(self.model_dump_json().encode())>12288:raise ValueError('context_size')
         return self
@@ -88,7 +98,7 @@ def parse_context(raw):
 def validate_answer(raw,context):
     keys={'mode','snapshotId','stepIndex','explanation','conceptIds','stepIds','inspectionTargets','nextAction','limitations','resourceIds'}
     if not isinstance(raw,dict) or set(raw)!=keys or raw['mode']!='mock' or raw['snapshotId']!=context.snapshotId or raw['stepIndex']!=context.stepIndex or type(raw['stepIndex']) is not int or not isinstance(raw['explanation'],str) or not 1<=len(raw['explanation'])<=4000:raise GatewayError('INVALID_PROVIDER_OUTPUT',502)
-    for key,allowed,limit in [('conceptIds',[context.conceptId],4),('stepIds',[context.stepIndex],4),('inspectionTargets',POLICY['mlComponents'] if context.activityId=='ml-neural-network' else POLICY['components'] if context.activityId in {'quick-sort','heap-sort','binary-search','bst','hash-table'} else [],4),('resourceIds',context.resourceIds,4)]:
+    for key,allowed,limit in [('conceptIds',[context.conceptId],4),('stepIds',[context.stepIndex],4),('inspectionTargets',POLICY['systemComponents'] if context.activityId in POLICY.get('systemActivities',[]) else POLICY['mlComponents'] if context.activityId=='ml-neural-network' else POLICY['components'] if context.activityId in {'quick-sort','heap-sort','binary-search','bst','hash-table'} else [],4),('resourceIds',context.resourceIds,4)]:
         if not isinstance(raw[key],list) or len(raw[key])>limit or any(x not in allowed for x in raw[key]):raise GatewayError('INVALID_PROVIDER_OUTPUT',502)
     if any(type(x) is not int for x in raw['stepIds']) or raw['inspectionTargets'] and context.lab not in {'cs','ml'}:raise GatewayError('INVALID_PROVIDER_OUTPUT',502)
     if raw['nextAction'] not in {'inspect','predict','practice'} or not isinstance(raw['limitations'],list) or not 1<=len(raw['limitations'])<=4 or any(not isinstance(x,str) or not 1<=len(x)<=500 for x in raw['limitations']):raise GatewayError('INVALID_PROVIDER_OUTPUT',502)

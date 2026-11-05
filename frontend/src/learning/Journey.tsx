@@ -26,7 +26,7 @@ export function LearningJourney({lesson,setup,observe,practice,nextHref,onPracti
  return <section data-learning-lesson={lesson} className="learning-journey" aria-label={text('title')}>
  <h2>{text('title')}</h2><p>{text('welcome')}</p>
  <div className="journey-actions"><button aria-pressed={progress.mode==='guided'} disabled={blocked} onClick={()=>{startPractice();journey.mode('guided');}}>{text('guided')}</button><button aria-pressed={progress.mode==='free'} disabled={blocked} onClick={()=>journey.mode('free')}>{text('free')}</button><button onClick={()=>setConfirm(true)}>{text('reset')}</button></div>
- {confirm&&<div role="group" aria-label={text('reset')}><p>{text('reset_note')}</p><button onClick={()=>{journey.reset();onReset?.();setConfirm(false);setFeedback('');}}>{text('confirm_reset')}</button><button onClick={()=>setConfirm(false)}>{text('cancel')}</button></div>}
+ {confirm&&<div role="group" aria-label={text('reset')}><p>{text('reset_note')}</p><button onClick={()=>{journey.reset(lesson);onReset?.();setConfirm(false);setFeedback('');}}>{text('confirm_reset')}</button><button onClick={()=>setConfirm(false)}>{text('cancel')}</button></div>}
  {(blocked||saveError)&&<p role="alert">{text(blocked?'blocked':'save_error')}</p>}
  <p>{text('local_note')} · {text('progress')}: {tracked.filter(id=>progress.lessons[id].completed).length}/{tracked.length}</p>
  {progress.mode==='free'?<p>{text('free_help')}</p>:<>

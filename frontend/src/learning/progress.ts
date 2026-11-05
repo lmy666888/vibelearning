@@ -21,7 +21,7 @@ export function createJourney(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>
  load(){if(store.getState().loaded)return;try{const raw=storage().getItem(PROGRESS_KEY),progress=decodeProgress(raw);store.setState({progress,loaded:true});if(raw!==null&&JSON.parse(raw).version===1)save(progress);}catch{store.setState({loaded:true,blocked:true});}},
  mode(mode:Progress['mode']){store.setState(s=>({epoch:s.epoch+1}));save({...store.getState().progress,mode});},
  update(id:Lesson,patch:Partial<LessonProgress>){const s=store.getState(),old=s.progress.lessons[id];if(patch.step!==undefined&&patch.step!==old.step)store.setState({epoch:s.epoch+1});save({...s.progress,lessons:{...s.progress.lessons,[id]:{...old,...patch}}});},
- reset(){store.setState(s=>({epoch:s.epoch+1,blocked:false}));save(emptyProgress());},
+ reset(id?:Lesson){const s=store.getState();store.setState({epoch:s.epoch+1,blocked:false});save(id&&!s.blocked?{...s.progress,lessons:{...s.progress.lessons,[id]:emptyLesson()}}:emptyProgress());},
  ticket(id:Lesson){const s=store.getState();return s.progress.mode==='guided'&&!s.blocked&&s.progress.lessons[id].step===4?s.epoch:null;},
  practice(id:Lesson,ticket:number|null){const s=store.getState();if(ticket!==null&&ticket===s.epoch&&s.progress.mode==='guided'&&s.progress.lessons[id].step===4&&!s.blocked)this.update(id,{practice:true});}
  };

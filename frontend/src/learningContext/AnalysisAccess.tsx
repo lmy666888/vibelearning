@@ -1,3 +1,4 @@
+import {course} from '../learning/courses/catalog';
 import {useEffect,useRef,useState} from 'react';
 import {useStore} from 'zustand';
 import {activityRecords} from '../learning/activityRecords';
@@ -17,7 +18,8 @@ export function ActivityEvidenceSummary({context}:{context:LearningContext}){
  <p>{say('Current snapshot (read only)','当前快照（只读）')}: {context.snapshotId} · {context.stepIndex+1}</p>
  <p>{say('Current bounded model parameters','当前有界模型参数')}: <code style={{overflowWrap:'anywhere'}}>{JSON.stringify(context.facts)}</code></p>
  {a.latest&&<details><summary>{say('Recorded question / answer snapshot parameters','记录的题目／作答快照参数')}</summary><code style={{overflowWrap:'anywhere'}}>{JSON.stringify(a.latest.context.facts)}</code></details>}
- {context.lab==='physics'&&<p>{context.activityId==='harmonic-motion'?say('SI: kg, N/m, m, s. Ideal 1D Hooke spring; no friction or drive.','SI：kg、N/m、m、s。一维理想胡克弹簧，无摩擦或驱动。'):say('SI: C, kg, N/C. Uniform static electric field; a=qE/m.','SI：C、kg、N/C。匀强静电场；a=qE/m。')}</p>}
+ {context.lab==='physics'&&(context.activityId==='uniform-electric-field'||context.activityId==='harmonic-motion')&&<p>{context.activityId==='harmonic-motion'?say('SI: kg, N/m, m, s. Ideal 1D Hooke spring; no friction or drive.','SI：kg、N/m、m、s。一维理想胡克弹簧，无摩擦或驱动。'):say('SI: C, kg, N/C. Uniform static electric field; a=qE/m.','SI：C、kg、N/C。匀强静电场；a=qE/m。')}</p>}
+ {context.lab==='physics'&&!['uniform-electric-field','harmonic-motion'].includes(context.activityId)&&<p>{course(context.activityId)?.assumptions[context.locale]}</p>}
  <h3>{say('Suggested review topics','建议复习主题')}</h3><ul>{a.reviewTopics.map(topic=><li key={topic}>{topic}</li>)}</ul>
  {(context.selectedComponent||context.selectedConnection)&&<p>{say('Observed inspection target','已观察的检查目标')}: {context.selectedComponent} {context.selectedConnection} · {say('Conceptual CPU, cache, RAM, storage and stack/heap flows; not hardware telemetry.','CPU、缓存、RAM、存储及栈／堆的概念数据流；非真实硬件遥测。')}</p>}
  <p>{say('Unknown: exact selected option when not recorded, understanding, mastery and video viewing. Opening a resource proves none of these.','未知：未记录时的具体选项、理解程度、掌握程度与视频观看情况。打开资源不能证明这些。')}</p></section>;

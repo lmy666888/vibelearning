@@ -13,7 +13,7 @@ const uuid=(v:unknown)=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]
 function validate(raw:string):Envelope{
  if(new TextEncoder().encode(raw).length>65536)throw Error('process_record_limit');
  const v=JSON.parse(raw) as Envelope;
- if(!v||!exact(v,['version','sessions','events','truncated'])||v.version!==1||typeof v.truncated!=='boolean'||!v.sessions||typeof v.sessions!=='object'||Array.isArray(v.sessions)||Object.keys(v.sessions).length>32||Object.entries(v.sessions).some(([id,s])=>!Object.hasOwn(policy.activities,id)||!uuid(s))||!Array.isArray(v.events)||v.events.length>80)throw Error('invalid_process_records');
+ if(!v||!exact(v,['version','sessions','events','truncated'])||v.version!==1||typeof v.truncated!=='boolean'||!v.sessions||typeof v.sessions!=='object'||Array.isArray(v.sessions)||Object.keys(v.sessions).length>64||Object.entries(v.sessions).some(([id,s])=>!Object.hasOwn(policy.activities,id)||!uuid(s))||!Array.isArray(v.events)||v.events.length>80)throw Error('invalid_process_records');
  for(const e of v.events){
   if(!e||!exact(e,['id','sessionId','at','kind','outcome','value','itemId','context'])||!uuid(e.id)||!uuid(e.sessionId)||!Number.isSafeInteger(e.at)||e.at<0||e.at>Date.now()+300000||!['prediction','exploration','practice','completion'].includes(e.kind)||!['correct','incorrect','observed'].includes(e.outcome)||['exploration','completion'].includes(e.kind)&&e.outcome!=='observed'||!['exploration','completion'].includes(e.kind)&&e.outcome==='observed'||!(e.value===null||['correct','wrong'].includes(e.value as string)||typeof e.value==='number'&&Number.isFinite(e.value)&&Math.abs(e.value)<=1e6)||e.itemId!==null&&(typeof e.itemId!=='string'||!/^[-a-zA-Z0-9:]{1,100}$/.test(e.itemId)))throw Error('invalid_process_event');
   e.context=validateContext(e.context);if(v.sessions[e.context.activityId]!==e.sessionId)throw Error('process_owner_mismatch');
@@ -32,7 +32,7 @@ export function createActivityRecords(storage:()=>Pick<Storage,'getItem'|'setIte
    data=validate(JSON.stringify(data));save(data);return true;
   },
   forActivity(id:ActivityId){return store.getState().data.events.filter(e=>e.context.activityId===id);},
-  reset(){store.setState({blocked:false,loaded:true});save(empty());},
+  reset(id?:string){if(id){api.load();if(store.getState().blocked||!Object.hasOwn(policy.activities,id))return;const old=store.getState().data,sessions={...old.sessions};delete sessions[id];save({...old,sessions,events:old.events.filter(e=>e.context.activityId!==id)});}else{store.setState({blocked:false,loaded:true});save(empty());}},
  };return api;
 }
 export const activityRecords=createActivityRecords();

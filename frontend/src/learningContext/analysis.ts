@@ -1,3 +1,4 @@
+import {course} from '../learning/courses/catalog';
 import type {ActivityRecord} from '../learning/activityRecords';
 import {validateContext,type LearningContext} from './context';
 
@@ -16,7 +17,7 @@ export function analyzeActivity(raw:LearningContext,records:readonly ActivityRec
  const state=!latest?'insufficient':latest.outcome==='correct'?'reinforcement':'review';
  return {version:1 as const,authority:'deterministic-advisory' as const,state,context,latest,
   evidenceIds:rows.map(r=>r.id),observed:rows.filter(r=>r.kind==='exploration').length,
-  reviewTopics:reviewTopics[context.activityId]?.map(pair=>pair[context.locale==='zh-CN'?1:0])??[context.conceptId],
+  reviewTopics:reviewTopics[context.activityId]?.map(pair=>pair[context.locale==='zh-CN'?1:0])??[course(context.activityId)?.explanation[context.locale]??context.conceptId],
   // A wrong next-operation answer cannot establish a particular cognitive misconception.
   diagnosedMisconception:null,generatedInterpretation:false,grantsMastery:false,
   hardwareIntent:context.selectedComponent||context.selectedConnection?['CPU / instruction execution','cache / RAM / memory access','storage versus memory','stack and heap (conceptual only)']:[],
