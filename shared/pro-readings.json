@@ -1,7 +1,7 @@
 {
   "version": 1,
   "review": "primary-page-metadata-checked-human-pending",
-  "verifiedAt": "2026-11-05",
+  "verifiedAt": "2026-11-06",
   "readings": [
     {
       "id": "pro-tokens",
@@ -116,6 +116,27 @@
         "virtual-memory",
         "computer-hardware",
         "system-call"
+      ]
+    },
+    {
+      "id": "pro-projection",
+      "kind": "reading",
+      "title": "MIT 18.06SC — Projections onto Subspaces",
+      "canonicalUrl": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/",
+      "language": "en",
+      "activityIds": [
+        "math-vectors",
+        "math-constrained-optimization"
+      ]
+    },
+    {
+      "id": "pro-cnn-zh",
+      "kind": "reading",
+      "title": "动手学深度学习 — 填充和步幅",
+      "canonicalUrl": "https://zh.d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html",
+      "language": "zh-CN",
+      "activityIds": [
+        "ml-cnn"
       ]
     }
   ]

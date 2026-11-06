@@ -100,6 +100,13 @@ class DevLedger:
             calls,reserved,active,killed=db.execute('SELECT calls,reserved,active,killed FROM control WHERE id=1').fetchone()
         return dict(calls=calls,reservedMicroUsd=reserved,active=bool(active),killed=bool(killed))
 
+class ProviderStageError(GatewayError):
+    """Non-sensitive internal diagnostic; public error contract remains code/status only."""
+    def __init__(self,code,stage,http_status):
+        super().__init__(code,502)
+        self.provider_stage=stage
+        self.provider_http_status=http_status
+
 @dataclass
 class DevRuntime:
     ledger:DevLedger
@@ -109,7 +116,9 @@ class DevRuntime:
     proxy_headers:bool=False
     async def json_request(self,client,url,data):
         async with client.stream('POST',url,json=data,headers={'x-goog-api-key':self.api_key}) as r:
-            if r.status_code!=200:raise GatewayError({401:'PROVIDER_AUTH',403:'PROVIDER_PERMISSION',404:'MODEL_UNAVAILABLE',429:'PROVIDER_QUOTA'}.get(r.status_code,'PROVIDER_FAILURE'),502)
+            if r.status_code!=200:
+                stage='countTokens' if url==DESTINATION+':countTokens' else 'generateContent' if url==DESTINATION+':generateContent' else 'unknown'
+                raise ProviderStageError({401:'PROVIDER_AUTH',403:'PROVIDER_PERMISSION',404:'MODEL_UNAVAILABLE',429:'PROVIDER_QUOTA'}.get(r.status_code,'PROVIDER_FAILURE'),stage,r.status_code)
             raw=bytearray()
             async for chunk in r.aiter_bytes():
                 raw.extend(chunk)
@@ -148,6 +157,9 @@ class DevRuntime:
         except (TimeoutError,httpx.TimeoutException):raise GatewayError('PROVIDER_TIMEOUT',504) from None
         except httpx.HTTPError:raise GatewayError('PROVIDER_FAILURE',502) from None
         except (KeyError,TypeError,AttributeError):raise GatewayError('INVALID_PROVIDER_OUTPUT',502) from None
+        except ProviderStageError as error:
+            status=f'provider-{error.provider_stage}-{error.provider_http_status}'
+            raise
         except GatewayError:raise
         except Exception:raise GatewayError('PROVIDER_FAILURE',502) from None
         finally:self.ledger.finish(key,status,usage)
