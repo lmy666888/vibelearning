@@ -9,14 +9,14 @@ from typing import Literal
 import httpx
 from pydantic import Field,field_validator
 from app.governance.assistant_contract import Strict,GatewayError
-from app.governance.learning_context import LearningContext
+from app.governance.learning_context import LearningContext,ContextPayload
 MODEL='gemini-2.5-flash-lite'
 DESTINATION='https://generativelanguage.googleapis.com/v1beta/models/'+MODEL
 INPUT_LIMIT=8192
 OUTPUT_LIMIT=512
 # Official standard text rates, checked 2026-11-04. Approval must expire within 1 hour.
 RESERVATION=1024 # ceil(8192 * $0.10/M + 512 * $0.40/M) in micro USD
-class DevPayload(Strict):
+class DevPayload(ContextPayload):
     version:Literal[1]
     provider:Literal['gemini']
     model:Literal['gemini-2.5-flash-lite']

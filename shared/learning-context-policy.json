@@ -595,6 +595,246 @@
         "storageReads"
       ],
       "resources": []
+    },
+    "ml-tokenization": {
+      "lab": "ml",
+      "concept": "ml-tokenization-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-embeddings": {
+      "lab": "ml",
+      "concept": "ml-embeddings-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-attention": {
+      "lab": "ml",
+      "concept": "ml-attention-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-transformers": {
+      "lab": "ml",
+      "concept": "ml-transformers-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-inference": {
+      "lab": "ml",
+      "concept": "ml-inference-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-rag": {
+      "lab": "ml",
+      "concept": "ml-rag-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-cnn": {
+      "lab": "ml",
+      "concept": "ml-cnn-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "ml-evaluation": {
+      "lab": "ml",
+      "concept": "ml-evaluation-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "inputA",
+        "inputB",
+        "inputC",
+        "p1",
+        "p2",
+        "selected",
+        "result",
+        "aux",
+        "rows",
+        "columns",
+        "stage",
+        "tokenCount",
+        "caseId",
+        "variant"
+      ]
+    },
+    "math-curvature": {
+      "lab": "math",
+      "concept": "math-curvature-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "variant",
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "result",
+        "aux"
+      ]
+    },
+    "math-eigensystem": {
+      "lab": "math",
+      "concept": "math-eigensystem-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "variant",
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "result",
+        "aux"
+      ]
+    },
+    "math-bayes": {
+      "lab": "math",
+      "concept": "math-bayes-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "variant",
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "result",
+        "aux"
+      ]
+    },
+    "math-constrained-optimization": {
+      "lab": "math",
+      "concept": "math-constrained-optimization-model",
+      "resources": [],
+      "facts": [
+        "model",
+        "variant",
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "result",
+        "aux"
+      ]
     }
   },
   "components": [
@@ -767,7 +1007,15 @@
   ],
   "floatArrayActivities": [
     "math-probability",
-    "ml-neural-network"
+    "ml-neural-network",
+    "ml-tokenization",
+    "ml-embeddings",
+    "ml-attention",
+    "ml-transformers",
+    "ml-inference",
+    "ml-rag",
+    "ml-cnn",
+    "ml-evaluation"
   ],
   "physicsActivities": [
     "lorentz-force-2d",
@@ -839,7 +1087,8 @@
     "gpu-package",
     "power",
     "io",
-    "memory-channel"
+    "memory-channel",
+    "gpu-cooler"
   ],
   "systemConnections": [
     "user>registers",
@@ -915,5 +1164,46 @@
     "retain",
     "compute",
     "synchronize"
+  ],
+  "advancedMLActivities": [
+    "ml-tokenization",
+    "ml-embeddings",
+    "ml-attention",
+    "ml-transformers",
+    "ml-inference",
+    "ml-rag",
+    "ml-cnn",
+    "ml-evaluation"
+  ],
+  "advancedMLComponents": [
+    "token-0",
+    "token-1",
+    "token-2",
+    "feature-map",
+    "query-0",
+    "key-0",
+    "value-0",
+    "attention-row-0",
+    "attention-row-1",
+    "residual",
+    "normalization",
+    "feed-forward",
+    "retrieved-evidence",
+    "split-test",
+    "logits",
+    "embedding-vector"
+  ],
+  "advancedMLConnections": [
+    "query-0>attention-row-0",
+    "attention-row-0>value-0",
+    "token-0>embedding-vector",
+    "retrieved-evidence>token-0",
+    "logits>token-0"
+  ],
+  "advancedMathActivities": [
+    "math-curvature",
+    "math-eigensystem",
+    "math-bayes",
+    "math-constrained-optimization"
   ]
 }

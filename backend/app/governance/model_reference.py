@@ -2,6 +2,9 @@
 import math
 
 def references(activity,f):
+    if activity in {'math-curvature','math-eigensystem','math-bayes','math-constrained-optimization','ml-tokenization','ml-embeddings','ml-attention','ml-transformers','ml-inference','ml-rag','ml-cnn','ml-evaluation'}:
+        from app.governance.pro_reference import reference
+        return reference(activity,f)
     if activity in {'math-surfaces','ml-gradient-descent'}:
         x,y,s=f['x'],f['y'],f['scale'];kind=f['surface']
         if kind=='bowl':z,g=x*x+y*y,[2*x,2*y]

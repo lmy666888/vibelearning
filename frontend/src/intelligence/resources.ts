@@ -1,3 +1,4 @@
+import readings from '../../../shared/pro-readings.json';
 import {resourceContentReview,validateContentReview,type ContentReview} from './contentReview';
 import {knowledgeTopics,knowledgeTopic,concepts,type KnowledgeTopicId,type Concept} from './knowledge';
 import {rules,type MisconceptionId} from './diagnosis';
@@ -53,6 +54,7 @@ export interface Recommendation {resource:LearningResource;reasons:readonly ('co
 export interface LearningResourceProvider {recommend(input:RecommendationInput):Promise<readonly Recommendation[]>}
 /** Lexicographic relevance; no composite quality, popularity or ability scores. Stage is a soft preference. */
 export class CuratedResourceProvider implements LearningResourceProvider {
+  recommendReadings(raw:LearningContext,crossLanguageOptIn=false){const c=validateContext(raw);return readings.readings.filter(r=>r.kind==='reading'&&r.activityIds.includes(c.activityId)&&(r.language===c.locale||crossLanguageOptIn===true)).slice(0,4).map(r=>({...r,review:readings.review,verifiedAt:readings.verifiedAt,crossLanguage:r.language!==c.locale}));}
   constructor(private catalog:readonly LearningResource[]=resources){validateResources(catalog);}
   async recommend(input:RecommendationInput):Promise<readonly Recommendation[]> {
     const topic=knowledgeTopic(input.topicId);
@@ -80,3 +82,7 @@ function rankResources(catalog:readonly LearningResource[],language:ResourceLang
  rows.sort((a,b)=>{for(let i=0;i<a.flags.length;i++)if(a.flags[i]!==b.flags[i])return a.flags[i]?-1:1;return a.resource.id.localeCompare(b.resource.id);});
  return rows.slice(0,4).map(({resource,reasons,crossLanguage})=>({resource,reasons,crossLanguage}));
 }
+
+/** Separate source registry, never passed to video embedding/playback or AI-created URLs. */
+export function validateReadings(){const allowed=['web.stanford.edu','arxiv.org','cs231n.github.io','scikit-learn.org','ocw.mit.edu','openstax.org','docs.kernel.org'];if(readings.version!==1||readings.review!=='primary-page-metadata-checked-human-pending'||new Set(readings.readings.map(r=>r.id)).size!==readings.readings.length)throw Error('INVALID_READINGS');for(const r of readings.readings){const u=new URL(r.canonicalUrl);if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||!allowed.includes(u.hostname)||r.language!=='en'||r.kind!=='reading'||r.activityIds.some(id=>!Object.hasOwn(policy.activities,id)))throw Error('INVALID_READINGS');}}
+validateReadings();

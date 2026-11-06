@@ -1,3 +1,5 @@
+import {mathAdvancedDefinitions} from '../../math/advanced/core';
+import {advancedDefinitions} from '../../machineLearning/advanced/definitions';
 import {systems,systemAssumptions} from '../../computerTwin/systems/definitions';
 /** Curriculum declarations project existing model IDs; no resources or grading authority here. */
 import {knowledgeTopics} from '../../intelligence/knowledge';
@@ -38,6 +40,8 @@ const csDetails=[
 ] as const;
 const csCourses=csDetails.map(([id,en,zh,ex,exZh])=>make(id,'cs',L(en,zh),L('Algorithms and data structures','算法与数据结构'),L('Predict a reference result and inspect the deterministic steps.','预测参考结果并检查确定性步骤。'),L(ex,exZh),L('Bounded built-in reference trace, not student Python execution or hardware telemetry.','有界内置参考轨迹，不是学生Python执行或硬件遥测。')));
 const systemCourses=systems.map(([id,en,zh,cat,catZh,obj,objZh])=>make(id,'cs',L(en,zh),L(cat,catZh),L(obj,objZh),L(obj,objZh),systemAssumptions));
-export const courses:readonly CourseDefinition[]=[...physicsCourses,...originalMath,...expandedMath,circle,...mlCourses,...csCourses,...systemCourses];
+const advancedCourses=advancedDefinitions.map(([id,en,zh,obj,objZh,ex,exZh])=>make(id,'ml',L(en,zh),L('Advanced ML and AI','进阶机器学习与AI'),L(obj,objZh),L(ex,exZh),L('Bounded local teaching model; independent numerical checks; human review pending.','有界本地教学模型、独立数值检查、人工审核待完成。')));
+const advancedMathCourses=mathAdvancedDefinitions.map(([id,en,zh,obj,objZh,ex,exZh])=>make(id,'math',L(en,zh),L('University mathematics','大学数学'),L(obj,objZh),L(ex,exZh),L('Exact bounded analytic teaching model, finite floating-point arithmetic.','精确有界解析教学模型，使用有限浮点算术。')));
+export const courses:readonly CourseDefinition[]=[...physicsCourses,...originalMath,...expandedMath,circle,...mlCourses,...csCourses,...systemCourses,...advancedCourses,...advancedMathCourses];
 export function course(id:unknown){return courses.find(c=>c.id===id);}
 export function courseHref(c:CourseDefinition){return `/?demo=local&lab=${c.lab}&course=${c.id}&topic=${c.id}${c.id==='harmonic-motion'?'&module=harmonic-motion':''}`;}

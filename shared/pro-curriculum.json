@@ -1,0 +1,1637 @@
+{
+  "version": 1,
+  "academicCourses": [
+    {
+      "version": 1,
+      "id": "pro:math:single-variable-calculus",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Single-variable calculus",
+        "zh-CN": "一元微积分"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:multivariable-calculus",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Multivariable calculus",
+        "zh-CN": "多元微积分"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [
+        "pro:ml:optimization"
+      ],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:linear-algebra",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Linear algebra",
+        "zh-CN": "线性代数"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:differential-equations",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Differential equations",
+        "zh-CN": "微分方程"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:probability",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Probability",
+        "zh-CN": "概率论"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:statistics",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Statistics",
+        "zh-CN": "统计学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:discrete-mathematics",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Discrete mathematics",
+        "zh-CN": "离散数学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:numerical-methods",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Numerical methods",
+        "zh-CN": "数值方法"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:convex-optimization",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Convex optimization",
+        "zh-CN": "凸优化"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:numerical-optimization",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Numerical optimization",
+        "zh-CN": "数值优化"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [
+        "pro:ml:optimization"
+      ],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:stochastic-processes",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Stochastic processes",
+        "zh-CN": "随机过程"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:numerical-linear-algebra",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Numerical linear algebra",
+        "zh-CN": "数值线性代数"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:advanced-probability",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Advanced probability",
+        "zh-CN": "高等概率"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:math:ml-mathematics",
+      "tier": "pro",
+      "lab": "math",
+      "name": {
+        "en": "Mathematical foundations of ML",
+        "zh-CN": "机器学习数学基础"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Real algebra; functions and calculus as specified by the module.",
+        "zh-CN": "实数代数，以及模块说明的函数与微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:classical-mechanics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Classical mechanics",
+        "zh-CN": "经典力学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:electromagnetism",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Electromagnetism",
+        "zh-CN": "电磁学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:waves-optics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Waves and optics",
+        "zh-CN": "波与光学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:thermodynamics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Thermodynamics",
+        "zh-CN": "热力学"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:modern-physics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Modern physics",
+        "zh-CN": "近代物理"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:computational-physics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Computational physics",
+        "zh-CN": "计算物理"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:analytical-mechanics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Analytical mechanics",
+        "zh-CN": "分析力学"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:electrodynamics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Electrodynamics",
+        "zh-CN": "电动力学"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:quantum-mechanics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Quantum mechanics",
+        "zh-CN": "量子力学"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:statistical-mechanics",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Statistical mechanics",
+        "zh-CN": "统计力学"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:physics:numerical-simulation",
+      "tier": "pro",
+      "lab": "physics",
+      "name": {
+        "en": "Numerical simulation",
+        "zh-CN": "数值模拟"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "SI units, vectors, derivatives and integrals; advanced pathways require multivariable calculus.",
+        "zh-CN": "SI单位、向量、导数和积分；进阶路径需要多元微积分。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:data-structures",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Data structures",
+        "zh-CN": "数据结构"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:algorithms",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Algorithms",
+        "zh-CN": "算法"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:computer-organization",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Computer organization",
+        "zh-CN": "计算机组成"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:operating-systems",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Operating systems",
+        "zh-CN": "操作系统"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:programming-languages",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Programming languages",
+        "zh-CN": "程序设计语言"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:compilers",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Compilers",
+        "zh-CN": "编译原理"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:database-systems",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Database systems",
+        "zh-CN": "数据库系统"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:computer-networks",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Computer networks",
+        "zh-CN": "计算机网络"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:distributed-systems",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Distributed systems",
+        "zh-CN": "分布式系统"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:computer-security",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Computer security",
+        "zh-CN": "计算机安全"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:advanced-algorithms",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Advanced algorithms",
+        "zh-CN": "高级算法"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:consistency",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Distributed consistency",
+        "zh-CN": "分布式一致性"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:advanced-os",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Advanced operating systems",
+        "zh-CN": "高级操作系统"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:parallel-systems",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Parallel and multicore systems",
+        "zh-CN": "并行与多核系统"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:compiler-optimization",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Compiler optimization",
+        "zh-CN": "编译优化"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:performance-engineering",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Performance engineering",
+        "zh-CN": "性能工程"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:cs:systems-security",
+      "tier": "pro",
+      "lab": "cs",
+      "name": {
+        "en": "Systems security",
+        "zh-CN": "系统安全"
+      },
+      "academicLevel": "graduate",
+      "difficulty": "advanced",
+      "requiredMath": {
+        "en": "Integer arithmetic, logical predicates and finite data structures; no assumed OS expertise.",
+        "zh-CN": "整数运算、逻辑谓词与有限数据结构，不假设已掌握OS。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:optimization",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Optimization for ML",
+        "zh-CN": "机器学习优化"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:neural-networks",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Neural networks",
+        "zh-CN": "神经网络"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:deep-learning",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Deep learning",
+        "zh-CN": "深度学习"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:language-representation",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Language representation",
+        "zh-CN": "语言表示"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:transformers",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Transformer architectures",
+        "zh-CN": "Transformer架构"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:retrieval",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Retrieval and grounded generation",
+        "zh-CN": "检索与有据生成"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:inference",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Inference and decoding",
+        "zh-CN": "推理与解码"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    },
+    {
+      "version": 1,
+      "id": "pro:ml:evaluation",
+      "tier": "pro",
+      "lab": "ml",
+      "name": {
+        "en": "Model evaluation",
+        "zh-CN": "模型评估"
+      },
+      "academicLevel": "undergraduate",
+      "difficulty": "intermediate",
+      "requiredMath": {
+        "en": "Vectors, matrices, derivatives and finite probability; prerequisite links are advisory.",
+        "zh-CN": "向量、矩阵、导数和有限概率；先修链接为建议。"
+      },
+      "outcomes": [
+        {
+          "en": "Explain and test the declared bounded lesson models. No accreditation or university credit.",
+          "zh-CN": "解释并检验已声明的有界课例模型，不授予认证或大学学分。"
+        }
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:probability"
+      ],
+      "relatedCourseIds": [],
+      "completion": "local-lessons-only-no-credit"
+    }
+  ],
+  "activityPlacement": {
+    "math-functions": {
+      "courseId": "pro:math:single-variable-calculus",
+      "module": {
+        "en": "Functions and calculus",
+        "zh-CN": "函数与微积分"
+      }
+    },
+    "math-derivatives": {
+      "courseId": "pro:math:single-variable-calculus",
+      "module": {
+        "en": "Functions and calculus",
+        "zh-CN": "函数与微积分"
+      }
+    },
+    "math-integrals": {
+      "courseId": "pro:math:single-variable-calculus",
+      "module": {
+        "en": "Functions and calculus",
+        "zh-CN": "函数与微积分"
+      }
+    },
+    "unit-circle": {
+      "courseId": "pro:math:single-variable-calculus",
+      "module": {
+        "en": "Functions and calculus",
+        "zh-CN": "函数与微积分"
+      }
+    },
+    "math-surfaces": {
+      "courseId": "pro:math:multivariable-calculus",
+      "module": {
+        "en": "Derivatives and local geometry",
+        "zh-CN": "导数与局部几何"
+      }
+    },
+    "math-curvature": {
+      "courseId": "pro:math:multivariable-calculus",
+      "module": {
+        "en": "Derivatives and local geometry",
+        "zh-CN": "导数与局部几何"
+      }
+    },
+    "math-vectors": {
+      "courseId": "pro:math:linear-algebra",
+      "module": {
+        "en": "Linear maps and eigenspaces",
+        "zh-CN": "线性映射与特征空间"
+      }
+    },
+    "math-eigensystem": {
+      "courseId": "pro:math:linear-algebra",
+      "module": {
+        "en": "Linear maps and eigenspaces",
+        "zh-CN": "线性映射与特征空间"
+      }
+    },
+    "math-probability": {
+      "courseId": "pro:math:probability",
+      "module": {
+        "en": "Finite probability and inference",
+        "zh-CN": "有限概率与推断"
+      }
+    },
+    "math-bayes": {
+      "courseId": "pro:math:probability",
+      "module": {
+        "en": "Finite probability and inference",
+        "zh-CN": "有限概率与推断"
+      }
+    },
+    "math-constrained-optimization": {
+      "courseId": "pro:math:convex-optimization",
+      "module": {
+        "en": "Feasibility and constrained minima",
+        "zh-CN": "可行性与约束极小值"
+      }
+    },
+    "uniform-electric-field": {
+      "courseId": "pro:physics:electromagnetism",
+      "module": {
+        "en": "Fields, forces and boundaries",
+        "zh-CN": "场、力与边界"
+      }
+    },
+    "lorentz-force-2d": {
+      "courseId": "pro:physics:electromagnetism",
+      "module": {
+        "en": "Fields, forces and boundaries",
+        "zh-CN": "场、力与边界"
+      }
+    },
+    "multi-zone-em": {
+      "courseId": "pro:physics:electromagnetism",
+      "module": {
+        "en": "Fields, forces and boundaries",
+        "zh-CN": "场、力与边界"
+      }
+    },
+    "kepler-orbital-mechanics": {
+      "courseId": "pro:physics:classical-mechanics",
+      "module": {
+        "en": "Motion and conservation",
+        "zh-CN": "运动与守恒"
+      }
+    },
+    "momentum-collisions": {
+      "courseId": "pro:physics:classical-mechanics",
+      "module": {
+        "en": "Motion and conservation",
+        "zh-CN": "运动与守恒"
+      }
+    },
+    "harmonic-motion": {
+      "courseId": "pro:physics:classical-mechanics",
+      "module": {
+        "en": "Motion and conservation",
+        "zh-CN": "运动与守恒"
+      }
+    },
+    "double-slit-interference": {
+      "courseId": "pro:physics:waves-optics",
+      "module": {
+        "en": "Coherence and interference",
+        "zh-CN": "相干与干涉"
+      }
+    },
+    "reverse-linked-list": {
+      "courseId": "pro:cs:data-structures",
+      "module": {
+        "en": "Structure and invariants",
+        "zh-CN": "结构与不变量"
+      }
+    },
+    "binary-tree-traversal": {
+      "courseId": "pro:cs:data-structures",
+      "module": {
+        "en": "Structure and invariants",
+        "zh-CN": "结构与不变量"
+      }
+    },
+    "min-heap": {
+      "courseId": "pro:cs:data-structures",
+      "module": {
+        "en": "Structure and invariants",
+        "zh-CN": "结构与不变量"
+      }
+    },
+    "bst": {
+      "courseId": "pro:cs:data-structures",
+      "module": {
+        "en": "Structure and invariants",
+        "zh-CN": "结构与不变量"
+      }
+    },
+    "hash-table": {
+      "courseId": "pro:cs:data-structures",
+      "module": {
+        "en": "Structure and invariants",
+        "zh-CN": "结构与不变量"
+      }
+    },
+    "quick-sort": {
+      "courseId": "pro:cs:algorithms",
+      "module": {
+        "en": "Sorting and searching",
+        "zh-CN": "排序与查找"
+      }
+    },
+    "heap-sort": {
+      "courseId": "pro:cs:algorithms",
+      "module": {
+        "en": "Sorting and searching",
+        "zh-CN": "排序与查找"
+      }
+    },
+    "binary-search": {
+      "courseId": "pro:cs:algorithms",
+      "module": {
+        "en": "Sorting and searching",
+        "zh-CN": "排序与查找"
+      }
+    },
+    "computer-hardware": {
+      "courseId": "pro:cs:computer-organization",
+      "module": {
+        "en": "Hardware and execution paths",
+        "zh-CN": "硬件与执行路径"
+      }
+    },
+    "cpu-gpu-transfer": {
+      "courseId": "pro:cs:computer-organization",
+      "module": {
+        "en": "Hardware and execution paths",
+        "zh-CN": "硬件与执行路径"
+      }
+    },
+    "system-call": {
+      "courseId": "pro:cs:operating-systems",
+      "module": {
+        "en": "Protection, memory and scheduling",
+        "zh-CN": "保护、内存与调度"
+      }
+    },
+    "virtual-memory": {
+      "courseId": "pro:cs:operating-systems",
+      "module": {
+        "en": "Protection, memory and scheduling",
+        "zh-CN": "保护、内存与调度"
+      }
+    },
+    "process-threads": {
+      "courseId": "pro:cs:operating-systems",
+      "module": {
+        "en": "Protection, memory and scheduling",
+        "zh-CN": "保护、内存与调度"
+      }
+    },
+    "boot-sequence": {
+      "courseId": "pro:cs:operating-systems",
+      "module": {
+        "en": "Protection, memory and scheduling",
+        "zh-CN": "保护、内存与调度"
+      }
+    },
+    "cpp-call": {
+      "courseId": "pro:cs:programming-languages",
+      "module": {
+        "en": "Runtime areas and object lifetime",
+        "zh-CN": "运行时区域与对象生命周期"
+      }
+    },
+    "cpp-allocation": {
+      "courseId": "pro:cs:programming-languages",
+      "module": {
+        "en": "Runtime areas and object lifetime",
+        "zh-CN": "运行时区域与对象生命周期"
+      }
+    },
+    "java-method": {
+      "courseId": "pro:cs:programming-languages",
+      "module": {
+        "en": "Runtime areas and object lifetime",
+        "zh-CN": "运行时区域与对象生命周期"
+      }
+    },
+    "java-allocation": {
+      "courseId": "pro:cs:programming-languages",
+      "module": {
+        "en": "Runtime areas and object lifetime",
+        "zh-CN": "运行时区域与对象生命周期"
+      }
+    },
+    "garbage-collection": {
+      "courseId": "pro:cs:programming-languages",
+      "module": {
+        "en": "Runtime areas and object lifetime",
+        "zh-CN": "运行时区域与对象生命周期"
+      }
+    },
+    "ml-gradient-descent": {
+      "courseId": "pro:ml:optimization",
+      "module": {
+        "en": "Gradient methods",
+        "zh-CN": "梯度方法"
+      }
+    },
+    "ml-neural-network": {
+      "courseId": "pro:ml:neural-networks",
+      "module": {
+        "en": "Forward and backward",
+        "zh-CN": "前向与反向"
+      }
+    },
+    "ml-cnn": {
+      "courseId": "pro:ml:deep-learning",
+      "module": {
+        "en": "Convolution and pooling",
+        "zh-CN": "卷积与池化"
+      }
+    },
+    "ml-tokenization": {
+      "courseId": "pro:ml:language-representation",
+      "module": {
+        "en": "Tokens and vectors",
+        "zh-CN": "词元与向量"
+      }
+    },
+    "ml-embeddings": {
+      "courseId": "pro:ml:language-representation",
+      "module": {
+        "en": "Tokens and vectors",
+        "zh-CN": "词元与向量"
+      }
+    },
+    "ml-attention": {
+      "courseId": "pro:ml:transformers",
+      "module": {
+        "en": "Attention and blocks",
+        "zh-CN": "注意力与模块"
+      }
+    },
+    "ml-transformers": {
+      "courseId": "pro:ml:transformers",
+      "module": {
+        "en": "Attention and blocks",
+        "zh-CN": "注意力与模块"
+      }
+    },
+    "ml-rag": {
+      "courseId": "pro:ml:retrieval",
+      "module": {
+        "en": "Local retrieval and evidence",
+        "zh-CN": "本地检索与证据"
+      }
+    },
+    "ml-inference": {
+      "courseId": "pro:ml:inference",
+      "module": {
+        "en": "Probability and decoding",
+        "zh-CN": "概率与解码"
+      }
+    },
+    "ml-evaluation": {
+      "courseId": "pro:ml:evaluation",
+      "module": {
+        "en": "Splits, metrics and calibration",
+        "zh-CN": "划分、指标与校准"
+      }
+    }
+  }
+}
