@@ -1,0 +1,852 @@
+{
+  "version": 1,
+  "date": "2026-11-05",
+  "activities": [
+    {
+      "activityId": "math-functions",
+      "lab": "math",
+      "academicCourseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-functions",
+      "url": "/?demo=local&lab=math&course=math-functions&topic=math-functions",
+      "formativeReferenceItemIds": [
+        "math-functions:pro-pre:v1",
+        "math-functions:pro-post:v1"
+      ],
+      "assessmentOwner": "original-math-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-derivatives",
+      "lab": "math",
+      "academicCourseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-derivatives",
+      "url": "/?demo=local&lab=math&course=math-derivatives&topic=math-derivatives",
+      "formativeReferenceItemIds": [
+        "math-derivatives:pro-pre:v1",
+        "math-derivatives:pro-post:v1"
+      ],
+      "assessmentOwner": "original-math-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-derivative"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-integrals",
+      "lab": "math",
+      "academicCourseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-integrals",
+      "url": "/?demo=local&lab=math&course=math-integrals&topic=math-integrals",
+      "formativeReferenceItemIds": [
+        "math-integrals:pro-pre:v1",
+        "math-integrals:pro-post:v1"
+      ],
+      "assessmentOwner": "original-math-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "unit-circle",
+      "lab": "math",
+      "academicCourseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:unit-circle",
+      "url": "/?demo=local&lab=math&course=unit-circle&topic=unit-circle",
+      "formativeReferenceItemIds": [
+        "unit-circle:pro-pre:v1",
+        "unit-circle:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-surfaces",
+      "lab": "math",
+      "academicCourseId": "pro:math:multivariable-calculus",
+      "moduleId": "pro:math:multivariable-calculus:core",
+      "lessonId": "pro:lesson:math-surfaces",
+      "url": "/?demo=local&lab=math&course=math-surfaces&topic=math-surfaces",
+      "formativeReferenceItemIds": [
+        "math-surfaces:pro-pre:v1",
+        "math-surfaces:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-convex"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-curvature",
+      "lab": "math",
+      "academicCourseId": "pro:math:multivariable-calculus",
+      "moduleId": "pro:math:multivariable-calculus:core",
+      "lessonId": "pro:lesson:math-curvature",
+      "url": "/?demo=local&lab=math&course=math-curvature&topic=math-curvature",
+      "formativeReferenceItemIds": [
+        "math-curvature:pro-pre:v1",
+        "math-curvature:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-convex",
+        "pro-derivative"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-vectors",
+      "lab": "math",
+      "academicCourseId": "pro:math:linear-algebra",
+      "moduleId": "pro:math:linear-algebra:core",
+      "lessonId": "pro:lesson:math-vectors",
+      "url": "/?demo=local&lab=math&course=math-vectors&topic=math-vectors",
+      "formativeReferenceItemIds": [
+        "math-vectors:pro-pre:v1",
+        "math-vectors:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-linear"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-eigensystem",
+      "lab": "math",
+      "academicCourseId": "pro:math:linear-algebra",
+      "moduleId": "pro:math:linear-algebra:core",
+      "lessonId": "pro:lesson:math-eigensystem",
+      "url": "/?demo=local&lab=math&course=math-eigensystem&topic=math-eigensystem",
+      "formativeReferenceItemIds": [
+        "math-eigensystem:pro-pre:v1",
+        "math-eigensystem:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-linear"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-probability",
+      "lab": "math",
+      "academicCourseId": "pro:math:probability",
+      "moduleId": "pro:math:probability:core",
+      "lessonId": "pro:lesson:math-probability",
+      "url": "/?demo=local&lab=math&course=math-probability&topic=math-probability",
+      "formativeReferenceItemIds": [
+        "math-probability:pro-pre:v1",
+        "math-probability:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-calibration"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-bayes",
+      "lab": "math",
+      "academicCourseId": "pro:math:probability",
+      "moduleId": "pro:math:probability:core",
+      "lessonId": "pro:lesson:math-bayes",
+      "url": "/?demo=local&lab=math&course=math-bayes&topic=math-bayes",
+      "formativeReferenceItemIds": [
+        "math-bayes:pro-pre:v1",
+        "math-bayes:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "math-constrained-optimization",
+      "lab": "math",
+      "academicCourseId": "pro:math:convex-optimization",
+      "moduleId": "pro:math:convex-optimization:core",
+      "lessonId": "pro:lesson:math-constrained-optimization",
+      "url": "/?demo=local&lab=math&course=math-constrained-optimization&topic=math-constrained-optimization",
+      "formativeReferenceItemIds": [
+        "math-constrained-optimization:pro-pre:v1",
+        "math-constrained-optimization:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-convex"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "uniform-electric-field",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:uniform-electric-field",
+      "url": "/?demo=local&lab=physics&course=uniform-electric-field&topic=uniform-electric-field",
+      "formativeReferenceItemIds": [
+        "uniform-electric-field:pro-pre:v1",
+        "uniform-electric-field:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-field"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "lorentz-force-2d",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:lorentz-force-2d",
+      "url": "/?demo=local&lab=physics&course=lorentz-force-2d&topic=lorentz-force-2d",
+      "formativeReferenceItemIds": [
+        "lorentz-force-2d:pro-pre:v1",
+        "lorentz-force-2d:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "multi-zone-em",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:multi-zone-em",
+      "url": "/?demo=local&lab=physics&course=multi-zone-em&topic=multi-zone-em",
+      "formativeReferenceItemIds": [
+        "multi-zone-em:pro-pre:v1",
+        "multi-zone-em:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-field"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "kepler-orbital-mechanics",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:kepler-orbital-mechanics",
+      "url": "/?demo=local&lab=physics&course=kepler-orbital-mechanics&topic=kepler-orbital-mechanics",
+      "formativeReferenceItemIds": [
+        "kepler-orbital-mechanics:pro-pre:v1",
+        "kepler-orbital-mechanics:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "momentum-collisions",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:momentum-collisions",
+      "url": "/?demo=local&lab=physics&course=momentum-collisions&topic=momentum-collisions",
+      "formativeReferenceItemIds": [
+        "momentum-collisions:pro-pre:v1",
+        "momentum-collisions:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "harmonic-motion",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:harmonic-motion",
+      "url": "/?demo=local&lab=physics&course=harmonic-motion&topic=harmonic-motion",
+      "formativeReferenceItemIds": [
+        "harmonic-motion:pro-pre:v1",
+        "harmonic-motion:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "double-slit-interference",
+      "lab": "physics",
+      "academicCourseId": "pro:physics:waves-optics",
+      "moduleId": "pro:physics:waves-optics:core",
+      "lessonId": "pro:lesson:double-slit-interference",
+      "url": "/?demo=local&lab=physics&course=double-slit-interference&topic=double-slit-interference",
+      "formativeReferenceItemIds": [
+        "double-slit-interference:pro-pre:v1",
+        "double-slit-interference:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "reverse-linked-list",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:reverse-linked-list",
+      "url": "/?demo=local&lab=cs&course=reverse-linked-list&topic=reverse-linked-list",
+      "formativeReferenceItemIds": [
+        "reverse-linked-list:pro-pre:v1",
+        "reverse-linked-list:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "binary-tree-traversal",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:binary-tree-traversal",
+      "url": "/?demo=local&lab=cs&course=binary-tree-traversal&topic=binary-tree-traversal",
+      "formativeReferenceItemIds": [
+        "binary-tree-traversal:pro-pre:v1",
+        "binary-tree-traversal:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "min-heap",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:min-heap",
+      "url": "/?demo=local&lab=cs&course=min-heap&topic=min-heap",
+      "formativeReferenceItemIds": [
+        "min-heap:pro-pre:v1",
+        "min-heap:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "bst",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:bst",
+      "url": "/?demo=local&lab=cs&course=bst&topic=bst",
+      "formativeReferenceItemIds": [
+        "bst:pro-pre:v1",
+        "bst:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "hash-table",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:hash-table",
+      "url": "/?demo=local&lab=cs&course=hash-table&topic=hash-table",
+      "formativeReferenceItemIds": [
+        "hash-table:pro-pre:v1",
+        "hash-table:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "quick-sort",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:quick-sort",
+      "url": "/?demo=local&lab=cs&course=quick-sort&topic=quick-sort",
+      "formativeReferenceItemIds": [
+        "quick-sort:pro-pre:v1",
+        "quick-sort:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "heap-sort",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:heap-sort",
+      "url": "/?demo=local&lab=cs&course=heap-sort&topic=heap-sort",
+      "formativeReferenceItemIds": [
+        "heap-sort:pro-pre:v1",
+        "heap-sort:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "binary-search",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:binary-search",
+      "url": "/?demo=local&lab=cs&course=binary-search&topic=binary-search",
+      "formativeReferenceItemIds": [
+        "binary-search:pro-pre:v1",
+        "binary-search:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "computer-hardware",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:computer-organization",
+      "moduleId": "pro:cs:computer-organization:core",
+      "lessonId": "pro:lesson:computer-hardware",
+      "url": "/?demo=local&lab=cs&course=computer-hardware&topic=computer-hardware",
+      "formativeReferenceItemIds": [
+        "computer-hardware:pro-pre:v1",
+        "computer-hardware:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-pages"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "cpu-gpu-transfer",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:computer-organization",
+      "moduleId": "pro:cs:computer-organization:core",
+      "lessonId": "pro:lesson:cpu-gpu-transfer",
+      "url": "/?demo=local&lab=cs&course=cpu-gpu-transfer&topic=cpu-gpu-transfer",
+      "formativeReferenceItemIds": [
+        "cpu-gpu-transfer:pro-pre:v1",
+        "cpu-gpu-transfer:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "system-call",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:system-call",
+      "url": "/?demo=local&lab=cs&course=system-call&topic=system-call",
+      "formativeReferenceItemIds": [
+        "system-call:pro-pre:v1",
+        "system-call:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-pages"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "virtual-memory",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:virtual-memory",
+      "url": "/?demo=local&lab=cs&course=virtual-memory&topic=virtual-memory",
+      "formativeReferenceItemIds": [
+        "virtual-memory:pro-pre:v1",
+        "virtual-memory:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-pages"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "process-threads",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:process-threads",
+      "url": "/?demo=local&lab=cs&course=process-threads&topic=process-threads",
+      "formativeReferenceItemIds": [
+        "process-threads:pro-pre:v1",
+        "process-threads:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "boot-sequence",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:boot-sequence",
+      "url": "/?demo=local&lab=cs&course=boot-sequence&topic=boot-sequence",
+      "formativeReferenceItemIds": [
+        "boot-sequence:pro-pre:v1",
+        "boot-sequence:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "cpp-call",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:cpp-call",
+      "url": "/?demo=local&lab=cs&course=cpp-call&topic=cpp-call",
+      "formativeReferenceItemIds": [
+        "cpp-call:pro-pre:v1",
+        "cpp-call:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "cpp-allocation",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:cpp-allocation",
+      "url": "/?demo=local&lab=cs&course=cpp-allocation&topic=cpp-allocation",
+      "formativeReferenceItemIds": [
+        "cpp-allocation:pro-pre:v1",
+        "cpp-allocation:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "java-method",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:java-method",
+      "url": "/?demo=local&lab=cs&course=java-method&topic=java-method",
+      "formativeReferenceItemIds": [
+        "java-method:pro-pre:v1",
+        "java-method:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "java-allocation",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:java-allocation",
+      "url": "/?demo=local&lab=cs&course=java-allocation&topic=java-allocation",
+      "formativeReferenceItemIds": [
+        "java-allocation:pro-pre:v1",
+        "java-allocation:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "garbage-collection",
+      "lab": "cs",
+      "academicCourseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:garbage-collection",
+      "url": "/?demo=local&lab=cs&course=garbage-collection&topic=garbage-collection",
+      "formativeReferenceItemIds": [
+        "garbage-collection:pro-pre:v1",
+        "garbage-collection:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-gradient-descent",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:optimization",
+      "moduleId": "pro:ml:optimization:core",
+      "lessonId": "pro:lesson:ml-gradient-descent",
+      "url": "/?demo=local&lab=ml&course=ml-gradient-descent&topic=ml-gradient-descent",
+      "formativeReferenceItemIds": [
+        "ml-gradient-descent:pro-pre:v1",
+        "ml-gradient-descent:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-convex"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-neural-network",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:neural-networks",
+      "moduleId": "pro:ml:neural-networks:core",
+      "lessonId": "pro:lesson:ml-neural-network",
+      "url": "/?demo=local&lab=ml&course=ml-neural-network&topic=ml-neural-network",
+      "formativeReferenceItemIds": [
+        "ml-neural-network:pro-pre:v1",
+        "ml-neural-network:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-cnn",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:deep-learning",
+      "moduleId": "pro:ml:deep-learning:core",
+      "lessonId": "pro:lesson:ml-cnn",
+      "url": "/?demo=local&lab=ml&course=ml-cnn&topic=ml-cnn",
+      "formativeReferenceItemIds": [
+        "ml-cnn:pro-pre:v1",
+        "ml-cnn:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-cnn"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-tokenization",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:language-representation",
+      "moduleId": "pro:ml:language-representation:core",
+      "lessonId": "pro:lesson:ml-tokenization",
+      "url": "/?demo=local&lab=ml&course=ml-tokenization&topic=ml-tokenization",
+      "formativeReferenceItemIds": [
+        "ml-tokenization:pro-pre:v1",
+        "ml-tokenization:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-tokens"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-embeddings",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:language-representation",
+      "moduleId": "pro:ml:language-representation:core",
+      "lessonId": "pro:lesson:ml-embeddings",
+      "url": "/?demo=local&lab=ml&course=ml-embeddings&topic=ml-embeddings",
+      "formativeReferenceItemIds": [
+        "ml-embeddings:pro-pre:v1",
+        "ml-embeddings:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-tokens",
+        "pro-attention",
+        "pro-linear"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-attention",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:transformers",
+      "moduleId": "pro:ml:transformers:core",
+      "lessonId": "pro:lesson:ml-attention",
+      "url": "/?demo=local&lab=ml&course=ml-attention&topic=ml-attention",
+      "formativeReferenceItemIds": [
+        "ml-attention:pro-pre:v1",
+        "ml-attention:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-attention"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-transformers",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:transformers",
+      "moduleId": "pro:ml:transformers:core",
+      "lessonId": "pro:lesson:ml-transformers",
+      "url": "/?demo=local&lab=ml&course=ml-transformers&topic=ml-transformers",
+      "formativeReferenceItemIds": [
+        "ml-transformers:pro-pre:v1",
+        "ml-transformers:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-attention"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-rag",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:retrieval",
+      "moduleId": "pro:ml:retrieval:core",
+      "lessonId": "pro:lesson:ml-rag",
+      "url": "/?demo=local&lab=ml&course=ml-rag&topic=ml-rag",
+      "formativeReferenceItemIds": [
+        "ml-rag:pro-pre:v1",
+        "ml-rag:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-rag"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-inference",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:inference",
+      "moduleId": "pro:ml:inference:core",
+      "lessonId": "pro:lesson:ml-inference",
+      "url": "/?demo=local&lab=ml&course=ml-inference&topic=ml-inference",
+      "formativeReferenceItemIds": [
+        "ml-inference:pro-pre:v1",
+        "ml-inference:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-tokens",
+        "pro-attention"
+      ],
+      "liveGemini": "not-verified"
+    },
+    {
+      "activityId": "ml-evaluation",
+      "lab": "ml",
+      "academicCourseId": "pro:ml:evaluation",
+      "moduleId": "pro:ml:evaluation:core",
+      "lessonId": "pro:lesson:ml-evaluation",
+      "url": "/?demo=local&lab=ml&course=ml-evaluation&topic=ml-evaluation",
+      "formativeReferenceItemIds": [
+        "ml-evaluation:pro-pre:v1",
+        "ml-evaluation:pro-post:v1"
+      ],
+      "assessmentOwner": "local-formative-course-v1",
+      "humanInstructionalReview": "pending",
+      "empiricalLearningGains": "not-studied",
+      "readingIds": [
+        "pro-calibration"
+      ],
+      "liveGemini": "not-verified"
+    }
+  ],
+  "finalVerification": "frozen-regression-passed-with-explicit-skips"
+}
