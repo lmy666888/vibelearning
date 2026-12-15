@@ -19,3 +19,12 @@
 ## 性能基线
 - 首屏 JS（index + modulepreload）：**312 KB gzip**（预算 250 KB）。最大的是 `i18n` 141 KB（全部翻译被同步加载）和 `index` 100 KB。
 - 大 chunk：`MonacoPython` 699 KB gzip、`Scene`（three.js）144 KB gzip，两者已经懒加载。
+
+## M6.1 结束时
+| 套件 | 结果 | 相比基线 |
+|---|---|---|
+| 前端单元测试 | 96 个文件 / 1337 通过 | +22 |
+| 后端 `uv run pytest`（裸命令） | 1141 通过 / 31 跳过 / 2 失败（需要专用数据库） | 现在用裸命令即可跑干净 |
+| E2E chromium | 263 通过 / 22 跳过 / 4 失败（ml-lab，原因同上） | +5（新增 `m6-navigation`；截图 spec 默认跳过） |
+| E2E `m6-navigation`，三浏览器 | 15/15 | 新增 |
+| 首屏 JS（gzip） | 302 KB | −10 KB（ProductApp 改为懒加载，抵消了 react-router 约 20 KB） |

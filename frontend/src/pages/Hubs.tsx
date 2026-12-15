@@ -1,0 +1,27 @@
+import {Navigate,useParams} from 'react-router';
+import {filterContent,subjectById,contentById,contentName,type Kind} from '../catalog/taxonomy';
+import {contentRedirect} from '../app/routes/legacy';
+import {CardGrid} from './ContentCard';
+import {AppLink,Page,useSay} from './ui';
+import NotFound from './NotFound';
+
+function Hub({kind}:{kind:'interactive'|'experiment'}){
+ const {say,loc,lang}=useSay(),items=filterContent({kind},lang),subjects=[...new Set(items.map(i=>i.subject))];
+ return <Page title={kind==='interactive'?say('Interactive lessons','交互式学习'):say('Experiments','实验中心')}
+  lead={kind==='interactive'?say('Predict, try it, get feedback, then read the short explanation.','先预测、再动手、看反馈，最后读简短讲解。'):say('Run real simulations: change the setup, measure, and record what you find.','运行真实的模拟：调整装置、测量并记录发现。')}>
+  {subjects.map(s=><section key={s} aria-label={loc(subjectById(s)!.name)}><h2>{loc(subjectById(s)!.name)}</h2><CardGrid items={items.filter(i=>i.subject===s)}/></section>)}
+ </Page>;
+}
+export const InteractiveHub=()=> <Hub kind="interactive"/>;
+export const ExperimentHub=()=> <Hub kind="experiment"/>;
+
+export function ContentRoute({kind}:{kind:Kind&('interactive'|'experiment')}){
+ const {id}=useParams(),{say,loc}=useSay(),r=contentRedirect(kind,id);
+ if(!r)return <NotFound/>;
+ if('href' in r)return <Navigate to={r.href} replace/>;
+ const c=contentById(r.id)!;
+ return <Page title={loc(contentName(c))} lead={<span className="m6-badge">{say('Coming soon','即将推出')}{c.plannedMilestone?` · ${c.plannedMilestone}`:''}</span>}>
+  <p>{say('This is planned and not built yet. Nothing here is a working lesson.','该内容已列入计划，但尚未实现，这里还不是可用的课程。')}</p>
+  <p><AppLink to={kind==='interactive'?'/interactive':'/experiment'}>{say('See what is available now','查看当前可用内容')}</AppLink> · <AppLink to={`/catalog?subject=${c.subject}`}>{loc(subjectById(c.subject)!.name)}</AppLink></p>
+ </Page>;
+}

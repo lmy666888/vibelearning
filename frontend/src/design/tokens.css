@@ -1,0 +1,22 @@
+/* M6 design tokens — see docs/m6/03_DESIGN_SYSTEM.md. New UI uses only these. */
+:root,:root[data-theme=dark]{
+ --bg:#0b101a;--surface:#111a28;--surface-2:#1c283a;--border:#263148;--text:#e7edf8;--text-muted:#a3b0c4;
+ --accent:#9d8bff;--accent-strong:#7964e7;--on-accent:#fff;--success:#62dcc9;--warning:#f5ba67;--danger:#ff9e9e;--focus:#b5a7ff;
+ --subject-math:#5ca5ff;--subject-physics:#c0a2ff;--subject-chemistry:#ff8fb1;--subject-biology:#8fd88a;--subject-cs:#62dcc9;--subject-electronics:#7ad0ff;--subject-ml:#f5ba67;--subject-humanities:#d9c27a;
+ --shadow-1:0 1px 2px #0006;--shadow-2:0 8px 24px #0008;
+}
+:root[data-theme=light]{
+ --bg:#f7f8fb;--surface:#fff;--surface-2:#eef1f6;--border:#d8dee8;--text:#141b2b;--text-muted:#556178;
+ --accent:#5b47d6;--accent-strong:#4630c2;--on-accent:#fff;--success:#0f8a74;--warning:#a35f00;--danger:#c22f3a;--focus:#4630c2;
+ --subject-math:#1f6fd1;--subject-physics:#7a4fd6;--subject-chemistry:#c2386a;--subject-biology:#3a8a35;--subject-cs:#0f8a74;--subject-electronics:#1b7fae;--subject-ml:#a35f00;--subject-humanities:#8a7420;
+ --shadow-1:0 1px 2px #0001;--shadow-2:0 8px 24px #0002;
+}
+:root{
+ --font-sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
+ --fs-xs:.75rem;--fs-sm:.8125rem;--fs-md:.9375rem;--fs-lg:1.125rem;--fs-xl:1.5rem;--fs-2xl:2rem;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+ --r-sm:6px;--r-md:10px;--r-lg:14px;--r-pill:999px;
+ --dur-fast:120ms;--dur-base:220ms;--dur-slow:420ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in-out:cubic-bezier(.4,0,.2,1);
+}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion=full]){--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms}}
+:root[data-motion=reduce]{--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms}
