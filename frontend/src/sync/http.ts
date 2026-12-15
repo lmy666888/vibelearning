@@ -28,3 +28,18 @@ export function createLearningHttp(token:()=>string|null,fetcher:typeof fetch=fe
   }),
  };
 }
+
+/** BFF cookie client. CSRF stays in memory; cancellation covers logout/account changes. */
+export function createAccountHttp(csrf:()=>string|null,signal:AbortSignal,fetcher:typeof fetch=fetch){
+ return async function request<T>(path:string,method='GET',body?:unknown):Promise<T>{
+  const serialized=body===undefined?undefined:JSON.stringify(body);
+  if(serialized&&new TextEncoder().encode(serialized).length>16384)throw new LearningHttpError(413,'request_too_large');
+  const deadline=AbortSignal.timeout(15000);
+  const response=await fetcher('/api'+path,{method,body:serialized,credentials:'same-origin',redirect:'error',cache:'no-store',signal:AbortSignal.any([signal,deadline]),
+   headers:{...(serialized?{'Content-Type':'application/json'}:{}),...(method!=='GET'?{'X-CSRF-Token':csrf()??''}:{})}});
+  const reader=response.body?.getReader();let text='',bytes=0;const decoder=new TextDecoder();
+  if(reader){try{for(;;){const part=await reader.read();if(part.done)break;bytes+=part.value.byteLength;if(bytes>1048576)throw new LearningHttpError(502,'response_too_large');text+=decoder.decode(part.value,{stream:true});}text+=decoder.decode();}finally{await reader.cancel();}}
+  let data;try{data=JSON.parse(text);}catch{throw new LearningHttpError(502,'invalid_response');}
+  if(!response.ok)throw new LearningHttpError(response.status,data?.detail?.code??'account_request_failed');return data as T;
+ };
+}

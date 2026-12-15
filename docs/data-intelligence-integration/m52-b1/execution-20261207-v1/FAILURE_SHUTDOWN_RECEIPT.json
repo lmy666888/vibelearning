@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "operation": "approved failure-stop, not normal stage13",
+  "postmaster_pid_absent": true,
+  "socket_and_lock_absent": true,
+  "tcp55434_listener_absent": true,
+  "control_metadata": {
+    "Database system identifier": "7716719885741437435",
+    "Database cluster state": "shut down"
+  },
+  "safe_state": {
+    "plan": "m52-b1-disposable-20261207-v1",
+    "approved_plan_sha256": "68ef150e246ead8661ebd5e368817e8e251da538e0c6c2ccb06a79b8ca64b309",
+    "uid": 501,
+    "root_inode": 14112781,
+    "root_device": 16777230,
+    "system_id": "7716719885741437435",
+    "data_inode": 14112801,
+    "data_device": 16777230,
+    "stage": "stop",
+    "pid": null,
+    "failed_execution": true,
+    "config_hashes": {
+      "m52-b1.conf": "c1a1a0175c70beac9a7f09f1fef978dbc309916ec556fd1849842d52973bcd6a",
+      "postgresql.conf": "d75f72fb3ac9313e160d6f18492badb2ec5b2cdc2bd44a11c8cf0dbe2a4310f1",
+      "pg_hba.conf": "a4db456903ff43507570a138e7880af73d1acd8917cb787010884db80e2d192f"
+    }
+  },
+  "private_mode_checks": {
+    "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1": "0700/current-owner",
+    "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1/private": "0700/current-owner",
+    "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1/data": "0700/current-owner",
+    "/Users/mingyi/.local/run/vl-m52b1-20261207-v1": "0700/current-owner",
+    "migration.pgpass": "0600/current-owner; contents not read",
+    "init-password": "0600/current-owner; contents not read",
+    "bootstrap.pgpass": "0600/current-owner; contents not read",
+    "runtime.pgpass": "0600/current-owner; contents not read",
+    "inviter.pgpass": "0600/current-owner; contents not read"
+  },
+  "directories_retained": true,
+  "no_deletion": true
+}

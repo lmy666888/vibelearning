@@ -1,3 +1,4 @@
+import {learningOwner,learningStorage} from '../sync/scope';
 /** Supplemental, bounded local process records. Never issues old reassessment checkpoints,
  * trusted grades, mastery or cloud synchronization. Existing journey owners still advance stages.
  */
@@ -22,17 +23,20 @@ function validate(raw:string):Envelope{
 }
 export function createActivityRecords(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>localStorage){
  const store=createStore(()=>({data:empty(),loaded:false,blocked:false,saveError:false}));
- function save(data:Envelope){let saveError=false;try{storage().setItem(ACTIVITY_RECORDS_KEY,JSON.stringify(data));}catch{saveError=true;}store.setState({data,saveError});}
+ function save(data:Envelope){let saveError=false;try{storage().setItem(ACTIVITY_RECORDS_KEY,JSON.stringify(data));}catch{saveError=true;}store.setState({data,saveError});return !saveError;}
  const api={store,
   load(){if(store.getState().loaded)return;let raw:string|null;try{raw=storage().getItem(ACTIVITY_RECORDS_KEY);}catch{store.setState({loaded:true,saveError:true});return;}try{store.setState({data:raw===null?empty():validate(raw),loaded:true});}catch{store.setState({loaded:true,blocked:true});}},
   append(context:LearningContext,kind:ActivityRecord['kind'],outcome:ActivityRecord['outcome'],value:ActivityRecord['value']=null,itemId:string|null=null){
    api.load();if(store.getState().blocked)return false;const c=validateContext(context),old=store.getState().data;
    const sessionId=old.sessions[c.activityId]??crypto.randomUUID();let data:Envelope={...old,sessions:{...old.sessions,[c.activityId]:sessionId},events:[...old.events,{id:crypto.randomUUID(),sessionId,at:Date.now(),kind,outcome,value,itemId,context:c}]};
    while(data.events.length>80||new TextEncoder().encode(JSON.stringify(data)).length>65536){data={...data,truncated:true,events:data.events.slice(1)};}
-   data=validate(JSON.stringify(data));save(data);return true;
+   data=validate(JSON.stringify(data));return save(data);
   },
   forActivity(id:ActivityId){return store.getState().data.events.filter(e=>e.context.activityId===id);},
   reset(id?:string){if(id){api.load();if(store.getState().blocked||!Object.hasOwn(policy.activities,id))return;const old=store.getState().data,sessions={...old.sessions};delete sessions[id];save({...old,sessions,events:old.events.filter(e=>e.context.activityId!==id)});}else{store.setState({blocked:false,loaded:true});save(empty());}},
  };return api;
 }
-export const activityRecords=createActivityRecords();
+const anonymousRecords=createActivityRecords(),accountRecords=new Map<string,ReturnType<typeof createActivityRecords>>();
+/** Supplemental local evidence uses the existing store factory in an isolated cache.
+ * This cache is never imported into the authoritative PostgreSQL event stream. */
+export const activityRecords=new Proxy(anonymousRecords,{get(target,key,receiver){const owner=learningOwner();if(!owner)return Reflect.get(target,key,receiver);let scoped=accountRecords.get(owner);if(!scoped){const storage=learningStorage();scoped=createActivityRecords(()=>storage);if(accountRecords.size>=8)accountRecords.delete(accountRecords.keys().next().value!);accountRecords.set(owner,scoped);}return Reflect.get(scoped,key);}});

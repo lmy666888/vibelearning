@@ -1,0 +1,39 @@
+{
+  "verdict": "READY FOR V2 EXECUTION APPROVAL",
+  "scope": "Offline preparation only; not real integration PASS",
+  "plan_id": "m52-b1-v2-cleanroom-20261208-v1",
+  "plan_sha256": "8882ed13e9c23912747977305395fbfc2faec255dd0fa6da5f75869540bc3319",
+  "source_manifest_sha256": "31439cc02b35ce35fb332ac853fb4979dc780126eb4b86b5e0be0eab35fd1118",
+  "offline_units": {
+    "R1_original": 29,
+    "V2_new": 27,
+    "unique_total": 56,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "exit_status": 0
+  },
+  "offline_collection": {
+    "collected": 28,
+    "executed": 0,
+    "exit_status": 0,
+    "matches_original27_plus1": true
+  },
+  "mandatory_future_tests": 28,
+  "mandatory_stages": 14,
+  "V1_verdict": "PARTIAL_UNCHANGED",
+  "R1_verdict": "historical offline29PASS; continuation abandoned",
+  "actual_V2_integration": "NOT_EXECUTED",
+  "source_and_binary_manifest_pins": "MATCH",
+  "preservation_receipt": "V2_PRESERVATION_ACCEPTANCE.json",
+  "new_credentials_or_cluster": false,
+  "owner_execution_approval": "PENDING",
+  "limitations": [
+    "No actual SQL/SCRAM/RLS/grants/BFF/restart result yet",
+    "No real IdP/HTTPS/default persistent product composition",
+    "Diagnostic missing-state fallback is strict format-specific",
+    "Same OS UID is not adversarial process isolation; active client checks plus private fresh namespace prevent normal unrelated writers",
+    "Failure/ambiguous identity requires preserved state and targeted review, no automatic reset/retry/deletion"
+  ]
+}

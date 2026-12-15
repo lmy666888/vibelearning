@@ -15,7 +15,7 @@ export function AlgorithmCourseSnapshot({store}:{store:PlaybackStore}){
  const prediction=numericItem(`${id}:prediction:v1`,L(prefix+(empty?(zh?'输出元素数量？':'Output count?'):id==='min-heap'?(zh?'建堆后的最小根值？':'Minimum root after heapify?'):(zh?'最终输出的首个值？':'First final output value?')),prefix+(empty?'输出数量？':id==='min-heap'?'最小根值？':'首个最终输出值？')),first);
  const answer=id==='min-heap'?(rs.length<2?-1:Math.floor((rs.length-2)/2)):last;
  const practice=numericItem(`${id}:practice:v1`,L(prefix+(id==='min-heap'?(zh?'最后数组单元的父索引？无父节点填−1。':'Parent index of last array cell? −1 if none.'):(empty?(zh?'输出元素数量？':'Output count?'):(zh?'最终输出的末值？':'Last final output value?'))),prefix+(id==='min-heap'?'末单元父索引；无父节点填−1。':'末个输出值；空输出填0。')),answer);
- const active=useCourseSnapshot({version:1,running:s.status==='playing',context,explorationKey:JSON.stringify([t.input,s.stepIndex]),prediction,practice});
+ const active=useCourseSnapshot({version:1,running:s.status==='playing',context,explorationKey:JSON.stringify([t.input,s.stepIndex]),...(id==='reverse-linked-list'?{checkpoint:{values:t.input.values,step:s.stepIndex},restoreCheckpoint:(cp:Record<string,unknown>)=>{store.getState().load('reverse-linked-list',{kind:'list',values:cp.values as number[]});store.getState().seek(cp.step as number);}}:{}),prediction,practice});
  useEffect(()=>{if(!active)store.getState().pause();},[active,store]);return null;
 }
 export function twinCourseItems(t:TwinTrace,locale:'en'|'zh-CN'){const zh=locale==='zh-CN',id=t.algorithm,a=t.input,empty=!a.length;

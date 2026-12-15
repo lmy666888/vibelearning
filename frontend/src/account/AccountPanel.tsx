@@ -1,0 +1,12 @@
+import {useEffect} from 'react';
+import {useStore} from 'zustand';
+import {useLocale} from '../i18n';
+import {LearningLink} from '../learning/LearningLink';
+import {accountStore,refreshAccount,logout} from './state';
+import './account.css';
+export function AccountPanel(){const {state,account}=useStore(accountStore),zh=useLocale()==='zh-CN';
+ useEffect(()=>{if(new URLSearchParams(location.search).get('auth')==='denied')accountStore.setState({state:'not-invited'});else if(new URLSearchParams(location.search).get('auth')==='unavailable')accountStore.setState({state:'unavailable'});else void refreshAccount();
+ const online=()=>void refreshAccount(),offline=()=>accountStore.setState({state:'offline'});window.addEventListener('online',online);window.addEventListener('offline',offline);return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline);};},[]);
+ const labels={anonymous:zh?'匿名 · 本地学习':'Anonymous · local learning','signing-in':zh?'正在登录':'Signing in',authenticated:zh?'账号学习':'Account learning','not-invited':zh?'登录未获准：请联系邀请人':'Sign-in denied: contact your inviter','session-expired':zh?'会话已过期，请重新登录':'Session expired: sign in again',unavailable:zh?'账号服务不可用；可继续本地学习':'Account service unavailable; local learning remains available',offline:zh?'离线 · 等待同步':'Offline · pending sync','signing-out':zh?'正在退出':'Signing out'};
+ return <details className="account-panel"><summary title={labels[state]} aria-label={zh?'学习账号':'Learning account'}>{zh?'账号':'Account'}{['not-invited','session-expired','unavailable','offline'].includes(state)?' ⚠':''}</summary><div className="account-popover"><span role="status">{labels[state]}{account?` · ${account.accountId.split('/')[1].slice(0,8)}`:''}</span>{account?<><LearningLink href="/?view=my-learning">{zh?'我的学习':'My Learning'}</LearningLink><button disabled={state==='signing-out'} onClick={()=>void logout().catch(()=>{})}>{zh?'退出登录':'Sign out'}</button></>:<a href="/api/auth/google/start" aria-disabled={state==='unavailable'} onClick={e=>{if(state==='unavailable'){e.preventDefault();return;}accountStore.setState({state:'signing-in'});}}>{zh?'使用 Google 继续':'Continue with Google'}</a>}<button onClick={()=>void refreshAccount()}>{zh?'重试账号状态':'Retry account status'}</button><small>{zh?'仅四个活动支持账号同步。匿名记录不会自动上传；形成性记录不代表正式成绩。':'Four activities support account sync. Anonymous records are never auto-uploaded; formative records are not official grades.'}</small></div></details>;
+}

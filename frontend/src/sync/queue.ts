@@ -37,3 +37,26 @@ export async function syncOnce(queue:ReturnType<typeof createSyncQueue>,request:
  if(inFlight.has(queue))return 'already_syncing';const batch=queue.batch();if(!batch.events.length)return 'empty';inFlight.add(queue);
  try{const response=await request(batch);if(response.status===410){queue.invalidate();return 'generation_invalidated';}if(response.status===409)return 'needs_reconcile';if(response.status!==200)return 'retry_later';queue.acknowledge(response.body,batch.events.map(e=>e.id));return 'acknowledged';}catch{return 'retry_later';}finally{inFlight.delete(queue);}
 }
+
+/** Additive v2 queue for the four model checkpoints. Uses the same bounded persisted ACK pattern. */
+export interface LearningFact {id:string;idempotencyKey:string;eventVersion:2;eventType:'lesson_started'|'stage_completed'|'prediction_submitted'|'practice_submitted'|'exploration_observed'|'lesson_completed'|'learning_session_ended';occurredAt:number;payload:{stage?:number;answer?:number;checkpoint?:Record<string,unknown>}}
+export interface AccountQueueState {version:2;owner:string;generation:number;activity:string;sessionId:string;revision:number;progressRevision:number;events:LearningFact[]}
+export function createAccountQueue(owner:string,generation:number,activity:string,storage:Pick<Storage,'getItem'|'setItem'>){
+ if(owner.split('/').length!==2||!owner.split('/').every(x=>uuid.test(x))||!Number.isSafeInteger(generation)||generation<0||!['ml-attention','math-derivatives','uniform-electric-field','reverse-linked-list'].includes(activity))throw Error('invalid_account_scope');
+ const key=`vibelearning.account-sync.v2:${owner}:${generation}:${activity}`;
+ let state:AccountQueueState={version:2,owner,generation,activity,sessionId:crypto.randomUUID(),revision:0,progressRevision:0,events:[]};
+ const payloadShape=(e:LearningFact)=>{const p=e?.payload;if(!p||typeof p!=='object')return false;const required=e.eventType==='stage_completed'?['stage']:['prediction_submitted','practice_submitted'].includes(e.eventType)?['answer','checkpoint']:['lesson_started','exploration_observed'].includes(e.eventType)?['checkpoint']:[];if(!exact(p,required))return false;if('stage'in p&&(!Number.isInteger(p.stage)||p.stage!<0||p.stage!>6))return false;if('answer'in p&&(typeof p.answer!=='number'||!Number.isFinite(p.answer)||Math.abs(p.answer)>1e9))return false;if('checkpoint'in p){if(!p.checkpoint||typeof p.checkpoint!=='object'||Array.isArray(p.checkpoint))return false;const keys=activity==='ml-attention'?['q','k','v','causal','row']:activity==='math-derivatives'?['model','a','h','probe']:activity==='uniform-electric-field'?['parameters']:['values','step'];if(!exact(p.checkpoint,keys))return false;}return true;};
+ const validFact=(e:LearningFact)=>payloadShape(e)&&e&&uuid.test(e.id)&&uuid.test(e.idempotencyKey)&&e.eventVersion===2&&['lesson_started','stage_completed','prediction_submitted','practice_submitted','exploration_observed','lesson_completed','learning_session_ended'].includes(e.eventType)&&Number.isSafeInteger(e.occurredAt)&&e.payload&&typeof e.payload==='object'&&!Array.isArray(e.payload)&&Object.keys(e.payload).every(k=>['stage','answer','checkpoint'].includes(k))&&JSON.stringify(e.payload).length<=5000;
+ const raw=storage.getItem(key);
+ if(raw){if(raw.length>65536)throw Error('corrupt_queue');const v=JSON.parse(raw) as AccountQueueState;
+  if(!v||!exact(v,['version','owner','generation','activity','sessionId','revision','progressRevision','events'])||v.version!==2||v.owner!==owner||v.generation!==generation||v.activity!==activity||!uuid.test(v.sessionId)||![v.revision,v.progressRevision].every(x=>Number.isSafeInteger(x)&&x>=0)||!Array.isArray(v.events)||v.events.length>100||!v.events.every(validFact)||new Set(v.events.map(e=>e.id)).size!==v.events.length)throw Error('corrupt_queue');state=v;}
+ function save(next:AccountQueueState){const text=JSON.stringify(next);if(text.length>65536)throw Error('queue_full');storage.setItem(key,text);state=next;}
+ return {snapshot:()=>structuredClone(state),
+  append(event:LearningFact){if(!validFact(event)||state.events.length>=100)throw Error('invalid_fact_or_limit');save({...state,events:[...state.events,event]});},
+  rebase(revision:number,progressRevision:number){save({...state,revision,progressRevision});},
+  acknowledge(value:{version:number;generation:number;revision:number;progress:{revision:number};receipts:{id:string;sequence:number}[]},sent:LearningFact[]){
+   if(value.version!==2||value.generation!==generation||!Number.isSafeInteger(value.revision)||value.revision<state.revision||!value.progress||!Number.isSafeInteger(value.progress.revision)||!Array.isArray(value.receipts)||value.receipts.length!==sent.length||new Set(value.receipts.map(r=>r.id)).size!==sent.length||value.receipts.some(r=>!sent.some(e=>e.id===r.id)||!Number.isSafeInteger(r.sequence)||r.sequence<1||r.sequence>value.revision))throw Error('invalid_ack');
+   save({...state,revision:value.revision,progressRevision:value.progress.revision,events:state.events.filter(e=>!value.receipts.some(r=>r.id===e.id))});
+  }
+ };
+}

@@ -1,0 +1,368 @@
+[
+  {
+    "path": "backend/app/governance/gemini_dev.py",
+    "line": 87,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO attempts VALUES (?,'reserved',NULL,NULL)"
+  },
+  {
+    "path": "backend/app/governance/postgres_budget.py",
+    "line": 39,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO ai_operations.counters VALUES(%s,%s) ON CONFLICT(bucket) DO UPDATE SET used=ai_operations.counters.used+excluded.used"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 5,
+    "kind": "schema/projection/deletion dependency",
+    "source": "from .postgres import PostgresLearningService, wire, EXPORT_COLUMNS"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 9,
+    "kind": "schema/projection/deletion dependency",
+    "source": "PROGRESS_COLUMNS='activity_id,content_revision,assessment_revision,stage,completed_stages,prediction_attempts,practice_attempts,prediction_correct,practice_correct,explored,completed,checkpoint,revision,last_activity_at'"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 11,
+    "kind": "schema/projection/deletion dependency",
+    "source": "export_columns={**EXPORT_COLUMNS,"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 12,
+    "kind": "schema/projection/deletion dependency",
+    "source": "'learning_sessions':EXPORT_COLUMNS['learning_sessions']+',content_revision,assessment_revision',"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 13,
+    "kind": "schema/projection/deletion dependency",
+    "source": "'lesson_progress':PROGRESS_COLUMNS,'assessment_attempts':EXPORT_COLUMNS['assessment_attempts']+',authority'}"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 14,
+    "kind": "schema/projection/deletion dependency",
+    "source": "erase_tables=('lesson_progress',)+PostgresLearningService.erase_tables"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 42,
+    "kind": "schema/projection/deletion dependency",
+    "source": "return db.execute(f'SELECT {PROGRESS_COLUMNS} FROM lesson_progress WHERE tenant_id=%s AND user_id=%s AND activity_id=%s AND content_revision=%s AND assessment_revision=%s',(p.tenant_id,p.user_id,activity,'1','1')).fetchone()"
+  },
+  {
+    "path": "backend/app/learning_sync/account_repository.py",
+    "line": 116,
+    "kind": "schema/projection/deletion dependency",
+    "source": "rows=db.execute(f'SELECT {PROGRESS_COLUMNS} FROM lesson_progress WHERE {conditions} ORDER BY last_activity_at DESC,activity_id LIMIT 20',args).fetchall()"
+  },
+  {
+    "path": "backend/app/learning_sync/identity.py",
+    "line": 67,
+    "kind": "schema/projection/deletion dependency",
+    "source": "for table in learning.erase_tables:"
+  },
+  {
+    "path": "backend/app/learning_sync/identity.py",
+    "line": 60,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO revoked_tokens VALUES(%s,%s,%s,to_timestamp(%s)) ON CONFLICT DO NOTHING"
+  },
+  {
+    "path": "backend/app/learning_sync/local_gate.py",
+    "line": 215,
+    "kind": "schema/projection/deletion dependency",
+    "source": "current_setting('server_version_num')::int / 10000 AS major,"
+  },
+  {
+    "path": "backend/app/learning_sync/postgres.py",
+    "line": 12,
+    "kind": "schema/projection/deletion dependency",
+    "source": "EXPORT_COLUMNS={"
+  },
+  {
+    "path": "backend/app/learning_sync/postgres.py",
+    "line": 48,
+    "kind": "schema/projection/deletion dependency",
+    "source": "export_columns=EXPORT_COLUMNS"
+  },
+  {
+    "path": "backend/app/learning_sync/postgres.py",
+    "line": 49,
+    "kind": "schema/projection/deletion dependency",
+    "source": "erase_tables=('learning_events','assessment_attempts','learning_progress','learning_sessions','user_preferences','feedback')"
+  },
+  {
+    "path": "backend/app/learning_sync/postgres.py",
+    "line": 114,
+    "kind": "schema/projection/deletion dependency",
+    "source": "for table,columns in self.export_columns.items():"
+  },
+  {
+    "path": "backend/app/learning_sync/postgres.py",
+    "line": 127,
+    "kind": "schema/projection/deletion dependency",
+    "source": "for table in self.erase_tables:"
+  },
+  {
+    "path": "backend/app/learning_sync/runtime.py",
+    "line": 15,
+    "kind": "schema/projection/deletion dependency",
+    "source": "row=db.execute('SELECT version_num FROM public.alembic_version').fetchone()"
+  },
+  {
+    "path": "backend/app/learning_sync/runtime.py",
+    "line": 17,
+    "kind": "schema/projection/deletion dependency",
+    "source": "if not row or not admits_head(row['version_num'],account=account):raise SyncError('migration_required',503)"
+  },
+  {
+    "path": "backend/app/learning_sync/schema_contract.py",
+    "line": 7,
+    "kind": "schema/projection/deletion dependency",
+    "source": "LEGACY_SCHEMA_HEADS = frozenset(('002', '003'))"
+  },
+  {
+    "path": "backend/app/learning_sync/schema_contract.py",
+    "line": 8,
+    "kind": "schema/projection/deletion dependency",
+    "source": "ACCOUNT_SCHEMA_HEAD = '003'"
+  },
+  {
+    "path": "backend/app/learning_sync/schema_contract.py",
+    "line": 14,
+    "kind": "schema/projection/deletion dependency",
+    "source": "return head == ACCOUNT_SCHEMA_HEAD if account else head in LEGACY_SCHEMA_HEADS"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 109,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO deletion_receipts VALUES(?,?,?,?,?)"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 114,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO user_preferences VALUES(?,?,?,?) ON CONFLICT(tenant_id,user_id) DO UPDATE SET language=excluded.language,updated_at=excluded.updated_at"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 39,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO rate_counters VALUES(?,?,?,1) ON CONFLICT(tenant_id,user_id,bucket) DO UPDATE SET count=count+1"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 78,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO learning_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?)"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 84,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO learning_progress VALUES(?,?,?,?,?,?) ON CONFLICT(tenant_id,user_id,concept_id) DO UPDATE SET progress_version=learning_progress.progress_version+1,last_activity_at=excluded.last_activity_at,derived_state=excluded.derived_state"
+  },
+  {
+    "path": "backend/app/learning_sync/service.py",
+    "line": 121,
+    "kind": "positional INSERT",
+    "source": "INSERT INTO feedback VALUES(?,?,?,?,?,?,?)"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 13,
+    "kind": "grant/approval boundary",
+    "source": "OR current_setting('server_version_num')::integer/10000<>17 THEN"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 16,
+    "kind": "grant/approval boundary",
+    "source": "IF (SELECT version_num FROM public.alembic_version) IS DISTINCT FROM '003' THEN"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 17,
+    "kind": "grant/approval boundary",
+    "source": "RAISE EXCEPTION 'migration_003_required';"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 28,
+    "kind": "grant/approval boundary",
+    "source": "IF EXISTS(SELECT FROM pg_auth_members m JOIN pg_roles r ON r.oid=m.member"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 45,
+    "kind": "grant/approval boundary",
+    "source": "-- partial activation by REVOKE/repair. Schema public's default USAGE and the"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 62,
+    "kind": "grant/approval boundary",
+    "source": "OR EXISTS(SELECT FROM pg_default_acl) THEN"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 66,
+    "kind": "grant/approval boundary",
+    "source": "REVOKE ALL ON DATABASE vibelearning_beta FROM PUBLIC;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 67,
+    "kind": "grant/approval boundary",
+    "source": "GRANT CONNECT ON DATABASE vibelearning_beta TO vl_beta_app,vl_beta_inviter;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 68,
+    "kind": "grant/approval boundary",
+    "source": "REVOKE ALL ON SCHEMA public FROM PUBLIC;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 69,
+    "kind": "grant/approval boundary",
+    "source": "GRANT USAGE ON SCHEMA public,learning TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 70,
+    "kind": "grant/approval boundary",
+    "source": "GRANT USAGE ON SCHEMA learning TO vl_beta_inviter;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 71,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT ON public.alembic_version,learning.content_revisions TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 72,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT ON learning.identity_bindings TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 73,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT(tenant_id,id),UPDATE(status,generation) ON learning.users TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 74,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,UPDATE(accepted_at,user_id,subject_hash) ON learning.invitations TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 76,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT,DELETE,UPDATE(expires_at) ON learning.app_sessions TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 77,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT,DELETE ON learning.login_transactions TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 78,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT,DELETE ON learning.learning_sessions,learning.learning_progress,"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 80,
+    "kind": "grant/approval boundary",
+    "source": "GRANT UPDATE(state_version,state,ended_at) ON learning.learning_sessions TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 81,
+    "kind": "grant/approval boundary",
+    "source": "GRANT UPDATE(progress_version,last_activity_at,derived_state) ON learning.learning_progress TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 82,
+    "kind": "grant/approval boundary",
+    "source": "GRANT UPDATE(stage,completed_stages,prediction_attempts,practice_attempts,prediction_correct,"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 84,
+    "kind": "grant/approval boundary",
+    "source": "GRANT UPDATE(count) ON learning.rate_counters TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 85,
+    "kind": "grant/approval boundary",
+    "source": "GRANT UPDATE(language,updated_at) ON learning.user_preferences TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 86,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT,DELETE ON learning.learning_events,learning.assessment_attempts,learning.feedback TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 87,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT ON learning.deletion_receipts TO vl_beta_app;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 89,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,INSERT(id,tenant_id,email_hash,expires_at,created_by),UPDATE(revoked_at) ON learning.invitations TO vl_beta_inviter;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 90,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,DELETE ON learning.app_sessions TO vl_beta_inviter;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 92,
+    "kind": "grant/approval boundary",
+    "source": "GRANT SELECT,UPDATE(generation) ON learning.users TO vl_beta_inviter;"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "line": 125,
+    "kind": "grant/approval boundary",
+    "source": "AND NOT (c.relrowsecurity AND c.relforcerowsecurity)) THEN"
+  },
+  {
+    "path": "docs/M52_GATE_DB_PREFLIGHT.sql",
+    "line": 12,
+    "kind": "grant/approval boundary",
+    "source": "OR current_setting('server_version_num')::integer/10000<>17 THEN"
+  },
+  {
+    "path": "docs/M52_GATE_DB_PREFLIGHT.sql",
+    "line": 63,
+    "kind": "grant/approval boundary",
+    "source": "OR EXISTS(SELECT FROM pg_default_acl)"
+  },
+  {
+    "path": "backend/migrations/002_operations.up.sql",
+    "line": 28,
+    "kind": "positional INSERT (frozen SQL migration)",
+    "source": "INSERT INTO ai_operations.control VALUES(1,false);"
+  }
+]

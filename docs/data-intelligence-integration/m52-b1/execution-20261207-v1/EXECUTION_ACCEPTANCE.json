@@ -1,0 +1,123 @@
+{
+  "verdict": "PARTIAL",
+  "reason": "Mandatory stage10 failed; normal stages11\u201314 not executed. Authorized failure-stop succeeded.",
+  "plan_id": "m52-b1-disposable-20261207-v1",
+  "stages": [
+    {
+      "order": 1,
+      "stage": "preflight",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 2,
+      "stage": "directories",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 3,
+      "stage": "init",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 4,
+      "stage": "configure",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 5,
+      "stage": "start",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 6,
+      "stage": "validate",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 7,
+      "stage": "bootstrap",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 8,
+      "stage": "migrate",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 9,
+      "stage": "grants",
+      "status": "PASS",
+      "operator_exit": 0,
+      "evidence": "Actual individual tool invocation and stage completion; source/identity gates enforced"
+    },
+    {
+      "order": 10,
+      "stage": "tests",
+      "status": "FAIL",
+      "operator_exit": 1,
+      "evidence": "Actual JUnit27 cases/26PASS/1FAIL; wrapper CalledProcessError"
+    },
+    {
+      "order": 11,
+      "stage": "restart",
+      "status": "NOT_EXECUTED",
+      "operator_exit": null,
+      "evidence": "Stopped after stage10 failure; no normal continuation"
+    },
+    {
+      "order": 12,
+      "stage": "evidence",
+      "status": "NOT_EXECUTED",
+      "operator_exit": null,
+      "evidence": "Stopped after stage10 failure; no normal continuation"
+    },
+    {
+      "order": 13,
+      "stage": "stop",
+      "status": "NOT_EXECUTED",
+      "operator_exit": null,
+      "evidence": "Stopped after stage10 failure; no normal continuation"
+    },
+    {
+      "order": 14,
+      "stage": "preserve",
+      "status": "NOT_EXECUTED",
+      "operator_exit": null,
+      "evidence": "Stopped after stage10 failure; no normal continuation"
+    }
+  ],
+  "extra_authorized_operation": {
+    "stage": "failure-stop",
+    "status": "PASS",
+    "exit_status": 0,
+    "receipt": "FAILURE_SHUTDOWN_RECEIPT.json"
+  },
+  "counts": {
+    "collected": 27,
+    "passed": 26,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 0
+  },
+  "production_activation": false,
+  "source_changed_to_continue": false,
+  "pinned_inputs_unchanged": true,
+  "remaining_operations": "Require renewed owner approval after reviewing a minimally revised test and controlled existing-cluster continuation; no reinit, migration replay, role recreation or password reset."
+}

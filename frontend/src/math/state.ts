@@ -1,3 +1,4 @@
+import {learningStorage} from '../sync/scope';
 import {createStore} from 'zustand/vanilla';
 import {validateFunction,defaultFunction,finite,type FunctionModel} from './core/functions';
 import {methods,type Method} from './core/calculus';
@@ -13,10 +14,11 @@ export function validateMath(value:unknown):MathState{
  if(!s.viewport||Object.keys(s.viewport).sort().join()!=='cx,cy,spanX,spanY')throw Error('invalid_viewport');for(const v of Object.values(s.viewport))finite(v,-100,100);const viewport=boundViewport(s.viewport);if(Object.keys(viewport).some(k=>viewport[k as keyof Viewport]!==s.viewport[k as keyof Viewport]))throw Error('invalid_viewport');
  return {...s,model,viewport};
 }
-export function createMathWorkspace(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>localStorage){
+export function createMathWorkspace(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>learningStorage()){
+ const backing=storage();
  const store=createStore(()=>({state:initialMath(),loaded:false,blocked:false,error:''}));
- return {store,load(){if(store.getState().loaded)return;try{const raw=storage().getItem(MATH_KEY);if(raw!==null){if(raw.length>8192)throw Error();store.setState({state:validateMath(JSON.parse(raw))});}store.setState({loaded:true});}catch{store.setState({loaded:true,blocked:true,error:'storage_blocked'});}},
- update(patch:Partial<MathState>){try{const state=validateMath({...store.getState().state,...patch});let error=store.getState().blocked?'storage_blocked':'';if(!store.getState().blocked)try{storage().setItem(MATH_KEY,JSON.stringify(state));}catch{error='save_error';}store.setState({state,error});}catch(e){store.setState({error:e instanceof Error?e.message:'invalid_number'});}},
+ return {store,load(){if(store.getState().loaded)return;try{const raw=backing.getItem(MATH_KEY);if(raw!==null){if(raw.length>8192)throw Error();store.setState({state:validateMath(JSON.parse(raw))});}store.setState({loaded:true});}catch{store.setState({loaded:true,blocked:true,error:'storage_blocked'});}},
+ update(patch:Partial<MathState>){try{const state=validateMath({...store.getState().state,...patch});let error=store.getState().blocked?'storage_blocked':'';if(!store.getState().blocked)try{backing.setItem(MATH_KEY,JSON.stringify(state));}catch{error='save_error';}store.setState({state,error});}catch(e){store.setState({error:e instanceof Error?e.message:'invalid_number'});}},
  reset(){store.setState({state:initialMath(),blocked:false,error:''});this.update({});}};
 }
 export function lessonSetup(id:TopicId,practice=false):Partial<MathState>{

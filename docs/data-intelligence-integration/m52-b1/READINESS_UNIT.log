@@ -1,0 +1,13 @@
+test_all_prepared_python_syntax (__main__.Readiness.test_all_prepared_python_syntax) ... ok
+test_exact_isolated_target (__main__.Readiness.test_exact_isolated_target) ... ok
+test_grant_derivation_only_exact_identifiers (__main__.Readiness.test_grant_derivation_only_exact_identifiers) ... ok
+test_grant_security_clauses_preserved (__main__.Readiness.test_grant_security_clauses_preserved) ... ok
+test_matrix_prepared_functions_exist (__main__.Readiness.test_matrix_prepared_functions_exist) ... ok
+test_no_db_or_lifecycle_at_import (__main__.Readiness.test_no_db_or_lifecycle_at_import) ... ok
+test_no_destructive_filesystem_cleanup (__main__.Readiness.test_no_destructive_filesystem_cleanup) ... ok
+test_no_production_guard_mutation_or_import (__main__.Readiness.test_no_production_guard_mutation_or_import) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK

@@ -64,7 +64,7 @@ class IdentityService:
         p=identity.principal
         with learning.transaction(p) as (db,g):
             if body.expectedGeneration!=g:raise SyncError('generation_conflict')
-            for table in ('learning_events','assessment_attempts','learning_progress','learning_sessions','user_preferences','feedback'):
+            for table in learning.erase_tables:
                 db.execute(f'DELETE FROM {table} WHERE tenant_id=%s AND user_id=%s',(p.tenant_id,p.user_id))
             db.execute("UPDATE users SET status='suspended',generation=generation+1 WHERE tenant_id=%s AND id=%s",(p.tenant_id,p.user_id))
             return {'version':1,'deleted':True,'generation':g+1,'identityProviderDeletion':'not_connected','retained':'minimal suspended ownership tombstone and operational accounting'}

@@ -20,12 +20,20 @@ from app.observability import TelemetryMiddleware,router as telemetry_router
 from app.operations import RequestRecordMiddleware
 from app.learning_sync.api import router as learning_router, LearningBodyBoundary
 from app.readiness import router as readiness_router
+from app.learning_sync.bff import router as auth_router
+from app.learning_sync.account_config import configured_runtime
 from app.governance.middleware import AIGovernanceMiddleware
 
 load_backend_environment()
 
 @asynccontextmanager
 async def lifespan(app):
+    try:
+        if getattr(app.state,'learning_runtime',None) is None:app.state.learning_runtime=configured_runtime()
+    except Exception:
+        # Never log exceptions/DSNs/secrets. Landing and anonymous learning remain available.
+        app.state.learning_runtime=None
+        app.state.learning_blocker='account_runtime_not_ready'
     await judge_readiness.start()
     try:yield
     finally:
@@ -43,10 +51,11 @@ app.add_middleware(TutorBodyLimit)
 app.add_middleware(LearningBodyBoundary)
 app.add_middleware(AIGovernanceMiddleware)
 app.add_middleware(JudgeBoundary)
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, expose_headers=["Retry-After","X-AI-Remaining-Daily","X-AI-Remaining-Minute","X-Request-ID"], allow_methods=["GET", "POST"], allow_headers=["Content-Type","Authorization"])
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, expose_headers=["Retry-After","X-AI-Remaining-Daily","X-AI-Remaining-Minute","X-Request-ID"], allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type","Authorization","X-CSRF-Token"])
 app.add_middleware(TelemetryMiddleware)
 app.add_middleware(RequestRecordMiddleware)
 app.include_router(learning_router,prefix="/api")
+app.include_router(auth_router,prefix="/api")
 app.include_router(cs_router,prefix="/api")
 app.include_router(assistant_router, prefix="/api")
 app.include_router(learning_context_router, prefix="/api")

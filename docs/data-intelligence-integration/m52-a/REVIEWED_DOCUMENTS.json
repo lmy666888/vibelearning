@@ -1,0 +1,122 @@
+[
+  {
+    "path": "docs/M52_GATE_DB_PREFLIGHT.sql",
+    "lines": 86,
+    "sha256": "bf1d4f95848d7c0e99cd3f81b75a83d6351a725687ecdc93e7b4ba93ace9b7ee",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_READINESS.md",
+    "lines": 78,
+    "sha256": "06ec253319eadef515960cd78ac926db9fa262ba1296198157bd447f5fa05de5",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_DATABASE_MIGRATION.md",
+    "lines": 47,
+    "sha256": "05a4a34e2c57eb137885349a428e718037e37d31ea2003ca4d60dae48f3f0b50",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_TEST_RESULTS.md",
+    "lines": 100,
+    "sha256": "76e70c6fb662385659750f47e71f59a4a2bfe54b8273d34a8b210720e48e5e25",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "lines": 135,
+    "sha256": "36fd7fe9d0b55f33cd33d17253afb33469b47a06ffd332bbafffbb72b8331dd3",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "lines": 347,
+    "sha256": "27216fff762beac0f0f9fe0c78b7c330de0ab39916906b850a1fccdcc3e29691",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_AUTH_SECURITY.md",
+    "lines": 31,
+    "sha256": "b75775908d84b807e66c2424d2adb76900254218958890338584b1af7ec85e22",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_OWNER_SETUP.md",
+    "lines": 67,
+    "sha256": "9c60ea71ef5415f30420b88fae6b6c218af0adb95a31ca8d3f08ef73f576d351",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_BETA_READINESS.md",
+    "lines": 49,
+    "sha256": "952eb1317e0a65a8d09007e56a7c4fcd6ca49cf1a98f72fa128e307e26263427",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_SYNC_CONTRACT.md",
+    "lines": 45,
+    "sha256": "0c5c028cdc811eb91882c432f24ba975080118106944d200b8df042541c4b920",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_IMPLEMENTATION.md",
+    "lines": 213,
+    "sha256": "145e170d02e34274757ce994e982d712c388b09b482ad2266e1bc594557f6a34",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/M52_GUIDED_LOCAL_ACTIVATION.md",
+    "lines": 306,
+    "sha256": "505a3b7891b70c0702f975d1965cc634f327c8eb38100681b7407d8d94526075",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/REVIEW_PACKET.md",
+    "lines": 2239,
+    "sha256": "51d8ca20e3be160d72dfce77cbcebb0f74680b99e90b03874aeecdc385563861",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/03_ACADEMIC_PRODUCT_TRACEABILITY.md",
+    "lines": 107,
+    "sha256": "12818818f11b3be2c151cdd47fdd58fb1375ab578ebd48595b96c6b8fba8a1fd",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/04_CANONICAL_DATA_MODEL.md",
+    "lines": 362,
+    "sha256": "5cfc6ca94dc0fb6ffcedf7ea228fa7034bf9957055d6c3dbf41842b1f71029f1",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/07_ML_INTEGRATION_ARCHITECTURE.md",
+    "lines": 395,
+    "sha256": "97cfa800394b2fe8e68d6ae9eb5d6197813d6f49f56667d0bbf64548c5e6f413",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/11_IMPLEMENTATION_ROADMAP.md",
+    "lines": 282,
+    "sha256": "8ed72cad6bb3b992affac97bc494181b9e639d5f74b61da5949c807d1584391c",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/12_SECURITY_PRIVACY_AND_GATES.md",
+    "lines": 48,
+    "sha256": "7b7f83c8b10c24cbdff6f5418216ef38329f3f1d040453626e0f6fc54b41e148",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/14_NEXT_MILESTONE_CODEX_PROMPT.md",
+    "lines": 21,
+    "sha256": "4732294eacc41bb9c0cd5bcedd11c126dfce705f0780068df991bda3dc015815",
+    "status": "reviewed source/document; no execution authorization"
+  },
+  {
+    "path": "docs/data-intelligence-integration/CAPABILITY_TRACEABILITY.json",
+    "lines": 2092,
+    "sha256": "2e3aa9f9ad8c9d520e52ae116391f20cb3ab9c00abd96beb6050fe4a34521c3f",
+    "status": "reviewed source/document; no execution authorization"
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/app/learning_sync/local_gate.py",
+    "historical_sha256": "c2caf343c45b57f452052221bd71f4b9d51720a68d7e828f3e6bccc927661fd4",
+    "current_sha256": "c2caf343c45b57f452052221bd71f4b9d51720a68d7e828f3e6bccc927661fd4",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/app/learning_sync/account_config.py",
+    "historical_sha256": "ee18ce558cec5c6a74e2cc4abe7a4e10b5463143cbcf8260ff8d83e3e8671e51",
+    "current_sha256": "ee18ce558cec5c6a74e2cc4abe7a4e10b5463143cbcf8260ff8d83e3e8671e51",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/app/learning_sync/postgres.py",
+    "historical_sha256": "a8e526295fdf1a160ccb86ce901b4de91f9a72bb8012c00f037beb11abc6453c",
+    "current_sha256": "a8e526295fdf1a160ccb86ce901b4de91f9a72bb8012c00f037beb11abc6453c",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/app/learning_sync/invite_admin.py",
+    "historical_sha256": "13752f208bd03fb0df7208b2975b24090e453051e0a11315bf2e6239f6fea44e",
+    "current_sha256": "13752f208bd03fb0df7208b2975b24090e453051e0a11315bf2e6239f6fea44e",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/tests/test_m52_gate_v2_unit.py",
+    "historical_sha256": "d49cf7bf5e7860d589db466c8a10803a724e7b1a0554e5da02da833e0a1a7751",
+    "current_sha256": "d49cf7bf5e7860d589db466c8a10803a724e7b1a0554e5da02da833e0a1a7751",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "docs/M52_GUIDED_LOCAL_ACTIVATION.md",
+    "historical_sha256": "505a3b7891b70c0702f975d1965cc634f327c8eb38100681b7407d8d94526075",
+    "current_sha256": "505a3b7891b70c0702f975d1965cc634f327c8eb38100681b7407d8d94526075",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "docs/M52_ACTIVATION_READINESS.md",
+    "historical_sha256": "06ec253319eadef515960cd78ac926db9fa262ba1296198157bd447f5fa05de5",
+    "current_sha256": "06ec253319eadef515960cd78ac926db9fa262ba1296198157bd447f5fa05de5",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "docs/M52_ACTIVATION_GRANTS.sql",
+    "historical_sha256": "36fd7fe9d0b55f33cd33d17253afb33469b47a06ffd332bbafffbb72b8331dd3",
+    "current_sha256": "36fd7fe9d0b55f33cd33d17253afb33469b47a06ffd332bbafffbb72b8331dd3",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "docs/M52_DATABASE_MIGRATION.md",
+    "historical_sha256": "05a4a34e2c57eb137885349a428e718037e37d31ea2003ca4d60dae48f3f0b50",
+    "current_sha256": "05a4a34e2c57eb137885349a428e718037e37d31ea2003ca4d60dae48f3f0b50",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "docs/M52_GATE_DB_PREFLIGHT.sql",
+    "historical_sha256": "bf1d4f95848d7c0e99cd3f81b75a83d6351a725687ecdc93e7b4ba93ace9b7ee",
+    "current_sha256": "bf1d4f95848d7c0e99cd3f81b75a83d6351a725687ecdc93e7b4ba93ace9b7ee",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/app/learning_sync/migrations.py",
+    "historical_sha256": "01acfc810d9239c5d2c292f42fb6390f7ddd9d17d3a2bdf287345114bb8f7c9c",
+    "current_sha256": "01acfc810d9239c5d2c292f42fb6390f7ddd9d17d3a2bdf287345114bb8f7c9c",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/alembic/env.py",
+    "historical_sha256": "7f72e5fe13242e28ece30a675075b8603f9f1de8033b74d2a722e6ea31a7fe72",
+    "current_sha256": "7f72e5fe13242e28ece30a675075b8603f9f1de8033b74d2a722e6ea31a7fe72",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/migrations/001_learning.up.sql",
+    "historical_sha256": "c75fa6a6950e325e242ab19bec4b300bfa44385706f0723afe892b0b5bc5a7e9",
+    "current_sha256": "c75fa6a6950e325e242ab19bec4b300bfa44385706f0723afe892b0b5bc5a7e9",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/migrations/002_operations.up.sql",
+    "historical_sha256": "28082ecad42a56ac408f61c92f00a51d65ccb422eef32764ae86e8209f11e7e5",
+    "current_sha256": "28082ecad42a56ac408f61c92f00a51d65ccb422eef32764ae86e8209f11e7e5",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/migrations/003_account_learning.up.sql",
+    "historical_sha256": "dadd926aee7c5d4759d3b6e6b8728807478a597b94840df7a16073262ffc155f",
+    "current_sha256": "dadd926aee7c5d4759d3b6e6b8728807478a597b94840df7a16073262ffc155f",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/alembic/versions/001_foundation.py",
+    "historical_sha256": "caea9f46ffca7a34075a088ac004e9261e81e7889709f28d6e7eea60d685d0ee",
+    "current_sha256": "caea9f46ffca7a34075a088ac004e9261e81e7889709f28d6e7eea60d685d0ee",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/alembic/versions/002_operations.py",
+    "historical_sha256": "ad0eeec126d10c0b98a32d2b13ecc92b7e78d514237933296a3de80897c5b8c9",
+    "current_sha256": "ad0eeec126d10c0b98a32d2b13ecc92b7e78d514237933296a3de80897c5b8c9",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "path": "backend/alembic/versions/003_account_learning.py",
+    "historical_sha256": "cd09b1bb3cffeaf1c1f9ed8af76903dd611543cd485206842dd96d2e4f169d32",
+    "current_sha256": "cd09b1bb3cffeaf1c1f9ed8af76903dd611543cd485206842dd96d2e4f169d32",
+    "unchanged": true,
+    "authorization": "historical review only; Gate DB not approved"
+  },
+  {
+    "source": "docs/data-intelligence-integration/SOURCE_PRESERVATION_BASELINE.json",
+    "path": "backend/app/learning_sync/runtime.py",
+    "historical_sha256": "d03494b99ea0e888ff8e678b9193cd5d4809cdcc5815e52a755c59d0af700a08",
+    "current_sha256": "1c5845d25565a647c23d08c47323e1794625aa0bcad020656c2c1edd9274b413",
+    "unchanged": false,
+    "authorization": "Historical before-state hash; not a current-source approval"
+  },
+  {
+    "source": "docs/data-intelligence-integration/m52-a/BASELINE.json",
+    "path": "backend/app/learning_sync/runtime.py",
+    "historical_sha256": "d03494b99ea0e888ff8e678b9193cd5d4809cdcc5815e52a755c59d0af700a08",
+    "current_sha256": "1c5845d25565a647c23d08c47323e1794625aa0bcad020656c2c1edd9274b413",
+    "unchanged": false,
+    "authorization": "Historical before-state hash; not a current-source approval"
+  },
+  {
+    "source": "docs/data-intelligence-integration/SOURCE_PRESERVATION_BASELINE.json",
+    "path": "backend/app/learning_sync/account_repository.py",
+    "historical_sha256": "3bc823889659e65774e96070c9665f31c7060408daa4e0e4aee44e1eef674fc6",
+    "current_sha256": "f4a112d658b16981b0be0de3f757e4cfcd1020709309896f125336aee6ef0299",
+    "unchanged": false,
+    "authorization": "Historical before-state hash; not a current-source approval"
+  },
+  {
+    "source": "docs/data-intelligence-integration/m52-a/BASELINE.json",
+    "path": "backend/app/learning_sync/account_repository.py",
+    "historical_sha256": "3bc823889659e65774e96070c9665f31c7060408daa4e0e4aee44e1eef674fc6",
+    "current_sha256": "f4a112d658b16981b0be0de3f757e4cfcd1020709309896f125336aee6ef0299",
+    "unchanged": false,
+    "authorization": "Historical before-state hash; not a current-source approval"
+  }
+]

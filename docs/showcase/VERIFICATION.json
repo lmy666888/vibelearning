@@ -1,0 +1,82 @@
+{
+  "verifiedOn": "2026-12-03",
+  "scope": "Local showcase and selected regression; no live provider, database or cloud checks",
+  "frontend": {
+    "command": "npm test -- --reporter=json --outputFile=/tmp/vibelearning-showcase-verification/vitest-final.json",
+    "passed": 1303,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backend": {
+    "command": ".venv/bin/python -m pytest tests/test_cs_io_contract.py tests/test_cs_judge.py tests/test_cs_practice.py tests/test_cs_readiness.py tests/test_health.py tests/test_ml_lab.py -q -p no:cacheprovider",
+    "passed": 254,
+    "failed": 0,
+    "skipped": 4,
+    "skipReason": "Actual academic model integration requires explicit opt-in root; no opt-in supplied",
+    "warnings": [
+      "Existing Starlette TestClient deprecation"
+    ]
+  },
+  "showcaseBrowser": {
+    "command": "npx --no-install playwright test --config playwright.architecture.config.ts",
+    "passed": 4,
+    "failed": 0,
+    "checks": [
+      "1920x1080 interaction and presentation fit",
+      "No API requests or overwrite of seeded learning progress",
+      "390px layout and keyboard activation",
+      "Original product entry retained"
+    ]
+  },
+  "existingProductBrowser": {
+    "command": "npx --no-install playwright test public-demo.spec.ts platform.spec.ts --project chromium --output /tmp/vibelearning-showcase-verification/product-artifacts",
+    "passed": 20,
+    "failed": 0,
+    "note": "Mocked/local browser regression; absent optional backend generated proxy warnings, not a live-backend availability test"
+  },
+  "typecheck": "PASS",
+  "productionBuild": "PASS",
+  "productionShowcaseMarkerCheck": "PASS \u2014 absent from built JavaScript",
+  "academicModelHashCheck": {
+    "matched": 10,
+    "total": 10,
+    "deserialized": false
+  },
+  "academicSources": [
+    {
+      "label": "Part II schema",
+      "path": "2026-11-18-vibelearning-part2/sql/01_schema.sql",
+      "sha256": "e0401ec16bfccce78b6bdf0efdc71d56431d7db72b8d0122c7ea01862565d61c"
+    },
+    {
+      "label": "Part III evaluation",
+      "path": "2026-11-30-vibelearning-part3/evidence/ml_evaluation.json",
+      "sha256": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14"
+    },
+    {
+      "label": "Part III DB-only forecasts",
+      "path": "2026-12-01-part3-raw-evidence-repair-v2/DATABASE_ONLY_FORECAST_ACCEPTANCE.json",
+      "sha256": "1131c407bd41b47d4b931fbedaa16b4c60bb594f7bf3202de57850e28d7ea218"
+    },
+    {
+      "label": "Synapse actual query results",
+      "path": "2026-12-01-part3-cloud-analytics-execution-v2/CLOUD_QUERY_RESULTS.json",
+      "sha256": "77c1018ba9c9e2f7abc94a24e05e6131522fa1badbd6f7021365ce54c68752ef"
+    },
+    {
+      "label": "Final accepted archive receipt",
+      "path": "2026-12-01-part3-final-revised-review-v1/FINAL_ARCHIVE_RECEIPT.json",
+      "sha256": "92571c90b353bfe21fe38a292ca9c6182f473b9e17867ca52e79550a9eb88dda"
+    }
+  ],
+  "databaseConnections": 0,
+  "cloudOrPaidAIRequests": 0,
+  "modelsTrained": 0,
+  "newDependencies": 0,
+  "knownLimitations": [
+    "Full backend suite not rerun; existing historical M5.2 fixture/gate failures remain disclosed",
+    "External AI, account runtime and trusted Judge availability are not validated",
+    "Large existing Monaco / Three.js production chunks still warn",
+    "Academic outputs are historical accepted synthetic-data research, not new experiment results"
+  ]
+}

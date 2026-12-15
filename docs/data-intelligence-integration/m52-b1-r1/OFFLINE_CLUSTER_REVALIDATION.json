@@ -1,0 +1,18 @@
+{
+  "status": "PASS_OFFLINE_ONLY",
+  "original_approved_hashes_match": true,
+  "159_source_and_6_binary_pins_match": true,
+  "shutdown_receipt_matches": true,
+  "root_and_data_inode_device_uid_match": true,
+  "config_hashes_match": true,
+  "private_modes_match": true,
+  "credential_contents_read": false,
+  "control_metadata": {
+    "Database system identifier": "7716719885741437435",
+    "Database cluster state": "shut down"
+  },
+  "pid_and_socket_absent": true,
+  "database_connections": 0,
+  "SQL": 0,
+  "lifecycle": 0
+}

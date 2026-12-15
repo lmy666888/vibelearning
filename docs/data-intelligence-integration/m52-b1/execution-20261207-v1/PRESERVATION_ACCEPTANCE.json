@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "approved_plan_hash_matches": true,
+  "approved_source_manifest_matches": true,
+  "pinned_source_files": 159,
+  "binary_pins": 6,
+  "mismatches": [],
+  "baseline_files_checked": 1145,
+  "baseline_drift": [],
+  "indexed_academic_files": 38,
+  "academic_drift": [],
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "excluded_database_targets_accessed": false
+}

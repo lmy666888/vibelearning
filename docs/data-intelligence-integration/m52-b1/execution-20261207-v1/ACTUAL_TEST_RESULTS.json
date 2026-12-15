@@ -1,0 +1,181 @@
+{
+  "source": "actual JUnit, not prospective counts",
+  "counts": {
+    "collected": 27,
+    "passed": 26,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 0
+  },
+  "cases": [
+    {
+      "name": "test_migration_registry",
+      "status": "PASS",
+      "seconds": "0.038",
+      "failure": []
+    },
+    {
+      "name": "test_exact_registry_and_constraints",
+      "status": "PASS",
+      "seconds": "0.049",
+      "failure": []
+    },
+    {
+      "name": "test_duplicate_registry_primary_key_rejected",
+      "status": "PASS",
+      "seconds": "0.000",
+      "failure": []
+    },
+    {
+      "name": "test_invalid_revision_fk_and_check_rejected",
+      "status": "PASS",
+      "seconds": "0.001",
+      "failure": []
+    },
+    {
+      "name": "test_registry_lesson_unique_rejected",
+      "status": "PASS",
+      "seconds": "0.000",
+      "failure": []
+    },
+    {
+      "name": "test_actual_roles_and_scram",
+      "status": "PASS",
+      "seconds": "0.012",
+      "failure": []
+    },
+    {
+      "name": "test_wrong_password_rejected",
+      "status": "FAIL",
+      "seconds": "0.003",
+      "failure": [
+        "assert None == '28P01'\n +  where None = OperationalError('connection failed: connection to server on socket \"/Users/mingyi/.local/run/vl-m52b1-20261207-v1/.s.PGSQL.55434\" failed: FATAL:  password authentication failed for user \"vl_m52b1_app\"').sqlstate\n +    where OperationalError('connection failed: connection to server on socket \"/Users/mingyi/.local/run/vl-m52b1-20261207-v1/.s.PGSQL.55434\" failed: FATAL:  password authentication failed for user \"vl_m52b1_app\"') = <ExceptionInfo OperationalError('connection failed: connection to server on socket \"/Users/mingyi/.local/run/vl-m52b1-20261207-v1/.s.PGSQL.55434\" failed: FATAL:  password authentication failed for user \"vl_m52b1_app\"') tblen=2>.value"
+      ]
+    },
+    {
+      "name": "test_runtime_denied_ddl_and_invitations",
+      "status": "PASS",
+      "seconds": "0.018",
+      "failure": []
+    },
+    {
+      "name": "test_inviter_denied_unrelated_tables",
+      "status": "PASS",
+      "seconds": "0.004",
+      "failure": []
+    },
+    {
+      "name": "test_twelve_force_rls_tables",
+      "status": "PASS",
+      "seconds": "0.001",
+      "failure": []
+    },
+    {
+      "name": "test_database_cross_user_tenant_and_no_context",
+      "status": "PASS",
+      "seconds": "0.014",
+      "failure": []
+    },
+    {
+      "name": "test_pool_local_context_reset",
+      "status": "PASS",
+      "seconds": "0.012",
+      "failure": []
+    },
+    {
+      "name": "test_four_activity_evidence_export[ml-attention-cp0]",
+      "status": "PASS",
+      "seconds": "0.202",
+      "failure": []
+    },
+    {
+      "name": "test_four_activity_evidence_export[math-derivatives-cp1]",
+      "status": "PASS",
+      "seconds": "0.051",
+      "failure": []
+    },
+    {
+      "name": "test_four_activity_evidence_export[uniform-electric-field-cp2]",
+      "status": "PASS",
+      "seconds": "0.060",
+      "failure": []
+    },
+    {
+      "name": "test_four_activity_evidence_export[reverse-linked-list-cp3]",
+      "status": "PASS",
+      "seconds": "0.067",
+      "failure": []
+    },
+    {
+      "name": "test_invalid_batch_rolls_back_all_facts",
+      "status": "PASS",
+      "seconds": "0.064",
+      "failure": []
+    },
+    {
+      "name": "test_duplicate_digest_conflict_and_revision_conflict",
+      "status": "PASS",
+      "seconds": "0.040",
+      "failure": []
+    },
+    {
+      "name": "test_concurrent_events_one_revision_winner",
+      "status": "PASS",
+      "seconds": "0.048",
+      "failure": []
+    },
+    {
+      "name": "test_delete_replay_generation_and_identity_retention",
+      "status": "PASS",
+      "seconds": "0.057",
+      "failure": []
+    },
+    {
+      "name": "test_bff_csrf_cookie_logout_denial_and_expiry",
+      "status": "PASS",
+      "seconds": "0.060",
+      "failure": []
+    },
+    {
+      "name": "test_production_target_guard_still_rejects_disposable",
+      "status": "PASS",
+      "seconds": "0.001",
+      "failure": []
+    },
+    {
+      "name": "test_missing_and_future_head_and_extra_registry_rejected",
+      "status": "PASS",
+      "seconds": "0.006",
+      "failure": []
+    },
+    {
+      "name": "test_concurrent_delete_and_ingest_no_resurrection",
+      "status": "PASS",
+      "seconds": "0.051",
+      "failure": []
+    },
+    {
+      "name": "test_owner_qualified_session_invitation_fk",
+      "status": "PASS",
+      "seconds": "0.001",
+      "failure": []
+    },
+    {
+      "name": "test_bff_rotation_uninvited_and_revocation",
+      "status": "PASS",
+      "seconds": "0.038",
+      "failure": []
+    },
+    {
+      "name": "test_two_account_users_owner_export_and_no_cross_delete",
+      "status": "PASS",
+      "seconds": "0.107",
+      "failure": []
+    }
+  ],
+  "junit_sha256": "9238ee410cf3cd94a1ffeacd2e02364ac9579065898cc197931b1a2ae1e8e87c",
+  "runner_test_stage_exit": 1,
+  "test_process_exit": "nonzero (CalledProcessError); numeric child code not retained by approved runner",
+  "integration_log": "NOT_CREATED: check=True raised before the runner wrote integration.log"
+}

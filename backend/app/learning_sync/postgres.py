@@ -9,19 +9,28 @@ from psycopg_pool import ConnectionPool, PoolTimeout, PoolClosed, TooManyRequest
 from psycopg import Error
 from .service import Principal, SyncError, STATES, digest
 
+EXPORT_COLUMNS={
+ 'learning_sessions':'id,concept_id,activity_id,topic_id,started_at,ended_at,schema_version,state_version,generation,state',
+ 'learning_events':'id,session_id,concept_id,event_type,event_version,idempotency_key,occurred_at,received_at,sequence,validated_payload',
+ 'learning_progress':'concept_id,progress_version,last_activity_at,derived_state',
+ 'assessment_attempts':'id,concept_id,assessment_id,assessment_version,evidence_reference,result,created_at',
+ 'user_preferences':'language,updated_at', 'feedback':'id,understanding,confusing,reuse,created_at'}
+
 def wire(row):
     if row is None:return None
     return {('revision' if k=='state_version' else k):str(v) if isinstance(v,UUID) else v.timestamp() if isinstance(v,datetime) else v for k,v in row.items()}
 
 class PostgresDatabase:
-    def __init__(self,dsn,*,size=8):
+    def __init__(self,dsn,*,size=8,connection_guard=None,connection_kwargs=None):
         if type(size) is not int or not 1<=size<=16:raise ValueError('pool_limit')
+        self.connection_guard=connection_guard
         self.pool=ConnectionPool(dsn,min_size=0,max_size=size,max_waiting=64,timeout=.75,
-          kwargs={'row_factory':dict_row,'connect_timeout':2,'application_name':'vibelearning'},open=True)
+          kwargs={'row_factory':dict_row,'connect_timeout':2,'application_name':'vibelearning',**(connection_kwargs or {})},open=True)
     @contextmanager
     def transaction(self,p=None):
         try:
             with self.pool.connection() as db,db.transaction():
+                if self.connection_guard is not None:self.connection_guard(db)
                 role=db.execute('SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user').fetchone()
                 if role['rolsuper'] or role['rolbypassrls']:raise SyncError('privileged_database_role_forbidden',503)
                 db.execute("SET LOCAL search_path=learning,pg_catalog")
@@ -36,6 +45,8 @@ class PostgresDatabase:
     def close(self):self.pool.close(timeout=5)
 
 class PostgresLearningService:
+    export_columns=EXPORT_COLUMNS
+    erase_tables=('learning_events','assessment_attempts','learning_progress','learning_sessions','user_preferences','feedback')
     def __init__(self,database):self.database=database
     @contextmanager
     def transaction(self,p):
@@ -44,20 +55,20 @@ class PostgresLearningService:
             if not user or user['status']!='active':raise SyncError('identity_not_admitted',403)
             # Counter and serialization survive workers/restarts. Entire rejected transaction rolls back.
             db.execute('DELETE FROM rate_counters WHERE tenant_id=%s AND user_id=%s AND bucket<floor(extract(epoch FROM now())/60)-1',(p.tenant_id,p.user_id))
-            count=db.execute('''INSERT INTO rate_counters VALUES(%s,%s,floor(extract(epoch FROM now())/60),1)
+            count=db.execute('''INSERT INTO rate_counters(tenant_id,user_id,bucket,count) VALUES(%s,%s,floor(extract(epoch FROM now())/60),1)
               ON CONFLICT(tenant_id,user_id,bucket) DO UPDATE SET count=rate_counters.count+1 RETURNING count''',(p.tenant_id,p.user_id)).fetchone()['count']
             if count>60:raise SyncError('rate_limited',429)
             yield db,user['generation']
     def session(self,db,p,id):
         try:UUID(id)
         except (ValueError,TypeError):raise SyncError('session_not_found',404) from None
-        row=db.execute('SELECT * FROM learning_sessions WHERE tenant_id=%s AND user_id=%s AND id=%s',(p.tenant_id,p.user_id,id)).fetchone()
+        row=db.execute('SELECT tenant_id,user_id,id,concept_id,activity_id,topic_id,started_at,ended_at,schema_version,state_version,generation,state FROM learning_sessions WHERE tenant_id=%s AND user_id=%s AND id=%s',(p.tenant_id,p.user_id,id)).fetchone()
         if not row:raise SyncError('session_not_found',404)
         return wire(row)
     def create(self,p,b):
         with self.transaction(p) as (db,g):
             if b.generation!=g:raise SyncError('generation_invalidated',410)
-            old=db.execute('SELECT * FROM learning_sessions WHERE tenant_id=%s AND user_id=%s AND id=%s',(p.tenant_id,p.user_id,b.sessionId)).fetchone()
+            old=db.execute('SELECT tenant_id,user_id,id,concept_id,activity_id,topic_id,started_at,ended_at,schema_version,state_version,generation,state FROM learning_sessions WHERE tenant_id=%s AND user_id=%s AND id=%s',(p.tenant_id,p.user_id,b.sessionId)).fetchone()
             if old:
                 if any(old[k]!=getattr(b,v) for k,v in [('concept_id','conceptId'),('topic_id','topicId'),('activity_id','activityId')]):raise SyncError('session_conflict')
                 return wire(old)
@@ -89,7 +100,7 @@ class PostgresLearningService:
                 db.execute('UPDATE learning_sessions SET state_version=%s,state=%s WHERE tenant_id=%s AND user_id=%s AND id=%s',(revision,state,p.tenant_id,p.user_id,b.sessionId))
                 old=db.execute('SELECT derived_state FROM learning_progress WHERE tenant_id=%s AND user_id=%s AND concept_id=%s',(p.tenant_id,p.user_id,s['concept_id'])).fetchone()
                 projected=max((state,old['derived_state'] if old else 'not-started'),key=STATES.get)
-                db.execute('''INSERT INTO learning_progress VALUES(%s,%s,%s,1,now(),%s) ON CONFLICT(tenant_id,user_id,concept_id)
+                db.execute('''INSERT INTO learning_progress(tenant_id,user_id,concept_id,progress_version,last_activity_at,derived_state) VALUES(%s,%s,%s,1,now(),%s) ON CONFLICT(tenant_id,user_id,concept_id)
                   DO UPDATE SET progress_version=learning_progress.progress_version+1,last_activity_at=now(),derived_state=excluded.derived_state''',(p.tenant_id,p.user_id,s['concept_id'],projected))
             return dict(version=1,generation=g,revision=revision,receipts=receipts,state=state,authority='client-reported-only',trustedExam=False,masteryAuthority=False)
     def read(self,p,id):
@@ -100,9 +111,9 @@ class PostgresLearningService:
     def export(self,p):
         with self.transaction(p) as (db,g):
             result={}
-            for table in ('learning_sessions','learning_events','learning_progress','assessment_attempts','user_preferences','feedback'):
+            for table,columns in self.export_columns.items():
                 # Fixed identifier allowlist; all values remain bound parameters.
-                rows=db.execute(f'SELECT * FROM {table} WHERE tenant_id=%s AND user_id=%s LIMIT 2001',(p.tenant_id,p.user_id)).fetchall()
+                rows=db.execute(f'SELECT {columns} FROM {table} WHERE tenant_id=%s AND user_id=%s LIMIT 2001',(p.tenant_id,p.user_id)).fetchall()
                 if len(rows)>2000:raise SyncError('export_requires_pagination',409)
                 result[table]=[wire(r) for r in rows]
             return dict(version=1,generation=g,data=result,authority='client-reported-only')
@@ -113,7 +124,7 @@ class PostgresLearningService:
                 if old['prior_generation']!=b.expectedGeneration:raise SyncError('deletion_conflict')
                 return dict(version=1,generation=g,deleted=True)
             if g!=b.expectedGeneration:raise SyncError('generation_conflict')
-            for table in ('learning_events','assessment_attempts','learning_progress','learning_sessions','user_preferences','feedback'):
+            for table in self.erase_tables:
                 db.execute(f'DELETE FROM {table} WHERE tenant_id=%s AND user_id=%s',(p.tenant_id,p.user_id))
             db.execute('UPDATE users SET generation=generation+1 WHERE tenant_id=%s AND id=%s',(p.tenant_id,p.user_id))
             db.execute('INSERT INTO deletion_receipts(tenant_id,user_id,request_id,prior_generation,generation) VALUES(%s,%s,%s,%s,%s)',(p.tenant_id,p.user_id,b.requestId,g,g+1))
@@ -121,7 +132,7 @@ class PostgresLearningService:
     def preferences(self,p,b):
         with self.transaction(p) as (db,g):
             if b.generation!=g:raise SyncError('generation_invalidated',410)
-            db.execute('''INSERT INTO user_preferences VALUES(%s,%s,%s,now()) ON CONFLICT(tenant_id,user_id)
+            db.execute('''INSERT INTO user_preferences(tenant_id,user_id,language,updated_at) VALUES(%s,%s,%s,now()) ON CONFLICT(tenant_id,user_id)
               DO UPDATE SET language=excluded.language,updated_at=now()''',(p.tenant_id,p.user_id,b.language))
             return dict(version=1,language=b.language)
     def feedback(self,p,b):
@@ -129,5 +140,5 @@ class PostgresLearningService:
             if b.generation!=g:raise SyncError('generation_invalidated',410)
             old=db.execute('SELECT * FROM feedback WHERE tenant_id=%s AND user_id=%s AND id=%s',(p.tenant_id,p.user_id,b.id)).fetchone()
             if old and any(old[k]!=getattr(b,k) for k in ('understanding','confusing','reuse')):raise SyncError('feedback_conflict')
-            if not old:db.execute('INSERT INTO feedback VALUES(%s,%s,%s,%s,%s,%s,now())',(p.tenant_id,p.user_id,b.id,b.understanding,b.confusing,b.reuse))
+            if not old:db.execute('INSERT INTO feedback(tenant_id,user_id,id,understanding,confusing,reuse,created_at) VALUES(%s,%s,%s,%s,%s,%s,now())',(p.tenant_id,p.user_id,b.id,b.understanding,b.confusing,b.reuse))
             return dict(version=1,received=True,receipt=b.id)

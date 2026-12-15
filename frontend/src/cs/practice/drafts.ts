@@ -1,3 +1,4 @@
+import {learningStorage} from '../../sync/scope';
 import type {ProblemId} from '../judge/contracts';
 import {validSource} from '../judge/drafts';
 import templates from './starters.json';
@@ -10,5 +11,5 @@ function read(storage:Pick<Storage,'getItem'>){
  if(!data||typeof data!=='object'||Array.isArray(data)||Object.entries(data).some(([k,v])=>!Object.hasOwn(starters,k)||!validSource(v)))throw Error('Invalid draft');
  return data as Partial<Record<ProblemId,string>>;
 }
-export function loadPracticeDraft(id:ProblemId,storage:Pick<Storage,'getItem'>=localStorage){try{return {source:read(storage)[id]??practiceStarter(id),recovered:false};}catch{return {source:practiceStarter(id),recovered:true};}}
-export function savePracticeDraft(id:ProblemId,source:string,storage:Pick<Storage,'getItem'|'setItem'>=localStorage){if(!validSource(source))throw Error('Invalid source');const data=read(storage);data[id]=source;storage.setItem(PRACTICE_DRAFT_KEY,JSON.stringify(data));}
+export function loadPracticeDraft(id:ProblemId,storage:Pick<Storage,'getItem'>=learningStorage()){try{return {source:read(storage)[id]??practiceStarter(id),recovered:false};}catch{return {source:practiceStarter(id),recovered:true};}}
+export function savePracticeDraft(id:ProblemId,source:string,storage:Pick<Storage,'getItem'|'setItem'>=learningStorage()){if(!validSource(source))throw Error('Invalid source');const data=read(storage);data[id]=source;storage.setItem(PRACTICE_DRAFT_KEY,JSON.stringify(data));}

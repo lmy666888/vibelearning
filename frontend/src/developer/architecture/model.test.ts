@@ -1,0 +1,9 @@
+import {describe,it,expect} from 'vitest';
+import {graphs,inventory,roadmap} from './model';
+import evidence from './evidence.json';
+describe('internal architecture evidence contracts',()=>{
+ it('separates populated curriculum from roadmap courses',()=>{expect(inventory).toMatchObject({activities:47,activeCourses:21,declaredCourses:50,modules:21,lessons:47});expect(inventory.byLab.reduce((s,l)=>s+l.count,0)).toBe(inventory.activities);});
+ it('every diagram node supplies status, contract and source evidence',()=>{for(const g of Object.values(graphs)){const ids=new Set(g.nodes.map(n=>n.id));expect(ids.size).toBe(g.nodes.length);for(const n of g.nodes){expect(['Implemented','Academic Prototype','In Progress','Planned','Blocked']).toContain(n.status);for(const x of [n.responsibility,n.inputs,n.outputs,n.integration,...n.sources])expect(x.length).toBeGreaterThan(10);}for(const e of g.edges)expect(ids.has(e.from)&&ids.has(e.to)).toBe(true);}});
+ it('does not enable official Judge or academic product integration',()=>{expect(graphs.judge.nodes.find(n=>n.id==='sandbox')?.status).toBe('Blocked');expect(graphs.system.nodes.find(n=>n.id==='account')?.status).toBe('In Progress');expect(graphs.system.nodes.find(n=>n.id==='future')?.status).toBe('Planned');expect(graphs.system.edges.find(e=>e.to==='future')?.future).toBe(true);expect(roadmap.find(r=>r.title.includes('Judge'))?.status).toBe('Blocked');});
+ it('keeps academic results synthetic and hash-addressed',()=>{expect(evidence.sources).toHaveLength(5);for(const s of evidence.sources){expect(s.sha256).toMatch(/^[a-f0-9]{64}$/);expect(s.path).not.toMatch(/^\/|\.\./);}expect(evidence.part3.averagePrecision).toBeCloseTo(0.7447410985627178,14);expect(evidence.part3.rocAuc).toBeCloseTo(0.6794780419861199,14);expect(graphs.data.summary).toContain('synthetic');});
+});

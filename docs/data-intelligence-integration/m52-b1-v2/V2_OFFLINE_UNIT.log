@@ -1,0 +1,32 @@
+test_capture_drains_both_pipes_with_bounded_memory (__main__.Evidence.test_capture_drains_both_pipes_with_bounded_memory) ... ok
+test_exact28_and_zero_errors_skips_deselections (__main__.Evidence.test_exact28_and_zero_errors_skips_deselections) ... ok
+test_failure_receipt_before_propagation (__main__.Evidence.test_failure_receipt_before_propagation) ... ok
+test_grant_byte_derivation_only_target_changes (__main__.Evidence.test_grant_byte_derivation_only_target_changes) ... ok
+test_junit_required_and_real_failure_not_ignored (__main__.Evidence.test_junit_required_and_real_failure_not_ignored) ... ok
+test_never_overwrite_earlier_evidence (__main__.Evidence.test_never_overwrite_earlier_evidence) ... ok
+test_no_operator_level_deletion_or_v1_continuation (__main__.Evidence.test_no_operator_level_deletion_or_v1_continuation) ... ok
+test_plugin_reports_actual_error_priority (__main__.Evidence.test_plugin_reports_actual_error_priority) ... ok
+test_raw_numeric_and_secret_rows_omitted (__main__.Evidence.test_raw_numeric_and_secret_rows_omitted) ... ok
+test_signal_and_timeout_not_success (__main__.Evidence.test_signal_and_timeout_not_success) ... ok
+test_snapshot_scope_all22_tables_and_quiescence (__main__.Evidence.test_snapshot_scope_all22_tables_and_quiescence) ... ok
+test_timeout_terminates_only_supplied_child (__main__.Evidence.test_timeout_terminates_only_supplied_child) ... ok
+test_affected_rowcount_required (__main__.Fixtures.test_affected_rowcount_required) ... ok
+test_ast_syntax_and_import_only (__main__.Fixtures.test_ast_syntax_and_import_only) ... ok
+test_credentials_different_and_identity_new_guard (__main__.Fixtures.test_credentials_different_and_identity_new_guard) ... ok
+test_denied_invitation_update_scoped (__main__.Fixtures.test_denied_invitation_update_scoped) ... ok
+test_guarded_head_expected_before_mutation (__main__.Fixtures.test_guarded_head_expected_before_mutation) ... ok
+test_head_delete_has_predicate (__main__.Fixtures.test_head_delete_has_predicate) ... ok
+test_missing_stale_future_and_restored_head (__main__.Fixtures.test_missing_stale_future_and_restored_head) ... ok
+test_new_housekeeping_asserts_expired_and_live (__main__.Fixtures.test_new_housekeeping_asserts_expired_and_live) ... ok
+test_new_target_isolated (__main__.Fixtures.test_new_target_isolated) ... ok
+test_no_bff_housekeeping_proxy (__main__.Fixtures.test_no_bff_housekeeping_proxy) ... ok
+test_original27_functions_retained (__main__.Fixtures.test_original27_functions_retained) ... ok
+test_sentinel_delete_all_five_identifiers (__main__.Fixtures.test_sentinel_delete_all_five_identifiers) ... ok
+test_unique_registry_sentinel (__main__.Fixtures.test_unique_registry_sentinel) ... ok
+test_v2_none_diagnostic_uses_exact_v2_target (__main__.Fixtures.test_v2_none_diagnostic_uses_exact_v2_target) ... ok
+test_v2_wrong_password_success_still_fails (__main__.Fixtures.test_v2_wrong_password_success_still_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.074s
+
+OK

@@ -4,13 +4,15 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from .contracts import SessionCreate,Batch,Deletion,Preferences,Feedback
+from .account_contracts import SessionV2,BatchV2
+from fastapi import Query
 from .service import LearningService,Principal,SyncError
 router=APIRouter(prefix='/v1/learning',tags=['learning'])
 
 def require_identity(request:Request):
     runtime=getattr(request.app.state,'learning_runtime',None)
     if runtime is None:raise HTTPException(401,detail={'code':'authentication_unavailable'},headers={'WWW-Authenticate':'Bearer'})
-    return invoke(lambda:runtime.identity.authenticate(request.headers.get('authorization','')))
+    return invoke(lambda:runtime.identity.authenticate_request(request) if hasattr(runtime.identity,'authenticate_request') else runtime.identity.authenticate(request.headers.get('authorization','')))
 
 def require_principal(identity=Depends(require_identity))->Principal:
     return identity.principal
@@ -46,10 +48,10 @@ def delete_account(request:Request,body:Deletion,identity=Depends(require_identi
     runtime=request.app.state.learning_runtime
     return invoke(lambda:runtime.identity.delete_account(identity,body,runtime.learning))
 @router.post('/sessions')
-def create(body:SessionCreate,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
+def create(body:SessionCreate|SessionV2,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
     return invoke(lambda:s.create(p,body))
 @router.post('/events')
-def ingest(body:Batch,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
+def ingest(body:Batch|BatchV2,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
     return invoke(lambda:s.ingest(p,body))
 @router.get('/sessions/{id}')
 def read(id:str,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
@@ -57,6 +59,7 @@ def read(id:str,p:Principal=Depends(require_principal),s:LearningService=Depends
 @router.get('/export')
 def export(p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
     return invoke(lambda:s.export(p))
+@router.delete('/account-data')
 @router.post('/delete')
 def erase(body:Deletion,p:Principal=Depends(require_principal),s:LearningService=Depends(require_service)):
     return invoke(lambda:s.erase(p,body))
@@ -70,14 +73,14 @@ def feedback(body:Feedback,p:Principal=Depends(require_principal),s:LearningServ
 class LearningBodyBoundary:
     def __init__(self,app):self.app=app
     async def __call__(self,scope,receive,send):
-        if scope['type']=='http' and scope['path'].startswith('/api/v1/learning/'):
+        if scope['type']=='http' and scope['path'].startswith(('/api/v1/learning/','/api/auth/')):
             original_send=send
             async def no_store(message):
                 if message['type']=='http.response.start':
-                    message={**message,'headers':[(k,v) for k,v in message.get('headers',[]) if k.lower() not in (b'cache-control',b'pragma')]+[(b'cache-control',b'no-store'),(b'pragma',b'no-cache')]}
+                    message={**message,'headers':[(k,v) for k,v in message.get('headers',[]) if k.lower() not in (b'cache-control',b'pragma')]+[(b'cache-control',b'no-store'),(b'pragma',b'no-cache'),(b'referrer-policy',b'no-referrer')]}
                 await original_send(message)
             send=no_store
-        if scope['type']!='http' or not scope['path'].startswith('/api/v1/learning/') or scope['method']!='POST':
+        if scope['type']!='http' or not scope['path'].startswith('/api/v1/learning/') or scope['method'] not in ('POST','DELETE'):
             return await self.app(scope,receive,send)
         async def error(code,status):return await JSONResponse({'detail':{'code':code}},status)(scope,receive,send)
         headers=dict(scope.get('headers',[]))
@@ -107,3 +110,14 @@ class LearningBodyBoundary:
                 delivered=True;return {'type':'http.request','body':bytes(data),'more_body':False}
             return await receive()
         await self.app(scope,replay,send)
+
+@router.get('/progress')
+@router.get('/history')
+@router.get('/dashboard')
+def dashboard(offset:int=Query(0,ge=0,le=2000),p:Principal=Depends(require_principal),s=Depends(require_service)):
+    if not hasattr(s,'dashboard'):raise HTTPException(503,detail={'code':'account_learning_unavailable'})
+    return invoke(lambda:s.dashboard(p,offset))
+@router.get('/progress/{activity_id}')
+def progress(activity_id:str,p:Principal=Depends(require_principal),s=Depends(require_service)):
+    if not hasattr(s,'dashboard'):raise HTTPException(503,detail={'code':'account_learning_unavailable'})
+    return invoke(lambda:s.dashboard(p,activity=activity_id))

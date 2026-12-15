@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "source": "docs/M52_ACTIVATION_GRANTS.sql",
+  "target": "prepared/disposable_grants.sql",
+  "only_replacements": {
+    "vibelearning_beta": "vl_m52_b1",
+    "vl_migrator": "vl_m52b1_migrator",
+    "vl_beta_app": "vl_m52b1_app",
+    "vl_beta_inviter": "vl_m52b1_inviter",
+    "55432": "55434"
+  },
+  "counts": {
+    "vibelearning_beta": 3,
+    "vl_migrator": 5,
+    "vl_beta_app": 29,
+    "vl_beta_inviter": 17,
+    "55432": 1
+  },
+  "privilege_statements": "unchanged modulo exact role/database/port identifiers; production file untouched"
+}

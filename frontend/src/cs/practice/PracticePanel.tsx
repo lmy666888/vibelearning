@@ -1,3 +1,4 @@
+import {learningStorage} from '../../sync/scope';
 import {evidence} from '../../intelligence/evidence';
 import {journey} from '../../learning/progress';
 import {useEffect,useRef,useState} from 'react';
@@ -8,24 +9,24 @@ import type {ProblemId} from '../judge/contracts';
 import {loadPracticeDraft,savePracticeDraft,practiceStarter} from './drafts';
 import {runPractice,type PracticeResult} from './runner';
 export function PracticePanel({id,onVariantChange}:{id:ProblemId;onVariantChange:(order:'preorder'|'inorder'|'postorder')=>void}){useLocale();
- const p=codingProblem(id),[draft]=useState(()=>loadPracticeDraft(id)),[source,setSource]=useState(draft.source),[sample,setSample]=useState(0),[phase,setPhase]=useState('idle'),[result,setResult]=useState<PracticeResult|null>(null),[comparison,setComparison]=useState<'matches'|'different'|'format'|'unavailable'|null>(null),[saved,setSaved]=useState(!draft.recovered),[replace,setReplace]=useState(false),[changed,setChanged]=useState(false);
+ const [storage]=useState(learningStorage);const p=codingProblem(id),[draft]=useState(()=>loadPracticeDraft(id,storage)),[source,setSource]=useState(draft.source),[sample,setSample]=useState(0),[phase,setPhase]=useState('idle'),[result,setResult]=useState<PracticeResult|null>(null),[comparison,setComparison]=useState<'matches'|'different'|'format'|'unavailable'|null>(null),[saved,setSaved]=useState(!draft.recovered),[replace,setReplace]=useState(false),[changed,setChanged]=useState(false);
  const revision=useRef(0);const pending=useRef<AbortController|null>(null);const busy=phase==='loading'||phase==='running'||phase==='comparing';
  useEffect(()=>()=>{pending.current?.abort();pending.current=null;},[]);
  useEffect(()=>{if(saved)return;const warn=(e:BeforeUnloadEvent)=>e.preventDefault();window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[saved]);
- function edit(value:string){revision.current++;setSource(value);setChanged(true);try{savePracticeDraft(id,value);setSaved(true);}catch{setSaved(false);}}
+ function edit(value:string){revision.current++;setSource(value);setChanged(true);try{savePracticeDraft(id,value,storage);setSaved(true);}catch{setSaved(false);}}
  async function run(){
   if(pending.current)return;const evidenceTicket=evidence.ticket(),ticket=journey.ticket('cs'),startedRevision=revision.current;const controller=new AbortController();pending.current=controller;setResult(null);setComparison(null);setChanged(false);
   try{
    const r=await runPractice(source,JSON.stringify(p.examples[sample].input)+'\n',setPhase,controller.signal);
-   if(controller.signal.aborted)return;setResult(r);if(id==='reverse-linked-list'&&r.status!=='completed'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);
+   if(controller.signal.aborted)return;setResult(r);if(!storage.namespace&&id==='reverse-linked-list'&&r.status!=='completed'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);
    if(r.status==='completed'){
     setPhase('comparing');
     try{
      const response=await fetch('/api/v2/cs/practice/compare',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(5000)]),body:JSON.stringify({mode:r.mode,problemId:id,sampleIndex:sample,stdout:r.stdout})});
      const text=await response.text();if(text.length>4096)throw Error();const c=JSON.parse(text);
      if(!response.ok||c.mode!==r.mode||c.official!==false||typeof c.matchesPublicSample!=='boolean'||typeof c.validOutputFormat!=='boolean')throw Error();
-     if(!controller.signal.aborted){setComparison(c.validOutputFormat?(c.matchesPublicSample?'matches':'different'):'format');if(id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice',c.validOutputFormat?(c.matchesPublicSample?'correct':'incorrect'):'incomplete',sample as 0|1,evidenceTicket);if(id==='reverse-linked-list'&&sample===0&&startedRevision===revision.current&&c.validOutputFormat&&c.matchesPublicSample)journey.practice('cs',ticket);}
-    }catch{if(!controller.signal.aborted){setComparison('unavailable');if(id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);}}
+     if(!controller.signal.aborted){setComparison(c.validOutputFormat?(c.matchesPublicSample?'matches':'different'):'format');if(!storage.namespace&&id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice',c.validOutputFormat?(c.matchesPublicSample?'correct':'incorrect'):'incomplete',sample as 0|1,evidenceTicket);if(!storage.namespace&&id==='reverse-linked-list'&&sample===0&&startedRevision===revision.current&&c.validOutputFormat&&c.matchesPublicSample)journey.practice('cs',ticket);}
+    }catch{if(!controller.signal.aborted){setComparison('unavailable');if(!storage.namespace&&id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);}}
    }
   }catch{if(!controller.signal.aborted)setResult({mode:'browser_practice_v1',status:'load_error',stdout:'',stderr:'',wallMs:0,python:''});}
   finally{if(pending.current===controller){pending.current=null;setPhase('idle');}}

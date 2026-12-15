@@ -1,0 +1,60 @@
+{
+  "reviewDate": "2026-12-03",
+  "frontend": {
+    "date": "2026-12-03",
+    "passed": 1303,
+    "failed": 0
+  },
+  "backend": {
+    "date": "2026-12-03",
+    "passed": 254,
+    "skipped": 4
+  },
+  "build": {
+    "status": "PASS",
+    "detail": "Typecheck and production build passed on 2026-12-03; showcase text absent from built JS. Existing Monaco / 3D chunk-size warnings remain."
+  },
+  "browser": {
+    "status": "4 passed",
+    "detail": "2026-12-03: desktop interaction, mobile / keyboard, preserved local progress, no API requests and unchanged normal entry. Existing public-demo/platform Chromium regression: 20 passed."
+  },
+  "part2": {
+    "tables": 20,
+    "views": 2,
+    "indexes": 13
+  },
+  "part3": {
+    "rocAuc": 0.6794780419861199,
+    "averagePrecision": 0.7447410985627178,
+    "heldout": 6750,
+    "forecasts": 150,
+    "maxProbabilityError": 0
+  },
+  "sources": [
+    {
+      "label": "Part II schema",
+      "path": "2026-11-18-vibelearning-part2/sql/01_schema.sql",
+      "sha256": "e0401ec16bfccce78b6bdf0efdc71d56431d7db72b8d0122c7ea01862565d61c"
+    },
+    {
+      "label": "Part III evaluation",
+      "path": "2026-11-30-vibelearning-part3/evidence/ml_evaluation.json",
+      "sha256": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14"
+    },
+    {
+      "label": "Part III DB-only forecasts",
+      "path": "2026-12-01-part3-raw-evidence-repair-v2/DATABASE_ONLY_FORECAST_ACCEPTANCE.json",
+      "sha256": "1131c407bd41b47d4b931fbedaa16b4c60bb594f7bf3202de57850e28d7ea218"
+    },
+    {
+      "label": "Synapse actual query results",
+      "path": "2026-12-01-part3-cloud-analytics-execution-v2/CLOUD_QUERY_RESULTS.json",
+      "sha256": "77c1018ba9c9e2f7abc94a24e05e6131522fa1badbd6f7021365ce54c68752ef"
+    },
+    {
+      "label": "Final accepted archive receipt",
+      "path": "2026-12-01-part3-final-revised-review-v1/FINAL_ARCHIVE_RECEIPT.json",
+      "sha256": "92571c90b353bfe21fe38a292ca9c6182f473b9e17867ca52e79550a9eb88dda"
+    }
+  ]
+}

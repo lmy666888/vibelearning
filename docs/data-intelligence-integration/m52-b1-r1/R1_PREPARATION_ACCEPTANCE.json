@@ -1,0 +1,36 @@
+{
+  "verdict": "NEEDS CHANGES",
+  "source_only_correction": "APPLIED_IN_SEPARATE_CANDIDATE_ONLY",
+  "offline_tests": {
+    "passed": 29,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "exit_status": 0
+  },
+  "real_database_tests_this_task": "NOT_EXECUTED",
+  "previous_real_database_result": {
+    "collected": 27,
+    "passed": 26,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 0
+  },
+  "old_B1_verdict": "PARTIAL_UNCHANGED",
+  "baseline_files_unchanged": 1180,
+  "original_test_AST_unchanged_except_wrong_password_function": true,
+  "reference_target_byte_identical": true,
+  "source_and_binary_candidate_pins_match": true,
+  "retained_cluster": "offline same ID/config/inode/permissions/stopped; no startup/connect/SQL",
+  "blocking_reviews": [
+    "Approve a historical-data-preserving test-only BFF cleanup design or explicitly revise the preservation requirement; not silently applied",
+    "Approve bounded catalog/denied-write probes and exclusive metadata-test strategy; no bulk deletion",
+    "Review/approve versioned new-journal target adapter and actual bounded process/lifecycle operator; original state is immutable"
+  ],
+  "continuation_plan_sha256": "9dba0f15acf4f0f97262b563e65d81bea80fdd256395a816ec9180448866522d",
+  "continuation_source_manifest_sha256": "af094290a030392ba6104524dbe5cdfa8f785e69dd6427c0368da9052dcc231c",
+  "original_state_and_artifacts_edited": false,
+  "production_code_modified": false
+}

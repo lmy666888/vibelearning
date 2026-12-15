@@ -1,0 +1,17 @@
+--- approved/prepared/integration_tests.py
++++ PROPOSED_NOT_APPLIED/prepared/integration_tests.py
+@@ -95,7 +95,13 @@
+     import psycopg
+     args=connargs('runtime');args.pop('passfile');args['password']='synthetic-deliberately-incorrect'
+     with pytest.raises(psycopg.OperationalError) as exc:psycopg.connect(**args)
+-    assert exc.value.sqlstate=='28P01'
++    # libpq connection-establishment failures may omit SQLSTATE. Require
++    # either the exact auth SQLSTATE or the exact rejection on this socket/role.
++    assert exc.value.sqlstate=='28P01' or (
++        exc.value.sqlstate is None
++        and ('password authentication failed for user "'+ROLES['runtime']+'"') in str(exc.value)
++        and str(SOCKET / ('.s.PGSQL.'+str(PORT))) in str(exc.value)
++    )
+ 
+ 
+ def test_runtime_denied_ddl_and_invitations():

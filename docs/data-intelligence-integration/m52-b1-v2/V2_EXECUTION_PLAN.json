@@ -1,0 +1,170 @@
+{
+  "plan_id": "m52-b1-v2-cleanroom-20261208-v1",
+  "status": "PENDING_EXPLICIT_OWNER_EXECUTION_APPROVAL",
+  "source_manifest_sha256": "31439cc02b35ce35fb332ac853fb4979dc780126eb4b86b5e0be0eab35fd1118",
+  "date": "2026-12-08",
+  "target": {
+    "version": "17.11",
+    "port_marker": 55435,
+    "root": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-v2-20261208-v1",
+    "data": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-v2-20261208-v1/data",
+    "socket": "/Users/mingyi/.local/run/vl-m52b1-v2-20261208-v1",
+    "private": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-v2-20261208-v1/private",
+    "database": "vl_m52_b1_v2",
+    "roles": {
+      "bootstrap": "vl_m52b1v2_bootstrap",
+      "migration": "vl_m52b1v2_migrator",
+      "runtime": "vl_m52b1v2_app",
+      "inviter": "vl_m52b1v2_inviter"
+    },
+    "TCP": false,
+    "system_identifier": "NEW_UNASSIGNED; must not equal7716719885741437435"
+  },
+  "stages": [
+    {
+      "number": 1,
+      "stage": "preflight",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py preflight --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Read-only code/bin/dependency/preservation/path/listener checks.",
+      "mandatory_guard_or_stop": "Unknown/mismatched pin, occupied55435 or existing target stops before creation.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 2,
+      "stage": "directories",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py directories --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Only fresh V2 root/socket/private/evidence/state; independent synthetic secrets0700/0600; collision check with wrong-password marker and private credential fingerprints.",
+      "mandatory_guard_or_stop": "Exclusive no-follow paths; never reuse a prior partial namespace/credentials.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 3,
+      "stage": "init",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py init --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Existing pinned17.11 initdb on new V2 data only; actual control ID captured, must differ from V1.",
+      "mandatory_guard_or_stop": "No existing data directory, no reset/reconstruction; fail/retain on any error.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 4,
+      "stage": "configure",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py configure --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Only new cluster include/HBA: no TCP, socket0700, SCRAM/exact role allowlist, host/local reject outside scope, quiet credential-safe logs.",
+      "mandatory_guard_or_stop": "Bind actual ID/inode/config hashes; do not change any existing cluster/host config.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 5,
+      "stage": "start",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py start --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Only V2 pg_ctl startup, private log; record and verify actual PID/UID/command/config/data identity.",
+      "mandatory_guard_or_stop": "No service registration/autostart; ambiguous start never leads to generic kill/automatic retry.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 6,
+      "stage": "validate",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py validate --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Read-only independent bootstrap SQL systemID/data_directory/version/db/role/no TCP after local identity guard.",
+      "mandatory_guard_or_stop": "Any mismatch closes connection and stops before bootstrap writes.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 7,
+      "stage": "bootstrap",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py bootstrap --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Create only3 V2 unprivileged roles and one vl_m52_b1_v2 DB from template0; bootstrap role is new cluster admin.",
+      "mandatory_guard_or_stop": "Roles/DB must be absent; no memberships/privileged runtime flags; preserve partial outcomes.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 8,
+      "stage": "migrate",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py migrate --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Unchanged001\u2192002\u2192003 via explicit current runner and V2 migrator; no004, stamp or replay.",
+      "mandatory_guard_or_stop": "Exact verified new target and fresh learning/ai_operations namespaces; fail closed.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 9,
+      "stage": "grants",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py grants --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Exact target-rebound copy of production grant definitions and verification, own BEGIN/COMMIT.",
+      "mandatory_guard_or_stop": "Only5 approved identifier substitutions; source/derived bytes pinned; no production grant edit.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 10,
+      "stage": "tests",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py tests --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Separate exact collect28 then run all mandatory cases with fail-fast; actual numeric code, bounded sanitized process receipts, real private JUnit/counts persisted.",
+      "mandatory_guard_or_stop": "Require original27+extra1 exact names; exit0/28PASS/zero errors/skips/deselections/not-executed and independently clean XML.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 11,
+      "stage": "restart",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py restart --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Quiescent client check; deterministic22-table before snapshot persisted; exact verified stop/start; live ID/head003, quiescence and after snapshot; exact equality.",
+      "mandatory_guard_or_stop": "No other clients; no app/service background process. Difference or unknown identity fails, never reseeds or repairs.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 12,
+      "stage": "evidence",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py evidence --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Actual all-scope constraints/indexes/policies/RLS flags, roles/memberships/table+column/schema privileges/HBA/SCRAM booleans; counts/digests only.",
+      "mandatory_guard_or_stop": "No password/token/DSN/raw row output. Require12 FORCE RLS owner tables and unprivileged app/inviter/migrator flags.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 13,
+      "stage": "stop",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py stop --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Exact verified normal shutdown; control state shut down, same ID, PID/socket/lock and TCP listener absent; retain private directories.",
+      "mandatory_guard_or_stop": "No broad signal/delete. Stop only independently owned exact V2 process.",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "number": 14,
+      "stage": "preserve",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py preserve --approved-plan-sha256 PLAN_SHA256",
+      "side_effects": "Offline hash/metadata recheck original source, V1/R1 evidence, indexed academic assets and Git branch/HEAD; private final receipt.",
+      "mandatory_guard_or_stop": "Any drift means FAIL; no commit/deploy/data deletion or next milestone.",
+      "execution_status": "NOT_EXECUTED"
+    }
+  ],
+  "mandatory_tests": {
+    "original": 27,
+    "additional": 1,
+    "total": 28,
+    "passed_required": 28,
+    "errors_allowed": 0,
+    "failures_allowed": 0,
+    "skips_allowed": 0,
+    "deselections_allowed": 0,
+    "not_executed_allowed": 0,
+    "collection_only_is_not_execution": true
+  },
+  "restart_comparison_scope": "All18learning+3ai_operations tables plus public.alembic_version=22. Same UTC serialization; SHA256 per full row, sorted row hashes then table digest and counts. All pools/child terminated; reject other client backends before comparison. No app/Homebrew service started; private credentials not distributed. Same-UID malicious actors remain outside isolation guarantee.",
+  "capture": {
+    "stream_memory_limit_bytes_each": 32768,
+    "child_timeout_seconds": 180,
+    "failed_code": "persist actual numeric code and sanitized bounded streams/JUnit presence hash before raising; never suppress",
+    "raw_JUnit": "Retained only in new private V2 evidence, not automatically published",
+    "stage_failure": "Safe category/SQLSTATE/numeric child code/category; mark V2 failed; no normal retry"
+  },
+  "failure_stop": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1-v2/candidate/execute_plan.py failure-stop --approved-plan-sha256 PLAN_SHA256",
+    "scope": "same independently attested V2 system/data/uid/config/PID only; no wildcard kill or V1 action",
+    "if_unknown": "Stop normal operations, preserve safe evidence, seek targeted recovery approval"
+  },
+  "cleanup": "Verified stop/private retention only; no directory/database/role deletion",
+  "exclusions": [
+    "Any connection/lifecycle or mutation of5432/5433/55432/55433/55434 targets",
+    "V1/R1 history/source/credentials/state modification",
+    "Real Google/invitations/cloud/providers/models",
+    "Dependencies/migration004/production guard changes/Git/deployment/next milestone"
+  ],
+  "owner_gate": "This JSON and matching CLI hash are not approval. Explicit owner approval of exact plan+manifest hashes required before even invoking operator stages."
+}

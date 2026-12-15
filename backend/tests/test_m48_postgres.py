@@ -177,7 +177,13 @@ def test_privileged_role_refused(cluster):
     finally:db.close()
 
 def test_migration_rollback_upgrade_failure_recovery(cluster):
-    engine=cluster['engine']
+    # M52 head deliberately blocks destructive downgrade. Exercise historical rollback
+    # only in a separate synthetic database whose head is explicitly002.
+    with pytest.raises(RuntimeError):
+        with cluster['engine'].begin() as connection:migrate(connection,'002',down=True)
+    cluster['admin'].execute('CREATE DATABASE m48_rollback')
+    engine=create_engine(URL.create('postgresql+psycopg',username='m48_owner',database='m48_rollback',query={'host':cluster['host']}))
+    with engine.begin() as connection:migrate(connection,'002')
     with engine.begin() as connection:migrate(connection,'001',down=True)
     with engine.begin() as connection:connection.exec_driver_sql('CREATE SCHEMA ai_operations')
     with pytest.raises(Exception):
@@ -258,7 +264,7 @@ def test_fresh_database_initialization(cluster):
     try:
         with engine.begin() as connection:migrate(connection)
         with engine.begin() as connection:
-            assert connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()=='002'
+            assert connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()=='003'
             assert connection.exec_driver_sql('SELECT count(*) FROM learning.users').scalar()==0
     finally:engine.dispose()
 

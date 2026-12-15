@@ -1,0 +1,2582 @@
+[
+  {
+    "id": "E001",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/app/App.tsx",
+    "reference": "frontend/src/app/App.tsx",
+    "sha256": "29f6687617d5651224766926f26b1640e42f0775bf8347240a032723b0b3c671",
+    "lines": 39,
+    "anchors": []
+  },
+  {
+    "id": "E002",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/platform/webWorkspaces.ts",
+    "reference": "frontend/src/platform/webWorkspaces.ts",
+    "sha256": "3a512c85b3fa61f4a1c0cc65bb945f61a72aafcf97695233d24f6ae26c167cbd",
+    "lines": 25,
+    "anchors": [
+      {
+        "line": 11,
+        "text": "export const labs:readonly LabDefinition[]=Object.freeze(labMetadata.map(entry=>Object.freeze({...entry,loadWorkspace:loaders[entry.id]})));"
+      },
+      {
+        "line": 12,
+        "text": "export function validateLabs(entries:readonly LabDefinition[]){"
+      },
+      {
+        "line": 17,
+        "text": "export function lab(id:unknown):LabDefinition{const entry=metadataLab(id);return labs.find(l=>l.id===entry.id)!;}"
+      },
+      {
+        "line": 18,
+        "text": "export function requireCapability(id:unknown,capability:import('./labContracts').Capability){metadataCapability(id,capability);return lab(id);}"
+      },
+      {
+        "line": 19,
+        "text": "export function availableLabs(){return labs.filter(l=>l.availability==='implemented');}"
+      }
+    ]
+  },
+  {
+    "id": "E003",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/platform/domain/contracts.ts",
+    "reference": "frontend/src/platform/domain/contracts.ts",
+    "sha256": "ea8d76a7bcc26de39a04f3c0344867cceca95c61d3460e0d80c07cfed768f6a2",
+    "lines": 50,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "export type Locale='en'|'zh-CN';"
+      },
+      {
+        "line": 3,
+        "text": "export type Localized=Readonly<Record<Locale,string>>;"
+      },
+      {
+        "line": 4,
+        "text": "export type Availability='implemented'|'supported-unavailable'|'experimental'|'planned';"
+      },
+      {
+        "line": 5,
+        "text": "export type InteractionId='numeric-simulation'|'algorithm-visualization'|'scientific-experiment'|'guided-practice'|'reassessment'|'argument-mapping'|'"
+      },
+      {
+        "line": 6,
+        "text": "export interface InteractionDefinition {id:InteractionId;availability:Availability;renderer:'existing-web'|'none'}"
+      },
+      {
+        "line": 7,
+        "text": "export interface SubjectDefinition {"
+      },
+      {
+        "line": 13,
+        "text": "export interface ModuleDefinition {id:string;subjectId:string;name:Localized;topicIds:readonly string[];availability:Availability}"
+      },
+      {
+        "line": 14,
+        "text": "export interface TopicDefinition {id:string;subjectId:string;moduleId:string;name:Localized;description:Localized;conceptIds:readonly string[];prerequ"
+      },
+      {
+        "line": 15,
+        "text": "export interface ConceptDefinition {id:string;subjectId:string;topicId:string;name:Localized;prerequisiteIds:readonly string[];objectiveIds:readonly s"
+      },
+      {
+        "line": 16,
+        "text": "export interface LearningObjective {id:string;subjectId:string;conceptIds:readonly string[];description:Localized}"
+      },
+      {
+        "line": 17,
+        "text": "export interface LearningActivity {id:string;subjectId:string;topicId:string;conceptIds:readonly string[];objectiveIds:readonly string[];interactionId"
+      },
+      {
+        "line": 18,
+        "text": "export interface LearningPath {id:string;subjectId:string;name:Localized;activityIds:readonly string[];optional:boolean;availability:Availability}"
+      },
+      {
+        "line": 19,
+        "text": "export interface LearningCatalog {schemaVersion:1;subjects:readonly SubjectDefinition[];modules:readonly ModuleDefinition[];topics:readonly TopicDefin"
+      },
+      {
+        "line": 20,
+        "text": "export type ReviewStatus='unreviewed'|'pending'|'reviewed';"
+      },
+      {
+        "line": 21,
+        "text": "export type EvidenceProvenance="
+      },
+      {
+        "line": 27,
+        "text": "export interface AssessmentReference {sessionId:string;attemptId:string;itemId:string;itemVersion:1}"
+      },
+      {
+        "line": 29,
+        "text": "export type AssessmentRecord="
+      },
+      {
+        "line": 34,
+        "text": "export type ProgressState='not-started'|'activity-opened'|'resource-opened'|'user-reported-completion'|'practice-attempted'|'reassessment-completed'|'"
+      },
+      {
+        "line": 35,
+        "text": "export interface LearningProgress {schemaVersion:1;subjectId:string;conceptId:string;activityId:string;state:ProgressState;provenance:EvidenceProvenan"
+      },
+      {
+        "line": 36,
+        "text": "export interface LearningOutcome {schemaVersion:1;assessment:AssessmentRecord;usage:'formative-only'}"
+      },
+      {
+        "line": 37,
+        "text": "export interface LearningSession {schemaVersion:1;subjectId:string;activityId:string;progress:LearningProgress;durability:'derived-in-memory'}"
+      },
+      {
+        "line": 39,
+        "text": "export interface NextActivityRecommendation {schemaVersion:1;subjectId:string;activityId:string;reason:'existing-feedback';evidenceIds:readonly string"
+      },
+      {
+        "line": 42,
+        "text": "export type EducationalReviewState='unreviewed'|'automated_checked'|'human_review_required'|'human_approved';"
+      },
+      {
+        "line": 43,
+        "text": "export interface LearningResourceReference {"
+      },
+      {
+        "line": 48,
+        "text": "export interface LearningSessionSnapshot extends LearningSession {"
+      }
+    ]
+  },
+  {
+    "id": "E004",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/curriculum/catalog.ts",
+    "reference": "frontend/src/curriculum/catalog.ts",
+    "sha256": "f3854446947f35f14b3b210289776a39439bf49d17bc17712874e39797e7506f",
+    "lines": 16,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export const tiers:readonly Tier[]=[{version:1,id:'pro',name:L('Pro','Pro\u4e13\u4e1a\u5b66\u4e60'),availability:'implemented',billingRole:false,audience:L('University an"
+      },
+      {
+        "line": 6,
+        "text": "export const academics=data.academicCourses as readonly AcademicCourse[];"
+      },
+      {
+        "line": 7,
+        "text": "export const lessons:readonly AcademicLesson[]=courses.map(c=>{const p=data.activityPlacement[c.id as keyof typeof data.activityPlacement];if(!p)throw"
+      },
+      {
+        "line": 8,
+        "text": "export const modules:readonly AcademicModule[]=academics.flatMap(c=>{const rows=lessons.filter(l=>l.moduleId===`${c.id}:core`),p=rows[0]&&data.activit"
+      },
+      {
+        "line": 9,
+        "text": "export function placement(id:string){const lesson=lessons.find(l=>l.activityId===id),module=modules.find(m=>m.id===lesson?.moduleId),academic=academic"
+      },
+      {
+        "line": 10,
+        "text": "export function academicActivities(id:string){return lessons.filter(l=>modules.some(m=>m.courseId===id&&m.id===l.moduleId)).map(l=>courses.find(c=>c.i"
+      },
+      {
+        "line": 11,
+        "text": "export const conceptEdges:readonly ConceptEdge[]=["
+      },
+      {
+        "line": 14,
+        "text": "export function validateCurriculum(){const ids=new Set<string>();for(const c of academics){if(ids.has(c.id)||c.version!==1||c.tier!=='pro'||!['math','"
+      },
+      {
+        "line": 16,
+        "text": "export function relatedPro(id:string){return conceptEdges.flatMap(e=>e.from===id?[{edge:e,course:courses.find(c=>c.id===e.to)!}]:e.to===id?[{edge:e,co"
+      }
+    ]
+  },
+  {
+    "id": "E005",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learning/courses/catalog.ts",
+    "reference": "frontend/src/learning/courses/catalog.ts",
+    "sha256": "24058ae132cfbc8c8b961b1e2fb6ebf040150396760f2d351eede7f753be75e3",
+    "lines": 47,
+    "anchors": [
+      {
+        "line": 45,
+        "text": "export const courses:readonly CourseDefinition[]=[...physicsCourses,...originalMath,...expandedMath,circle,...mlCourses,...csCourses,...systemCourses,"
+      },
+      {
+        "line": 46,
+        "text": "export function course(id:unknown){return courses.find(c=>c.id===id);}"
+      },
+      {
+        "line": 47,
+        "text": "export function courseHref(c:CourseDefinition){return `/?demo=local&lab=${c.lab}&course=${c.id}&topic=${c.id}${c.id==='harmonic-motion'?'&module=harmo"
+      }
+    ]
+  },
+  {
+    "id": "E006",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/shared/pro-curriculum.json",
+    "reference": "shared/pro-curriculum.json",
+    "sha256": "9e1926650548dab9bd06d688432a08d29e291d366100f197487633a7ff3cc5cf",
+    "lines": 1637,
+    "anchors": []
+  },
+  {
+    "id": "E007",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/shared/learning-context-policy.json",
+    "reference": "shared/learning-context-policy.json",
+    "sha256": "1a651d925304867fa997d153ada912492b20b9be49455042f8ca9c605eafc150",
+    "lines": 1209,
+    "anchors": []
+  },
+  {
+    "id": "E008",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learning/courses/contracts.ts",
+    "reference": "frontend/src/learning/courses/contracts.ts",
+    "sha256": "b1e5333e6f2bb9d72a23e00ce48258e2ec5cf124d9191d1779868c6a59cbc087",
+    "lines": 16,
+    "anchors": [
+      {
+        "line": 3,
+        "text": "export const courseStages=['Objectives','Concepts','Prediction','Exploration','Practice','Summary','Completion'] as const;"
+      },
+      {
+        "line": 4,
+        "text": "export interface CourseDefinition {version:1;progressVersion:1;id:string;lab:LearningContext['lab'];name:Localized;category:Localized;conceptIds:reado"
+      },
+      {
+        "line": 5,
+        "text": "export interface ModelItem {version:1;id:string;prompt:Localized;unit:string;expected:number;tolerance:number}"
+      },
+      {
+        "line": 6,
+        "text": "export interface CourseSnapshot {checkpoint?:Record<string,unknown>;restoreCheckpoint?:(value:Record<string,unknown>)=>void;version:1;running?:boolean"
+      },
+      {
+        "line": 7,
+        "text": "export const L=(en:string,zh:string):Localized=>({en,'zh-CN':zh});"
+      },
+      {
+        "line": 8,
+        "text": "export function numericItem(id:string,prompt:Localized,expected:number,unit='',tolerance=1e-6):ModelItem{"
+      },
+      {
+        "line": 12,
+        "text": "export function checkModelAnswer(item:ModelItem,raw:string){"
+      }
+    ]
+  },
+  {
+    "id": "E009",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learning/courses/UnifiedJourney.tsx",
+    "reference": "frontend/src/learning/courses/UnifiedJourney.tsx",
+    "sha256": "2a7d747f5eca06365955b0279933e9e42547c02c3c3f5fb578d4f2a88855be25",
+    "lines": 57,
+    "anchors": [
+      {
+        "line": 19,
+        "text": "export function UnifiedJourney({course,children,nextHref}:{course:CourseDefinition;children:ReactNode;nextHref?:string}){"
+      }
+    ]
+  },
+  {
+    "id": "E010",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/account/AccountJourney.tsx",
+    "reference": "frontend/src/account/AccountJourney.tsx",
+    "sha256": "b3cc3e0cb67e38de7ec99fb0ce294c75e8f1a46c6ff473a86a580ee9a617aa5d",
+    "lines": 37,
+    "anchors": [
+      {
+        "line": 9,
+        "text": "export function AccountJourney({course,children}:{course:CourseDefinition;children:ReactNode}){"
+      }
+    ]
+  },
+  {
+    "id": "E011",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/account/useLearning.ts",
+    "reference": "frontend/src/account/useLearning.ts",
+    "sha256": "1b890d85e6cacd649032e146ef80c2f001eb66003673deda35e7c3aee84560c9",
+    "lines": 55,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "export const emptyProgress=(id:string):Progress=>({activity_id:id,content_revision:'1',assessment_revision:'1',stage:0,completed_stages:[],prediction_"
+      },
+      {
+        "line": 10,
+        "text": "export function useAccountLearning(id:string){"
+      }
+    ]
+  },
+  {
+    "id": "E012",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/account/state.ts",
+    "reference": "frontend/src/account/state.ts",
+    "sha256": "1b64c7cbbdf98c6f4914a6651ea3218d742e18c630975b5e26c90bb21f531621",
+    "lines": 20,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export const syncedActivity=(id:string)=>Object.hasOwn(contract.activities,id);"
+      },
+      {
+        "line": 6,
+        "text": "export interface Account {accountId:string;generation:number;expiresAt:number;csrfToken:string}"
+      },
+      {
+        "line": 7,
+        "text": "export interface Progress {activity_id:string;content_revision:string;assessment_revision:string;stage:number;completed_stages:number[];prediction_att"
+      },
+      {
+        "line": 8,
+        "text": "export type AuthState='anonymous'|'signing-in'|'authenticated'|'not-invited'|'session-expired'|'unavailable'|'offline'|'signing-out';"
+      },
+      {
+        "line": 9,
+        "text": "export const accountStore=createStore(()=>({state:'anonymous' as AuthState,account:null as Account|null,epoch:0}));"
+      },
+      {
+        "line": 11,
+        "text": "export const accountRequest=<T>(path:string,method='GET',body?:unknown)=>createAccountHttp(()=>accountStore.getState().account?.csrfToken??null,contro"
+      },
+      {
+        "line": 12,
+        "text": "export function clearAccount(state:AuthState){controller.abort();controller=new AbortController();setLearningOwner(null);accountStore.setState(s=>({st"
+      }
+    ]
+  },
+  {
+    "id": "E013",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/account/ScopeBoundary.tsx",
+    "reference": "frontend/src/account/ScopeBoundary.tsx",
+    "sha256": "eaac0a2bd6b9d5ee7d4925f7705e94d56a77a688edfe1e0a9a7ab47b64c70453",
+    "lines": 8,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export function ScopeBoundary({owner,children}:{owner:string|null;children:ReactNode}){"
+      }
+    ]
+  },
+  {
+    "id": "E014",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/account/Dashboard.tsx",
+    "reference": "frontend/src/account/Dashboard.tsx",
+    "sha256": "69694335fc64123c4cca8f8e452a93bc24c61f70e2bdfc587c94fc51344b3008",
+    "lines": 14,
+    "anchors": []
+  },
+  {
+    "id": "E015",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/sync/queue.ts",
+    "reference": "frontend/src/sync/queue.ts",
+    "sha256": "230c3db1d2518b5600fbaa0c8017a5d9b8cd8e34af14eff08c5dee56c180ac36",
+    "lines": 62,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "export type ReportType='activity_opened'|'interaction_recorded'|'practice_attempted'|'completion_reported';"
+      },
+      {
+        "line": 3,
+        "text": "export interface Report {id:string;idempotencyKey:string;eventVersion:1;eventType:ReportType;occurredAt:number;payload:Record<string,never>}"
+      },
+      {
+        "line": 9,
+        "text": "export function createSyncQueue(owner:string,generation:number,sessionId:string,consented:boolean,storage:Pick<Storage,'getItem'|'setItem'>){"
+      },
+      {
+        "line": 42,
+        "text": "export interface LearningFact {id:string;idempotencyKey:string;eventVersion:2;eventType:'lesson_started'|'stage_completed'|'prediction_submitted'|'pra"
+      },
+      {
+        "line": 43,
+        "text": "export interface AccountQueueState {version:2;owner:string;generation:number;activity:string;sessionId:string;revision:number;progressRevision:number;"
+      },
+      {
+        "line": 44,
+        "text": "export function createAccountQueue(owner:string,generation:number,activity:string,storage:Pick<Storage,'getItem'|'setItem'>){"
+      }
+    ]
+  },
+  {
+    "id": "E016",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/sync/http.ts",
+    "reference": "frontend/src/sync/http.ts",
+    "sha256": "ccc87dddb232300c712e7637f5a7db89125940cc14f596c16a2f18660ad54c7a",
+    "lines": 45,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export function createLearningHttp(token:()=>string|null,fetcher:typeof fetch=fetch){"
+      },
+      {
+        "line": 33,
+        "text": "export function createAccountHttp(csrf:()=>string|null,signal:AbortSignal,fetcher:typeof fetch=fetch){"
+      }
+    ]
+  },
+  {
+    "id": "E017",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/sync/scope.ts",
+    "reference": "frontend/src/sync/scope.ts",
+    "sha256": "6271986039ee2e3c4ed37dd8734e9760bd56685d9f4c5ef219c54411282db9b7",
+    "lines": 9,
+    "anchors": [
+      {
+        "line": 3,
+        "text": "export const setLearningOwner=(value:string|null)=>{owner=value;};"
+      },
+      {
+        "line": 4,
+        "text": "export const learningOwner=()=>owner;"
+      },
+      {
+        "line": 5,
+        "text": "export type ScopedStorage=Pick<Storage,'getItem'|'setItem'>&{readonly namespace:string};"
+      },
+      {
+        "line": 6,
+        "text": "export function learningStorage():ScopedStorage{"
+      }
+    ]
+  },
+  {
+    "id": "E018",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/shared/learning-sync-contract.json",
+    "reference": "shared/learning-sync-contract.json",
+    "sha256": "f0a0c2823c5b07871e1efdf1d2e75360bf7847eca46e9720b8a31ac48e55c61f",
+    "lines": 13,
+    "anchors": []
+  },
+  {
+    "id": "E019",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/shared/learning-sync-v2.json",
+    "reference": "shared/learning-sync-v2.json",
+    "sha256": "8abfc00a17fade640e4c07becccacea7881e617befd2f6cae9f9ee5cd2691290",
+    "lines": 25,
+    "anchors": []
+  },
+  {
+    "id": "E020",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/main.py",
+    "reference": "backend/app/main.py",
+    "sha256": "0e90c66b75d781bfecdcc1463ebeda2bb75fa71b765a8a555b498d1cb2150e4a",
+    "lines": 81,
+    "anchors": [
+      {
+        "line": 30,
+        "text": "async def lifespan(app):"
+      },
+      {
+        "line": 71,
+        "text": "async def validation_error(request: Request, exc: RequestValidationError):"
+      }
+    ]
+  },
+  {
+    "id": "E021",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/runtime.py",
+    "reference": "backend/app/learning_sync/runtime.py",
+    "sha256": "d03494b99ea0e888ff8e678b9193cd5d4809cdcc5815e52a755c59d0af700a08",
+    "lines": 26,
+    "anchors": [
+      {
+        "line": 9,
+        "text": "class LearningRuntime:"
+      }
+    ]
+  },
+  {
+    "id": "E022",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/postgres.py",
+    "reference": "backend/app/learning_sync/postgres.py",
+    "sha256": "a8e526295fdf1a160ccb86ce901b4de91f9a72bb8012c00f037beb11abc6453c",
+    "lines": 144,
+    "anchors": [
+      {
+        "line": 19,
+        "text": "def wire(row):"
+      },
+      {
+        "line": 23,
+        "text": "class PostgresDatabase:"
+      },
+      {
+        "line": 47,
+        "text": "class PostgresLearningService:"
+      }
+    ]
+  },
+  {
+    "id": "E023",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/account_repository.py",
+    "reference": "backend/app/learning_sync/account_repository.py",
+    "sha256": "3bc823889659e65774e96070c9665f31c7060408daa4e0e4aee44e1eef674fc6",
+    "lines": 118,
+    "anchors": [
+      {
+        "line": 10,
+        "text": "class AccountLearningService(PostgresLearningService):"
+      }
+    ]
+  },
+  {
+    "id": "E024",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/contracts.py",
+    "reference": "backend/app/learning_sync/contracts.py",
+    "sha256": "0c32905dc86d3e9098569eb7e8a7e9bef709c4bdea346545fad67e7d51e38e9d",
+    "lines": 65,
+    "anchors": [
+      {
+        "line": 10,
+        "text": "class Strict(BaseModel):"
+      },
+      {
+        "line": 17,
+        "text": "class Empty(Strict):pass"
+      },
+      {
+        "line": 18,
+        "text": "class SessionCreate(Strict):"
+      },
+      {
+        "line": 29,
+        "text": "class Event(Strict):"
+      },
+      {
+        "line": 41,
+        "text": "class Batch(Strict):"
+      },
+      {
+        "line": 51,
+        "text": "class Deletion(Strict):"
+      },
+      {
+        "line": 55,
+        "text": "class Preferences(Strict):"
+      },
+      {
+        "line": 59,
+        "text": "class Feedback(Strict):"
+      }
+    ]
+  },
+  {
+    "id": "E025",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/account_contracts.py",
+    "reference": "backend/app/learning_sync/account_contracts.py",
+    "sha256": "33f004cfa0be291eb760ebec3ab060ff59edad8976a49181e8214de18d773fce",
+    "lines": 112,
+    "anchors": [
+      {
+        "line": 13,
+        "text": "class SessionV2(Strict):"
+      },
+      {
+        "line": 25,
+        "text": "class Payload(Strict):"
+      },
+      {
+        "line": 31,
+        "text": "def checkpoint(activity,value):"
+      },
+      {
+        "line": 64,
+        "text": "def expected_answer(activity,cp,practice=False):"
+      },
+      {
+        "line": 86,
+        "text": "class EventV2(Strict):"
+      },
+      {
+        "line": 102,
+        "text": "class BatchV2(Strict):"
+      }
+    ]
+  },
+  {
+    "id": "E026",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/account_config.py",
+    "reference": "backend/app/learning_sync/account_config.py",
+    "sha256": "ee18ce558cec5c6a74e2cc4abe7a4e10b5463143cbcf8260ff8d83e3e8671e51",
+    "lines": 47,
+    "anchors": [
+      {
+        "line": 14,
+        "text": "def configured_runtime(env=None):"
+      }
+    ]
+  },
+  {
+    "id": "E027",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/bff.py",
+    "reference": "backend/app/learning_sync/bff.py",
+    "sha256": "e4243412bd9a6188d6014afe415b883a0adfbe94ddec6162a42a134173a4889c",
+    "lines": 134,
+    "anchors": [
+      {
+        "line": 16,
+        "text": "class SessionPrincipal(Principal):"
+      },
+      {
+        "line": 19,
+        "text": "def email_hash(email):"
+      },
+      {
+        "line": 23,
+        "text": "class BFFIdentity:"
+      },
+      {
+        "line": 102,
+        "text": "def identity(request):"
+      },
+      {
+        "line": 107,
+        "text": "def safe(call):"
+      },
+      {
+        "line": 111,
+        "text": "@router.get('/google/start')"
+      },
+      {
+        "line": 112,
+        "text": "def start(request:Request,return_to:str='/'):"
+      },
+      {
+        "line": 114,
+        "text": "@router.get('/google/callback')"
+      },
+      {
+        "line": 115,
+        "text": "def callback(request:Request,state:str='',code:str=''):"
+      },
+      {
+        "line": 123,
+        "text": "@router.get('/me')"
+      },
+      {
+        "line": 124,
+        "text": "@router.get('/csrf')"
+      },
+      {
+        "line": 125,
+        "text": "def me(request:Request):"
+      },
+      {
+        "line": 130,
+        "text": "@router.post('/logout')"
+      },
+      {
+        "line": 131,
+        "text": "def logout(request:Request):"
+      }
+    ]
+  },
+  {
+    "id": "E028",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/identity.py",
+    "reference": "backend/app/learning_sync/identity.py",
+    "sha256": "d18f857812c6b2cf53c70b60f2f7f3558678e3107ce0a426607c0e0d23365957",
+    "lines": 70,
+    "anchors": [
+      {
+        "line": 10,
+        "text": "def subject_hash(issuer,subject):return hashlib.sha256((issuer+'\\0'+subject).encode()).hexdigest()"
+      },
+      {
+        "line": 11,
+        "text": "def token_hash(jti):return hashlib.sha256(jti.encode()).hexdigest()"
+      },
+      {
+        "line": 14,
+        "text": "class VerifiedIdentity:"
+      },
+      {
+        "line": 20,
+        "text": "class TokenVerifier:"
+      },
+      {
+        "line": 42,
+        "text": "class IdentityService:"
+      }
+    ]
+  },
+  {
+    "id": "E029",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/oidc.py",
+    "reference": "backend/app/learning_sync/oidc.py",
+    "sha256": "09af8658f1b0ee0ca2e0e04de2b2db751614254441c1059f62ecc3d9a21b5ba0",
+    "lines": 59,
+    "anchors": [
+      {
+        "line": 14,
+        "text": "def sha(value):return hashlib.sha256(value.encode()).hexdigest()"
+      },
+      {
+        "line": 15,
+        "text": "def challenge(value):return base64.urlsafe_b64encode(hashlib.sha256(value.encode()).digest()).rstrip(b'=').decode()"
+      },
+      {
+        "line": 17,
+        "text": "class GoogleOIDC:"
+      }
+    ]
+  },
+  {
+    "id": "E030",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/invite_admin.py",
+    "reference": "backend/app/learning_sync/invite_admin.py",
+    "sha256": "13752f208bd03fb0df7208b2975b24090e453051e0a11315bf2e6239f6fea44e",
+    "lines": 46,
+    "anchors": [
+      {
+        "line": 12,
+        "text": "def main():"
+      }
+    ]
+  },
+  {
+    "id": "E031",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/local_gate.py",
+    "reference": "backend/app/learning_sync/local_gate.py",
+    "sha256": "c2caf343c45b57f452052221bd71f4b9d51720a68d7e828f3e6bccc927661fd4",
+    "lines": 228,
+    "anchors": [
+      {
+        "line": 26,
+        "text": "class GateError(ValueError):"
+      },
+      {
+        "line": 30,
+        "text": "def reject_libpq_environment(env):"
+      },
+      {
+        "line": 36,
+        "text": "def connection_parameters(parsed, profile, env):"
+      },
+      {
+        "line": 53,
+        "text": "def checked_path(path, *, directory=False, absent=False, uid=None):"
+      },
+      {
+        "line": 91,
+        "text": "def credential_path(profile):"
+      },
+      {
+        "line": 106,
+        "text": "def classify_state(present, *, verified_restart=False, unexpected=False):"
+      },
+      {
+        "line": 117,
+        "text": "def validate_binary_evidence(evidence):"
+      },
+      {
+        "line": 133,
+        "text": "def filesystem_preflight(binary_evidence):"
+      },
+      {
+        "line": 161,
+        "text": "def validate_live_files():"
+      },
+      {
+        "line": 204,
+        "text": "def verify_connection(db, profile):"
+      }
+    ]
+  },
+  {
+    "id": "E032",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/learning_sync/migrations.py",
+    "reference": "backend/app/learning_sync/migrations.py",
+    "sha256": "01acfc810d9239c5d2c292f42fb6390f7ddd9d17d3a2bdf287345114bb8f7c9c",
+    "lines": 10,
+    "anchors": [
+      {
+        "line": 6,
+        "text": "def migrate(connection,revision='head',*,down=False):"
+      }
+    ]
+  },
+  {
+    "id": "E033",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/migrations/001_learning.up.sql",
+    "reference": "backend/migrations/001_learning.up.sql",
+    "sha256": "c75fa6a6950e325e242ab19bec4b300bfa44385706f0723afe892b0b5bc5a7e9",
+    "lines": 82,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "CREATE TABLE IF NOT EXISTS learning.schema_migrations ("
+      },
+      {
+        "line": 8,
+        "text": "CREATE TABLE IF NOT EXISTS learning.users ("
+      },
+      {
+        "line": 13,
+        "text": "CREATE TABLE IF NOT EXISTS learning.learning_sessions ("
+      },
+      {
+        "line": 21,
+        "text": "CREATE TABLE IF NOT EXISTS learning.learning_events ("
+      },
+      {
+        "line": 30,
+        "text": "CREATE TABLE IF NOT EXISTS learning.assessment_attempts ("
+      },
+      {
+        "line": 36,
+        "text": "CREATE TABLE IF NOT EXISTS learning.learning_progress ("
+      },
+      {
+        "line": 42,
+        "text": "CREATE TABLE IF NOT EXISTS learning.user_preferences ("
+      },
+      {
+        "line": 47,
+        "text": "CREATE TABLE IF NOT EXISTS learning.feedback ("
+      },
+      {
+        "line": 54,
+        "text": "CREATE TABLE IF NOT EXISTS learning.ai_usage_ledger ("
+      },
+      {
+        "line": 61,
+        "text": "CREATE TABLE IF NOT EXISTS learning.deletion_receipts ("
+      }
+    ]
+  },
+  {
+    "id": "E034",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/migrations/002_operations.up.sql",
+    "reference": "backend/migrations/002_operations.up.sql",
+    "sha256": "28082ecad42a56ac408f61c92f00a51d65ccb422eef32764ae86e8209f11e7e5",
+    "lines": 37,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "CREATE TABLE learning.identity_bindings ("
+      },
+      {
+        "line": 6,
+        "text": "CREATE TABLE learning.revoked_tokens ("
+      },
+      {
+        "line": 11,
+        "text": "CREATE TABLE learning.rate_counters ("
+      },
+      {
+        "line": 27,
+        "text": "CREATE TABLE ai_operations.control(id integer PRIMARY KEY CHECK(id=1),killed boolean NOT NULL DEFAULT false);"
+      },
+      {
+        "line": 29,
+        "text": "CREATE TABLE ai_operations.counters(bucket text PRIMARY KEY,used bigint NOT NULL CHECK(used>=0));"
+      },
+      {
+        "line": 30,
+        "text": "CREATE TABLE ai_operations.reservations ("
+      }
+    ]
+  },
+  {
+    "id": "E035",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/migrations/003_account_learning.up.sql",
+    "reference": "backend/migrations/003_account_learning.up.sql",
+    "sha256": "dadd926aee7c5d4759d3b6e6b8728807478a597b94840df7a16073262ffc155f",
+    "lines": 74,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "CREATE TABLE learning.invitations ("
+      },
+      {
+        "line": 11,
+        "text": "CREATE TABLE learning.app_sessions ("
+      },
+      {
+        "line": 18,
+        "text": "ALTER TABLE learning.app_sessions ADD CONSTRAINT session_invitation_owner FOREIGN KEY(tenant_id,user_id,invitation_id) REFERENCES learning.invitations"
+      },
+      {
+        "line": 21,
+        "text": "CREATE TABLE learning.login_transactions ("
+      },
+      {
+        "line": 29,
+        "text": "CREATE TABLE learning.content_revisions ("
+      },
+      {
+        "line": 40,
+        "text": "ALTER TABLE learning.learning_sessions DROP CONSTRAINT learning_sessions_schema_version_check;"
+      },
+      {
+        "line": 41,
+        "text": "ALTER TABLE learning.learning_sessions ADD CONSTRAINT session_schema_version CHECK(schema_version IN (1,2));"
+      },
+      {
+        "line": 42,
+        "text": "ALTER TABLE learning.learning_sessions ADD COLUMN content_revision text, ADD COLUMN assessment_revision text;"
+      },
+      {
+        "line": 43,
+        "text": "ALTER TABLE learning.learning_sessions ADD CONSTRAINT session_content_fk FOREIGN KEY(activity_id,content_revision,assessment_revision)"
+      },
+      {
+        "line": 45,
+        "text": "ALTER TABLE learning.learning_sessions ADD CONSTRAINT session_revision_shape CHECK"
+      },
+      {
+        "line": 48,
+        "text": "ALTER TABLE learning.learning_events DROP CONSTRAINT learning_events_event_version_check,"
+      },
+      {
+        "line": 50,
+        "text": "ALTER TABLE learning.learning_events ADD CONSTRAINT event_version_shape CHECK"
+      },
+      {
+        "line": 53,
+        "text": "ALTER TABLE learning.assessment_attempts ADD COLUMN authority text NOT NULL DEFAULT 'client-observed-formative'"
+      },
+      {
+        "line": 55,
+        "text": "CREATE TABLE learning.lesson_progress ("
+      },
+      {
+        "line": 69,
+        "text": "ALTER TABLE learning.lesson_progress ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 70,
+        "text": "ALTER TABLE learning.lesson_progress FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "id": "E036",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/alembic/versions/003_account_learning.py",
+    "reference": "backend/alembic/versions/003_account_learning.py",
+    "sha256": "cd09b1bb3cffeaf1c1f9ed8af76903dd611543cd485206842dd96d2e4f169d32",
+    "lines": 11,
+    "anchors": [
+      {
+        "line": 8,
+        "text": "def upgrade():"
+      },
+      {
+        "line": 10,
+        "text": "def downgrade():"
+      }
+    ]
+  },
+  {
+    "id": "E037",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/M52_GATE_DB_V2_REVIEW.md",
+    "reference": "docs/M52_GATE_DB_V2_REVIEW.md",
+    "sha256": "27216fff762beac0f0f9fe0c78b7c330de0ab39916906b850a1fccdcc3e29691",
+    "lines": 347,
+    "anchors": []
+  },
+  {
+    "id": "E038",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/M52_ACTIVATION_GRANTS.sql",
+    "reference": "docs/M52_ACTIVATION_GRANTS.sql",
+    "sha256": "36fd7fe9d0b55f33cd33d17253afb33469b47a06ffd332bbafffbb72b8331dd3",
+    "lines": 135,
+    "anchors": []
+  },
+  {
+    "id": "E039",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/M52_GUIDED_LOCAL_ACTIVATION.md",
+    "reference": "docs/M52_GUIDED_LOCAL_ACTIVATION.md",
+    "sha256": "505a3b7891b70c0702f975d1965cc634f327c8eb38100681b7407d8d94526075",
+    "lines": 306,
+    "anchors": []
+  },
+  {
+    "id": "E040",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/M52_ACTIVATION_READINESS.md",
+    "reference": "docs/M52_ACTIVATION_READINESS.md",
+    "sha256": "06ec253319eadef515960cd78ac926db9fa262ba1296198157bd447f5fa05de5",
+    "lines": 78,
+    "anchors": []
+  },
+  {
+    "id": "E041",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/events.ts",
+    "reference": "frontend/src/analytics/events.ts",
+    "sha256": "fc563c6b932509965b13e925a88477d4e4a3b51621a381ca3cda3222357b2ef6",
+    "lines": 26,
+    "anchors": [
+      {
+        "line": 3,
+        "text": "export interface Scope {labId:LabId;topicId:KnowledgeTopicId;conceptId:Concept}"
+      },
+      {
+        "line": 4,
+        "text": "export type Source='direct'|'douyin'|'instagram'|'other';"
+      },
+      {
+        "line": 5,
+        "text": "export type LengthBucket='short'|'medium'|'long';"
+      },
+      {
+        "line": 6,
+        "text": "export type LatencyBucket='under100ms'|'under1s'|'over1s';"
+      },
+      {
+        "line": 7,
+        "text": "export interface EventData {"
+      },
+      {
+        "line": 23,
+        "text": "export type EventName=keyof EventData;"
+      },
+      {
+        "line": 24,
+        "text": "export type AnalyticsEvent={[K in EventName]:{name:K;data:EventData[K]}}[EventName];"
+      },
+      {
+        "line": 25,
+        "text": "export const lengthBucket=(n:number):LengthBucket=>n<=80?'short':n<=500?'medium':'long';"
+      },
+      {
+        "line": 26,
+        "text": "export const latencyBucket=(n:number):LatencyBucket=>n<100?'under100ms':n<1000?'under1s':'over1s';"
+      }
+    ]
+  },
+  {
+    "id": "E042",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/client.ts",
+    "reference": "frontend/src/analytics/client.ts",
+    "sha256": "cc69648d6ac35dd4f6ea326e080ae716b0746ce5bc2e840f298397fd1a1eeb6c",
+    "lines": 26,
+    "anchors": [
+      {
+        "line": 3,
+        "text": "export interface Provider {capture(event:AnalyticsEvent):void|Promise<void>}"
+      },
+      {
+        "line": 4,
+        "text": "export const noop:Provider=Object.freeze({capture:()=>{}});"
+      },
+      {
+        "line": 6,
+        "text": "export function createAnalytics(provider:Provider=noop,now:()=>number=()=>performance.now()){"
+      },
+      {
+        "line": 22,
+        "text": "export function localDebug(){"
+      }
+    ]
+  },
+  {
+    "id": "E043",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/index.ts",
+    "reference": "frontend/src/analytics/index.ts",
+    "sha256": "07d7ab269b5e9efe9cfa82b8972809134e705cb30ff9b2f85f365738b8d2a46d",
+    "lines": 24,
+    "anchors": [
+      {
+        "line": 6,
+        "text": "export const ANALYTICS_MODE='disabled' as const;"
+      },
+      {
+        "line": 9,
+        "text": "export function track<K extends EventName>(name:K,data:EventData[K]){return client.track(name,data);}"
+      },
+      {
+        "line": 10,
+        "text": "export function meaningfulInteraction(){session?.interact();}"
+      },
+      {
+        "line": 11,
+        "text": "export function completedActivity(){session?.complete();}"
+      },
+      {
+        "line": 13,
+        "text": "export function installActivity(){"
+      },
+      {
+        "line": 21,
+        "text": "export function inspectLocally(){const debug=localDebug();client=createAnalytics(debug.provider);return {events:debug.events,stop:()=>{client=createAn"
+      },
+      {
+        "line": 24,
+        "text": "export function activitySummary(){return session?.summary()??null;}"
+      }
+    ]
+  },
+  {
+    "id": "E044",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/session.ts",
+    "reference": "frontend/src/analytics/session.ts",
+    "sha256": "af6e606651af689530684221c9395ef9599cf21abb5e5f81a3081e43b58e5d0a",
+    "lines": 11,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "export function createActiveSession(now:()=>number=()=>performance.now(),idleMs=30000,maxMs=14400000){"
+      }
+    ]
+  },
+  {
+    "id": "E045",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/measurement.ts",
+    "reference": "frontend/src/analytics/measurement.ts",
+    "sha256": "71ee08725e49b55185c8a8870fe5db2a04d06cc215df8cad8b9130ebb9f265b4",
+    "lines": 27,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export const funnel=Object.freeze(['landing_viewed','lab_opened','experiment_interacted','practice_started','practice_submitted','learning_loop_comple"
+      },
+      {
+        "line": 5,
+        "text": "export interface Observation {session:string;offsetSeconds:number;event:AnalyticsEvent}"
+      },
+      {
+        "line": 6,
+        "text": "export function learningFunnel(records:readonly Observation[]){"
+      },
+      {
+        "line": 23,
+        "text": "export function pairedChange(pairs:readonly {before:boolean;after:boolean}[]){"
+      }
+    ]
+  },
+  {
+    "id": "E046",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/analytics/posthog.ts",
+    "reference": "frontend/src/analytics/posthog.ts",
+    "sha256": "18e7362955f00c0849b453fd30bb0379e0dbe2110288ecc3f80c51fa6f883d04",
+    "lines": 7,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export function createDisabledPostHog(consent:ReturnType<typeof createBetaAnalytics>){return Object.freeze({"
+      }
+    ]
+  },
+  {
+    "id": "E047",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/intelligence/diagnosis.ts",
+    "reference": "frontend/src/intelligence/diagnosis.ts",
+    "sha256": "ecea657a5fc4c7c9258d9dc125589db2e3acbc43f5a54d7fe44160c92a426a95",
+    "lines": 25,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export type MisconceptionId='translation-sign'|'finite-secant-exact'|'signed-vs-geometric'|'negative-charge-field'|'successor-before-reversal';"
+      },
+      {
+        "line": 6,
+        "text": "export interface Rule {id:MisconceptionId;lesson:Lesson;source:Source;conceptId:Concept;explanationKey:string;objectiveKey:string}"
+      },
+      {
+        "line": 7,
+        "text": "export const rules:readonly Rule[]=["
+      },
+      {
+        "line": 14,
+        "text": "export interface Hypothesis {rule:Rule;conceptId:Concept;misconceptionId:MisconceptionId;supportingEvidenceIds:readonly string[];status:'possible'|'co"
+      },
+      {
+        "line": 15,
+        "text": "export interface Diagnosis {state:'hypotheses'|'insufficient';topicId:KnowledgeTopicId;hypotheses:Hypothesis[];analyzedAt:number;evidenceCount:number}"
+      },
+      {
+        "line": 16,
+        "text": "export function analyzeEvidence(events:readonly LearningEvidence[],lesson:Lesson,now=Date.now()):Diagnosis{"
+      }
+    ]
+  },
+  {
+    "id": "E048",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/intelligence/reassessment.ts",
+    "reference": "frontend/src/intelligence/reassessment.ts",
+    "sha256": "91d718530ceef0f2948ab685508bb64f24c91841196a0f3717d639b955268b0d",
+    "lines": 60,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export const REASSESSMENT_KEY='vibelearning.reassessment.v1',MAX_SESSIONS=20,MAX_ATTEMPTS=6,MAX_RETRIES=3,SESSION_BYTES=65536;"
+      },
+      {
+        "line": 6,
+        "text": "export interface ReassessmentAttempt {id:string;itemId:string;itemVersion:1;answer:AnswerId;outcome:'correct'|'incorrect';submittedAt:number}"
+      },
+      {
+        "line": 7,
+        "text": "export interface ReassessmentSession {id:string;misconceptionId:MisconceptionId;sourceEvidenceIds:string[];diagnosedAt:number;createdAt:number;updated"
+      },
+      {
+        "line": 11,
+        "text": "export function validateSession(value:unknown,now=Date.now()):ReassessmentSession{"
+      },
+      {
+        "line": 23,
+        "text": "export function decodeSessions(raw:string|null,now=Date.now()):ReassessmentSession[]{"
+      },
+      {
+        "line": 28,
+        "text": "export function sourceEvidence(session:ReassessmentSession,events:readonly LearningEvidence[],now=Date.now()):LearningEvidence[]{"
+      },
+      {
+        "line": 35,
+        "text": "export function createReassessmentStore(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>localStorage,getEvidence:()=>readonly LearningEvidence[]=()="
+      },
+      {
+        "line": 60,
+        "text": "export const reassessment=createReassessmentStore();"
+      }
+    ]
+  },
+  {
+    "id": "E049",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/intelligence/resources.ts",
+    "reference": "frontend/src/intelligence/resources.ts",
+    "sha256": "41e202b789001a919bc4baffc8f3a88844fac8b7d11fc700813501d62bce3529",
+    "lines": 88,
+    "anchors": [
+      {
+        "line": 9,
+        "text": "export interface ActivityResourceMapping {activityId:ActivityId;conceptId:string;inspectionTargets?:readonly string[]}"
+      },
+      {
+        "line": 10,
+        "text": "export type ResourceLanguage='en'|'zh-CN';"
+      },
+      {
+        "line": 11,
+        "text": "export interface LearningResource {activityMappings?:readonly ActivityResourceMapping[];review:ContentReview;id:string;provider:'youtube'|'bilibili';v"
+      },
+      {
+        "line": 14,
+        "text": "export const resources:readonly LearningResource[]=["
+      },
+      {
+        "line": 28,
+        "text": "export function canonicalURL(resource:Pick<LearningResource,'provider'|'videoId'|'canonicalUrl'>):string{"
+      },
+      {
+        "line": 35,
+        "text": "export function embedURL(resource:LearningResource):string{"
+      },
+      {
+        "line": 44,
+        "text": "export function validateResources(catalog:readonly LearningResource[]){if(catalog.length>24||new Set(catalog.map(r=>r.id)).size!==catalog.length)throw"
+      },
+      {
+        "line": 48,
+        "text": "export function isRecommendableResource(resource:LearningResource):boolean {"
+      },
+      {
+        "line": 52,
+        "text": "export interface RecommendationInput {topicId:KnowledgeTopicId;conceptIds:readonly Concept[];misconceptionIds:readonly MisconceptionId[];language:Reso"
+      },
+      {
+        "line": 53,
+        "text": "export interface Recommendation {resource:LearningResource;reasons:readonly ('concept'|'misconception'|'topic'|'language'|'stage'|'verified'|'reviewed"
+      },
+      {
+        "line": 54,
+        "text": "export interface LearningResourceProvider {recommend(input:RecommendationInput):Promise<readonly Recommendation[]>}"
+      },
+      {
+        "line": 87,
+        "text": "export function validateReadings(){const allowed=['web.stanford.edu','arxiv.org','cs231n.github.io','scikit-learn.org','ocw.mit.edu','openstax.org','d"
+      }
+    ]
+  },
+  {
+    "id": "E050",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/platform/resourceProvider.ts",
+    "reference": "frontend/src/platform/resourceProvider.ts",
+    "sha256": "42bda30c3bf741349e881b75fee2168921070fcc4a2ee61bde16fb1cd4754d5d",
+    "lines": 17,
+    "anchors": [
+      {
+        "line": 3,
+        "text": "export type ResourceProviderId='curated-local-v1';"
+      },
+      {
+        "line": 5,
+        "text": "export type FutureResourceProviderId='youtube-search'|'bilibili-discovery'|'educational-index';"
+      },
+      {
+        "line": 6,
+        "text": "export interface PlatformResourceReference {providerId:ResourceProviderId;canonicalId:string;resource:Recommendation['resource'];fallbackUrl:string;em"
+      },
+      {
+        "line": 7,
+        "text": "export interface ResourceProviderContract {id:ResourceProviderId;transport:'local';recommend(input:RecommendationInput):Promise<readonly PlatformResou"
+      },
+      {
+        "line": 9,
+        "text": "export interface DiscoveredResourceCandidate {"
+      },
+      {
+        "line": 13,
+        "text": "export interface AuthorizedDiscoveryContract {id:FutureResourceProviderId;transport:'network';requiresExplicitAuthorization:true;discover(input:{quest"
+      },
+      {
+        "line": 15,
+        "text": "export function createCuratedPlatformProvider(legacy:LearningResourceProvider=new CuratedResourceProvider()):ResourceProviderContract{return {id:'cura"
+      },
+      {
+        "line": 17,
+        "text": "export function resourceProvider(id:unknown):ResourceProviderContract{if(id!=='curated-local-v1')throw new PlatformContractError('resource_provider_no"
+      }
+    ]
+  },
+  {
+    "id": "E051",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/exercises/discovery.ts",
+    "reference": "frontend/src/exercises/discovery.ts",
+    "sha256": "06ba43518b3757840583348a4e2ecaeea7403ee545daf16f0b2d7f1941236f86",
+    "lines": 17,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "export type ExerciseAuthority='original-automated-checked'|'original-human-reviewed'|'retrieved-unreviewed-candidate'|'retrieved-verified'|'ai-generat"
+      },
+      {
+        "line": 6,
+        "text": "export function verifiedSourceURL(raw:unknown):string{"
+      },
+      {
+        "line": 11,
+        "text": "export function originalVariants():NumericExercise[]{return [-2,-1,0,1,2].flatMap((a,i)=>[.5,.1,.01].map((h,j)=>({id:`secant-variant-${i}-${j}`,concep"
+      },
+      {
+        "line": 12,
+        "text": "export function discover(context:LearningContext,challenge:'foundation'|'introductory',attempts:readonly {itemId:string|null;outcome:string}[],crossLa"
+      }
+    ]
+  },
+  {
+    "id": "E052",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learningLoop/coordinator.ts",
+    "reference": "frontend/src/learningLoop/coordinator.ts",
+    "sha256": "9dc17fdcd91351e4340e491fa825a0bdb1c5d46da3ea3d989775fce4ea146f10",
+    "lines": 18,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "export function resolveConcept(question:string,topic:KnowledgeTopicId,selected?:Concept){"
+      },
+      {
+        "line": 12,
+        "text": "export function rankResources(rows:readonly PlatformResourceReference[],concept:Concept,topic:KnowledgeTopicId,locale:Language,humanOnly=false,crossLa"
+      }
+    ]
+  },
+  {
+    "id": "E053",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learning/activityRecords.ts",
+    "reference": "frontend/src/learning/activityRecords.ts",
+    "sha256": "41e49dafad6145bc4ed072e393c7c8d08a2f1fef923167c6661ba0573ffd916a",
+    "lines": 42,
+    "anchors": [
+      {
+        "line": 8,
+        "text": "export const ACTIVITY_RECORDS_KEY='vibelearning.activity-process.v1';"
+      },
+      {
+        "line": 9,
+        "text": "export interface ActivityRecord {id:string;sessionId:string;at:number;kind:'prediction'|'exploration'|'practice'|'completion';outcome:'correct'|'incor"
+      },
+      {
+        "line": 24,
+        "text": "export function createActivityRecords(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>localStorage){"
+      },
+      {
+        "line": 42,
+        "text": "export const activityRecords=new Proxy(anonymousRecords,{get(target,key,receiver){const owner=learningOwner();if(!owner)return Reflect.get(target,key,"
+      }
+    ]
+  },
+  {
+    "id": "E054",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/learning/courses/progress.ts",
+    "reference": "frontend/src/learning/courses/progress.ts",
+    "sha256": "b32079abb0a6f276ffab348182cbfa1dbd1e1524a7e46aace6a46727fd8fe5cf",
+    "lines": 32,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export const COURSE_PROGRESS_KEY='vibelearning.course-progress.v1';"
+      },
+      {
+        "line": 5,
+        "text": "export interface Receipt {id:string;role:'prediction'|'exploration'|'practice';outcome:'correct'|'incorrect'|'observed';itemId:string;value:number|nul"
+      },
+      {
+        "line": 6,
+        "text": "export interface CourseProgress {version:1;mode:'guided'|'free';stage:number;explorationBaseline:string|null;receipts:Receipt[];completed:boolean}"
+      },
+      {
+        "line": 8,
+        "text": "export const emptyCourse=():CourseProgress=>({version:1,mode:'free',stage:0,explorationBaseline:null,receipts:[],completed:false});"
+      },
+      {
+        "line": 10,
+        "text": "export function requirements(p:CourseProgress){const prediction=p.receipts.some(r=>r.role==='prediction'&&r.outcome==='correct'),exploration=p.receipt"
+      },
+      {
+        "line": 23,
+        "text": "export function createCourseProgress(storage:()=>Pick<Storage,'getItem'|'setItem'>=()=>localStorage){"
+      },
+      {
+        "line": 32,
+        "text": "export const courseProgress=createCourseProgress();"
+      }
+    ]
+  },
+  {
+    "id": "E055",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/cs/persistence.ts",
+    "reference": "frontend/src/cs/persistence.ts",
+    "sha256": "8e186325c992d0fc1c728edfadb6bdde052e68a575a44e96659c57bcfd4f1074",
+    "lines": 20,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export const CS_STORAGE_KEY='vibelearning.cs.workspace.v1';"
+      },
+      {
+        "line": 6,
+        "text": "export function decodeCSSetup(text:string|null){"
+      },
+      {
+        "line": 12,
+        "text": "export function restoreCS(storage:Pick<Storage,'getItem'>):{store:PlaybackStore;notice:string;writeBlocked:boolean} {"
+      },
+      {
+        "line": 16,
+        "text": "export function persistCS(store:PlaybackStore,storage:Pick<Storage,'setItem'>&Partial<Pick<Storage,'getItem'>>):void {"
+      }
+    ]
+  },
+  {
+    "id": "E056",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/cs/practice/runner.ts",
+    "reference": "frontend/src/cs/practice/runner.ts",
+    "sha256": "ff9c50dc500452e329bb858cdc8be6e5c34acf8ef81941fe6ce5f2dac827d02f",
+    "lines": 45,
+    "anchors": [
+      {
+        "line": 2,
+        "text": "export const PRACTICE_MODE='browser_practice_v1';"
+      },
+      {
+        "line": 3,
+        "text": "export const practiceStates=['completed','syntax_error','runtime_error','output_limit','timeout','cancelled','load_error'] as const;"
+      },
+      {
+        "line": 4,
+        "text": "export type PracticeStatus=typeof practiceStates[number];"
+      },
+      {
+        "line": 5,
+        "text": "export interface PracticeResult {mode:typeof PRACTICE_MODE;status:PracticeStatus;stdout:string;stderr:string;wallMs:number;python:string}"
+      },
+      {
+        "line": 7,
+        "text": "export function validPracticeResult(value:unknown):value is {kind:'result';status:PracticeStatus;stdout:string;stderr:string}{"
+      },
+      {
+        "line": 13,
+        "text": "export function runPractice(source:string,stdin:string,onPhase:(s:'loading'|'running')=>void,signal:AbortSignal):Promise<PracticeResult>{"
+      }
+    ]
+  },
+  {
+    "id": "E057",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/cs/judge/client.ts",
+    "reference": "frontend/src/cs/judge/client.ts",
+    "sha256": "92201dc54f68813a4f81a98d381b681c9a3995623995422c7b1d530732b6a1b4",
+    "lines": 42,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export const judgeErrorCodes=['judge_disabled','judge_not_ready','judge_local_only','judge_rate_limited','judge_daily_limit','judge_capacity','invalid"
+      },
+      {
+        "line": 5,
+        "text": "export type JudgeErrorCode=typeof judgeErrorCodes[number];"
+      },
+      {
+        "line": 19,
+        "text": "export function validateCapability(value:unknown):Capability {"
+      },
+      {
+        "line": 31,
+        "text": "export function validateResult(value:unknown,id:ProblemId,mode:'run'|'submit'):SubmissionResult {"
+      },
+      {
+        "line": 42,
+        "text": "export function pause(ms:number,signal:AbortSignal):Promise<void> {return new Promise((resolve,reject)=>{if(signal.aborted){reject(new DOMException('A"
+      }
+    ]
+  },
+  {
+    "id": "E058",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/cs/execution/judge0.py",
+    "reference": "backend/app/cs/execution/judge0.py",
+    "sha256": "1ab532e2de7ccc84821e0ebd4d95884b09fac739e6b12b7c480ed6c2ac6610c4",
+    "lines": 185,
+    "anchors": [
+      {
+        "line": 14,
+        "text": "class Judge0Settings:"
+      },
+      {
+        "line": 40,
+        "text": "def _valid_token(value):"
+      },
+      {
+        "line": 43,
+        "text": "def _configured_token(name):"
+      },
+      {
+        "line": 49,
+        "text": "class Judge0Adapter:"
+      },
+      {
+        "line": 134,
+        "text": "def _python_matches(name,version):"
+      },
+      {
+        "line": 139,
+        "text": "def _unique_pairs(pairs):"
+      },
+      {
+        "line": 146,
+        "text": "def decode_result(data):"
+      }
+    ]
+  },
+  {
+    "id": "E059",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/cs/readiness.py",
+    "reference": "backend/app/cs/readiness.py",
+    "sha256": "6643f55b2a51d3d4f48f8178d6995efc10098b80a86f5153da0f44afbbc63d89",
+    "lines": 144,
+    "anchors": [
+      {
+        "line": 10,
+        "text": "class Solution:"
+      },
+      {
+        "line": 15,
+        "text": "class RuntimeNotReady(RuntimeError):pass"
+      },
+      {
+        "line": 17,
+        "text": "class RuntimeReadiness:"
+      },
+      {
+        "line": 130,
+        "text": "class ReadyAdapter:"
+      }
+    ]
+  },
+  {
+    "id": "E060",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/cs/judge.py",
+    "reference": "backend/app/cs/judge.py",
+    "sha256": "ec3f9b0b44289cd8de78d0c0000e7b64f35c2fabae0a386ce69e18bf4424e86b",
+    "lines": 77,
+    "anchors": [
+      {
+        "line": 9,
+        "text": "class JudgeCapacityError(RuntimeError):pass"
+      },
+      {
+        "line": 12,
+        "text": "class Record:"
+      },
+      {
+        "line": 18,
+        "text": "class JudgeService:"
+      }
+    ]
+  },
+  {
+    "id": "E061",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/governance/external_provider.py",
+    "reference": "backend/app/governance/external_provider.py",
+    "sha256": "d0f3ffbf45ca5674d03d4565259268b46220cd835a440835914551bb5dae3b7a",
+    "lines": 64,
+    "anchors": [
+      {
+        "line": 8,
+        "text": "class ProviderDescriptor:"
+      },
+      {
+        "line": 19,
+        "text": "class ExplanationAdapter(Protocol):"
+      },
+      {
+        "line": 22,
+        "text": "class DisabledGeminiAdapter:"
+      },
+      {
+        "line": 27,
+        "text": "def provider_registry(allow_development_mock=False):"
+      },
+      {
+        "line": 31,
+        "text": "def select_provider(provider,model):"
+      },
+      {
+        "line": 36,
+        "text": "def normalize_error(error):"
+      },
+      {
+        "line": 44,
+        "text": "class DeterministicMockProvider:"
+      }
+    ]
+  },
+  {
+    "id": "E062",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/governance/gemini_dev.py",
+    "reference": "backend/app/governance/gemini_dev.py",
+    "sha256": "79937961c55b24e7ff06ff21d9867cde7692c5a864bffde4bb6d6333119c3fce",
+    "lines": 165,
+    "anchors": [
+      {
+        "line": 19,
+        "text": "class DevPayload(ContextPayload):"
+      },
+      {
+        "line": 31,
+        "text": "def parse(raw):"
+      },
+      {
+        "line": 38,
+        "text": "class LocalApproval(Strict):"
+      },
+      {
+        "line": 50,
+        "text": "def read_approval(path):"
+      },
+      {
+        "line": 56,
+        "text": "class DevLedger:"
+      },
+      {
+        "line": 103,
+        "text": "class ProviderStageError(GatewayError):"
+      },
+      {
+        "line": 111,
+        "text": "class DevRuntime:"
+      }
+    ]
+  },
+  {
+    "id": "E063",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/src/teaching/HintPanel.tsx",
+    "reference": "frontend/src/teaching/HintPanel.tsx",
+    "sha256": "678dc0f4f944f1446d669bc42e26b2edaca831e734d2d4e6eaf3fdc7f86e330a",
+    "lines": 4,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "export function HintPanel({context,stage,onStage}:{context:LearningContext;stage:TeachingContext['hintStage'];onStage:(n:TeachingContext['hintStage'])"
+      }
+    ]
+  },
+  {
+    "id": "E064",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/ml_lab/contract.json",
+    "reference": "backend/app/ml_lab/contract.json",
+    "sha256": "13a0bc915ee5e8daf29cc75be6d803eca59a4a60630049ad819d9baf57e121fe",
+    "lines": 93,
+    "anchors": []
+  },
+  {
+    "id": "E065",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/ml_lab/worker.py",
+    "reference": "backend/app/ml_lab/worker.py",
+    "sha256": "61b9ef94efcb6c97ddaa56b475c0c659ba149d944798f8591dbba115a9fcd478",
+    "lines": 91,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "def verify(root):"
+      },
+      {
+        "line": 26,
+        "text": "def clean(value):"
+      },
+      {
+        "line": 33,
+        "text": "def validate(data, texts):"
+      },
+      {
+        "line": 44,
+        "text": "def policy(risk):"
+      },
+      {
+        "line": 48,
+        "text": "def run(root, data):"
+      }
+    ]
+  },
+  {
+    "id": "E066",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/app/ml_lab/api.py",
+    "reference": "backend/app/ml_lab/api.py",
+    "sha256": "8c7aefbe61657230db9c6dea7ea376e8fa6a93d0f11b5b7b246ab8f96771e78a",
+    "lines": 66,
+    "anchors": [
+      {
+        "line": 11,
+        "text": "class Runtime:"
+      },
+      {
+        "line": 18,
+        "text": "def authorize(request):"
+      },
+      {
+        "line": 30,
+        "text": "async def execute(runtime,data):"
+      },
+      {
+        "line": 46,
+        "text": "@router.get('/inventory')"
+      },
+      {
+        "line": 47,
+        "text": "@router.post('/inventory')"
+      },
+      {
+        "line": 48,
+        "text": "async def inventory(request:Request):return await execute(authorize(request),{'operation':'inventory'})"
+      },
+      {
+        "line": 50,
+        "text": "@router.post('/predict')"
+      },
+      {
+        "line": 51,
+        "text": "async def predict(request:Request):"
+      }
+    ]
+  },
+  {
+    "id": "E067",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/scripts/ml_lab/serve.py",
+    "reference": "scripts/ml_lab/serve.py",
+    "sha256": "6dd49b4704164714b0b08443f932edcc45db7c1d0893b0dca7be8ea1b9e90038",
+    "lines": 40,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "def main():"
+      }
+    ]
+  },
+  {
+    "id": "E068",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/ML_LAB_TEST_RESULTS.md",
+    "reference": "docs/ML_LAB_TEST_RESULTS.md",
+    "sha256": "40daa82d3b1660280ff9d08bb123a7b8bb80305409534d24fdf574c9172094fd",
+    "lines": 65,
+    "anchors": []
+  },
+  {
+    "id": "E069",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/M52_TEST_RESULTS.md",
+    "reference": "docs/M52_TEST_RESULTS.md",
+    "sha256": "76e70c6fb662385659750f47e71f59a4a2bfe54b8273d34a8b210720e48e5e25",
+    "lines": 100,
+    "anchors": []
+  },
+  {
+    "id": "E070",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/docs/showcase/VERIFICATION.json",
+    "reference": "docs/showcase/VERIFICATION.json",
+    "sha256": "70edb0d58b7474e173e1a73e242624d26b6614f0563172d17cf62661db0c3f1b",
+    "lines": 82,
+    "anchors": []
+  },
+  {
+    "id": "E071",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/deploy/compose.yaml",
+    "reference": "deploy/compose.yaml",
+    "sha256": "ad8f799bf4d9c520cd6c832b8170173147938ed011447651d1fa14313325132d",
+    "lines": 51,
+    "anchors": []
+  },
+  {
+    "id": "E072",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/deploy/backend-entrypoint.py",
+    "reference": "deploy/backend-entrypoint.py",
+    "sha256": "a4754cdf438da3cdfbbe328f3a1871b918db585c80df0964fe2f0c52e27077cd",
+    "lines": 11,
+    "anchors": []
+  },
+  {
+    "id": "E073",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/frontend/package.json",
+    "reference": "frontend/package.json",
+    "sha256": "dce7c3ba7fe636eecedfc5b0a7f9ac764264fc41f8268f9757739297d07069b6",
+    "lines": 54,
+    "anchors": []
+  },
+  {
+    "id": "E074",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/pyproject.toml",
+    "reference": "backend/pyproject.toml",
+    "sha256": "6798c7e14b5f8e516868c30f5ff10094a2fde226a5a2966405846a3956d2ffcb",
+    "lines": 32,
+    "anchors": []
+  },
+  {
+    "id": "E075",
+    "path": "/Users/mingyi/Projects/vibelearning-ai/backend/uv.lock",
+    "reference": "backend/uv.lock",
+    "sha256": "43e52b4c01066a34d82715c4f690ffdba25ea999e51bd7e18bd61e9f343c2c7e",
+    "lines": 538,
+    "anchors": []
+  },
+  {
+    "id": "E076",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/li_p2_su26/inputs/part1_original.drawio",
+    "reference": "ACADEMIC/li_p2_su26/inputs/part1_original.drawio",
+    "sha256": "614b001ca34432488917fa1c5caca6197ce306802c4f54baadac4acfc9f1c9f7",
+    "lines": 291,
+    "anchors": []
+  },
+  {
+    "id": "E077",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/li_p2_su26/inputs/part1_inventory.json",
+    "reference": "ACADEMIC/li_p2_su26/inputs/part1_inventory.json",
+    "sha256": "cbe19e5bb37f4ea8acc39b0d47fb5100d7277bdd96eacdc1b8d008b03cd1dabc",
+    "lines": 189,
+    "anchors": []
+  },
+  {
+    "id": "E078",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/sql/01_schema.sql",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/sql/01_schema.sql",
+    "sha256": "e0401ec16bfccce78b6bdf0efdc71d56431d7db72b8d0122c7ea01862565d61c",
+    "lines": 232,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "CREATE TABLE \"user\" ("
+      },
+      {
+        "line": 13,
+        "text": "CREATE TABLE course ("
+      },
+      {
+        "line": 21,
+        "text": "CREATE TABLE enrollment ("
+      },
+      {
+        "line": 30,
+        "text": "CREATE TABLE module ("
+      },
+      {
+        "line": 37,
+        "text": "CREATE TABLE lesson ("
+      },
+      {
+        "line": 47,
+        "text": "CREATE TABLE knowledge_concept ("
+      },
+      {
+        "line": 52,
+        "text": "CREATE TABLE lesson_concept ("
+      },
+      {
+        "line": 57,
+        "text": "CREATE TABLE concept_prerequisite ("
+      },
+      {
+        "line": 64,
+        "text": "CREATE TABLE learning_session ("
+      },
+      {
+        "line": 76,
+        "text": "CREATE TABLE learning_event ("
+      },
+      {
+        "line": 92,
+        "text": "CREATE TABLE learning_progress ("
+      },
+      {
+        "line": 101,
+        "text": "CREATE TABLE programming_problem ("
+      },
+      {
+        "line": 111,
+        "text": "CREATE TABLE test_case ("
+      },
+      {
+        "line": 121,
+        "text": "CREATE TABLE submission ("
+      },
+      {
+        "line": 133,
+        "text": "CREATE TABLE submission_result ("
+      },
+      {
+        "line": 146,
+        "text": "CREATE TABLE learning_goal ("
+      },
+      {
+        "line": 152,
+        "text": "CREATE TABLE learning_plan ("
+      },
+      {
+        "line": 161,
+        "text": "CREATE TABLE plan_item ("
+      },
+      {
+        "line": 172,
+        "text": "CREATE TABLE dataset_catalog ("
+      },
+      {
+        "line": 183,
+        "text": "CREATE TABLE data_asset ("
+      },
+      {
+        "line": 215,
+        "text": "CREATE VIEW v_expected_progress AS"
+      },
+      {
+        "line": 222,
+        "text": "CREATE VIEW v_learning_funnel AS"
+      }
+    ]
+  },
+  {
+    "id": "E079",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/sql/03_validation.sql",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/sql/03_validation.sql",
+    "sha256": "24b7c3b0a80c3f67a6ee8c2481f25ffd8710f4e8ca7184d22415999e900744d4",
+    "lines": 53,
+    "anchors": []
+  },
+  {
+    "id": "E080",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/docs/03_NORMALIZATION_AND_INTEGRITY.md",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/docs/03_NORMALIZATION_AND_INTEGRITY.md",
+    "sha256": "511b9ffcfb5249de7fa480368e3415c24dc81898f9324c0b378727026563dd6b",
+    "lines": 81,
+    "anchors": []
+  },
+  {
+    "id": "E081",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/storage_reference.py",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/storage_reference.py",
+    "sha256": "7e23c03772cba661956939deff8f113b98def4e8031b5007099cb075a83db242",
+    "lines": 60,
+    "anchors": [
+      {
+        "line": 8,
+        "text": "def object_key(key):"
+      },
+      {
+        "line": 12,
+        "text": "def checksum(data):return hashlib.sha256(data).hexdigest()"
+      },
+      {
+        "line": 13,
+        "text": "class AssetStore(Protocol):"
+      },
+      {
+        "line": 16,
+        "text": "class LocalAssetStore:"
+      },
+      {
+        "line": 37,
+        "text": "class AzureBlobAssetStore:"
+      }
+    ]
+  },
+  {
+    "id": "E082",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/azure_cli_store.py",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/azure_cli_store.py",
+    "sha256": "363e3438a41e6c63d503b3b6f7f7aa9e8c016dd9d52705bbafe7123b1d633f04",
+    "lines": 53,
+    "anchors": [
+      {
+        "line": 7,
+        "text": "class AzureCLIError(RuntimeError):"
+      },
+      {
+        "line": 9,
+        "text": "class IntegrityError(ValueError):pass"
+      },
+      {
+        "line": 10,
+        "text": "class MissingAssetError(LookupError):pass"
+      },
+      {
+        "line": 12,
+        "text": "def key(value):"
+      },
+      {
+        "line": 16,
+        "text": "def cli(args):"
+      },
+      {
+        "line": 27,
+        "text": "def verify_bytes(data,expected_sha256,expected_size=None,max_bytes=1048576):"
+      },
+      {
+        "line": 31,
+        "text": "class AzureCLIStore:"
+      }
+    ]
+  },
+  {
+    "id": "E083",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/verify_postgres_azure.py",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/verify_postgres_azure.py",
+    "sha256": "37c61e271ebd01563a470a873e0a44f874536659a5ef254e65431e4b05780ca2",
+    "lines": 71,
+    "anchors": [
+      {
+        "line": 12,
+        "text": "def check(name,condition,detail=None):"
+      }
+    ]
+  },
+  {
+    "id": "E084",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/verify_end_to_end.py",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/scripts/verify_end_to_end.py",
+    "sha256": "a10c7ae746cb00975f0909b884dbea924185763ac8bd3de07ba97944eacc081f",
+    "lines": 279,
+    "anchors": [
+      {
+        "line": 17,
+        "text": "class StopVerification(Exception):pass"
+      },
+      {
+        "line": 19,
+        "text": "def stamp():return datetime.now(timezone.utc).isoformat()"
+      },
+      {
+        "line": 20,
+        "text": "def digest(data):return hashlib.sha256(data).hexdigest()"
+      },
+      {
+        "line": 21,
+        "text": "def read(path):return json.loads(path.read_text())"
+      },
+      {
+        "line": 22,
+        "text": "def safe_exception(exc):"
+      },
+      {
+        "line": 27,
+        "text": "def expected_catalog(ddl,fixtures):"
+      },
+      {
+        "line": 34,
+        "text": "def load_inputs():"
+      },
+      {
+        "line": 52,
+        "text": "class Acceptance:"
+      },
+      {
+        "line": 240,
+        "text": "def render(report):"
+      },
+      {
+        "line": 262,
+        "text": "def main(argv=None):"
+      }
+    ]
+  },
+  {
+    "id": "E085",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/postgres_verification.json",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/postgres_verification.json",
+    "sha256": "757f2c43c27139cc396f3caa9a4a08eed652b3e9364883a859787a20a7d4afe8",
+    "lines": 443,
+    "anchors": []
+  },
+  {
+    "id": "E086",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/storage_tests.json",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/storage_tests.json",
+    "sha256": "1f6c2a914925106165cae5d5b7e525bc8802aeb08caf48e707018885230dc7ad",
+    "lines": 6,
+    "anchors": []
+  },
+  {
+    "id": "E087",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/azure_cloud_verification.json",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/azure_cloud_verification.json",
+    "sha256": "2af2efbf675c0acad5384ae7a9adcfbbc36d20eb1784ba1f25a20a1a8f61d293",
+    "lines": 1186,
+    "anchors": []
+  },
+  {
+    "id": "E088",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/end_to_end_verification.json",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/evidence/end_to_end_verification.json",
+    "sha256": "819854b1c745ac11381ff95ded6172a01dd339fb0e9bb303930d3409c90e00a8",
+    "lines": 1562,
+    "anchors": []
+  },
+  {
+    "id": "E089",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/lake/manifests/catalog.json",
+    "reference": "ACADEMIC/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26/lake/manifests/catalog.json",
+    "sha256": "1e450594d9ee99427452d73f43e4fb4b9fe30a88cb68d3799b5a6f744a32aaab",
+    "lines": 2516,
+    "anchors": []
+  },
+  {
+    "id": "E090",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/li_p2_su26.receipt.json",
+    "reference": "ACADEMIC/li_p2_su26.receipt.json",
+    "sha256": "f73980661744f1a192c8d5c648a53ac79ab41fab6ccba2f59cd5b43672256bb8",
+    "lines": 30,
+    "anchors": []
+  },
+  {
+    "id": "E091",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/src/experiment.py",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/src/experiment.py",
+    "sha256": "3a99131791d1c13bdfd53a1915a2e32607a408a20c036ded64b4fe2589226317",
+    "lines": 98,
+    "anchors": [
+      {
+        "line": 10,
+        "text": "def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'vl-p3-synthetic:'+x))"
+      },
+      {
+        "line": 11,
+        "text": "def connect(role='vl_p3_owner'):"
+      },
+      {
+        "line": 14,
+        "text": "def save(path,obj):"
+      },
+      {
+        "line": 16,
+        "text": "def jsonl(path,rows):"
+      },
+      {
+        "line": 20,
+        "text": "def generate(students=500,seed=2026,mechanism='base'):"
+      },
+      {
+        "line": 43,
+        "text": "def prepare():"
+      },
+      {
+        "line": 80,
+        "text": "CREATE TABLE research.session(session_id uuid PRIMARY KEY,student_id uuid NOT NULL REFERENCES research.student,activity_id text NOT NULL,concept_id te"
+      },
+      {
+        "line": 81,
+        "text": "CREATE TABLE research.event(event_id uuid PRIMARY KEY,session_id uuid NOT NULL REFERENCES research.session,student_id uuid NOT NULL REFERENCES researc"
+      },
+      {
+        "line": 82,
+        "text": "CREATE TABLE research.attempt(attempt_id uuid PRIMARY KEY,student_id uuid NOT NULL REFERENCES research.student,session_id uuid NOT NULL REFERENCES res"
+      },
+      {
+        "line": 86,
+        "text": "def database(data):"
+      }
+    ]
+  },
+  {
+    "id": "E092",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/src/train.py",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/src/train.py",
+    "sha256": "c79cfcdec3d93d3018e73968de69ca93989d48785a801c3e8e9f7ebd0766a88a",
+    "lines": 62,
+    "anchors": [
+      {
+        "line": 16,
+        "text": "def metrics(y,p):"
+      },
+      {
+        "line": 19,
+        "text": "def matrix(rows,texts):return np.array([[*r['features'],texts[r['problem_id']]] for r in rows],dtype=object)"
+      },
+      {
+        "line": 20,
+        "text": "def pipeline(kind,hybrid):"
+      },
+      {
+        "line": 25,
+        "text": "def main():"
+      }
+    ]
+  },
+  {
+    "id": "E093",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/src/benchmark.py",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/src/benchmark.py",
+    "sha256": "c293b7e6eab24aa3774a9e0f00a15d6f394c404fdfbf9c2e31a6ec138538664b",
+    "lines": 41,
+    "anchors": [
+      {
+        "line": 5,
+        "text": "def plans(db,q,repeats=10):"
+      },
+      {
+        "line": 10,
+        "text": "def workloads(prefix,student,sid):"
+      },
+      {
+        "line": 13,
+        "text": "def main():"
+      }
+    ]
+  },
+  {
+    "id": "E094",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/evidence/data_quality.json",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/evidence/data_quality.json",
+    "sha256": "356ebe8b596a2fc5cc228dd99b398c132702c149c57f2c08adb92b583f204217",
+    "lines": 22,
+    "anchors": []
+  },
+  {
+    "id": "E095",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/evidence/ml_evaluation.json",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/evidence/ml_evaluation.json",
+    "sha256": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14",
+    "lines": 853,
+    "anchors": []
+  },
+  {
+    "id": "E096",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/evidence/model_registry.json",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/evidence/model_registry.json",
+    "sha256": "551bff49367f0efb91fc6a20754881ac77320f67a9f74c9017dc1e6b22166ee7",
+    "lines": 42,
+    "anchors": []
+  },
+  {
+    "id": "E097",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/evidence/benchmarks.json",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/evidence/benchmarks.json",
+    "sha256": "0018dfbdcc3e7727c7913dce3a3c5a7bcf63da30620b680c50610f81224ebe6c",
+    "lines": 2888,
+    "anchors": []
+  },
+  {
+    "id": "E098",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/evidence/text_provenance.json",
+    "reference": "ACADEMIC/2026-11-30-vibelearning-part3/evidence/text_provenance.json",
+    "sha256": "ccd6dd10b3c4b023923590e8128970ca4d343487e9b76b185d4f6e58c1d98bd2",
+    "lines": 90,
+    "anchors": []
+  },
+  {
+    "id": "E099",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/UPDATED_PHYSICAL_SCHEMA.sql",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/UPDATED_PHYSICAL_SCHEMA.sql",
+    "sha256": "1fbdb8ced6b09dc86d843ef9a8566919c212e6e9347398ccb9feff337c643794",
+    "lines": 1988,
+    "anchors": [
+      {
+        "line": 57,
+        "text": "CREATE TABLE p0_academic.concept_prerequisite ("
+      },
+      {
+        "line": 64,
+        "text": "ALTER TABLE p0_academic.concept_prerequisite OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 70,
+        "text": "CREATE TABLE p0_academic.course ("
+      },
+      {
+        "line": 86,
+        "text": "ALTER TABLE p0_academic.course OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 92,
+        "text": "CREATE TABLE p0_academic.data_asset ("
+      },
+      {
+        "line": 115,
+        "text": "ALTER TABLE p0_academic.data_asset OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 121,
+        "text": "CREATE TABLE p0_academic.dataset_catalog ("
+      },
+      {
+        "line": 140,
+        "text": "ALTER TABLE p0_academic.dataset_catalog OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 146,
+        "text": "CREATE TABLE p0_academic.enrollment ("
+      },
+      {
+        "line": 158,
+        "text": "ALTER TABLE p0_academic.enrollment OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 164,
+        "text": "CREATE TABLE p0_academic.knowledge_concept ("
+      },
+      {
+        "line": 173,
+        "text": "ALTER TABLE p0_academic.knowledge_concept OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 179,
+        "text": "CREATE TABLE p0_academic.learning_event ("
+      },
+      {
+        "line": 201,
+        "text": "ALTER TABLE p0_academic.learning_event OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 207,
+        "text": "CREATE TABLE p0_academic.learning_goal ("
+      },
+      {
+        "line": 217,
+        "text": "ALTER TABLE p0_academic.learning_goal OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 223,
+        "text": "CREATE TABLE p0_academic.learning_plan ("
+      },
+      {
+        "line": 236,
+        "text": "ALTER TABLE p0_academic.learning_plan OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 242,
+        "text": "CREATE TABLE p0_academic.learning_progress ("
+      },
+      {
+        "line": 255,
+        "text": "ALTER TABLE p0_academic.learning_progress OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 261,
+        "text": "CREATE TABLE p0_academic.learning_session ("
+      },
+      {
+        "line": 274,
+        "text": "ALTER TABLE p0_academic.learning_session OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 280,
+        "text": "CREATE TABLE p0_academic.lesson ("
+      },
+      {
+        "line": 295,
+        "text": "ALTER TABLE p0_academic.lesson OWNER TO vl_p3_owner;"
+      },
+      {
+        "line": 301,
+        "text": "CREATE TABLE p0_academic.lesson_concept ("
+      }
+    ]
+  },
+  {
+    "id": "E100",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/evidence/CURRENT_PHYSICAL_CATALOG.json",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/evidence/CURRENT_PHYSICAL_CATALOG.json",
+    "sha256": "b11476d782ae2e7db94041f936ce20821584918625e865f6ae8243d98eb6e0d7",
+    "lines": 4755,
+    "anchors": []
+  },
+  {
+    "id": "E101",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/DATABASE_ONLY_FORECAST_ACCEPTANCE.json",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/DATABASE_ONLY_FORECAST_ACCEPTANCE.json",
+    "sha256": "1131c407bd41b47d4b931fbedaa16b4c60bb594f7bf3202de57850e28d7ea218",
+    "lines": 2672,
+    "anchors": []
+  },
+  {
+    "id": "E102",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/SOURCE_DATABASE_RECONCILIATION.json",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/SOURCE_DATABASE_RECONCILIATION.json",
+    "sha256": "95059bc9f55c88c33dfc7c44da37d9c011d7ef1c3068fe0441f095f16de00040",
+    "lines": 41,
+    "anchors": []
+  },
+  {
+    "id": "E103",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/BACKUP_RESTORE_EVIDENCE.json",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/BACKUP_RESTORE_EVIDENCE.json",
+    "sha256": "4e4d13a291cafe2ba4d389f11483fa37dd9a69173f6335b956949e56713650e8",
+    "lines": 81,
+    "anchors": []
+  },
+  {
+    "id": "E104",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/SECURITY_ACCEPTANCE.json",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/SECURITY_ACCEPTANCE.json",
+    "sha256": "c2d69b660ea3e8802570fdceab6473d8a80a02a7aa3791187231fd6f4207105a",
+    "lines": 574,
+    "anchors": []
+  },
+  {
+    "id": "E105",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/FINAL_REPAIR_ACCEPTANCE_REPORT.md",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/FINAL_REPAIR_ACCEPTANCE_REPORT.md",
+    "sha256": "c9d8147ccc7198aa164715deb641e4d202a3d44f427027ef79af0d9a64220a94",
+    "lines": 47,
+    "anchors": []
+  },
+  {
+    "id": "E106",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/source_v2/experiment.py",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/source_v2/experiment.py",
+    "sha256": "b6d8a8a6d07f90666480b786297ca18a98cfe94023b6b026d882fef56de4c02e",
+    "lines": 90,
+    "anchors": [
+      {
+        "line": 22,
+        "text": "def require(ok,code):"
+      },
+      {
+        "line": 25,
+        "text": "def verify_bootstrap_target(database):"
+      },
+      {
+        "line": 31,
+        "text": "def validate_target(c,approved_database):"
+      },
+      {
+        "line": 39,
+        "text": "def attempt_payload(row):"
+      },
+      {
+        "line": 44,
+        "text": "def history_payload(rows):"
+      },
+      {
+        "line": 48,
+        "text": "def _copy(c,table,fields,rows):"
+      },
+      {
+        "line": 52,
+        "text": "def _empty(c,tables):"
+      },
+      {
+        "line": 56,
+        "text": "def database(c,approved_database):"
+      }
+    ]
+  },
+  {
+    "id": "E107",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/source_v2/benchmark.py",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/source_v2/benchmark.py",
+    "sha256": "f5c2a4fd990c4a145f47266c02a36da6cbdde024e535702542ed49d14cf25abb",
+    "lines": 24,
+    "anchors": [
+      {
+        "line": 4,
+        "text": "def subset_insert_sql(table,fields):"
+      },
+      {
+        "line": 8,
+        "text": "def build_s1(c,approved_database):"
+      }
+    ]
+  },
+  {
+    "id": "E108",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/source_v2/README.md",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/source_v2/README.md",
+    "sha256": "9f9afb10743c6b26f9a50cd538af8abc9e89c8cb04b54ec945f2a3165ea4cbda",
+    "lines": 13,
+    "anchors": []
+  },
+  {
+    "id": "E109",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-raw-evidence-repair-v2/scripts/inference.py",
+    "reference": "ACADEMIC/2026-12-01-part3-raw-evidence-repair-v2/scripts/inference.py",
+    "sha256": "58c5fe610ffe77430aef4efe5a03485afa9580b8e51d6479890a416e65d8272d",
+    "lines": 120,
+    "anchors": [
+      {
+        "line": 8,
+        "text": "def locked_models():"
+      },
+      {
+        "line": 37,
+        "text": "def matrix(features, problems, texts):"
+      },
+      {
+        "line": 43,
+        "text": "def probability(model, X):"
+      },
+      {
+        "line": 51,
+        "text": "def historical(c):"
+      },
+      {
+        "line": 59,
+        "text": "def policy(risk):"
+      },
+      {
+        "line": 64,
+        "text": "def boundary_tests():"
+      },
+      {
+        "line": 81,
+        "text": "def future(c):"
+      }
+    ]
+  },
+  {
+    "id": "E110",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-cloud-analytics-execution-v2/CLOUD_QUERY_RESULTS.json",
+    "reference": "ACADEMIC/2026-12-01-part3-cloud-analytics-execution-v2/CLOUD_QUERY_RESULTS.json",
+    "sha256": "77c1018ba9c9e2f7abc94a24e05e6131522fa1badbd6f7021365ce54c68752ef",
+    "lines": 349,
+    "anchors": []
+  },
+  {
+    "id": "E111",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-cloud-analytics-execution-v2/LOCAL_CLOUD_RECONCILIATION.json",
+    "reference": "ACADEMIC/2026-12-01-part3-cloud-analytics-execution-v2/LOCAL_CLOUD_RECONCILIATION.json",
+    "sha256": "bfd21d05b334960b621c690b45a9b891ad8f0b425d385470cb0894152cb84846",
+    "lines": 261,
+    "anchors": []
+  },
+  {
+    "id": "E112",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-cloud-analytics-execution-v2/FINAL_CLOUD_ACCEPTANCE_REPORT.md",
+    "reference": "ACADEMIC/2026-12-01-part3-cloud-analytics-execution-v2/FINAL_CLOUD_ACCEPTANCE_REPORT.md",
+    "sha256": "5e85e207721fc7594e2bfc8b3cd448148ee9d9efe6705805e2301995e1f0f19a",
+    "lines": 26,
+    "anchors": []
+  },
+  {
+    "id": "E113",
+    "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-12-01-part3-final-revised-review-v1/FINAL_ARCHIVE_RECEIPT.json",
+    "reference": "ACADEMIC/2026-12-01-part3-final-revised-review-v1/FINAL_ARCHIVE_RECEIPT.json",
+    "sha256": "92571c90b353bfe21fe38a292ca9c6182f473b9e17867ca52e79550a9eb88dda",
+    "lines": 37,
+    "anchors": []
+  }
+]
