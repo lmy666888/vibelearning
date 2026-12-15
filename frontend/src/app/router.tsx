@@ -18,7 +18,7 @@ const ExperimentHub=lazy(()=>Hubs().then(m=>({default:m.ExperimentHub})));
 const InteractiveContent=lazy(()=>Hubs().then(m=>({default:()=> <m.ContentRoute kind="interactive"/>})));
 const ExperimentContent=lazy(()=>Hubs().then(m=>({default:()=> <m.ContentRoute kind="experiment"/>})));
 const Review=lazy(()=>import('../pages/Review'));
-const Me=lazy(()=>import('../account/Dashboard'));
+const Me=lazy(()=>import('../pages/MyLearning'));
 const Settings=lazy(()=>import('../pages/Settings'));
 const NotFound=lazy(()=>import('../pages/NotFound'));
 const ArchitectureShowcase=import.meta.env.DEV?lazy(()=>import('../developer/architecture/Showcase')):null;
@@ -32,6 +32,8 @@ function SkipLink(){const zh=useLocale()==='zh-CN';return <a className="demo-ski
 function Layout(){
  const navigate=useNavigate(),location=useLocation(),{theme,motion}=usePreferences();
  useEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
+ // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
+ useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
  const go=(to:string)=>{navigate(to);};
  return <>
   <SkipLink/>

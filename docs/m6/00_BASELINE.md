@@ -28,3 +28,14 @@
 | E2E chromium | 263 通过 / 22 跳过 / 4 失败（ml-lab，原因同上） | +5（新增 `m6-navigation`；截图 spec 默认跳过） |
 | E2E `m6-navigation`，三浏览器 | 15/15 | 新增 |
 | 首屏 JS（gzip） | 302 KB | −10 KB（ProductApp 改为懒加载，抵消了 react-router 约 20 KB） |
+
+## M6.2 结束时
+| 套件 | 结果 | 相比 M6.1 |
+|---|---|---|
+| 前端单元测试 | 100 个文件 / 1379 通过 | +42（learningTime 引擎、选举、存储契约、聚合、tracker 接线） |
+| 后端 `uv run pytest` | 1141 通过 / 31 跳过 / 2 失败（需要专用数据库） | 不变（M6.2 没有改后端） |
+| E2E chromium 全量 | 267 通过 / 25 跳过 / 5 失败 → 修复后 4 失败（ml-lab） | +4 |
+| E2E `m6-navigation` + `m6-learning-time` + `assistant`，三浏览器 | 45/45 | 新增 `m6-learning-time` 5×3 |
+| 首屏 JS（gzip，index.html 中所有 JS 之和） | 307.6 KB | 0（学习时长 runtime 是独立 chunk，6.4 KB gzip，异步加载）。注：M6.1 报告的 302 KB 统计口径不同，同口径下 M6.1 也是 307.6 KB |
+
+`assistant.spec` E 的失败是测试竞态：点击实验室链接后马上点击助手按钮，点中的是旧工作区里即将卸载的按钮。在 M6.1 代码上也能稳定复现。已修复：测试改为等 CS 工作区出现后再点击。

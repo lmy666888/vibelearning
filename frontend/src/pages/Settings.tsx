@@ -1,6 +1,6 @@
 import {taxonomy} from '../catalog/taxonomy';
 import {useLanguageStore,type Language} from '../stores/languageStore';
-import {usePreferences,type MotionPref} from '../settings/preferences';
+import {GOAL_MINUTES,usePreferences,type MotionPref} from '../settings/preferences';
 import {Page,useSay} from './ui';
 
 export default function Settings(){
@@ -16,6 +16,7 @@ export default function Settings(){
     {p.goal==='exam'&&<label>{say('Exam date','考试日期')}<input type="date" value={p.examDate??''} onChange={e=>p.update({examDate:e.target.value||null})}/></label>}
     <p className="m6-note">{say('The exam date will order your review queue once it exists (M6.5).','考试日期将用于复习队列排序（M6.5 上线）。')}</p>
    </fieldset>
+   <label>{say('Daily learning goal','每日学习目标')}<select value={p.dailyGoalMinutes} onChange={e=>p.update({dailyGoalMinutes:Number(e.target.value)})}>{GOAL_MINUTES.map(m=><option key={m} value={m}>{say(`${m} minutes`,`${m} 分钟`)}</option>)}</select></label>
    <label>{say('Language','语言')}<select value={language} onChange={e=>setLanguage(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>
    <label>{say('Motion','动效')}<select value={p.motion} onChange={e=>p.update({motion:e.target.value as MotionPref})}><option value="system">{say('Follow system setting','跟随系统')}</option><option value="reduce">{say('Reduce motion','减少动效')}</option><option value="full">{say('Full motion','完整动效')}</option></select></label>
    <button type="button" onClick={()=>p.update({onboarded:false})}>{say('Show the welcome guide again','重新显示新手引导')}</button>
