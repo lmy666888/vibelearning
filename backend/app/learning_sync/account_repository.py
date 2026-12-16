@@ -10,8 +10,13 @@ PROGRESS_COLUMNS='activity_id,content_revision,assessment_revision,stage,complet
 class AccountLearningService(PostgresLearningService):
     export_columns={**EXPORT_COLUMNS,
       'learning_sessions':EXPORT_COLUMNS['learning_sessions']+',content_revision,assessment_revision',
-      'lesson_progress':PROGRESS_COLUMNS,'assessment_attempts':EXPORT_COLUMNS['assessment_attempts']+',authority'}
-    erase_tables=('lesson_progress',)+PostgresLearningService.erase_tables
+      'lesson_progress':PROGRESS_COLUMNS,'assessment_attempts':EXPORT_COLUMNS['assessment_attempts']+',authority',
+      'event_outbox':'id,generation,event_type,event_version,occurred_at,received_at,payload'}
+    erase_tables=('event_outbox','lesson_progress')+PostgresLearningService.erase_tables
+    # M6.5: events v3 live in learning.event_outbox (migration 004). Derived bronze/silver/gold rows are
+    # keyed by generation; the ETL purges rows of an old generation and readers filter on the current one.
+    optional_tables=frozenset({'event_outbox'})
+    export_limits={'event_outbox':20000}
     @contextmanager
     def transaction(self,p):
         with super().transaction(p) as (db,g):

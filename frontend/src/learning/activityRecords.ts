@@ -5,6 +5,7 @@ import {learningOwner,learningStorage} from '../sync/scope';
 import {createStore} from 'zustand/vanilla';
 import {validateContext,type LearningContext,type ActivityId} from '../learningContext/context';
 import policy from '../../../shared/learning-context-policy.json';
+import {recordLearning} from '../review/evidence';
 export const ACTIVITY_RECORDS_KEY='vibelearning.activity-process.v1';
 export interface ActivityRecord {id:string;sessionId:string;at:number;kind:'prediction'|'exploration'|'practice'|'completion';outcome:'correct'|'incorrect'|'observed';value:number|'correct'|'wrong'|null;itemId:string|null;context:LearningContext}
 interface Envelope {version:1;sessions:Record<string,string>;events:ActivityRecord[];truncated:boolean}
@@ -30,7 +31,9 @@ export function createActivityRecords(storage:()=>Pick<Storage,'getItem'|'setIte
    api.load();if(store.getState().blocked)return false;const c=validateContext(context),old=store.getState().data;
    const sessionId=old.sessions[c.activityId]??crypto.randomUUID();let data:Envelope={...old,sessions:{...old.sessions,[c.activityId]:sessionId},events:[...old.events,{id:crypto.randomUUID(),sessionId,at:Date.now(),kind,outcome,value,itemId,context:c}]};
    while(data.events.length>80||new TextEncoder().encode(JSON.stringify(data)).length>65536){data={...data,truncated:true,events:data.events.slice(1)};}
-   data=validate(JSON.stringify(data));return save(data);
+   data=validate(JSON.stringify(data));const saved=save(data);
+   if(saved&&(kind==='practice'||kind==='prediction')&&outcome!=='observed')recordLearning(kind==='practice'?{eventType:'answer_submitted',contentId:c.activityId,correct:outcome==='correct',attempts:1,hintUsed:false}:{eventType:'prediction_made',contentId:c.activityId,correct:outcome==='correct',attempts:1});
+   return saved;
   },
   forActivity(id:ActivityId){return store.getState().data.events.filter(e=>e.context.activityId===id);},
   reset(id?:string){if(id){api.load();if(store.getState().blocked||!Object.hasOwn(policy.activities,id))return;const old=store.getState().data,sessions={...old.sessions};delete sessions[id];save({...old,sessions,events:old.events.filter(e=>e.context.activityId!==id)});}else{store.setState({blocked:false,loaded:true});save(empty());}},

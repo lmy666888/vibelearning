@@ -94,3 +94,19 @@ test('M6.4 lab bench',async({page})=>{
  await page.goto('/experiment/acid-base-titration');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(400);
  await page.screenshot({path:out+'m64-titration-zh-mobile.png'});
 });
+
+test('M6.5 review loop (local)',async({page})=>{
+ const T0=Date.parse('2026-12-01T10:00:00+08:00'),DAY=86_400_000;
+ await page.clock.install({time:T0+8*DAY});
+ const ev=(contentId:string,daysAgo:number,correct:boolean,type='answer_submitted')=>({id:crypto.randomUUID(),eventVersion:3,eventType:type,occurredAt:T0+8*DAY-daysAgo*DAY,payload:type==='answer_submitted'?{contentId,correct,attempts:1,hintUsed:false}:{contentId,correct,attempts:1}});
+ const log=[ev('pl-stack-heap',8,true),ev('pl-stack-heap',6,true),ev('pl-garbage-collection',7,false),ev('pl-garbage-collection',7,true),ev('pl-evaluation-strategy',7,true,'prediction_made'),ev('pl-dynamic-dispatch',3,true),ev('acid-base-titration',2,true,'prediction_made')];
+ await page.addInitScript(log=>{if(!localStorage.getItem('vibelearning.learning-evidence.v1:anonymous'))localStorage.setItem('vibelearning.learning-evidence.v1:anonymous',JSON.stringify(log));},log);
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/');await expect(page.getByTestId('return-panel')).toBeVisible();await page.waitForTimeout(300);
+ await page.getByTestId('return-panel').screenshot({path:out+'m65-welcome-back.png'});
+ await page.goto('/review');await expect(page.getByTestId('review-item').first()).toBeVisible();await page.waitForTimeout(900);
+ await page.screenshot({path:out+'m65-review-local.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));
+ await page.goto('/review');await expect(page.getByTestId('review-item').first()).toBeVisible();await page.waitForTimeout(900);
+ await page.screenshot({path:out+'m65-review-zh-mobile.png',fullPage:true});
+});

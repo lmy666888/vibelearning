@@ -5,6 +5,7 @@ import {useSay} from '../../../pages/ui';
 import {LabBench} from '../../bench/LabBench';
 import {useRun} from '../../bench/useRun';
 import {recordLabEvent} from '../../bench/events';
+import {recordLearning} from '../../../review/evidence';
 import {BOARD,kindName,logic,readout,type LogicState} from './definition';
 import {LEVELS,levelById,type LevelId} from './levels';
 import {KINDS,portKey,type Bit,type Component,type PortRef} from './sim';
@@ -80,6 +81,10 @@ function LevelBench({level,passed,onPassed}:{level:LevelId;passed:LevelId[];onPa
  const s=api.state,read=useMemo(()=>readout(s),[s]),cap=useMemo(()=>capture(level,s.circuit,s.inputs),[level,s.circuit,s.inputs]);
  const allPassed=api.checks.every(c=>c.passed);
  useEffect(()=>{if(allPassed&&!passed.includes(level)){onPassed(level);recordLabEvent('digital-logic-adder','logic_level_passed',level);}},[allPassed,level,passed,onPassed]);
+ const testedAt=useRef(api.run.cursor);
+ useEffect(()=>{const c=api.run.cursor,last=api.run.actions[c-1];if(c<=testedAt.current||last?.type!=='test'||!s.lastTest){testedAt.current=Math.min(testedAt.current,c);return;}testedAt.current=c;
+  const tries=api.run.actions.slice(0,c).filter(a=>a.type==='test').length;
+  recordLearning({eventType:'answer_submitted',contentId:'digital-logic-adder',correct:s.lastTest.passed,attempts:Math.min(20,Math.max(1,tries)),hintUsed:false});},[api.run.cursor,api.run.actions,s.lastTest]);
  const t=s.lastTest,rows=t?[...t.rows].sort((a,b)=>Number(a.ok)-Number(b.ok)):[];
  const fmt=(r:Record<string,number|null>)=>Object.entries(r).map(([k,v])=>`${k}=${v??'X'}`).join(' ');
  const firstFail=rows.find(r=>!r.ok);

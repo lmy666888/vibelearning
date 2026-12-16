@@ -1,0 +1,462 @@
+{
+ "version": 3,
+ "note": "Events v3 and the explainable learner model. Shared by backend/app/learning_loop and frontend/src/review; both test against `vectors`.",
+ "eventTypes": [
+  "step_completed",
+  "prediction_made",
+  "answer_submitted",
+  "experiment_check_passed",
+  "time_segment"
+ ],
+ "limits": {
+  "batch": 40,
+  "attemptsMax": 20,
+  "stepMax": 49,
+  "tokenPattern": "^[a-z][a-z0-9-]{0,39}$",
+  "pastDays": 60,
+  "futureMs": 300000,
+  "segmentMaxMs": 1800000,
+  "accountEvents": 20000
+ },
+ "kinds": [
+  "interactive",
+  "experiment",
+  "practice",
+  "review"
+ ],
+ "model": {
+  "version": "bkt-hl-1",
+  "bkt": {
+   "pInit": 0.25,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "hintGuess": 0.5,
+   "checkSlip": 0.05
+  },
+  "forgetting": {
+   "initialHalfLifeHours": 24,
+   "spacedGrowth": 2.0,
+   "massedGrowth": 1.2,
+   "lapseShrink": 0.5,
+   "minHalfLifeHours": 12,
+   "maxHalfLifeHours": 1440
+  }
+ },
+ "scheduler": {
+  "retentionTarget": 0.8,
+  "masteryTarget": 0.7,
+  "examHorizonDays": 21,
+  "today": 3,
+  "candidates": 12,
+  "decayedBelow": 0.9
+ },
+ "vectors": [
+  {
+   "name": "single correct, three days later",
+   "evidence": [
+    {
+     "concept": "pl-stack-heap",
+     "at": 1780000000000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    }
+   ],
+   "states": {
+    "pl-stack-heap": {
+     "pKnown": 0.66,
+     "halfLifeHours": 24,
+     "lastAt": 1780000000000,
+     "attempts": 1,
+     "correct": 1
+    }
+   },
+   "queries": [
+    {
+     "now": 1780259200000,
+     "examAt": null,
+     "queue": [
+      {
+       "concept": "pl-stack-heap",
+       "score": 0.9575,
+       "recall": 0.0825,
+       "mastery": 0.66,
+       "halfLifeHours": 24,
+       "lastAt": 1780000000000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 3,
+         "retention": 8
+        },
+        {
+         "code": "low_mastery",
+         "mastery": 66
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mistake then massed correct",
+   "evidence": [
+    {
+     "concept": "pl-garbage-collection",
+     "at": 1780000000000,
+     "correct": false,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "pl-garbage-collection",
+     "at": 1780000600000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    }
+   ],
+   "states": {
+    "pl-garbage-collection": {
+     "pKnown": 0.57810219,
+     "halfLifeHours": 28.8,
+     "lastAt": 1780000600000,
+     "attempts": 2,
+     "correct": 1
+    }
+   },
+   "queries": [
+    {
+     "now": 1780003600000,
+     "examAt": null,
+     "queue": [
+      {
+       "concept": "pl-garbage-collection",
+       "score": 0.555275,
+       "recall": 0.566623,
+       "mastery": 0.578102,
+       "halfLifeHours": 28.8,
+       "lastAt": 1780000600000,
+       "reasons": [
+        {
+         "code": "low_mastery",
+         "mastery": 58
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "now": 1780172800000,
+     "examAt": null,
+     "queue": [
+      {
+       "concept": "pl-garbage-collection",
+       "score": 0.939075,
+       "recall": 0.182823,
+       "mastery": 0.578102,
+       "halfLifeHours": 28.8,
+       "lastAt": 1780000600000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 1,
+         "retention": 18
+        },
+        {
+         "code": "low_mastery",
+         "mastery": 58
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "spaced successes grow the half-life",
+   "evidence": [
+    {
+     "concept": "math-derivatives",
+     "at": 1780000000000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "math-derivatives",
+     "at": 1780086400000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "math-derivatives",
+     "at": 1780259200000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    }
+   ],
+   "states": {
+    "math-derivatives": {
+     "pKnown": 0.982306335,
+     "halfLifeHours": 96.0,
+     "lastAt": 1780259200000,
+     "attempts": 3,
+     "correct": 3
+    }
+   },
+   "queries": [
+    {
+     "now": 1780345600000,
+     "examAt": null,
+     "queue": []
+    },
+    {
+     "now": 1780864000000,
+     "examAt": null,
+     "queue": [
+      {
+       "concept": "math-derivatives",
+       "score": 0.707959,
+       "recall": 0.292041,
+       "mastery": 0.982306,
+       "halfLifeHours": 96.0,
+       "lastAt": 1780259200000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 7,
+         "retention": 29
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hinted answer and lab check",
+   "evidence": [
+    {
+     "concept": "acid-base-titration",
+     "at": 1780000000000,
+     "correct": true,
+     "hint": false,
+     "kind": "prediction"
+    },
+    {
+     "concept": "acid-base-titration",
+     "at": 1780000300000,
+     "correct": true,
+     "hint": false,
+     "kind": "check"
+    },
+    {
+     "concept": "pl-dynamic-dispatch",
+     "at": 1780000000000,
+     "correct": true,
+     "hint": true,
+     "kind": "answer"
+    }
+   ],
+   "states": {
+    "acid-base-titration": {
+     "pKnown": 0.916834532,
+     "halfLifeHours": 28.8,
+     "lastAt": 1780000300000,
+     "attempts": 2,
+     "correct": 2
+    },
+    "pl-dynamic-dispatch": {
+     "pKnown": 0.46875,
+     "halfLifeHours": 24,
+     "lastAt": 1780000000000,
+     "attempts": 1,
+     "correct": 1
+    }
+   },
+   "queries": [
+    {
+     "now": 1780172800000,
+     "examAt": null,
+     "queue": [
+      {
+       "concept": "pl-dynamic-dispatch",
+       "score": 1.114062,
+       "recall": 0.117188,
+       "mastery": 0.46875,
+       "halfLifeHours": 24,
+       "lastAt": 1780000000000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 2,
+         "retention": 12
+        },
+        {
+         "code": "low_mastery",
+         "mastery": 47
+        }
+       ]
+      },
+      {
+       "concept": "acid-base-titration",
+       "score": 0.710635,
+       "recall": 0.289365,
+       "mastery": 0.916835,
+       "halfLifeHours": 28.8,
+       "lastAt": 1780000300000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 1,
+         "retention": 29
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "exam in 5 days reorders the queue",
+   "evidence": [
+    {
+     "concept": "pl-stack-heap",
+     "at": 1780000000000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "pl-stack-heap",
+     "at": 1780172800000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "pl-evaluation-strategy",
+     "at": 1780086400000,
+     "correct": true,
+     "hint": false,
+     "kind": "answer"
+    },
+    {
+     "concept": "digital-logic-adder",
+     "at": 1780090000000,
+     "correct": false,
+     "hint": false,
+     "kind": "answer"
+    }
+   ],
+   "states": {
+    "digital-logic-adder": {
+     "pKnown": 0.184,
+     "halfLifeHours": 24,
+     "lastAt": 1780090000000,
+     "attempts": 1,
+     "correct": 0
+    },
+    "pl-evaluation-strategy": {
+     "pKnown": 0.66,
+     "halfLifeHours": 24,
+     "lastAt": 1780086400000,
+     "attempts": 1,
+     "correct": 1
+    },
+    "pl-stack-heap": {
+     "pKnown": 0.912688822,
+     "halfLifeHours": 48.0,
+     "lastAt": 1780172800000,
+     "attempts": 2,
+     "correct": 2
+    }
+   },
+   "queries": [
+    {
+     "now": 1780259200000,
+     "examAt": 1780691200000,
+     "queue": [
+      {
+       "concept": "digital-logic-adder",
+       "score": 2.998125,
+       "recall": 0.047348,
+       "mastery": 0.184,
+       "halfLifeHours": 24,
+       "lastAt": 1780090000000,
+       "reasons": [
+        {
+         "code": "recent_mistake",
+         "retention": 5
+        },
+        {
+         "code": "forgetting",
+         "days": 1,
+         "retention": 5
+        },
+        {
+         "code": "low_mastery",
+         "mastery": 18
+        },
+        {
+         "code": "exam",
+         "daysToExam": 5,
+         "retentionAtExam": 0
+        }
+       ]
+      },
+      {
+       "concept": "pl-evaluation-strategy",
+       "score": 2.050796,
+       "recall": 0.165,
+       "mastery": 0.66,
+       "halfLifeHours": 24,
+       "lastAt": 1780086400000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 2,
+         "retention": 16
+        },
+        {
+         "code": "low_mastery",
+         "mastery": 66
+        },
+        {
+         "code": "exam",
+         "daysToExam": 5,
+         "retentionAtExam": 1
+        }
+       ]
+      },
+      {
+       "concept": "pl-stack-heap",
+       "score": 1.421498,
+       "recall": 0.645368,
+       "mastery": 0.912689,
+       "halfLifeHours": 48.0,
+       "lastAt": 1780172800000,
+       "reasons": [
+        {
+         "code": "forgetting",
+         "days": 1,
+         "retention": 65
+        },
+        {
+         "code": "exam",
+         "daysToExam": 5,
+         "retentionAtExam": 11
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

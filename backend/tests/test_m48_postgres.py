@@ -264,7 +264,7 @@ def test_fresh_database_initialization(cluster):
     try:
         with engine.begin() as connection:migrate(connection)
         with engine.begin() as connection:
-            assert connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()=='003'
+            assert connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()=='004'
             assert connection.exec_driver_sql('SELECT count(*) FROM learning.users').scalar()==0
     finally:engine.dispose()
 

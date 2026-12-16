@@ -74,11 +74,11 @@ test('signed-in home is a dashboard of cards that link to their pages',async({pa
  await expect(page.getByRole('heading',{name:'Today',level:1})).toBeVisible();
  for(const id of ['continue','review','time','streak','exam','interactive','experiment','subjects'])await expect(page.getByTestId('card-'+id)).toBeVisible();
  await expect(page.getByTestId('card-continue')).toContainText('BST');
- await expect(page.getByTestId('card-review')).toContainText('M6.5');
+ await expect(page.getByTestId('card-review')).toContainText('Today’s review');
  await expect.poll(async()=>Number(await page.getByTestId('today-ms').getAttribute('data-ms'))).toBeGreaterThan(0);
  await page.getByTestId('card-time').getByRole('link',{name:'Learning time'}).click();
  await expect(page).toHaveURL(/\/me$/);
- await expect(page.getByText('under your account',{exact:false})).toBeVisible();
+ await expect(page.getByText('uploaded to your account',{exact:false})).toBeVisible();
  await expect(page.getByText('No account records yet.',{exact:false})).toBeVisible();
 });
 

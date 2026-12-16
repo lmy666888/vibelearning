@@ -14,7 +14,7 @@ export default function Settings(){
     <label className="m6-check"><input type="radio" name="goal" checked={p.goal==='daily'} onChange={()=>p.update({goal:'daily'})}/>{say('Steady daily learning','日常学习')}</label>
     <label className="m6-check"><input type="radio" name="goal" checked={p.goal==='exam'} onChange={()=>p.update({goal:'exam'})}/>{say('Preparing for an exam','备考')}</label>
     {p.goal==='exam'&&<label>{say('Exam date','考试日期')}<input type="date" value={p.examDate??''} onChange={e=>p.update({examDate:e.target.value||null})}/></label>}
-    <p className="m6-note">{say('The exam date will order your review queue once it exists (M6.5).','考试日期将用于复习队列排序（M6.5 上线）。')}</p>
+    <p className="m6-note">{say('Your exam date reorders the review queue: what you would have forgotten by then comes first.','考试日期会影响复习队列的排序：到考试时可能会忘的内容排在前面。')}</p>
    </fieldset>
    <label>{say('Daily learning goal','每日学习目标')}<select value={p.dailyGoalMinutes} onChange={e=>p.update({dailyGoalMinutes:Number(e.target.value)})}>{GOAL_MINUTES.map(m=><option key={m} value={m}>{say(`${m} minutes`,`${m} 分钟`)}</option>)}</select></label>
    <label>{say('Language','语言')}<select value={language} onChange={e=>setLanguage(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>

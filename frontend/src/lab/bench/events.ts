@@ -1,5 +1,6 @@
 /**
- * Bounded, structured lab events kept in this browser until event v3 upload (M6.5).
+ * Bounded, structured lab events kept in this browser. Learning evidence (check passes, logic answers)
+ * goes through events v3 in src/review/evidence.ts, which is uploaded when signed in.
  * Only ids and enums: no free text, no coordinates, no answers typed by the learner.
  */
 export const LAB_EVENTS_KEY='vibelearning.lab-events.v1';

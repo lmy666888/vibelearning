@@ -34,6 +34,7 @@ function Layout(){
  useEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
  // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
  useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
+ useEffect(()=>{void import('../review/upload').then(m=>m.installUploader());},[]);
  const go=(to:string)=>{navigate(to);};
  return <>
   <SkipLink/>

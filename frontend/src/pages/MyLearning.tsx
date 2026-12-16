@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useStore} from 'zustand';
 import {accountStore} from '../account/state';
 import {AccountRecords} from '../account/Dashboard';
+import {ShadowView} from '../review/ShadowView';
 import {contentHref,contentName,subjectById,taxonomy} from '../catalog/taxonomy';
 const lessonById=(id:string)=>taxonomy.content.find(c=>c.id===id&&!!c.player);
 import {formatDuration} from '../learningTime/aggregate';
@@ -31,7 +32,7 @@ export default function MyLearning(){
   if(!confirm(say('Delete the learning time recorded in this browser? This cannot be undone.','删除本浏览器记录的学习时长？此操作无法撤销。')))return;
   try{await clearLearningTime(scope);setMessage(say('Learning time deleted from this browser.','已从本浏览器删除学习时长。'));}catch{setMessage(say('Deletion failed. Nothing was changed.','删除失败，数据未改变。'));}
  }
- const lead=account?say('Learning time is saved in this browser under your account. Uploading it to your account comes with sync v3 (M6.5); until then other devices will not see it.','学习时长以你的账号名义保存在本浏览器。上传到账号将随同步 v3（M6.5）推出；在此之前其他设备看不到。')
+ const lead=account?say('Learning time is counted in this browser and uploaded to your account (events v3), where it feeds your daily activity and review queue.','学习时长在本浏览器计时，并上传到你的账号（事件 v3），用于每日学习统计和复习队列。')
   :say('Learning time is saved only in this browser and never uploaded.','学习时长仅保存在本浏览器，不会上传。');
  return <Page title={say('My Learning','我的学习')} lead={lead}>
   {!view?<p role="status">{say('Loading learning time…','正在读取学习时长…')}</p>:<>
@@ -78,5 +79,6 @@ export default function MyLearning(){
    {message&&<p role="status">{message}</p>}
   </>}
   <AccountRecords/>
+  <ShadowView/>
  </Page>;
 }

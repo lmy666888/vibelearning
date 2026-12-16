@@ -47,7 +47,12 @@ class PostgresDatabase:
 class PostgresLearningService:
     export_columns=EXPORT_COLUMNS
     erase_tables=('learning_events','assessment_attempts','learning_progress','learning_sessions','user_preferences','feedback')
+    # Tables added by later additive migrations; skipped while the database is still at an older head.
+    optional_tables=frozenset()
+    export_limits={}
     def __init__(self,database):self.database=database
+    @staticmethod
+    def table_exists(db,table):return db.execute("SELECT to_regclass('learning.'||%s) IS NOT NULL ok",(table,)).fetchone()['ok']
     @contextmanager
     def transaction(self,p):
         with self.database.transaction(p) as db:
@@ -112,9 +117,11 @@ class PostgresLearningService:
         with self.transaction(p) as (db,g):
             result={}
             for table,columns in self.export_columns.items():
+                if table in self.optional_tables and not self.table_exists(db,table):continue
+                limit=self.export_limits.get(table,2000)
                 # Fixed identifier allowlist; all values remain bound parameters.
-                rows=db.execute(f'SELECT {columns} FROM {table} WHERE tenant_id=%s AND user_id=%s LIMIT 2001',(p.tenant_id,p.user_id)).fetchall()
-                if len(rows)>2000:raise SyncError('export_requires_pagination',409)
+                rows=db.execute(f'SELECT {columns} FROM {table} WHERE tenant_id=%s AND user_id=%s LIMIT {limit+1}',(p.tenant_id,p.user_id)).fetchall()
+                if len(rows)>limit:raise SyncError('export_requires_pagination',409)
                 result[table]=[wire(r) for r in rows]
             return dict(version=1,generation=g,data=result,authority='client-reported-only')
     def erase(self,p,b):
@@ -125,6 +132,7 @@ class PostgresLearningService:
                 return dict(version=1,generation=g,deleted=True)
             if g!=b.expectedGeneration:raise SyncError('generation_conflict')
             for table in self.erase_tables:
+                if table in self.optional_tables and not self.table_exists(db,table):continue
                 db.execute(f'DELETE FROM {table} WHERE tenant_id=%s AND user_id=%s',(p.tenant_id,p.user_id))
             db.execute('UPDATE users SET generation=generation+1 WHERE tenant_id=%s AND id=%s',(p.tenant_id,p.user_id))
             db.execute('INSERT INTO deletion_receipts(tenant_id,user_id,request_id,prior_generation,generation) VALUES(%s,%s,%s,%s,%s)',(p.tenant_id,p.user_id,b.requestId,g,g+1))

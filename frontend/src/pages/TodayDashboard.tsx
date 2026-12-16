@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
-import {contentHref,contentName,subjectById,taxonomy,type ContentEntry,type Kind} from '../catalog/taxonomy';
+import {contentById,contentHref,contentName,subjectById,taxonomy,type ContentEntry,type Kind} from '../catalog/taxonomy';
+import {currentScope,readLog} from '../review/evidence';
 import {formatDuration} from '../learningTime/aggregate';
 import {GoalRing,SubjectBars,streakText} from '../learningTime/components';
 import {learningTimeConfig} from '../learningTime/config';
@@ -7,6 +8,7 @@ import {useLearningTime} from '../learningTime/runtime';
 import {daysUntil,usePreferences} from '../settings/preferences';
 import {activityLabel} from './MyLearning';
 import {AppLink,useSay} from './ui';
+import {ReviewSummary} from '../review/ReturnPanel';
 
 /** Best available item of a kind for the learner's level/interests, skipping what they studied recently. */
 export function recommend(kind:Kind,stage:string|null,interests:readonly string[],recent:readonly string[]):{entry:ContentEntry;matched:boolean}|null{
@@ -26,17 +28,19 @@ export default function TodayDashboard(){
  const {summary,recent}=view,last=recent.find(s=>s.activityId)??recent[0],lastLabel=last?activityLabel(last,lang):null;
  const recentIds=[...new Set(recent.map(s=>s.activityId).filter((x):x is string=>!!x))];
  const days=p.goal==='exam'&&p.examDate?daysUntil(p.examDate):null;
+ // No timed segment yet (e.g. answers synced from another device): fall back to the latest learning fact.
+ const latest=readLog(currentScope()).at(-1),fallbackEntry=latest?contentById(String((latest.payload as {contentId?:unknown}).contentId??'')):undefined;
+ const fallback=fallbackEntry?{entry:fallbackEntry,href:contentHref(fallbackEntry)}:null;
  const pick=(kind:Kind)=>{const r=recommend(kind,p.stage,p.interests,recentIds.slice(0,5));if(!r)return <p>{say('Nothing available yet.','暂无可用内容。')}</p>;
   const href=contentHref(r.entry)!;return <><p className="today-pick"><AppLink to={href}>{loc(contentName(r.entry))}</AppLink></p><p className="m6-meta">{loc(subjectById(r.entry.subject)!.name)} · {r.matched?say('matches your level or interests','符合你的学段或兴趣'):say('a good place to start','适合入门')}</p></>;};
  return <main className="m6-page" id="demo-main" tabIndex={-1}>
   <div className="m6-page-head"><h1>{say('Today','今天')}</h1><p className="m6-lead">{say('Your learning at a glance. Each card opens its full page.','今天的学习概况，点卡片标题查看详情。')}</p></div>
   <div className="today-grid">
-   <Card title={say('Continue learning','继续学习')} to={lastLabel?.href??'/catalog'} testId="card-continue">
-    {lastLabel?<><p className="today-pick">{lastLabel.href?<AppLink to={lastLabel.href}>{lastLabel.name}</AppLink>:lastLabel.name}</p><p className="m6-meta">{lastLabel.subject} · {say('last studied','上次学习')} {last!.day}</p></>
+   <Card title={say('Today’s review','今日复习')} to="/review" testId="card-review"><ReviewSummary/></Card>
+   <Card title={say('Continue learning','继续学习')} to={lastLabel?.href??fallback?.href??'/catalog'} testId="card-continue">
+    {!lastLabel&&fallback?<><p className="today-pick">{fallback.href?<AppLink to={fallback.href}>{loc(contentName(fallback.entry))}</AppLink>:loc(contentName(fallback.entry))}</p><p className="m6-meta">{loc(subjectById(fallback.entry.subject)!.name)} · {say('your latest answer','最近一次作答')}</p></>
+    :lastLabel?<><p className="today-pick">{lastLabel.href?<AppLink to={lastLabel.href}>{lastLabel.name}</AppLink>:lastLabel.name}</p><p className="m6-meta">{lastLabel.subject} · {say('last studied','上次学习')} {last!.day}</p></>
      :<p>{say('Nothing studied yet. Pick a lesson in the catalog.','还没有学习记录，去目录挑一门课吧。')}</p>}
-   </Card>
-   <Card title={say('Today’s review','今日复习')} to="/review" testId="card-review">
-    <p>{say('Spaced review arrives in M6.5. Nothing is scheduled yet.','间隔复习将在 M6.5 上线，目前没有安排复习。')}</p>
    </Card>
    <Card title={say('Learning time','学习时长')} to="/me" testId="card-time">
     <div className="today-time"><GoalRing todayMs={summary.todayMs} goalMs={summary.goalMs} lang={lang} size={84}/>

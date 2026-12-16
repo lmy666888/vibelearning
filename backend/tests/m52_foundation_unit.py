@@ -63,7 +63,8 @@ class Admission(unittest.TestCase):
     def test_legacy_002_003_only(self):
         for head in ('002', '003'): self.assertTrue(self.runtime(ReadinessDB(head), False).readiness()['ready'])
     def test_unknown_heads_fail_closed(self):
-        for head in (None, '', '001', '004', '999', '003x'):
+        # 004 (M6.5 learning loop, additive) is admitted; any later head still needs an explicit review.
+        for head in (None, '', '001', '005', '999', '003x', '004x'):
             for account in (False, True):
                 with self.assertRaises(SyncError) as e: self.runtime(ReadinessDB(head), account).readiness()
                 self.assertEqual((e.exception.code,e.exception.status), ('migration_required',503))
@@ -88,7 +89,8 @@ class Admission(unittest.TestCase):
         changed={**CATALOG,'contentRevision':'2','assessmentRevision':'2'}
         self.assertEqual(expected_registry_rows(changed),expected_registry_rows(CATALOG))
     def test_schema_function_admits_no_future_head(self):
-        self.assertFalse(admits_head('004',account=False));self.assertFalse(admits_head('004',account=True))
+        self.assertFalse(admits_head('005',account=False));self.assertFalse(admits_head('005',account=True))
+        self.assertTrue(admits_head('004',account=True));self.assertFalse(admits_head('002',account=True))
     def test_session_unknown_revisions_and_activity_rejected(self):
         base=dict(version=2,sessionId='11111111-1111-4111-8111-111111111111',generation=0,activityId='reverse-linked-list',contentRevision='1',assessmentRevision='1')
         SessionV2.model_validate(base)
@@ -129,7 +131,9 @@ class MemorySQL:
             table=sql.split()[2]
             if table in self.tables:self.tables[table]=[]
             return Result([])
-        if sql.startswith('SELECT ') and ' LIMIT 2001' in sql:
+        # M6.5: optional tables (migration 004) are probed before export/erase; this fixture models head 004.
+        if sql.startswith("SELECT to_regclass('learning.'||%s) IS NOT NULL ok"):return Result([{'ok':args[0] in self.tables}])
+        if sql.startswith('SELECT ') and (' LIMIT 2001' in sql or sql.endswith(' LIMIT 20001')):
             cols,rest=sql[7:].split(' FROM ',1);table=rest.split()[0]
             return Result([{k:r[k] for k in cols.split(',')} for r in self.tables[table]])
         raise AssertionError('Unreviewed SQL in pure fixture: '+sql)
@@ -144,7 +148,8 @@ class ExportDeletion(unittest.TestCase):
         out=self.service.export(OWNER)
         self.assertEqual(set(out),{'version','generation','data','authority'});self.assertEqual(out['version'],1)
         self.assertNotIn('content_revision',EXPORT_COLUMNS['learning_sessions'])
-        self.assertEqual(set(self.service.export_columns),set(EXPORT_COLUMNS)|{'lesson_progress'})
+        self.assertEqual(set(self.service.export_columns),set(EXPORT_COLUMNS)|{'lesson_progress','event_outbox'})  # event_outbox: M6.5 events v3
+        self.assertNotIn('content_digest',self.service.export_columns['event_outbox'])
         self.assertEqual(out['authority'],'client-reported-only') # historical envelope, not mastery
     def test_all_export_queries_owner_bound(self):
         self.service.export(OWNER)
@@ -190,7 +195,8 @@ class ExportDeletion(unittest.TestCase):
         self.assertEqual(e.exception.code,'generation_invalidated')
         self.assertFalse(any(q.startswith('INSERT INTO learning_sessions') for q,_ in self.db.calls))
     def test_account_erase_extends_existing_owner_inventory_only(self):
-        self.assertEqual(self.service.erase_tables,('lesson_progress',)+PostgresLearningService.erase_tables)
+        self.assertEqual(self.service.erase_tables,('event_outbox','lesson_progress')+PostgresLearningService.erase_tables)
+        self.assertEqual(self.service.optional_tables,frozenset({'event_outbox'}))
         self.assertNotIn('identity_bindings',self.service.erase_tables)
 
 

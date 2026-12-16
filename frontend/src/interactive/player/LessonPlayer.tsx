@@ -5,6 +5,7 @@ import {contentById,contentHref,contentName,taxonomy} from '../../catalog/taxono
 import {AppLink,useSay} from '../../pages/ui';
 import {answer as nextAnswer,loadProgress,saveProgress,type LessonProgress} from './progress';
 import type {LessonDef,StepDef} from './types';
+import {recordLearning} from '../../review/evidence';
 import './player.css';
 
 /** Lesson text is plain; `backticks` mark inline code. No HTML is ever interpreted. */
@@ -18,14 +19,20 @@ const pressable=(t:EventTarget|null)=>t instanceof HTMLElement&&(['BUTTON','A','
  * Left: steps and explanation (collapsible). Centre: visual. Right: controls, hints and feedback.
  * Keys: → / ← step, Space play/pause, R reset, H hint.
  */
+/** `?review=1` (from the review queue): open the first practice question again, unanswered, for retrieval practice. */
+export function reviewStart(lesson:LessonDef,p:LessonProgress):LessonProgress{
+ if(typeof window==='undefined'||new URLSearchParams(window.location.search).get('review')!=='1')return p;
+ const i=lesson.steps.findIndex(s=>s.kind==='practice'&&s.question),at=i>=0?i:lesson.steps.findIndex(s=>s.question);if(at<0)return p;
+ const answers={...p.answers};delete answers[lesson.steps[at].id];return {...p,step:at,answers};
+}
 export function LessonPlayer({lesson}:{lesson:LessonDef}){
  const {say,lang,loc}=useSay(),account=useStore(accountStore,s=>s.account);
- const [progress,setProgress]=useState<LessonProgress>(()=>loadProgress(lesson.id));
+ const [progress,setProgress]=useState<LessonProgress>(()=>reviewStart(lesson,loadProgress(lesson.id)));
  const [frame,setFrame]=useState(0),[playing,setPlaying]=useState(false),[hint,setHint]=useState(false),[resetKey,setResetKey]=useState(0),[navOpen,setNavOpen]=useState(true);
  const stepIndex=Math.min(progress.step,lesson.steps.length-1),step=lesson.steps[stepIndex],frames=step.frames??1,record=progress.answers[step.id];
  const heading=useRef<HTMLHeadingElement>(null);
  const update=useCallback((f:(p:LessonProgress)=>LessonProgress)=>setProgress(p=>{const n=f(p);saveProgress(lesson.id,n);return n;}),[lesson.id]);
- const go=useCallback((i:number)=>{const n=Math.max(0,Math.min(lesson.steps.length-1,i));update(p=>({...p,step:n,done:p.done||n===lesson.steps.length-1}));setFrame(0);setPlaying(false);setHint(false);},[lesson.steps.length,update]);
+ const go=useCallback((i:number)=>{const n=Math.max(0,Math.min(lesson.steps.length-1,i));if(n>stepIndex)recordLearning({eventType:'step_completed',contentId:lesson.id,step:Math.min(stepIndex,49)});update(p=>({...p,step:n,done:p.done||n===lesson.steps.length-1}));setFrame(0);setPlaying(false);setHint(false);},[lesson.steps.length,lesson.id,stepIndex,update]);
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stepIndex]);
  useEffect(()=>{if(!playing)return;const t=setInterval(()=>setFrame(f=>{if(f>=frames-1){setPlaying(false);return f;}return f+1;}),900);return()=>clearInterval(t);},[playing,frames]);
  const reset=useCallback(()=>{setFrame(0);setPlaying(false);setHint(false);setResetKey(k=>k+1);update(p=>{const answers={...p.answers};delete answers[step.id];return {...p,answers};});},[step.id,update]);
@@ -41,7 +48,11 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
  },[go,stepIndex,frames,frame,reset]);
 
- const choose=(id:string)=>{const q=step.question!;update(p=>({...p,answers:{...p.answers,[step.id]:nextAnswer(p.answers[step.id],id,q.answer)}}));setHint(false);};
+ const choose=(id:string)=>{const q=step.question!,prev=progress.answers[step.id],next=nextAnswer(prev,id,q.answer);
+  // Evidence for the learner model: every attempt until the question is answered correctly.
+  if(!prev?.correct){const correct=id===q.answer,attempts=Math.min(20,next.attempts);
+   recordLearning(step.kind==='predict'?{eventType:'prediction_made',contentId:lesson.id,correct,attempts}:{eventType:'answer_submitted',contentId:lesson.id,correct,attempts,hintUsed:hint});}
+  update(p=>({...p,answers:{...p.answers,[step.id]:next}}));setHint(false);};
  const questions=lesson.steps.filter(s=>s.question),firstTry=questions.filter(s=>progress.answers[s.id]?.firstTryCorrect).length,answered=questions.filter(s=>progress.answers[s.id]?.correct).length;
  const entry=contentById(lesson.id),related=taxonomy.content.filter(c=>c.id!==lesson.id&&c.topic===entry?.topic&&c.availability==='available').slice(0,3);
  const openAccount=()=>{const d=document.querySelector<HTMLDetailsElement>('.account-panel');if(d){d.open=true;d.querySelector('summary')?.focus();d.scrollIntoView({block:'nearest'});}};
@@ -79,8 +90,8 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
     {step.kind==='summary'&&<section className="lp-summary" data-testid="lesson-summary">
      <p className="lp-complete">{say('Lesson complete','本课已完成')}</p>
      <p>{say(`${answered} of ${questions.length} questions answered correctly, ${firstTry} on the first try. Retrying is part of learning; nothing here is a grade.`,`共 ${questions.length} 题，答对 ${answered} 题，其中 ${firstTry} 题一次答对。重试是学习的一部分，这里不是考试成绩。`)}</p>
-     {account?<p>{say('Progress for this lesson is kept in this browser. Account sync for lessons arrives with M6.5.','本课进度保存在本浏览器。课程的账号同步将在 M6.5 上线。')}</p>
-      :<div className="lp-signin"><button className="m6-primary" onClick={openAccount}>{say('Sign in to save progress','登录以保存进度')}</button><small>{say('Right now your progress stays in this browser only. Account sync for lessons arrives with M6.5.','目前进度只保存在本浏览器。课程的账号同步将在 M6.5 上线。')}</small></div>}
+     {account?<p>{say('Your answers here are saved to your account and feed your review queue. The step you are on is kept in this browser.','你在这里的作答会保存到账号并用于复习队列；当前所在步骤保存在本浏览器。')}</p>
+      :<div className="lp-signin"><button className="m6-primary" onClick={openAccount}>{say('Sign in to save progress','登录以保存进度')}</button><small>{say('Right now your progress stays in this browser only. Signed in, your answers are saved to your account and your review queue follows you.','目前进度只保存在本浏览器。登录后，作答会保存到账号，复习队列也会跟着你。')}</small></div>}
      {related.length>0&&<><h3>{say('Keep going','继续学习')}</h3><ul>{related.map(c=><li key={c.id}><AppLink to={contentHref(c)!}>{loc(contentName(c))}</AppLink></li>)}</ul></>}
     </section>}
     {lesson.note&&step.kind==='summary'&&<p className="m6-note">{loc(lesson.note)}</p>}

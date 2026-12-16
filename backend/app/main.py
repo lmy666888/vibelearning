@@ -21,6 +21,7 @@ from app.operations import RequestRecordMiddleware
 from app.learning_sync.api import router as learning_router, LearningBodyBoundary
 from app.readiness import router as readiness_router
 from app.learning_sync.bff import router as auth_router
+from app.learning_loop.api import router as learning_loop_router
 from app.learning_sync.account_config import configured_runtime
 from app.governance.middleware import AIGovernanceMiddleware
 
@@ -55,6 +56,7 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True
 app.add_middleware(TelemetryMiddleware)
 app.add_middleware(RequestRecordMiddleware)
 app.include_router(learning_router,prefix="/api")
+app.include_router(learning_loop_router,prefix="/api")
 app.include_router(auth_router,prefix="/api")
 app.include_router(cs_router,prefix="/api")
 app.include_router(assistant_router, prefix="/api")

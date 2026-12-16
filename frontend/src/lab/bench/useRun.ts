@@ -1,7 +1,8 @@
-import {useCallback,useEffect,useMemo,useState} from 'react';
+import {useCallback,useEffect,useMemo,useState,useRef} from 'react';
 import {act,canRedo,canUndo,evaluateChecks,redo,startRun,undo,type Run} from '../engine/core';
 import type {ExperimentDefinition,LabError} from '../engine/types';
 import {recordLabEvent} from './events';
+import {recordLearning} from '../../review/evidence';
 
 export const LAB_RUNS_KEY='vibelearning.lab-runs.v1';
 interface Saved {seed:number;params:unknown;actions:unknown[];cursor:number;hypothesis:string;conclusion:string}
@@ -24,7 +25,11 @@ export function useRun<S,A>(def:ExperimentDefinition<S,A>,key:string,params?:unk
  useEffect(()=>{recordLabEvent(def.id,'experiment_started');},[def.id]);
  const checks=useMemo(()=>evaluateChecks(def,run.state),[def,run.state]);
  const passedKey=checks.every(c=>c.passed)?'all':'';
- useEffect(()=>{if(passedKey)recordLabEvent(def.id,'experiment_check_passed',key.split(':')[1]??null);},[passedKey,def.id,key]);
+ const passedAtMount=useRef(passedKey);
+ useEffect(()=>{if(!passedKey)return;recordLabEvent(def.id,'experiment_check_passed',key.split(':')[1]??null);
+  // Learning evidence only for a pass that happens now, not for a restored run that had already passed.
+  if(passedAtMount.current!==passedKey)recordLearning({eventType:'experiment_check_passed',contentId:def.id,check:key.split(':')[1]??'all'});
+  passedAtMount.current=passedKey;},[passedKey,def.id,key]);
  const dispatch=useCallback((a:A)=>{setState(s=>{const r=act(def,s.run,a);return {...s,run:r.run,error:r.error};});},[def]);
  return {
   run,state:run.state,checks,error:state.error,hypothesis:state.hypothesis,conclusion:state.conclusion,dispatch,

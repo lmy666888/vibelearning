@@ -61,3 +61,16 @@ M6.3 修复了一个已有 bug：目录页连续快速改两个筛选条件时�
 | 首屏 JS（gzip，同口径） | 305.9 KB | +0.5 KB（实验注册表）。TitrationBench 8.6 KB、LogicBench 13.0 KB 懒加载 |
 
 引擎对照数字见 `ENGINE_VALIDATION.md`。
+
+## M6.5 结束时
+| 套件 | 结果 | 相比 M6.4 |
+|---|---|---|
+| 前端单元测试 | 109 个文件 / 1453 通过 | +12（`src/review`：模型向量、evidence、上传、解析、理由文字、账号检查竞争） |
+| 后端 pytest | 1152 通过 / 31 跳过 / 2 失败（基线已知，需要 55432 专用配置和迁移 owner 角色） | 相比 M6.2 的 1141 多 11：模型 5、闭环 5、P2 浏览器 1 |
+| 后端门禁单元测试（`test_m52_gate_v2_unit`、`m52_foundation_unit`） | 75/75 | 更新了 3 条守卫断言：head 004 被接受、导出白名单加入 `event_outbox`、删除表清单加入 `event_outbox` |
+| E2E chromium 全量 | 278 通过 / 29 跳过 / 4 失败（ml-lab，需要 :8000 上的 ML 后端；在 `c0de527` 上同样失败） | +2 |
+| E2E M6 规格（navigation、learning-time、lesson-player、lab、review），三浏览器 | 60/60；assistant 两个规格 24/24 | 新增 `m6-review`（P5）2×3 |
+| P2 E2E（临时 PostgreSQL + mock OIDC，`backend/tests/test_m65_browser.py`） | 1/1 | 新增 |
+| 首屏 JS（gzip，同口径） | 304.6 KB | −1.3 KB。Review 页面 3.7 KB 懒加载 |
+
+**闭环相关**：migration 004 只做加法；没有新增依赖。完整设计见 `06_LEARNING_LOOP.md`。
