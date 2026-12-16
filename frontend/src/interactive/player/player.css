@@ -1,0 +1,49 @@
+/* Lesson Player layout: steps/explanation | visual | controls + feedback. Stacks on narrow screens. */
+.lp{max-width:1500px;margin:0 auto;padding:var(--sp-5);color:var(--text);font-family:var(--font-sans)}
+.lp-head{display:flex;justify-content:space-between;align-items:end;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.lp-head h1{font-size:var(--fs-2xl);margin:var(--sp-1) 0}.lp-head .m6-lead{margin:0;color:var(--text-muted)}
+.lp-head progress{width:220px;height:8px;accent-color:var(--accent)}
+.lp-grid{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(260px,340px);grid-template-areas:"nav visual controls" "nav visual side";grid-template-rows:auto 1fr;gap:var(--sp-4);align-items:start}
+.lp-grid[data-nav=closed]{grid-template-columns:auto minmax(0,1fr) minmax(260px,340px)}
+.lp-nav{grid-area:nav;display:grid;gap:var(--sp-3);position:sticky;top:var(--sp-3)}
+.lp-stage{display:contents}
+.lp-visual>*{min-width:0;max-width:100%}
+.lp-visual{grid-area:visual;min-width:0;padding:var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);display:grid;gap:var(--sp-4);align-content:start}
+.lp-controls{grid-area:controls;display:grid;gap:var(--sp-2);padding:var(--sp-3);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--fs-sm)}
+.lp-side{grid-area:side;display:grid;gap:var(--sp-3);align-content:start}
+.lp-collapse{justify-self:start;font-size:var(--fs-xs)}
+.lp-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lp-steps button{width:100%;text-align:left;display:flex;gap:var(--sp-2);align-items:baseline;padding:var(--sp-2);border-radius:var(--r-sm);background:none;border:1px solid transparent;color:var(--text-muted);font-size:var(--fs-sm)}
+.lp-steps button[aria-current=step]{border-color:var(--accent);color:var(--text);background:var(--surface)}
+.lp-kind{flex:none;font-size:var(--fs-xs);min-width:7ch;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+.lp-done{color:var(--success)}
+.lp-text h2{font-size:var(--fs-lg);margin:0 0 var(--sp-2);outline:none}.lp-text p{font-size:var(--fs-sm);line-height:1.65;color:var(--text);margin:0 0 var(--sp-2)}
+.lp-text code,.lp-controls code,.lp-side code{font-family:var(--font-mono,ui-monospace,monospace);background:var(--surface-2);padding:0 4px;border-radius:3px}
+.lp-frames{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}.lp-frames input{flex:1;min-width:100px;accent-color:var(--accent)}.lp-count{font-variant-numeric:tabular-nums;font-size:var(--fs-xs);color:var(--text-muted)}
+.lp-question{border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-3);display:grid;gap:var(--sp-2);margin:0}
+.lp-question legend{font-weight:600;font-size:var(--fs-sm);padding:0 var(--sp-1)}
+.lp-choice{text-align:left;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:var(--fs-sm)}
+.lp-choice[data-result=correct]{border-color:var(--success);box-shadow:inset 3px 0 0 var(--success)}.lp-choice[data-result=correct]::after{content:"  ✓"}
+.lp-choice[data-result=wrong]{border-color:var(--warning);box-shadow:inset 3px 0 0 var(--warning)}.lp-choice[data-result=wrong]::after{content:"  ✗"}
+.lp-feedback{padding:var(--sp-3);border-radius:var(--r-md);border:1px solid var(--border);font-size:var(--fs-sm);animation:lp-in var(--dur-base) var(--ease-out)}
+.lp-feedback[data-result=correct]{border-color:var(--success)}.lp-feedback[data-result=wrong]{border-color:var(--warning)}
+.lp-feedback p{margin:var(--sp-1) 0 0;line-height:1.55}.lp-feedback dl{margin:var(--sp-2) 0 0;display:grid;gap:var(--sp-1)}.lp-feedback dt{font-weight:600;color:var(--text-muted);font-size:var(--fs-xs);text-transform:uppercase}.lp-feedback dd{margin:0 0 var(--sp-1);line-height:1.5}
+.lp-hint button{font-size:var(--fs-sm)}.lp-hint p{font-size:var(--fs-sm);margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--accent);background:var(--surface)}
+.lp-summary{padding:var(--sp-4);border:1px solid var(--success);border-radius:var(--r-md);font-size:var(--fs-sm)}.lp-summary p{line-height:1.55}
+.lp-complete{font-size:var(--fs-lg)!important;font-weight:600;color:var(--text)!important;margin:0}.lp-complete::before{content:"✓ ";color:var(--success)}
+.lp-signin{display:grid;gap:var(--sp-2);justify-items:start}.lp-signin small{color:var(--text-muted)}
+.lp-summary h3{font-size:var(--fs-sm);margin:var(--sp-3) 0 var(--sp-1)}.lp-summary ul{margin:0;padding-left:var(--sp-5)}.lp-summary a{color:var(--accent)}
+.lp-nav-buttons{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.lp button{min-height:36px;padding:var(--sp-1) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
+.lp button:disabled{opacity:.45;cursor:default}.lp button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lp .m6-primary{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.lp-keys{font-size:var(--fs-xs)!important;color:var(--text-muted);margin:0}
+.lp-table{border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;width:100%}
+.lp-table th,.lp-table td{padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--border);text-align:left}.lp-table [aria-current=true]{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.lp-segmented{display:flex;flex-wrap:wrap;gap:var(--sp-1)}.lp-segmented button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.lp-detail{font-size:var(--fs-sm);line-height:1.55;margin:0}
+@keyframes lp-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lp-feedback{animation:none}}
+:root[data-motion=reduce] .lp-feedback{animation:none}
+@media(max-width:1180px) and (min-width:761px){.lp-grid,.lp-grid[data-nav=closed]{grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-areas:"nav nav" "visual controls" "visual side"}.lp-nav{position:static}.lp-steps{display:flex;flex-wrap:wrap;gap:var(--sp-1)}.lp-steps button{width:auto}}
+@media(max-width:760px){.lp-grid,.lp-grid[data-nav=closed]{grid-template-columns:1fr;grid-template-areas:"nav" "visual" "controls" "side";grid-template-rows:auto}.lp-nav{position:static}}

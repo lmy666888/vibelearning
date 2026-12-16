@@ -17,7 +17,7 @@ describe('catalog taxonomy',()=>{
  });
  it('has available content in every domain except those whose content ships in a named later milestone',()=>{
   // humanities timeline ships in M6.3 (docs/prompts M6 §4.2); remove from this list then.
-  const pendingDomains=['humanities'];
+  const pendingDomains:string[]=[];
   for(const d of taxonomy.domains){const ok=taxonomy.content.some(c=>c.availability==='available'&&taxonomy.subjects.find(s=>s.id===c.subject)!.domain===d.id);expect(ok||pendingDomains.includes(d.id)).toBe(true);}
  });
  it('reserves generated-origin fields',()=>{expect(taxonomy.content.every(c=>c.origin==='curated')).toBe(true);});
@@ -25,12 +25,13 @@ describe('catalog taxonomy',()=>{
   const a=clone();a.content[0].topic='missing';expect(()=>validateTaxonomy(a)).toThrow(TaxonomyError);
   const b=clone();const cs=b.content.find(c=>c.availability==='coming-soon')!;cs.verified=true;expect(()=>validateTaxonomy(b)).toThrow(/coming_soon_shape/);
   const c=clone();c.content.push({...c.content[0],id:'dup-alias'});expect(()=>validateTaxonomy(c)).toThrow(/activity_duplicate/);
-  const d=clone();d.content.find(x=>x.availability==='coming-soon')!.availability='available';expect(()=>validateTaxonomy(d)).toThrow(/available_without_activity/);
+  const d=clone();d.content.find(x=>x.availability==='coming-soon'&&!x.player)!.availability='available';expect(()=>validateTaxonomy(d)).toThrow(/available_without_activity/);
  });
  it('filters by domain, stage, subject, kind and bilingual search',()=>{
   expect(filterContent({domain:'engineering',subject:'cs'}).every(c=>c.subject==='cs')).toBe(true);
   expect(filterContent({kind:'experiment',includeComingSoon:false}).map(c=>c.id)).toContain('kepler-orbital-mechanics');
   expect(filterContent({q:'滴定'}).map(c=>c.id)).toEqual(['acid-base-titration']);
-  const list=filterContent({subject:'cs'});expect(list.findIndex(c=>c.availability==='coming-soon')).toBeGreaterThan(list.map(c=>c.availability).lastIndexOf('available'));
+  const list=filterContent({});expect(list.findIndex(c=>c.availability==='coming-soon')).toBeGreaterThan(list.map(c=>c.availability).lastIndexOf('available'));
+  expect(filterContent({subject:'cs',includeComingSoon:false}).map(c=>c.id)).toEqual(expect.arrayContaining(['pl-evaluation-strategy','pl-dynamic-dispatch']));
  });
 });

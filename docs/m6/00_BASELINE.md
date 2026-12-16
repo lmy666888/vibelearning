@@ -39,3 +39,14 @@
 | 首屏 JS（gzip，index.html 中所有 JS 之和） | 307.6 KB | 0（学习时长 runtime 是独立 chunk，6.4 KB gzip，异步加载）。注：M6.1 报告的 302 KB 统计口径不同，同口径下 M6.1 也是 307.6 KB |
 
 `assistant.spec` E 的失败是测试竞态：点击实验室链接后马上点击助手按钮，点中的是旧工作区里即将卸载的按钮。在 M6.1 代码上也能稳定复现。已修复：测试改为等 CS 工作区出现后再点击。
+
+## M6.3 结束时
+| 套件 | 结果 | 相比 M6.2 |
+|---|---|---|
+| 前端单元测试 | 103 个文件 / 1408 通过 | +29（解释器已知答案轨迹 13、课程与 spec 校验 12、Lesson Player 交互 4） |
+| 后端 `uv run pytest` | 未运行 | M6.3 没有改后端 |
+| E2E chromium 全量 | 273 通过 / 26 跳过 / 4 失败（ml-lab，需要 ML 后端，与之前相同） | +6 |
+| E2E `m6-navigation` + `m6-learning-time` + `m6-lesson-player` + `assistant`，三浏览器 | 60/60；`m6-lesson-player` + `m6-navigation` 连跑 3 次 90/90 | 新增 `m6-lesson-player` 5×3 |
+| 首屏 JS（gzip，同一脚本在同一台机器上构建 HEAD 对比） | 305.4 KB（M6.2 同口径 304.8 KB） | +0.6 KB（分类体系里的课程注册表）。解释器、原语和 5 门课都在懒加载 chunk 中：LessonRoute 4.1 KB、adapters/引擎 5.5 KB、每门课 3.7–6.7 KB |
+
+M6.3 修复了一个已有 bug：目录页连续快速改两个筛选条件时，第二次会用旧的 URL 覆盖第一次（persona 1 E2E 在 chromium 上偶发失败时暴露）。现在 `set` 读取最新的 `window.location.search`。

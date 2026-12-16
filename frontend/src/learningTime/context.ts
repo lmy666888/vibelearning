@@ -7,10 +7,13 @@ const labSubject=new Map(taxonomy.subjects.filter(s=>s.legacyLab).map(s=>[s.lega
 export const isLearningWorkspace=(pathname:string,search:string)=>pathname==='/'&&['lab','demo','context','experiment'].some(k=>new URLSearchParams(search).has(k));
 
 /**
- * Route → what is being studied. Only lab workspaces count; the catalog, hubs, dashboards,
- * settings and the landing page never do. (`/interactive/:id` immediately redirects to its workspace.)
+ * Route → what is being studied. Only lab workspaces and Lesson Player lessons count; the catalog, hubs, dashboards,
+ * settings and the landing page never do. Legacy `/interactive/:id` aliases redirect to their workspace.
  */
+const lessonPath=/^\/interactive\/([a-z0-9-]{1,80})\/?$/;
 export function contextFromLocation(pathname:string,search:string):LearningContext|null{
+ const m=lessonPath.exec(pathname),lesson=m?taxonomy.content.find(c=>c.id===m[1]&&c.player==='lesson'&&c.availability==='available'):undefined;
+ if(lesson)return {activityId:lesson.id,subjectId:lesson.subject,kind:lesson.kind};
  if(!isLearningWorkspace(pathname,search))return null;
  const p=new URLSearchParams(search),lab=labFromSearch(search),subject=labSubject.get(lab)!,id=p.get('course')??p.get('topic');
  const entry=id?byActivity.get(id):undefined;

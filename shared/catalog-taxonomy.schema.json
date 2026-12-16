@@ -24,6 +24,7 @@
   "content": {"type": "array", "items": {"type": "object", "required": ["id", "subject", "topic", "stage", "kind", "availability", "origin", "verified"], "additionalProperties": false, "properties": {
    "id": {"$ref": "#/$defs/id"},
    "activityId": {"description": "Alias to an existing activity id; its URL and progress are unchanged.", "type": "string"},
+   "player": {"description": "Served by the unified Lesson Player at /interactive/:id (M6.3).", "enum": ["lesson"]},
    "subject": {"$ref": "#/$defs/id"}, "topic": {"$ref": "#/$defs/id"}, "stage": {"$ref": "#/$defs/stage"}, "kind": {"$ref": "#/$defs/kind"},
    "name": {"$ref": "#/$defs/localized"},
    "availability": {"$ref": "#/$defs/availability"},

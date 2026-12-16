@@ -1,9 +1,11 @@
+import {lazy,Suspense} from 'react';
 import {Navigate,useParams} from 'react-router';
 import {filterContent,subjectById,contentById,contentName,type Kind} from '../catalog/taxonomy';
 import {contentRedirect} from '../app/routes/legacy';
 import {CardGrid} from './ContentCard';
 import {AppLink,Page,useSay} from './ui';
 import NotFound from './NotFound';
+const LessonRoute=lazy(()=>import('../interactive/LessonRoute'));
 
 function Hub({kind}:{kind:'interactive'|'experiment'}){
  const {say,loc,lang}=useSay(),items=filterContent({kind},lang),subjects=[...new Set(items.map(i=>i.subject))];
@@ -19,6 +21,7 @@ export function ContentRoute({kind}:{kind:Kind&('interactive'|'experiment')}){
  const {id}=useParams(),{say,loc}=useSay(),r=contentRedirect(kind,id);
  if(!r)return <NotFound/>;
  if('href' in r)return <Navigate to={r.href} replace/>;
+ if('lesson' in r)return <Suspense fallback={<p role="status" className="m6-page">{say('Loading lesson…','正在加载课程…')}</p>}><LessonRoute id={r.lesson}/></Suspense>;
  const c=contentById(r.id)!;
  return <Page title={loc(contentName(c))} lead={<span className="m6-badge">{say('Coming soon','即将推出')}{c.plannedMilestone?` · ${c.plannedMilestone}`:''}</span>}>
   <p>{say('This is planned and not built yet. Nothing here is a working lesson.','该内容已列入计划，但尚未实现，这里还不是可用的课程。')}</p>

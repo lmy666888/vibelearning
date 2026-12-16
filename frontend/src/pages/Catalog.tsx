@@ -9,7 +9,8 @@ export default function Catalog(){
  const domain=pick<DomainId>(params.get('domain'),taxonomy.domains.map(d=>d.id)),stage=pick<StageId>(params.get('stage'),taxonomy.stages.map(s=>s.id));
  const subjects=taxonomy.subjects.filter(s=>!domain||s.domain===domain),subject=pick<string>(params.get('subject'),subjects.map(s=>s.id));
  const kind=pick<Kind>(params.get('kind'),taxonomy.kinds),q=params.get('q')??'',includeComingSoon=params.get('available')!=='1';
- const set=(k:string,v:string|undefined)=>{const n=new URLSearchParams(params);if(v)n.set(k,v);else n.delete(k);if(k==='domain')n.delete('subject');setParams(n,{replace:true});};
+ // Read the latest URL, not this render's params: quick successive filter changes must not drop each other.
+ const set=(k:string,v:string|undefined)=>{const n=new URLSearchParams(window.location.search);if(v)n.set(k,v);else n.delete(k);if(k==='domain')n.delete('subject');setParams(n,{replace:true});};
  const items=filterContent({domain,stage,subject,kind,q,includeComingSoon},lang),available=items.filter(i=>i.availability==='available').length;
  const kindName:Record<Kind,string>={interactive:say('Interactive','交互式学习'),experiment:say('Experiment','实验'),practice:say('Practice','练习'),review:say('Review','复习')};
  return <Page title={say('Catalog','课程目录')} lead={say('Find something to learn by area, level, subject and type. Items marked “Coming soon” are planned but not built yet.','按大类、学段、科目和类型查找内容。标注“即将推出”的内容尚未完成。')}>

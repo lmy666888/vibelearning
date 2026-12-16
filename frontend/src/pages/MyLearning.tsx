@@ -3,6 +3,7 @@ import {useStore} from 'zustand';
 import {accountStore} from '../account/state';
 import {AccountRecords} from '../account/Dashboard';
 import {contentHref,contentName,subjectById,taxonomy} from '../catalog/taxonomy';
+const lessonById=(id:string)=>taxonomy.content.find(c=>c.id===id&&c.player==='lesson');
 import {formatDuration} from '../learningTime/aggregate';
 import {GoalRing,Heatmap,StatTile,SubjectBars,streakText} from '../learningTime/components';
 import {learningTimeConfig} from '../learningTime/config';
@@ -13,7 +14,7 @@ import {AppLink,Page,useSay} from './ui';
 
 const byActivity=new Map(taxonomy.content.filter(c=>c.activityId).map(c=>[c.activityId!,c]));
 export function activityLabel(s:Pick<Segment,'activityId'|'subjectId'>,lang:'en'|'zh-CN'){
- const c=s.activityId?byActivity.get(s.activityId):undefined,subject=subjectById(s.subjectId)?.name[lang]??s.subjectId;
+ const c=s.activityId?byActivity.get(s.activityId)??lessonById(s.activityId):undefined,subject=subjectById(s.subjectId)?.name[lang]??s.subjectId;
  return {name:c?contentName(c)[lang]:lang==='zh-CN'?`${subject}实验室`:`${subject} lab`,subject,href:c?contentHref(c):null};
 }
 const MIN_STREAK=learningTimeConfig.streakMinMs/60_000;

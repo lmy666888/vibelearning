@@ -853,7 +853,7 @@
    "stages": [
     "high"
    ],
-   "availability": "coming-soon"
+   "availability": "available"
   }
  ],
  "content": [
@@ -1414,10 +1414,10 @@
     "en": "Technology chains of the Industrial Revolution",
     "zh-CN": "工业革命中的技术链条"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.3",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lesson"
   },
   {
    "id": "pl-evaluation-strategy",
@@ -1429,10 +1429,10 @@
     "en": "Call-by-value vs call-by-name vs call-by-need",
     "zh-CN": "传值、传名与传需求调用"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.3",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lesson"
   },
   {
    "id": "pl-stack-heap",
@@ -1444,10 +1444,10 @@
     "en": "Stack vs heap",
     "zh-CN": "栈与堆"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.3",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lesson"
   },
   {
    "id": "pl-garbage-collection",
@@ -1459,10 +1459,10 @@
     "en": "Garbage collection strategies",
     "zh-CN": "垃圾回收策略"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.3",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lesson"
   },
   {
    "id": "pl-dynamic-dispatch",
@@ -1474,10 +1474,10 @@
     "en": "OOP dynamic dispatch",
     "zh-CN": "面向对象的动态分派"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.3",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lesson"
   }
  ]
 }
