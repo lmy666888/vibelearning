@@ -6,6 +6,7 @@ import {CardGrid} from './ContentCard';
 import {AppLink,Page,useSay} from './ui';
 import NotFound from './NotFound';
 const LessonRoute=lazy(()=>import('../interactive/LessonRoute'));
+const LabRoute=lazy(()=>import('../lab/LabRoute'));
 
 function Hub({kind}:{kind:'interactive'|'experiment'}){
  const {say,loc,lang}=useSay(),items=filterContent({kind},lang),subjects=[...new Set(items.map(i=>i.subject))];
@@ -21,6 +22,7 @@ export function ContentRoute({kind}:{kind:Kind&('interactive'|'experiment')}){
  const {id}=useParams(),{say,loc}=useSay(),r=contentRedirect(kind,id);
  if(!r)return <NotFound/>;
  if('href' in r)return <Navigate to={r.href} replace/>;
+ if('lab' in r)return <Suspense fallback={<p role="status" className="m6-page">{say('Loading experiment…','正在加载实验…')}</p>}><LabRoute id={r.lab} loading={say('Loading experiment…','正在加载实验…')}/></Suspense>;
  if('lesson' in r)return <Suspense fallback={<p role="status" className="m6-page">{say('Loading lesson…','正在加载课程…')}</p>}><LessonRoute id={r.lesson}/></Suspense>;
  const c=contentById(r.id)!;
  return <Page title={loc(contentName(c))} lead={<span className="m6-badge">{say('Coming soon','即将推出')}{c.plannedMilestone?` · ${c.plannedMilestone}`:''}</span>}>

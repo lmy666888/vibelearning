@@ -3,6 +3,7 @@ import {course,courseHref} from '../learning/courses/catalog';
 import {conceptEdges} from '../curriculum/catalog';
 import type {Localized} from '../platform/domain/contracts';
 import {hasLesson} from '../interactive/lessons';
+import {hasLab} from '../lab';
 
 export type DomainId='science'|'engineering'|'humanities';
 export type StageId='primary'|'middle'|'high'|'undergrad'|'advanced'|'self';
@@ -10,7 +11,7 @@ export type Kind='interactive'|'experiment'|'practice'|'review';
 export type Availability='available'|'coming-soon';
 export interface Subject {id:string;domain:DomainId;name:Localized;legacyLab?:'math'|'physics'|'cs'|'ml'}
 export interface Topic {id:string;subject:string;name:Localized;academicCourseId?:string;stages:StageId[];availability:Availability}
-export interface ContentEntry {id:string;activityId?:string;subject:string;topic:string;stage:StageId;kind:Kind;name?:Localized;availability:Availability;player?:'lesson';plannedMilestone?:string;origin:'curated'|'generated';verified:boolean}
+export interface ContentEntry {id:string;activityId?:string;subject:string;topic:string;stage:StageId;kind:Kind;name?:Localized;availability:Availability;player?:'lesson'|'lab';plannedMilestone?:string;origin:'curated'|'generated';verified:boolean}
 export interface Taxonomy {version:1;domains:{id:DomainId;name:Localized}[];stages:{id:StageId;name:Localized}[];kinds:Kind[];subjects:Subject[];topics:Topic[];content:ContentEntry[]}
 
 export class TaxonomyError extends Error {}
@@ -31,7 +32,7 @@ export function validateTaxonomy(t:Taxonomy){
  const activityIds=new Set<string>();
  for(const c of t.content){
   if(!topicKeys.has(`${c.subject}/${c.topic}`)||!stages.has(c.stage)||!kinds.has(c.kind)||!['curated','generated'].includes(c.origin)||typeof c.verified!=='boolean')fail(`content:${c.id}`);
-  if(c.player!==undefined&&(c.player!=='lesson'||c.activityId||c.kind!=='interactive'||!loc(c.name)||!hasLesson(c.id)))fail(`player_shape:${c.id}`);
+  if(c.player!==undefined&&(c.activityId||!loc(c.name)||!(c.player==='lesson'&&c.kind==='interactive'&&hasLesson(c.id)||c.player==='lab'&&c.kind==='experiment'&&hasLab(c.id))))fail(`player_shape:${c.id}`);
   if(c.availability==='available'){if(!c.player&&(!c.activityId||!course(c.activityId)))fail(`available_without_activity:${c.id}`);}
   else if(c.availability==='coming-soon'){if(c.activityId||c.player||!loc(c.name)||c.verified)fail(`coming_soon_shape:${c.id}`);}
   else fail(`availability:${c.id}`);
@@ -46,7 +47,7 @@ export const subjectById=(id:string)=>taxonomy.subjects.find(s=>s.id===id);
 export const topicOf=(subject:string,id:string)=>taxonomy.topics.find(t=>t.subject===subject&&t.id===id);
 export function contentName(c:ContentEntry):Localized{return c.name??course(c.activityId)!.name;}
 /** Existing activities keep their original URL: the catalog only links, never renames. */
-export function contentHref(c:ContentEntry):string|null{if(c.availability!=='available')return null;if(c.player==='lesson')return `/interactive/${c.id}`;if(!c.activityId)return null;return courseHref(course(c.activityId)!);}
+export function contentHref(c:ContentEntry):string|null{if(c.availability!=='available')return null;if(c.player==='lesson')return `/interactive/${c.id}`;if(c.player==='lab')return `/experiment/${c.id}`;if(!c.activityId)return null;return courseHref(course(c.activityId)!);}
 export function contentById(id:string){return taxonomy.content.find(c=>c.id===id);}
 export function topicHref(t:Pick<Topic,'subject'|'id'>){return `/catalog/${t.subject}/${t.id}`;}
 

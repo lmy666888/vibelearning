@@ -50,3 +50,14 @@
 | 首屏 JS（gzip，同一脚本在同一台机器上构建 HEAD 对比） | 305.4 KB（M6.2 同口径 304.8 KB） | +0.6 KB（分类体系里的课程注册表）。解释器、原语和 5 门课都在懒加载 chunk 中：LessonRoute 4.1 KB、adapters/引擎 5.5 KB、每门课 3.7–6.7 KB |
 
 M6.3 修复了一个已有 bug：目录页连续快速改两个筛选条件时，第二次会用旧的 URL 覆盖第一次（persona 1 E2E 在 chromium 上偶发失败时暴露）。现在 `set` 读取最新的 `window.location.search`。
+
+## M6.4 结束时
+| 套件 | 结果 | 相比 M6.3 |
+|---|---|---|
+| 前端单元测试 | 107 个文件 / 1441 通过 | +33（滴定与解析值对照 14、门级仿真与关卡 10、引擎核心与物理 adapter 8、学习时长路由 1） |
+| 后端 | 未运行 | M6.4 没有改后端 |
+| E2E chromium 全量 | 276 通过 / 27 跳过 / 4 失败（ml-lab，需要 ML 后端，与之前相同） | +3 |
+| E2E M6 全部（navigation、learning-time、lesson-player、lab、assistant），三浏览器 | 69/69 | 新增 `m6-lab` 3×3 |
+| 首屏 JS（gzip，同口径） | 305.9 KB | +0.5 KB（实验注册表）。TitrationBench 8.6 KB、LogicBench 13.0 KB 懒加载 |
+
+引擎对照数字见 `ENGINE_VALIDATION.md`。

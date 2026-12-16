@@ -11,7 +11,9 @@ describe('legacy link compatibility',()=>{
  it('resolves new content routes to original activity URLs',()=>{
   expect(contentRedirect('experiment','kepler-orbital-mechanics')).toEqual({href:'/?demo=local&lab=physics&course=kepler-orbital-mechanics&topic=kepler-orbital-mechanics'});
   expect(contentRedirect('interactive','bst')).toEqual({href:'/?demo=local&lab=cs&course=bst&topic=bst'});
-  expect(contentRedirect('experiment','acid-base-titration')).toEqual({comingSoon:true,id:'acid-base-titration'});
+  expect(contentRedirect('experiment','acid-base-titration')).toEqual({lab:'acid-base-titration'});
+  expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({comingSoon:true,id:'rc-circuit-basics'});
+  expect(contentRedirect('interactive','pl-stack-heap')).toEqual({lesson:'pl-stack-heap'});
   expect(contentRedirect('interactive','kepler-orbital-mechanics')).toBeNull();
   expect(contentRedirect('experiment','nope')).toBeNull();
  });

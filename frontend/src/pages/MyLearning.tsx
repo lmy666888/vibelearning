@@ -3,7 +3,7 @@ import {useStore} from 'zustand';
 import {accountStore} from '../account/state';
 import {AccountRecords} from '../account/Dashboard';
 import {contentHref,contentName,subjectById,taxonomy} from '../catalog/taxonomy';
-const lessonById=(id:string)=>taxonomy.content.find(c=>c.id===id&&c.player==='lesson');
+const lessonById=(id:string)=>taxonomy.content.find(c=>c.id===id&&!!c.player);
 import {formatDuration} from '../learningTime/aggregate';
 import {GoalRing,Heatmap,StatTile,SubjectBars,streakText} from '../learningTime/components';
 import {learningTimeConfig} from '../learningTime/config';

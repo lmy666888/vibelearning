@@ -829,7 +829,7 @@
    "stages": [
     "high"
    ],
-   "availability": "coming-soon"
+   "availability": "available"
   },
   {
    "id": "digital-logic",
@@ -841,7 +841,7 @@
    "stages": [
     "self"
    ],
-   "availability": "coming-soon"
+   "availability": "available"
   },
   {
    "id": "industrial-revolution",
@@ -854,6 +854,19 @@
     "high"
    ],
    "availability": "available"
+  },
+  {
+   "id": "analog-circuits",
+   "subject": "electronics",
+   "name": {
+    "en": "Analog circuits",
+    "zh-CN": "模拟电路"
+   },
+   "stages": [
+    "high",
+    "undergrad"
+   ],
+   "availability": "coming-soon"
   }
  ],
  "content": [
@@ -1384,10 +1397,10 @@
     "en": "Acid–base titration",
     "zh-CN": "酸碱滴定"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.4",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lab"
   },
   {
    "id": "digital-logic-adder",
@@ -1399,10 +1412,10 @@
     "en": "From NAND to a 4-bit adder",
     "zh-CN": "从与非门到 4 位加法器"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.4",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lab"
   },
   {
    "id": "industrial-revolution-timeline",
@@ -1478,6 +1491,21 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson"
+  },
+  {
+   "id": "rc-circuit-basics",
+   "subject": "electronics",
+   "topic": "analog-circuits",
+   "stage": "high",
+   "kind": "experiment",
+   "name": {
+    "en": "DC and RC circuits (nodal analysis)",
+    "zh-CN": "直流与 RC 电路（节点分析）"
+   },
+   "availability": "coming-soon",
+   "plannedMilestone": "M6.6",
+   "origin": "curated",
+   "verified": false
   }
  ]
 }

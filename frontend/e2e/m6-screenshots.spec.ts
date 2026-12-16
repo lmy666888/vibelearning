@@ -71,3 +71,26 @@ test('M6.3 lesson player',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));
  await lp('pl-evaluation-strategy',4);await page.screenshot({path:out+'m63-summary-zh-mobile.png',fullPage:true});
 });
+
+test('M6.4 lab bench',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ const fa=[0,1,2,3].map(i=>`full-adder-${i+1}`);
+ const adder=[...[0,1,2,3].map(i=>({type:'place',kind:'full-adder',x:230+(i%2)*200,y:30+Math.floor(i/2)*200+(i%2)*90})),
+  ...[0,1,2,3].flatMap(i=>[{type:'connect',a:{c:'A',port:`b${i}`},b:{c:fa[i],port:'a'}},{type:'connect',a:{c:'B',port:`b${i}`},b:{c:fa[i],port:'b'}},{type:'connect',a:{c:fa[i],port:'s'},b:{c:'S',port:`b${i}`}}]),
+  {type:'connect',a:{c:'C0',port:'y'},b:{c:fa[0],port:'cin'}},...[0,1,2].map(i=>({type:'connect',a:{c:fa[i],port:'cout'},b:{c:fa[i+1],port:'cin'}})),{type:'connect',a:{c:fa[3],port:'cout'},b:{c:'C4',port:'a'}},
+  {type:'set',input:'A',value:7},{type:'set',input:'B',value:9},{type:'test'}];
+ const titr=[{type:'predict',volume:25},{type:'indicator',id:'phenolphthalein'},...Array.from({length:24},()=>({type:'add',volume:1})),{type:'drop',count:20},{type:'add',volume:2}];
+ await page.addInitScript(([adder,titr])=>{if(sessionStorage.getItem('m64'))return;sessionStorage.setItem('m64','1');
+  localStorage.setItem('vibelearning.lab-runs.v1',JSON.stringify({'digital-logic-adder:adder-4bit':{seed:1,params:{level:'adder-4bit'},actions:adder,cursor:(adder as unknown[]).length,hypothesis:'Each stage waits for the previous carry, so about 4 × one full adder.',conclusion:''},
+   'acid-base-titration:main':{seed:1,params:{acid:'acetic',ca:0.1,va:25,cb:0.1,unknown:false},actions:titr,cursor:(titr as unknown[]).length,hypothesis:'n(acid) = 0.1 × 25 mL, so 25 mL of 0.1 M NaOH.',conclusion:''}}));
+  localStorage.setItem('vibelearning.logic-levels.v1',JSON.stringify(['nand-universal','half-adder','full-adder']));},[adder,titr] as const);
+ await page.goto('/experiment/acid-base-titration');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(400);
+ await page.screenshot({path:out+'m64-titration-overshoot.png'});
+ await page.getByRole('button',{name:'Undo',exact:true}).click();await page.getByRole('button',{name:'Record end point'}).click();await page.waitForTimeout(300);
+ await page.locator('.lab-notebook').screenshot({path:out+'m64-titration-notebook.png'});
+ await page.goto('/experiment/digital-logic-adder?level=adder-4bit');await expect(page.getByTestId('carry-settle')).toBeVisible();await page.waitForTimeout(300);
+ await page.screenshot({path:out+'m64-logic-4bit-adder.png'});
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));
+ await page.goto('/experiment/acid-base-titration');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(400);
+ await page.screenshot({path:out+'m64-titration-zh-mobile.png'});
+});
