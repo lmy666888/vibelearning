@@ -14,6 +14,8 @@ You need Docker with Compose. Nothing else, and no accounts or keys.
 docker compose up --build
 ```
 
+The first start downloads and builds everything (about two minutes here; longer on a slow connection). Later starts take seconds.
+
 Open **http://localhost:8080** (use `localhost`, not `127.0.0.1`, or sign-in will be refused). To use another port: `VIBELEARNING_PORT=9000 docker compose up --build`.
 
 Three things to try:
@@ -75,7 +77,7 @@ Measured on 2026-12-21 on one Apple silicon Mac; details and history are in [the
 | Suite | Result |
 |---|---|
 | Frontend unit tests | 1473 passed |
-| Backend tests | 1154 passed, 31 skipped, 2 failed: both need a database set up only on the author's machine |
+| Backend tests | 1155 passed, 31 skipped, 2 failed: both need a database set up only on the author's machine |
 | Browser tests, Chromium | 286 passed, 30 skipped, 4 failed: all need the separate machine-learning service |
 | M6 browser tests on Chromium, Firefox and WebKit | 108 passed |
 | Automated accessibility scan | No violations on 15 addresses, in both themes, at desktop and phone width |

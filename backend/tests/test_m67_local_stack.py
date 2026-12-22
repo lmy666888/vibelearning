@@ -27,6 +27,15 @@ def test_server_refuses_production_and_public_origins():
         r = subprocess.run([sys.executable, str(ROOT / 'deploy/local/server.py')], env={**clean_env(), **extra}, capture_output=True, text=True, timeout=30)
         assert r.returncode != 0 and 'this computer only' in r.stderr
 
+def test_only_the_text_comparison_is_treated_as_local(monkeypatch):
+    import asyncio
+    monkeypatch.syspath_prepend(str(ROOT / 'deploy/local')); import server
+    seen = {}
+    async def app(scope, receive, send): seen[scope['path']] = scope['client'][0]
+    for path in (server.COMPARE, '/api/v2/cs/submissions', server.COMPARE + '/x'):
+        asyncio.run(server.local_compare(app)({'type': 'http', 'path': path, 'client': ('172.18.0.5', 1)}, None, None))
+    assert seen == {server.COMPARE: '127.0.0.1', '/api/v2/cs/submissions': '172.18.0.5', server.COMPARE + '/x': '172.18.0.5'}
+
 def test_local_stack(tmp_path):
     if any(not shutil.which(x) for x in ('initdb', 'pg_ctl')): pytest.skip('PostgreSQL CLI unavailable')
     import tempfile

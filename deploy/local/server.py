@@ -5,6 +5,17 @@ from pathlib import Path
 from urllib.parse import urlparse
 sys.path[:0] = [os.getenv('VIBELEARNING_BACKEND', '/app/backend'), str(Path(__file__).parent)]
 
+COMPARE = '/api/v2/cs/practice/compare'
+
+def local_compare(app):
+    """The shared guard accepts judge-area requests only from this machine; here they arrive through the nginx container.
+    The published port is bound to 127.0.0.1, so the caller is this machine. Only the text comparison is let through:
+    it never runs code. Code submission stays refused."""
+    async def wrapped(scope, receive, send):
+        if scope['type'] == 'http' and scope['path'] == COMPARE: scope = {**scope, 'client': ('127.0.0.1', 0)}
+        await app(scope, receive, send)
+    return wrapped
+
 def main():
     origin = os.getenv('LOCAL_ORIGIN', 'http://localhost:8080')
     if os.getenv('AI_ENV') == 'production' or urlparse(origin).hostname not in ('localhost', '127.0.0.1'):
@@ -26,6 +37,6 @@ def main():
     runtime = LearningRuntime(identity, AccountLearningService(db)); runtime.readiness()
     app.state.learning_runtime = runtime; app.include_router(provider.router)
     # Pretend sign-in codes live in memory, so exactly one worker.
-    uvicorn.run(app, host=os.getenv('LOCAL_BIND', '127.0.0.1'), port=int(os.getenv('LOCAL_PORT', '8000')), workers=1, proxy_headers=False, access_log=False)
+    uvicorn.run(local_compare(app), host=os.getenv('LOCAL_BIND', '127.0.0.1'), port=int(os.getenv('LOCAL_PORT', '8000')), workers=1, proxy_headers=False, access_log=False)
 
 if __name__ == '__main__': main()

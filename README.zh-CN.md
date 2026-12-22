@@ -14,6 +14,8 @@
 docker compose up --build
 ```
 
+首次启动要下载并构建，本机约两分钟，网速慢会更久；之后只需几秒。
+
 打开 **http://localhost:8080**（请用 `localhost`，用 `127.0.0.1` 会登录失败）。换端口：`VIBELEARNING_PORT=9000 docker compose up --build`。右上角可以切换中文。
 
 可以先试三件事：

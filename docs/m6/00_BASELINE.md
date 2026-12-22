@@ -114,12 +114,16 @@ M6.0 的首页是手机 100/100、755 ms，桌面 100/96、206 ms。M6.6 的手�
 | 套件 | 结果 | 相比 M6.6 |
 |---|---|---|
 | 前端单元测试 | 1473 通过 | 相同 |
-| 后端 pytest | 1154 通过 / 31 跳过 / 2 失败（基线已知） | +2（`test_m67_local_stack.py`） |
+| 后端 pytest | 1155 通过 / 31 跳过 / 2 失败（基线已知） | +3（`test_m67_local_stack.py`） |
 | 后端门禁单元测试 | 75/75 | 相同 |
 | E2E chromium 全量 | 286 通过 / 30 跳过 / 4 失败（ml-lab，与之前相同） | 相同 |
 | E2E M6 规格 + assistant，三浏览器 | 108/108 | 相同 |
 | 本地演示（临时 PostgreSQL，不经过 Docker） | 3/3：页面与电路、登录→答题→ETL→复习、浏览器 Python | 新增，约 15 秒 |
 | 从干净副本安装并构建前后端 | 通过 | 新增 |
-| `docker compose up --build` | **未运行**：本机 Docker 引擎无法启动 | 只检查了配置语法；镜像构建和 nginx 配置待验证 |
+| `docker compose up --build`，首次（本机无项目镜像，需下载基础镜像） | 110 秒后可用 | 新增；取决于网速 |
+| 再次启动（镜像已构建） | 8 秒 | 新增 |
+| Docker 上的浏览器检查 `npm run test:local` | 3/3；换端口 9010 后再跑 3/3 | 新增 |
+| `docker compose down` 后再启动 | 数据仍在，重复初始化不报错 | 新增 |
+| `deploy/nginx.conf`（生产） | `nginx -t` 通过；只检查了语法 | 加了 gzip |
 
-Docker 恢复后运行 `docker compose up --build`，再在 `frontend/` 运行 `npm run test:local`。
+**Docker 实测发现并修复的问题**：Python 练习能运行，但与示例答案的比对被拒绝，因为后端只接受本机请求，而容器里的请求来自 nginx。只在本地演示服务器里放行了这一个比对接口（它不执行代码，端口也只绑定本机）；共用的限制没有放宽，提交代码判题仍被拒绝，并有测试。
