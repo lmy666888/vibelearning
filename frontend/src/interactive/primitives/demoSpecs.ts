@@ -14,6 +14,11 @@ import type {Field2DSpec} from './Field2D';
 import type {MatrixViewSpec} from './MatrixView';
 import type {WaveformSpec} from './Waveform';
 import type {GridSpec} from './Grid';
+import type {SequenceSpec} from './Sequence';
+import type {LanesSpec} from './Lanes';
+import {ring,type NetworkSpec} from './Network';
+import {linkState,slidingWindow,type Link} from '../../engines/network';
+import {runSchedule} from '../../engines/scheduling';
 
 /** One worked example per primitive, computed by the engines. Used by the developer gallery and the tests; not shipped to learners. */
 export function divisibleBy3(input:string,at:number,lang:Lang):StateMachineSpec{
@@ -85,3 +90,8 @@ export function maze(lang:Lang):GridSpec{
  const path:[number,number][]=[];for(let i:number|undefined=goal;i!==undefined;i=from.get(i))path.unshift([Math.floor(i/cols),i%cols]);
  return {rows,cols,cells:[...m.join('')].map(c=>c==='#'?1:c==='S'?2:c==='T'?3:0),states:[{label:say('free','空地'),tone:'empty'},{label:say('wall','墙'),tone:'cross'},{label:say('start','起点'),tone:'ring'},{label:say('goal','终点'),tone:'diamond'}],text:[...d].filter(([i])=>i!==0&&i!==goal).map(([i,v])=>({row:Math.floor(i/cols),col:i%cols,value:String(v)})),path};
 }
+
+export function lossyWindow(lang:Lang):SequenceSpec{const say=sayer(lang);return {actors:[{id:'sender',label:say('Sender','发送方')},{id:'receiver',label:say('Receiver','接收方')}],messages:slidingWindow({packets:5,window:3,delay:2,lost:[1],timeout:6,mode:'selective'}).messages};}
+export function gantt(lang:Lang):LanesSpec{const say=sayer(lang),r=runSchedule([{id:'A',arrival:0,burst:5},{id:'B',arrival:1,burst:3},{id:'C',arrival:2,burst:1}],'rr',2);return {axis:{label:say('Time (ticks)','时间（刻）'),min:0,max:9},lanes:r.jobs.map(j=>({id:j.id,label:j.id})),spans:r.slices.flatMap(s=>s.id?[{lane:s.id,from:s.from,to:s.to,label:s.id,slot:'ABC'.indexOf(s.id)}]:[])};}
+const LINKS:Link[]=[{a:'A',b:'B',cost:2},{a:'A',b:'C',cost:5},{a:'B',b:'C',cost:1},{a:'C',b:'D',cost:2},{a:'B',b:'E',cost:7},{a:'D',b:'E',cost:1}];
+export function routes(lang:Lang):NetworkSpec{const say=sayer(lang),t=linkState(LINKS,'A'),p=ring(['A','B','C','D','E']);return {nodes:t.map(n=>({id:n.node,label:n.node,...p[n.node as 'A'],tone:n.node==='A'?'a':'plain',badge:say(`cost ${n.cost}`,`代价 ${n.cost}`)})),edges:LINKS.map(l=>({from:l.a,to:l.b,label:String(l.cost),state:t.some(n=>n.node===l.b&&n.via===l.a||n.node===l.a&&n.via===l.b)?'hot':'normal'}))};}

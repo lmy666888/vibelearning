@@ -61,7 +61,7 @@ export function layoutGraph(spec:GraphSpec){
  for(const n of spec.nodes)if(!depth.has(n.id))bfs([n.id],1); // a cycle nobody points into
  const layers=new Map<number,string[]>();for(const n of spec.nodes){const d=depth.get(n.id)!;layers.set(d,[...(layers.get(d)??[]),n.id]);}
  const pos=new Map<string,{x:number;y:number}>(),gapMain=spec.direction==='right'?200:90,gapCross=spec.direction==='right'?92:170;
- for(const [d,ids] of layers)ids.forEach((id,i)=>pos.set(id,spec.direction==='right'?{x:10+d*gapMain,y:10+i*gapCross}:{x:10+i*gapCross,y:10+d*gapMain}));
+ for(const [d,ids] of layers)ids.forEach((id,i)=>pos.set(id,spec.direction==='right'?{x:10+d*gapMain,y:18+i*gapCross}:{x:10+i*gapCross,y:18+d*gapMain}));
  const width=Math.max(...[...pos.values()].map(p=>p.x))+NODE_W+20,height=Math.max(...[...pos.values()].map(p=>p.y))+NODE_H+20;
  return {pos,width,height};
 }
