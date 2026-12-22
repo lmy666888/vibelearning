@@ -28,5 +28,15 @@
 
 依赖升级让传输量少了 7–8 KB，手机 LCP 快了约 150–310 ms。M7.0 的改动对成绩没有可见影响（`/me` 多 4 KB，来自导入面板）。
 
-### Docker 冷启动
-**还没有重跑。** 本机 Docker Desktop 的引擎停在错误状态（API 返回 500），需要重启 Docker Desktop。`deploy/nginx.conf` 和 `deploy/nginx.static.conf` 的改动也因此只做过文本检查，没有在真实 nginx 里跑过。`nginx.static.conf` 的响应头用等价的 Node 服务器加真实构建验证过：13 个页面没有 CSP 违规。
+### Docker 冷启动（2026-12-22 补跑）
+重启 Docker Desktop 后执行，结束时用 `docker compose down -v` 清理。
+
+| 步骤 | 结果 |
+|---|---|
+| `docker compose build --no-cache` | 成功，约 7 秒（基础镜像已在本机） |
+| `docker compose up -d --wait`（全新数据库） | 成功，约 8 秒，全部健康 |
+| `npm run test:local` | 3/3 通过：页面和电路读数；模拟登录 → 数据库 → ETL → 复习页；Python 练习 |
+
+`deploy/nginx.conf` 和 `deploy/nginx.static.conf` 也分别在真实 nginx 容器里跑过（前者用一个替身后端）：未匹配的路径返回页面且 `no-cache`；`/assets/` 长期缓存并开启 gzip；不存在的资源返回 404 且不缓存；没有后端时 `/api/*` 返回 JSON 404；有后端时保留后端自己的 `Cache-Control`；`/api/ops/` 返回 404；安全响应头都在。
+
+另外，用等价的 Node 服务器加真实构建在浏览器里打开过 13 个页面，没有 CSP 违规。
