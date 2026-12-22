@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
+    branches: [main, feat/m6-interactive-platform, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
   push:
     branches: [main]
 
@@ -36,6 +36,8 @@ jobs:
         run: npm run typecheck
       - name: Build production assets
         run: npm run build
+      - name: Validate lessons, experiments and the catalog
+        run: npm run validate:content
 
   e2e:
     name: Browser tests (${{ matrix.browser }} ${{ matrix.shard }}/3)
