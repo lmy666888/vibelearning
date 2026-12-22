@@ -67,5 +67,5 @@
 
 ## 实施
 - `frontend/src/design/tokens.css` 定义 `:root[data-theme=dark|light]`。
-- 新组件只用 token；M6.6 只迁移了 M6 页面；首页、顶部导航和旧实验室工作区仍用原 CSS，因此只有深色。
+- 所有页面只用 token（M7.0 起包括首页、顶部导航和旧实验室工作区）。例外：代码编辑器、3D 场景和函数图画布在两种主题下都保持深色；开发者页面（`developer/`）没有迁移。
 - 动效开关：应用内设置优先于系统设置；`:root[data-motion=reduce]` 对全站生效，JS 动画用 `src/settings/motion.ts` 的 `motionReduced()`。

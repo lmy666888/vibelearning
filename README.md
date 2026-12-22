@@ -76,8 +76,8 @@ Measured on 2026-12-21 on one Apple silicon Mac; details and history are in [the
 
 | Suite | Result |
 |---|---|
-| Frontend unit tests | 1473 passed |
-| Backend tests | 1155 passed, 31 skipped, 2 failed: both need a database set up only on the author's machine |
+| Frontend unit tests | 1479 passed |
+| Backend tests | 1159 passed, 32 skipped (optional local tools) |
 | Browser tests, Chromium | 286 passed, 30 skipped, 4 failed: all need the separate machine-learning service |
 | M6 browser tests on Chromium, Firefox and WebKit | 108 passed |
 | Automated accessibility scan | No violations on 15 addresses, in both themes, at desktop and phone width |
@@ -127,7 +127,7 @@ docs/m6/                  design, validation and measurement notes
 - Not deployed. [Deployment preparation](docs/m6/08_DEPLOYMENT_PREP.md) lists what must change first.
 - Live AI generation and official code judging are switched off. The tutor uses fixed local explanations; Python practice runs in a browser sandbox and does not issue verdicts.
 - Lesson content has not had expert review.
-- The original lab workspaces and the signed-out home page are dark only.
+- Code editors, 3D scenes and graph canvases stay dark in the light theme.
 - The machine-learning lab needs a separate local service: see [its notes](docs/DEVELOPER_ML_LAB.md).
 
 Earlier milestones and AI configuration are in [the previous README](docs/README_BEFORE_M6.md).
