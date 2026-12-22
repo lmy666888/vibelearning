@@ -13,10 +13,9 @@ test('standard controls, focus, keyboard resize, pan zoom and viewport changes p
  await page.getByLabel('Experiment',{exact:true}).selectOption('lorentz-force-2d');await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
  const divider=page.getByRole('separator',{name:'Resize left panel'});await divider.focus();await page.keyboard.press('ArrowRight');await expect(divider).toHaveAttribute('aria-valuenow','300');
  const width=await canvas.evaluate(c=>c.getBoundingClientRect().width);await page.getByRole('button',{name:'Focus mode',exact:true}).click();expect(await canvas.evaluate(c=>c.getBoundingClientRect().width)).toBeGreaterThan(width);
- const before=await canvas.getAttribute('data-position');await page.getByRole('button',{name:'Zoom in',exact:true}).click();await expect(canvas).toHaveAttribute('data-world-scale','37.5');const box=(await canvas.boundingBox())!;await page.mouse.move(box.x+100,box.y+100);await page.mouse.down();await page.mouse.move(box.x+180,box.y+140);await page.mouse.up();
- // A synthetic wheel event can go missing on a loaded CI runner, so scroll again if nothing moved. A broken handler still fails.
- await expect(async()=>{await page.mouse.wheel(0,-90);await expect(canvas).not.toHaveAttribute('data-world-scale','37.5',{timeout:1000});}).toPass({timeout:5000});
- expect(await canvas.getAttribute('data-position')).toBe(before);await page.getByRole('button',{name:'Reset view',exact:true}).click();await expect(canvas).toHaveAttribute('data-world-scale','30');
+ const before=await canvas.getAttribute('data-position');await page.getByRole('button',{name:'Zoom in',exact:true}).click();await expect(canvas).toHaveAttribute('data-world-scale','37.5');
+ // Firefox leaves the canvas at the bottom edge of the window; a few pixels of font difference would put the mouse outside it.
+ await canvas.evaluate(c=>c.scrollIntoView({block:'center',behavior:'instant'}));const box=(await canvas.boundingBox())!;await page.mouse.move(box.x+100,box.y+100);await page.mouse.down();await page.mouse.move(box.x+180,box.y+140);await page.mouse.up();await page.mouse.wheel(0,-90);await expect.poll(()=>canvas.getAttribute('data-world-scale')).not.toBe('37.5');expect(await canvas.getAttribute('data-position')).toBe(before);await page.getByRole('button',{name:'Reset view',exact:true}).click();await expect(canvas).toHaveAttribute('data-world-scale','30');
  await page.getByRole('button',{name:'Exit focus',exact:true}).click();expect(position).toBeTruthy();
 });
 test('create exact adjacent zones, run continuous motion, preview cancel confirm, restore and complete regional lesson',async({page})=>{
