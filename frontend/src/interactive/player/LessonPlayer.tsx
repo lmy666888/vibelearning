@@ -3,6 +3,7 @@ import {useStore} from 'zustand';
 import {accountStore} from '../../account/state';
 import {contentById,contentHref,contentName,taxonomy} from '../../catalog/taxonomy';
 import {AppLink,useSay} from '../../pages/ui';
+import {ReviewStatus} from '../../pages/ReviewStatus';
 import {answer as nextAnswer,loadProgress,saveProgress,type LessonProgress} from './progress';
 import type {LessonDef,StepDef} from './types';
 import {recordLearning} from '../../review/evidence';
@@ -61,7 +62,7 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
  const Stage=step.Stage;
 
  return <main className="lp" id="demo-main" tabIndex={-1} data-lesson={lesson.id}>
-  <div className="lp-head"><div><p className="m6-meta">{say('Interactive lesson','交互课')} · {say(`Step ${stepIndex+1} of ${lesson.steps.length}`,`第 ${stepIndex+1} 步，共 ${lesson.steps.length} 步`)}</p><h1>{loc(lesson.title)}</h1><p className="m6-lead">{loc(lesson.lead)}</p></div>
+  <div className="lp-head"><div><p className="m6-meta">{say('Interactive lesson','交互课')} · {say(`Step ${stepIndex+1} of ${lesson.steps.length}`,`第 ${stepIndex+1} 步，共 ${lesson.steps.length} 步`)}</p><h1>{loc(lesson.title)}</h1><p className="m6-lead">{loc(lesson.lead)}</p>{entry&&<ReviewStatus c={entry} long/>}</div>
    <progress max={lesson.steps.length-1} value={stepIndex} aria-label={say('Lesson progress','课程进度')}/></div>
   <div className="lp-grid" data-nav={navOpen?'open':'closed'}>
    <aside className="lp-nav" aria-label={say('Steps and explanation','步骤与讲解')}>

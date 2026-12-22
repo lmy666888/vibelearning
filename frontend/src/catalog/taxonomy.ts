@@ -10,13 +10,32 @@ export type StageId='primary'|'middle'|'high'|'undergrad'|'advanced'|'self';
 export type Kind='interactive'|'experiment'|'practice'|'review';
 export type Availability='available'|'coming-soon';
 export interface Subject {id:string;domain:DomainId;name:Localized;legacyLab?:'math'|'physics'|'cs'|'ml'}
-export interface Topic {id:string;subject:string;name:Localized;academicCourseId?:string;stages:StageId[];availability:Availability}
-export interface ContentEntry {id:string;activityId?:string;subject:string;topic:string;stage:StageId;kind:Kind;name?:Localized;availability:Availability;player?:'lesson'|'lab';plannedMilestone?:string;origin:'curated'|'generated';verified:boolean}
+export type ContentReview='pending'|'reviewed';
+/** `prerequisites` are teaching suggestions written as `subject/topic`, never a gate. */
+export interface Topic {id:string;subject:string;name:Localized;academicCourseId?:string;stages:StageId[];availability:Availability;prerequisites?:string[]}
+export interface ContentEntry {id:string;activityId?:string;subject:string;topic:string;stage:StageId;kind:Kind;name?:Localized;availability:Availability;player?:'lesson'|'lab';plannedMilestone?:string;origin:'curated'|'generated';verified:boolean;contentReview?:ContentReview}
 export interface Taxonomy {version:1;domains:{id:DomainId;name:Localized}[];stages:{id:StageId;name:Localized}[];kinds:Kind[];subjects:Subject[];topics:Topic[];content:ContentEntry[]}
 
 export class TaxonomyError extends Error {}
 const ID=/^[a-z0-9][a-z0-9-]{0,79}$/;
 const loc=(v:unknown)=>!!v&&typeof v==='object'&&typeof (v as Localized).en==='string'&&!!(v as Localized).en&&typeof (v as Localized)['zh-CN']==='string'&&!!(v as Localized)['zh-CN'];
+
+export const topicKey=(t:Pick<Topic,'subject'|'id'>)=>`${t.subject}/${t.id}`;
+/** Every prerequisite exists, the graph has no cycle, and no link repeats what a longer chain already says. */
+function checkPrerequisites(topics:readonly Topic[],fail:(m:string)=>never){
+ const pre=new Map(topics.map(t=>[topicKey(t),t.prerequisites??[]])),done=new Map<string,Set<string>>(),open=new Set<string>();
+ const above=(k:string):Set<string>=>{
+  const known=done.get(k);if(known)return known;
+  if(open.has(k))fail(`prerequisite_cycle:${k}`);open.add(k);
+  const direct=pre.get(k)!,out=new Set<string>();
+  if(new Set(direct).size!==direct.length)fail(`prerequisite_duplicate:${k}`);
+  for(const p of direct){if(!pre.has(p))fail(`prerequisite_missing:${k}->${p}`);for(const a of above(p))out.add(a);}
+  for(const p of direct)if(out.has(p))fail(`prerequisite_redundant:${k}->${p}`);
+  for(const p of direct)out.add(p);
+  open.delete(k);done.set(k,out);return out;
+ };
+ for(const k of pre.keys())above(k);
+}
 
 /** Structural + referential validation mirroring shared/catalog-taxonomy.schema.json. */
 export function validateTaxonomy(t:Taxonomy){
@@ -31,19 +50,22 @@ export function validateTaxonomy(t:Taxonomy){
  uniq(t.content,'content');
  const activityIds=new Set<string>();
  for(const c of t.content){
-  if(!topicKeys.has(`${c.subject}/${c.topic}`)||!stages.has(c.stage)||!kinds.has(c.kind)||!['curated','generated'].includes(c.origin)||typeof c.verified!=='boolean')fail(`content:${c.id}`);
+  if(!topicKeys.has(`${c.subject}/${c.topic}`)||!stages.has(c.stage)||!kinds.has(c.kind)||!['curated','generated'].includes(c.origin)||typeof c.verified!=='boolean'||c.contentReview!==undefined&&!['pending','reviewed'].includes(c.contentReview))fail(`content:${c.id}`);
   if(c.player!==undefined&&(c.activityId||!loc(c.name)||!(c.player==='lesson'&&c.kind==='interactive'&&hasLesson(c.id)||c.player==='lab'&&c.kind==='experiment'&&hasLab(c.id))))fail(`player_shape:${c.id}`);
   if(c.availability==='available'){if(!c.player&&(!c.activityId||!course(c.activityId)))fail(`available_without_activity:${c.id}`);}
-  else if(c.availability==='coming-soon'){if(c.activityId||c.player||!loc(c.name)||c.verified)fail(`coming_soon_shape:${c.id}`);}
+  else if(c.availability==='coming-soon'){if(c.activityId||c.player||!loc(c.name)||c.verified||c.contentReview==='reviewed')fail(`coming_soon_shape:${c.id}`);}
   else fail(`availability:${c.id}`);
   if(c.activityId){if(activityIds.has(c.activityId))fail(`activity_duplicate:${c.activityId}`);activityIds.add(c.activityId);}
  }
  for(const x of t.topics){const has=t.content.some(c=>c.subject===x.subject&&c.topic===x.id&&c.availability==='available');if((x.availability==='available')!==has)fail(`topic_availability:${x.id}`);}
+ checkPrerequisites(t.topics,fail);
  return t;
 }
 
 export const taxonomy:Taxonomy=validateTaxonomy(data as unknown as Taxonomy);
 export const subjectById=(id:string)=>taxonomy.subjects.find(s=>s.id===id);
+/** A missing value means nobody has reviewed the text yet. */
+export const reviewOf=(c:ContentEntry):ContentReview=>c.contentReview??'pending';
 export const topicOf=(subject:string,id:string)=>taxonomy.topics.find(t=>t.subject===subject&&t.id===id);
 export function contentName(c:ContentEntry):Localized{return c.name??course(c.activityId)!.name;}
 /** Existing activities keep their original URL: the catalog only links, never renames. */
@@ -51,15 +73,13 @@ export function contentHref(c:ContentEntry):string|null{if(c.availability!=='ava
 export function contentById(id:string){return taxonomy.content.find(c=>c.id===id);}
 export function topicHref(t:Pick<Topic,'subject'|'id'>){return `/catalog/${t.subject}/${t.id}`;}
 
-export interface Filters {domain?:DomainId;stage?:StageId;subject?:string;kind?:Kind;q?:string;includeComingSoon?:boolean}
+export interface Filters {domain?:DomainId;stage?:StageId;subject?:string;kind?:Kind;includeComingSoon?:boolean}
 export function filterContent(f:Filters,lang:'en'|'zh-CN'='en'){
- const q=f.q?.trim().toLowerCase();
  return taxonomy.content.filter(c=>{
-  const s=subjectById(c.subject)!,t=topicOf(c.subject,c.topic)!;
+  const s=subjectById(c.subject)!;
   if(f.domain&&s.domain!==f.domain)return false;if(f.stage&&c.stage!==f.stage)return false;
   if(f.subject&&c.subject!==f.subject)return false;if(f.kind&&c.kind!==f.kind)return false;
   if(f.includeComingSoon===false&&c.availability!=='available')return false;
-  if(q){const hay=[contentName(c).en,contentName(c)['zh-CN'],t.name.en,t.name['zh-CN'],s.name.en,s.name['zh-CN'],c.id].join(' ').toLowerCase();if(!hay.includes(q))return false;}
   return true;
  }).sort((a,b)=>Number(b.availability==='available')-Number(a.availability==='available')||contentName(a)[lang].localeCompare(contentName(b)[lang]));
 }

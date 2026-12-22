@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "aliases": {
+  "subjects": {
+   "math": ["maths", "math", "高数"],
+   "physics": ["理学"],
+   "chemistry": ["chem"],
+   "biology": ["bio", "生命科学"],
+   "cs": ["cs", "computing", "计算机科学", "编程", "coding"],
+   "electronics": ["ee", "electrical engineering", "电子工程", "电气"],
+   "ml": ["ml", "ai", "人工智能", "artificial intelligence"],
+   "economics": ["econ", "经济学"]
+  },
+  "topics": {
+   "math/single-variable-calculus": ["calculus", "微积分", "高等数学", "calc 1", "导数", "derivatives", "积分", "integrals", "极限", "limits"],
+   "math/multivariable-calculus": ["vector calculus", "多变量微积分", "偏导数", "partial derivatives"],
+   "math/linear-algebra": ["matrix", "matrices", "矩阵", "线代", "vector space", "向量", "eigenvalues", "特征值", "特征向量"],
+   "math/differential-equations": ["ode", "odes", "常微分方程", "dynamical systems", "动力系统"],
+   "math/probability": ["chance", "random variables", "随机变量", "概率"],
+   "math/statistics": ["stats", "统计", "hypothesis testing", "假设检验"],
+   "math/discrete-mathematics": ["combinatorics", "组合数学", "graph theory", "图论", "逻辑"],
+   "math/numerical-methods": ["numerical analysis", "数值分析", "root finding"],
+   "math/convex-optimization": ["凸分析", "最优化"],
+   "math/numerical-optimization": ["最优化", "newton method", "牛顿法"],
+   "math/stochastic-processes": ["markov chain", "马尔可夫链", "random walk", "随机游走"],
+   "math/numerical-linear-algebra": ["qr", "lu", "svd", "矩阵分解"],
+   "physics/classical-mechanics": ["newtonian mechanics", "牛顿力学", "力学", "dynamics", "kinematics"],
+   "physics/electromagnetism": ["em", "e&m", "electricity", "magnetism", "电学", "磁学"],
+   "physics/waves-optics": ["light", "光", "interference", "干涉", "波动"],
+   "physics/thermodynamics": ["heat", "热学", "entropy", "熵"],
+   "physics/modern-physics": ["relativity", "相对论", "photoelectric", "光电效应"],
+   "physics/analytical-mechanics": ["lagrangian", "拉格朗日", "hamiltonian", "哈密顿", "理论力学"],
+   "physics/electrodynamics": ["maxwell", "麦克斯韦"],
+   "physics/quantum-mechanics": ["quantum", "量子", "schrodinger", "薛定谔"],
+   "physics/statistical-mechanics": ["statistical physics", "统计物理", "ising", "伊辛"],
+   "cs/data-structures": ["ds", "容器", "containers"],
+   "cs/algorithms": ["algo", "sorting", "排序", "searching", "查找"],
+   "cs/computer-organization": ["architecture", "体系结构", "计组", "cpu", "硬件", "hardware"],
+   "cs/operating-systems": ["os", "kernel", "内核", "linux"],
+   "cs/programming-languages": ["pl", "semantics", "编程语言", "语义"],
+   "cs/compilers": ["compiler", "编译器", "parsing", "语法分析", "lexer", "词法分析"],
+   "cs/database-systems": ["database", "db", "sql", "数据库"],
+   "cs/computer-networks": ["networking", "tcp", "计网", "网络", "internet"],
+   "cs/distributed-systems": ["raft", "paxos", "分布式"],
+   "cs/computer-security": ["cryptography", "密码学", "crypto", "信息安全"],
+   "cs/advanced-algorithms": ["network flow", "网络流", "randomized algorithms"],
+   "cs/consistency": ["linearizability", "线性一致性", "cap"],
+   "cs/parallel-systems": ["concurrency", "并发", "multithreading", "多线程"],
+   "cs/performance-engineering": ["performance", "性能优化", "profiling"],
+   "ml/optimization": ["gradient descent", "梯度下降", "sgd"],
+   "ml/neural-networks": ["nn", "mlp", "backpropagation", "反向传播"],
+   "ml/deep-learning": ["dl", "convolution", "卷积"],
+   "ml/language-representation": ["nlp", "自然语言处理", "embedding", "词向量"],
+   "ml/transformers": ["llm", "大模型", "大语言模型", "self-attention", "注意力"],
+   "ml/retrieval": ["rag", "检索增强"],
+   "ml/evaluation": ["metrics", "指标"],
+   "chemistry/acid-base": ["ph", "酸碱", "neutralization", "中和"],
+   "electronics/digital-logic": ["logic gates", "逻辑门", "数电", "boolean", "布尔"],
+   "electronics/analog-circuits": ["circuit", "电路", "模电", "resistor", "电阻", "capacitor", "电容", "ohm", "欧姆"]
+  },
+  "content": {
+   "kepler-orbital-mechanics": ["orbit", "轨道", "planet", "行星", "gravity", "引力"],
+   "momentum-collisions": ["elastic", "弹性碰撞"],
+   "harmonic-motion": ["spring", "弹簧", "oscillation", "振动", "shm"],
+   "math-derivatives": ["differentiation", "求导", "slope", "斜率"],
+   "math-integrals": ["integration", "定积分", "area", "面积"],
+   "math-eigensystem": ["eigenvalue", "特征值", "eigenvector", "特征向量", "本征值"],
+   "math-bayes": ["bayesian", "贝叶斯"],
+   "hash-table": ["hashmap", "hash map", "dictionary", "哈希", "散列表"],
+   "bst": ["binary search tree", "二叉搜索树", "二叉查找树"],
+   "min-heap": ["priority queue", "优先队列", "堆"],
+   "virtual-memory": ["paging", "分页", "page table", "页表", "tlb"],
+   "process-threads": ["thread", "线程", "scheduling", "调度"],
+   "pl-stack-heap": ["memory", "内存", "allocation"],
+   "pl-garbage-collection": ["gc", "memory management", "内存管理"],
+   "pl-evaluation-strategy": ["lazy evaluation", "惰性求值", "thunk"],
+   "pl-dynamic-dispatch": ["polymorphism", "多态", "vtable", "虚函数"],
+   "rc-circuit-basics": ["kirchhoff", "基尔霍夫", "时间常数", "time constant"],
+   "digital-logic-adder": ["adder", "加法器", "full adder"]
+  }
+ },
+ "paths": [
+  {
+   "id": "cs-core",
+   "name": {"en": "Computer science core", "zh-CN": "计算机本科核心"},
+   "description": {"en": "From data structures and digital logic to systems, languages and distributed computing.", "zh-CN": "从数据结构和数字逻辑出发，到系统、语言和分布式计算。"},
+   "stage": "undergrad",
+   "topics": ["math/discrete-mathematics", "cs/data-structures", "cs/algorithms", "electronics/digital-logic", "cs/computer-organization", "cs/operating-systems", "cs/programming-languages", "cs/compilers", "cs/database-systems", "cs/computer-networks", "cs/distributed-systems", "cs/computer-security"]
+  },
+  {
+   "id": "ee-core",
+   "name": {"en": "Electrical engineering core", "zh-CN": "电子电气本科核心"},
+   "description": {"en": "The mathematics and physics behind circuits, then analog and digital design.", "zh-CN": "先学电路背后的数学和物理，再学模拟与数字设计。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "math/differential-equations", "physics/classical-mechanics", "physics/electromagnetism", "electronics/analog-circuits", "electronics/digital-logic", "cs/computer-organization"],
+   "note": {"en": "Signals and systems, control and semiconductor devices belong on this path. They are not in the catalog yet.", "zh-CN": "信号与系统、控制原理和半导体器件也属于这条路径，目前目录里还没有。"}
+  },
+  {
+   "id": "physics-core",
+   "name": {"en": "Physics core", "zh-CN": "物理本科核心"},
+   "description": {"en": "Mechanics, fields, waves and heat, leading to quantum and statistical physics.", "zh-CN": "力学、场、波与热，最后到量子与统计物理。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "physics/classical-mechanics", "math/multivariable-calculus", "math/linear-algebra", "math/differential-equations", "physics/electromagnetism", "physics/waves-optics", "physics/thermodynamics", "physics/modern-physics", "physics/analytical-mechanics", "physics/quantum-mechanics", "math/probability", "physics/statistical-mechanics"]
+  },
+  {
+   "id": "ml-core",
+   "name": {"en": "Machine learning foundations", "zh-CN": "机器学习基础"},
+   "description": {"en": "The mathematics first, then training networks, then language models.", "zh-CN": "先打数学基础，再学训练网络，最后学语言模型。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "math/probability", "ml/optimization", "ml/neural-networks", "ml/evaluation", "ml/deep-learning", "ml/language-representation", "ml/transformers", "ml/inference", "ml/retrieval"]
+  }
+ ]
+}
