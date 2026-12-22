@@ -22,10 +22,14 @@ export function Onboarding(){
  </section>;
 }
 
+/** Longest chain of prerequisites before a topic: 0 needs nothing first. */
+const depth=(key:string):number=>{const t=taxonomy.topics.find(x=>`${x.subject}/${x.id}`===key);return Math.max(0,...(t?.prerequisites??[]).map(p=>1+depth(p)));};
+/** Best match first; among equals, topics that need the least beforehand, guided lessons first, and one item per topic before a second. */
 export function personalized(stage:string|null,interests:readonly string[]):ContentEntry[]{
- const avail=filterContent({includeComingSoon:false});
- const score=(c:ContentEntry)=>(interests.includes(c.subject)?2:0)+(stage&&c.stage===stage?1:0);
- return [...avail].sort((a,b)=>score(b)-score(a)).filter(c=>score(c)>0).slice(0,6);
+ const score=(c:ContentEntry)=>(interests.includes(c.subject)?2:0)+(stage&&c.stage===stage?1:0),need=new Map(taxonomy.topics.map(t=>[`${t.subject}/${t.id}`,depth(`${t.subject}/${t.id}`)])),before=(c:ContentEntry)=>need.get(`${c.subject}/${c.topic}`)??0;
+ const sorted=filterContent({includeComingSoon:false}).filter(c=>score(c)>0).sort((a,b)=>score(b)-score(a)||before(a)-before(b)||Number(b.player==='lesson')-Number(a.player==='lesson'));
+ const seen=new Set<string>(),first=sorted.filter(c=>{const k=`${c.subject}/${c.topic}`;if(seen.has(k))return false;seen.add(k);return true;}),best=sorted.length?score(sorted[0]):0;
+ return [...first.filter(c=>score(c)===best),...sorted.filter(c=>score(c)===best&&!first.includes(c)),...sorted.filter(c=>score(c)<best)].slice(0,6);
 }
 /** Home section shown after onboarding; empty when the user skipped everything. */
 export function ForYou(){
