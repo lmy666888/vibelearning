@@ -12,10 +12,10 @@
 
 ## 匿名版清单
 - [ ] 选定静态托管和域名，启用 HTTPS
-- [ ] 用 `deploy/nginx.conf` 的安全响应头（CSP 等），开启 gzip 或 brotli，`/assets/` 长期缓存、`index.html` 不缓存
-- [ ] 未匹配的路径返回 `index.html`
+- [x] 安全响应头（CSP 等）、gzip、`/assets/` 长期缓存、`index.html` 不缓存（M7.0：`deploy/nginx.conf`；没有后端时用 `deploy/nginx.static.conf`。换成其他静态托管时要照搬这些规则）
+- [x] 未匹配的路径返回 `index.html`；`/assets/` 下不存在的文件返回 404，不返回页面（M7.0）
 - [ ] 浏览器内 Python 练习只允许在 localhost 运行，公网上会显示不可用；要开放需先做单独域名隔离和安全审查
-- [ ] 没有后端时 `/api/*` 应返回 404 或 401 而不是 `index.html`，并确认页面表现正常
+- [x] 没有后端时 `/api/*` 返回 JSON 404；页面隐藏登录入口并说明“本站没有账号功能”（M7.0，`e2e/m70-no-backend.spec.ts`）
 - [ ] 课程内容由懂行的人审核，隐私说明定稿
 
 ## 带账号版清单（在匿名版之上）
