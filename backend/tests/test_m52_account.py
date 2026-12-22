@@ -8,6 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from test_m48_postgres import cluster
+from m52_gate_cluster import gate_cluster
 from app.learning_sync.postgres import PostgresDatabase
 from app.learning_sync.account_repository import AccountLearningService
 from app.learning_sync.account_contracts import checkpoint
@@ -241,18 +242,11 @@ def test_https_cookie_flags(account):
     deleted=Response();i.cookie_delete(deleted,i.cookie);assert all(x in deleted.headers['set-cookie'] for x in ('Secure','HttpOnly','Path=/','Max-Age=0'))
 
 
-def test_actual_main_composition_uses_dedicated_postgres(account,monkeypatch):
-    from sqlalchemy import create_engine,URL
-    from app.learning_sync.migrations import migrate
+def test_actual_main_composition_uses_dedicated_postgres(account,gate_cluster,monkeypatch):
     import app.main as main
     import app.learning_sync.account_config as config
-    s=account;s['admin'].execute('CREATE DATABASE vibelearning_beta')
-    engine=create_engine(URL.create('postgresql+psycopg',username='m48_owner',database='vibelearning_beta',query={'host':s['cluster']['host']}))
-    try:
-        with engine.begin() as db:migrate(db)
-        with engine.begin() as db:db.exec_driver_sql('GRANT USAGE ON SCHEMA learning TO m48_app; GRANT SELECT ON public.alembic_version TO m48_app; GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA learning TO m48_app')
-    finally:engine.dispose()
-    values=dict(M52_ENABLED='true',M52_DATABASE_DSN=f"host={s['cluster']['host']} dbname=vibelearning_beta user=m48_app",M52_GOOGLE_CLIENT_ID='synthetic',M52_GOOGLE_CLIENT_SECRET='synthetic',M52_GOOGLE_REDIRECT_URI='http://127.0.0.1:8000/api/auth/google/callback',M52_FRONTEND_ORIGIN='http://127.0.0.1:5173',M52_BACKEND_ORIGIN='http://127.0.0.1:8000',M52_BETA_TENANT_ID=s['tenant'],M52_SESSION_ENCRYPTION_KEY=Fernet.generate_key().decode())
+    s=account;g=gate_cluster
+    values=dict(M52_ENABLED='true',M52_DATABASE_DSN=g['dsn']('vl_beta_app'),M52_GOOGLE_CLIENT_ID='synthetic',M52_GOOGLE_CLIENT_SECRET='synthetic',M52_GOOGLE_REDIRECT_URI='http://127.0.0.1:8000/api/auth/google/callback',M52_FRONTEND_ORIGIN='http://127.0.0.1:5173',M52_BACKEND_ORIGIN='http://127.0.0.1:8000',M52_BETA_TENANT_ID=s['tenant'],M52_SESSION_ENCRYPTION_KEY=Fernet.generate_key().decode())
     for k,v in values.items():monkeypatch.setenv(k,v)
     monkeypatch.setattr(config,'GoogleOIDC',lambda *args:s['identity'].provider)
     monkeypatch.setattr(main.app.state,'learning_runtime',None,raising=False)
@@ -261,16 +255,12 @@ def test_actual_main_composition_uses_dedicated_postgres(account,monkeypatch):
         assert client.get('/api/v1/learning/readiness').json()['ready'] is True
         assert client.get('/api/auth/me').status_code==401
         # Exercise the actual hidden-input local CLI and revoke an admitted main-app session.
-        from app.learning_sync import invite_admin
-        import getpass
-        monkeypatch.setenv('M52_ADMIN_DSN',f"host={s['cluster']['host']} dbname=vibelearning_beta user=m48_owner")
-        monkeypatch.setattr(getpass,'getpass',lambda prompt:s['state']['email'])
-        monkeypatch.setattr('sys.argv',['invite-admin','create','--tenant',s['tenant']]);invite_admin.main()
+        g['invite_admin']('create',s['tenant'],s['state']['email'])
         response=client.get('/api/auth/google/start',follow_redirects=False)
         query=parse_qs(urlparse(response.headers['location']).query);s['state'].update(nonce=query['nonce'][0],challenge=query['code_challenge'][0])
         assert client.get('/api/auth/google/callback',params={'state':query['state'][0],'code':'synthetic'},follow_redirects=False).status_code==303
         assert client.get('/api/auth/me').status_code==200
-        monkeypatch.setattr('sys.argv',['invite-admin','revoke','--tenant',s['tenant']]);invite_admin.main()
+        g['invite_admin']('revoke',s['tenant'],s['state']['email'])
         assert client.get('/api/auth/me').status_code==401
     assert main.app.state.learning_runtime.learning.database.pool.closed
 
