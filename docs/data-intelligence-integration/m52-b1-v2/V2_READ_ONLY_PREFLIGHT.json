@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFLINE_METADATA_ONLY",
+  "postgres_version": "postgres (PostgreSQL) 17.11 (Homebrew)",
+  "six_approved_binary_pins_match": true,
+  "new_root_absent": true,
+  "new_socket_absent": true,
+  "safe_existing_parents": true,
+  "port55435_observed_unused": true,
+  "port_reserved": false,
+  "tcp_probe_exit": 1,
+  "unix_probe_exit": 0,
+  "kernel_tcp_probe_exit": 0,
+  "V2_private_credentials_generated": false,
+  "V2_cluster_created": false,
+  "V1_database_operations": 0
+}

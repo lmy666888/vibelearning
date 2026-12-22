@@ -1,0 +1,24 @@
+scenario,category,item,usd_month_estimate,pricing_status
+invitation_mvp_always_on,provisioned_or_scheduled,application_compute,30.514,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,worker_compute,65.1525,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,ebs,8.8,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,public_ipv4_retained,3.65,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,ingress_alb_base,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,nat_base,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,managed_db_allowance,0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,managed_redis_allowance,0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,secrets_storage,3.2,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,provisioned_or_scheduled,dns_zone,0.5,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,logs_ingestion,2.5,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,logs_storage,0.15,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,backups_snapshot,1.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,backup_s3_10gib,0.23,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,cdn_transfer,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,cdn_requests,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,api_transfer,2.25,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,dns_queries_100k,0.04,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,secret_api_10k,0.05,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,alb_one_lcu_allowance,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,nat_20gib_allowance,0.0,ESTIMATE NOT QUOTE; see assumptions.json
+invitation_mvp_always_on,usage_assumption,s3_request_allowance,0.01,PLANNING ALLOWANCE NOT QUOTE
+invitation_mvp_always_on,total_excluding_external_ai,TOTAL,118.0465,ESTIMATE NOT QUOTE; no free-tier credits

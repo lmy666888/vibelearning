@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "offlineOnly": true,
+  "probes": [
+    {
+      "id": "philosophy-offline-probe-v1",
+      "public": false,
+      "syntheticOnly": true,
+      "reviewedCourse": false,
+      "catalog": {
+        "schemaVersion": 1,
+        "interactions": [
+          {
+            "id": "argument-mapping",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "scenario-decision",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "guided-reflection",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "scientific-experiment",
+            "availability": "planned",
+            "renderer": "none"
+          }
+        ],
+        "subjects": [
+          {
+            "schemaVersion": 1,
+            "id": "philosophy",
+            "name": {
+              "en": "Philosophy",
+              "zh-CN": "哲学"
+            },
+            "description": {
+              "en": "Offline contract probe, not a reviewed course.",
+              "zh-CN": "离线契约探针，不是已审核课程。"
+            },
+            "languages": [
+              "en",
+              "zh-CN"
+            ],
+            "conceptIds": [
+              "ethical-reasoning"
+            ],
+            "moduleIds": [
+              "philosophy:module"
+            ],
+            "pathIds": [
+              "philosophy:probe-path"
+            ],
+            "interactionIds": [
+              "scenario-decision"
+            ],
+            "availability": "planned",
+            "resources": "required-unavailable",
+            "assessment": "advisory-only",
+            "clients": {
+              "web": "planned",
+              "ios": "planned"
+            }
+          }
+        ],
+        "modules": [
+          {
+            "id": "philosophy:module",
+            "subjectId": "philosophy",
+            "name": {
+              "en": "Trolley Problem — Ethical Reasoning",
+              "zh-CN": "电车难题——伦理推理"
+            },
+            "topicIds": [
+              "trolley-problem"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "topics": [
+          {
+            "id": "trolley-problem",
+            "subjectId": "philosophy",
+            "moduleId": "philosophy:module",
+            "name": {
+              "en": "Trolley Problem — Ethical Reasoning",
+              "zh-CN": "电车难题——伦理推理"
+            },
+            "description": {
+              "en": "Offline contract probe, not a reviewed course.",
+              "zh-CN": "离线契约探针，不是已审核课程。"
+            },
+            "conceptIds": [
+              "ethical-reasoning"
+            ],
+            "prerequisiteIds": [],
+            "objectiveIds": [
+              "ethical-reasoning:objective"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "concepts": [
+          {
+            "id": "ethical-reasoning",
+            "subjectId": "philosophy",
+            "topicId": "trolley-problem",
+            "name": {
+              "en": "Trolley Problem — Ethical Reasoning",
+              "zh-CN": "电车难题——伦理推理"
+            },
+            "prerequisiteIds": [],
+            "objectiveIds": [
+              "ethical-reasoning:objective"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "ethical-reasoning:objective",
+            "subjectId": "philosophy",
+            "conceptIds": [
+              "ethical-reasoning"
+            ],
+            "description": {
+              "en": "Represent reasons and competing ethical frameworks without scoring moral positions.",
+              "zh-CN": "表达理由和不同伦理框架，不对道德立场判定正误。"
+            }
+          }
+        ],
+        "activities": [
+          {
+            "id": "philosophy:offline-probe",
+            "subjectId": "philosophy",
+            "topicId": "trolley-problem",
+            "conceptIds": [
+              "ethical-reasoning"
+            ],
+            "objectiveIds": [
+              "ethical-reasoning:objective"
+            ],
+            "interactionId": "scenario-decision",
+            "availability": "planned"
+          }
+        ],
+        "paths": [
+          {
+            "id": "philosophy:probe-path",
+            "subjectId": "philosophy",
+            "name": {
+              "en": "Trolley Problem — Ethical Reasoning",
+              "zh-CN": "电车难题——伦理推理"
+            },
+            "activityIds": [
+              "philosophy:offline-probe"
+            ],
+            "optional": true,
+            "availability": "planned"
+          }
+        ]
+      },
+      "assessment": {
+        "schemaVersion": 1,
+        "id": "philosophy:synthetic-feedback",
+        "subjectId": "philosophy",
+        "conceptId": "ethical-reasoning",
+        "activityId": "philosophy:offline-probe",
+        "recordedAt": 0,
+        "trustedExam": false,
+        "masteryAuthority": false,
+        "kind": "rubric",
+        "authority": "advisory",
+        "criteria": [
+          {
+            "id": "ethical-reasoning:structure",
+            "feedback": {
+              "en": "Represent reasons and competing ethical frameworks without scoring moral positions.",
+              "zh-CN": "表达理由和不同伦理框架，不对道德立场判定正误。"
+            }
+          }
+        ],
+        "provenance": {
+          "kind": "rubric",
+          "referenceIds": [],
+          "trust": "advisory",
+          "reviewStatus": "unreviewed",
+          "humanReviewRequired": true
+        },
+        "confidence": "not-calibrated",
+        "limitations": {
+          "en": "No moral position is universally certified correct; all feedback needs human review.",
+          "zh-CN": "不将任何道德立场认证为普遍正确；反馈需要人工审阅。"
+        }
+      },
+      "requirements": {
+        "reviewedResourcesRequired": true,
+        "resourceIds": [],
+        "humanReviewRequired": true,
+        "frameworks": [
+          "consequentialist-analysis",
+          "deontological-analysis"
+        ],
+        "measurementMetadata": {
+          "measured": false,
+          "participantData": false,
+          "unit": "none",
+          "limitations": {
+            "en": "No moral position is universally certified correct; all feedback needs human review.",
+            "zh-CN": "不将任何道德立场认证为普遍正确；反馈需要人工审阅。"
+          }
+        }
+      }
+    },
+    {
+      "id": "psychology-offline-probe-v1",
+      "public": false,
+      "syntheticOnly": true,
+      "reviewedCourse": false,
+      "catalog": {
+        "schemaVersion": 1,
+        "interactions": [
+          {
+            "id": "argument-mapping",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "scenario-decision",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "guided-reflection",
+            "availability": "planned",
+            "renderer": "none"
+          },
+          {
+            "id": "scientific-experiment",
+            "availability": "planned",
+            "renderer": "none"
+          }
+        ],
+        "subjects": [
+          {
+            "schemaVersion": 1,
+            "id": "psychology",
+            "name": {
+              "en": "Psychology",
+              "zh-CN": "心理学"
+            },
+            "description": {
+              "en": "Offline metadata probe with no participant experiment or data.",
+              "zh-CN": "离线元数据探针，无参与者实验或数据。"
+            },
+            "languages": [
+              "en",
+              "zh-CN"
+            ],
+            "conceptIds": [
+              "cognitive-interference"
+            ],
+            "moduleIds": [
+              "psychology:module"
+            ],
+            "pathIds": [
+              "psychology:probe-path"
+            ],
+            "interactionIds": [
+              "scientific-experiment"
+            ],
+            "availability": "planned",
+            "resources": "required-unavailable",
+            "assessment": "advisory-only",
+            "clients": {
+              "web": "planned",
+              "ios": "planned"
+            }
+          }
+        ],
+        "modules": [
+          {
+            "id": "psychology:module",
+            "subjectId": "psychology",
+            "name": {
+              "en": "Stroop Effect — Cognitive Interference",
+              "zh-CN": "Stroop效应——认知干扰"
+            },
+            "topicIds": [
+              "stroop-effect"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "topics": [
+          {
+            "id": "stroop-effect",
+            "subjectId": "psychology",
+            "moduleId": "psychology:module",
+            "name": {
+              "en": "Stroop Effect — Cognitive Interference",
+              "zh-CN": "Stroop效应——认知干扰"
+            },
+            "description": {
+              "en": "Offline metadata probe with no participant experiment or data.",
+              "zh-CN": "离线元数据探针，无参与者实验或数据。"
+            },
+            "conceptIds": [
+              "cognitive-interference"
+            ],
+            "prerequisiteIds": [],
+            "objectiveIds": [
+              "cognitive-interference:objective"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "concepts": [
+          {
+            "id": "cognitive-interference",
+            "subjectId": "psychology",
+            "topicId": "stroop-effect",
+            "name": {
+              "en": "Stroop Effect — Cognitive Interference",
+              "zh-CN": "Stroop效应——认知干扰"
+            },
+            "prerequisiteIds": [],
+            "objectiveIds": [
+              "cognitive-interference:objective"
+            ],
+            "availability": "planned"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "cognitive-interference:objective",
+            "subjectId": "psychology",
+            "conceptIds": [
+              "cognitive-interference"
+            ],
+            "description": {
+              "en": "Represent measurement limitations and research evidence without diagnosis.",
+              "zh-CN": "表达测量限制与研究证据，不作心理诊断。"
+            }
+          }
+        ],
+        "activities": [
+          {
+            "id": "psychology:offline-probe",
+            "subjectId": "psychology",
+            "topicId": "stroop-effect",
+            "conceptIds": [
+              "cognitive-interference"
+            ],
+            "objectiveIds": [
+              "cognitive-interference:objective"
+            ],
+            "interactionId": "scientific-experiment",
+            "availability": "planned"
+          }
+        ],
+        "paths": [
+          {
+            "id": "psychology:probe-path",
+            "subjectId": "psychology",
+            "name": {
+              "en": "Stroop Effect — Cognitive Interference",
+              "zh-CN": "Stroop效应——认知干扰"
+            },
+            "activityIds": [
+              "psychology:offline-probe"
+            ],
+            "optional": true,
+            "availability": "planned"
+          }
+        ]
+      },
+      "assessment": {
+        "schemaVersion": 1,
+        "id": "psychology:synthetic-feedback",
+        "subjectId": "psychology",
+        "conceptId": "cognitive-interference",
+        "activityId": "psychology:offline-probe",
+        "recordedAt": 0,
+        "trustedExam": false,
+        "masteryAuthority": false,
+        "kind": "rubric",
+        "authority": "advisory",
+        "criteria": [
+          {
+            "id": "cognitive-interference:structure",
+            "feedback": {
+              "en": "Represent measurement limitations and research evidence without diagnosis.",
+              "zh-CN": "表达测量限制与研究证据，不作心理诊断。"
+            }
+          }
+        ],
+        "provenance": {
+          "kind": "rubric",
+          "referenceIds": [],
+          "trust": "advisory",
+          "reviewStatus": "unreviewed",
+          "humanReviewRequired": true
+        },
+        "confidence": "not-calibrated",
+        "limitations": {
+          "en": "Synthetic-only; no reaction-time measurements, population inference, diagnosis or personality claims.",
+          "zh-CN": "仅合成夹具；无反应时测量、群体推断、诊断或人格结论。"
+        }
+      },
+      "requirements": {
+        "reviewedResourcesRequired": true,
+        "resourceIds": [],
+        "humanReviewRequired": true,
+        "frameworks": [],
+        "measurementMetadata": {
+          "measured": false,
+          "participantData": false,
+          "unit": "none",
+          "limitations": {
+            "en": "Synthetic-only; no reaction-time measurements, population inference, diagnosis or personality claims.",
+            "zh-CN": "仅合成夹具；无反应时测量、群体推断、诊断或人格结论。"
+          }
+        }
+      }
+    }
+  ]
+}

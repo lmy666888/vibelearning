@@ -1,0 +1,38 @@
+test_account_exact_four_rows (m52_foundation_unit.Admission.test_account_exact_four_rows) ... ok
+test_account_rejects_002_before_registry_read (m52_foundation_unit.Admission.test_account_rejects_002_before_registry_read) ... ok
+test_catalog_revision_edit_does_not_widen_runtime (m52_foundation_unit.Admission.test_catalog_revision_edit_does_not_widen_runtime) ... ok
+test_legacy_002_003_only (m52_foundation_unit.Admission.test_legacy_002_003_only) ... ok
+test_linked_list_formative_oracle_is_not_code_judge (m52_foundation_unit.Admission.test_linked_list_formative_oracle_is_not_code_judge) ... ok
+test_registry_missing_extra_wrong_revision_lesson_release_rejected (m52_foundation_unit.Admission.test_registry_missing_extra_wrong_revision_lesson_release_rejected) ... ok
+test_registry_row_mapping_order_not_identity (m52_foundation_unit.Admission.test_registry_row_mapping_order_not_identity) ... ok
+test_schema_function_admits_no_future_head (m52_foundation_unit.Admission.test_schema_function_admits_no_future_head) ... ok
+test_session_unknown_revisions_and_activity_rejected (m52_foundation_unit.Admission.test_session_unknown_revisions_and_activity_rejected) ... ok
+test_unknown_heads_fail_closed (m52_foundation_unit.Admission.test_unknown_heads_fail_closed) ... ok
+test_disabled_config_never_opens_pool (m52_foundation_unit.Configuration.test_disabled_config_never_opens_pool) ... ok
+test_missing_identity_receipt_fails_before_pool (m52_foundation_unit.Configuration.test_missing_identity_receipt_fails_before_pool) ... ok
+test_mock_connection_rejection_closes_pool_before_idp (m52_foundation_unit.Configuration.test_mock_connection_rejection_closes_pool_before_idp) ... ok
+test_wrong_target_rejected_before_files_pool_or_provider (m52_foundation_unit.Configuration.test_wrong_target_rejected_before_files_pool_or_provider) ... ok
+test_account_erase_extends_existing_owner_inventory_only (m52_foundation_unit.ExportDeletion.test_account_erase_extends_existing_owner_inventory_only) ... ok
+test_account_export_preserves_v2_revisions (m52_foundation_unit.ExportDeletion.test_account_export_preserves_v2_revisions) ... ok
+test_all_export_queries_owner_bound (m52_foundation_unit.ExportDeletion.test_all_export_queries_owner_bound) ... ok
+test_cross_owner_export_rejected (m52_foundation_unit.ExportDeletion.test_cross_owner_export_rejected) ... ok
+test_delete_owner_scoped_and_generation_advanced (m52_foundation_unit.ExportDeletion.test_delete_owner_scoped_and_generation_advanced) ... ok
+test_deletion_conflicting_replay_rejected (m52_foundation_unit.ExportDeletion.test_deletion_conflicting_replay_rejected) ... ok
+test_deletion_retry_idempotent (m52_foundation_unit.ExportDeletion.test_deletion_retry_idempotent) ... ok
+test_export_envelope_and_legacy_allowlist_unchanged (m52_foundation_unit.ExportDeletion.test_export_envelope_and_legacy_allowlist_unchanged) ... ok
+test_old_session_create_after_delete_fails_before_any_insert (m52_foundation_unit.ExportDeletion.test_old_session_create_after_delete_fails_before_any_insert) ... ok
+test_overflow_never_silently_truncates (m52_foundation_unit.ExportDeletion.test_overflow_never_silently_truncates) ... ok
+test_revoked_session_export_rejected (m52_foundation_unit.ExportDeletion.test_revoked_session_export_rejected) ... ok
+test_stale_generation_cannot_erase_new_generation (m52_foundation_unit.ExportDeletion.test_stale_generation_cannot_erase_new_generation) ... ok
+test_existing_training_domain_14_accepted (m52_foundation_unit.MLContract.test_existing_training_domain_14_accepted) ... ok
+test_future_15_remains_rejected_not_clamped (m52_foundation_unit.MLContract.test_future_15_remains_rejected_not_clamped) ... ok
+test_invalid_feature_types_nonfinite_unknown_problem (m52_foundation_unit.MLContract.test_invalid_feature_types_nonfinite_unknown_problem) ... ok
+test_missing_hint_is_not_observed_zero (m52_foundation_unit.MLContract.test_missing_hint_is_not_observed_zero) ... ok
+test_no_scientific_modules_loaded (m52_foundation_unit.MLContract.test_no_scientific_modules_loaded) ... ok
+test_policy_thresholds_and_no_certified_mastery (m52_foundation_unit.MLContract.test_policy_thresholds_and_no_certified_mastery) ... ok
+test_ten_registered_artifacts_and_source_dependency_pins (m52_foundation_unit.MLContract.test_ten_registered_artifacts_and_source_dependency_pins) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.058s
+
+OK

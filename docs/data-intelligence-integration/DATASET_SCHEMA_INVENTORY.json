@@ -1,0 +1,157 @@
+[
+  {
+    "path": "datasets/bronze/attempts.jsonl",
+    "rows": 22500,
+    "fields": [
+      "activity_id",
+      "attempt_id",
+      "concept_id",
+      "evidence_authority",
+      "failure",
+      "features",
+      "hint_used",
+      "history_refs",
+      "is_synthetic",
+      "last_evidence_at",
+      "observed_at",
+      "prediction_at",
+      "problem_id",
+      "session_id",
+      "source_event_id",
+      "student_id"
+    ],
+    "bytes": 15292667
+  },
+  {
+    "path": "datasets/bronze/events.jsonl",
+    "rows": 75000,
+    "fields": [
+      "event_id",
+      "event_type",
+      "is_synthetic",
+      "occurred_at",
+      "sequence",
+      "session_id",
+      "student_id"
+    ],
+    "bytes": 19293055
+  },
+  {
+    "path": "datasets/bronze/sessions.jsonl",
+    "rows": 7500,
+    "fields": [
+      "activity_id",
+      "concept_id",
+      "is_synthetic",
+      "session_id",
+      "started_at",
+      "student_id"
+    ],
+    "bytes": 1658072
+  },
+  {
+    "path": "datasets/bronze/students.jsonl",
+    "rows": 500,
+    "fields": [
+      "is_synthetic",
+      "student_id"
+    ],
+    "bytes": 37000
+  },
+  {
+    "path": "datasets/gold/concept_risk.jsonl",
+    "rows": 3,
+    "fields": [
+      "activity_id",
+      "attempts",
+      "concept_id",
+      "failure_rate",
+      "failures",
+      "is_synthetic"
+    ],
+    "bytes": 442
+  },
+  {
+    "path": "datasets/gold/heldout_predictions.jsonl",
+    "rows": 6750,
+    "fields": [
+      "actual_failure",
+      "attempt_id",
+      "failure_probability",
+      "is_synthetic",
+      "prediction_at",
+      "student_id"
+    ],
+    "bytes": 1490056
+  },
+  {
+    "path": "datasets/gold/recommendations.json",
+    "rows": 150,
+    "fields": [
+      "student_id",
+      "activity_id",
+      "course_id",
+      "lesson_id",
+      "concept_id",
+      "prediction_time",
+      "future_exercise",
+      "prediction_exercise_difficulty",
+      "failure_probability",
+      "teaching_mode",
+      "exercise_difficulty",
+      "reason_code",
+      "evidence_refs",
+      "suggested_next_activity",
+      "sequence_kind",
+      "model_version",
+      "historical_attempts",
+      "historical_correctness",
+      "history",
+      "is_synthetic",
+      "advisory_only",
+      "future_label"
+    ],
+    "bytes": 472021
+  },
+  {
+    "path": "datasets/silver/attempts.jsonl",
+    "rows": 22500,
+    "fields": [
+      "activity_id",
+      "attempt_id",
+      "concept_id",
+      "evidence_authority",
+      "failure",
+      "features",
+      "hint_used",
+      "history_refs",
+      "is_synthetic",
+      "last_evidence_at",
+      "observed_at",
+      "prediction_at",
+      "problem_id",
+      "schema_version",
+      "session_id",
+      "source_event_id",
+      "student_id",
+      "text_ref"
+    ],
+    "bytes": 16335167
+  },
+  {
+    "path": "datasets/silver/events.jsonl",
+    "rows": 75000,
+    "fields": [
+      "event_id",
+      "event_time_utc",
+      "event_type",
+      "is_synthetic",
+      "occurred_at",
+      "schema_version",
+      "sequence",
+      "session_id",
+      "student_id"
+    ],
+    "bytes": 24618055
+  }
+]

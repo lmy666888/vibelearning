@@ -7,11 +7,26 @@ dependencies = [
     "uvicorn",
     "pydantic",
     "httpx",
+    "certifi==2026.10.19",
     "python-dotenv>=1.2.4",
     "redis>=6,<9",
+    "psycopg==3.3.7",
+    "psycopg-binary==3.3.7",
+    "psycopg-pool==3.3.3",
+    "PyJWT==2.15.1",
+    "cryptography==50.0.2",
+    "alembic==1.20.1",
+    "SQLAlchemy==2.1.8",
+    "Mako==1.4.3",
+    "MarkupSafe==3.0.4",
+    "cffi==2.1.1",
+    "pycparser==3.12",
 ]
 [dependency-groups]
 dev = ["pytest", "httpx"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+[tool.uv]
+# Approved binary/runtime targets. Windows needs a separate dependency review (tzdata).
+environments = ["sys_platform == 'linux' or sys_platform == 'darwin'"]

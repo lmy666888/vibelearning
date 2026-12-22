@@ -1,0 +1,6 @@
+import {useState,type RefObject} from 'react';
+import type {CameraActions} from './cameraInteraction';
+export function CameraControls({actions,locale,failed=false}:{actions:RefObject<CameraActions|null>;locale:'en'|'zh-CN';failed?:boolean}){
+ const zh=locale==='zh-CN',[touch,setTouch]=useState(false);
+ return <div className="camera-controls" data-testid="camera-controls"><div role="group" aria-label={zh?'三维相机':'3D camera'}><button type="button" disabled={failed} onClick={()=>actions.current?.zoom(.8)}>{zh?'放大模型':'Zoom in'}</button> <button type="button" disabled={failed} onClick={()=>actions.current?.zoom(1.25)}>{zh?'缩小模型':'Zoom out'}</button> <button type="button" disabled={failed} onClick={()=>actions.current?.reset()}>{zh?'复原视角':'Restore view'}</button> <button type="button" disabled={failed} aria-pressed={touch} onClick={()=>{actions.current?.touch(!touch);setTouch(!touch);}}>{zh?'触控旋转／双指缩放':'Touch orbit / pinch'}</button></div><details><summary>{zh?'滚动与触控说明':'Scroll and touch instructions'}</summary><p>{zh?'普通滚轮与单指滑动滚动页面。先聚焦画布，再按 Control＋滚轮缩放模型；页面缩放请移开焦点。触控旋转需显式开启，也可使用上方按钮。':'Wheel and one-finger swipe scroll the page. Focus the canvas, then Control + wheel to zoom the model; move focus outside for browser zoom. Enable touch orbit explicitly, or use the buttons above.'}</p></details></div>;
+}

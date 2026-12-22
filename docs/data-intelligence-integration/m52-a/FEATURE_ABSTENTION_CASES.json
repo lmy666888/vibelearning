@@ -1,0 +1,65 @@
+{
+  "status": "PROPOSED_FIXTURES_NOT_A_FEATURE_PIPELINE",
+  "schemaVersion": 1,
+  "behavioralHistorySource": "future owner-scoped PostgreSQL evidence, never frozen Gold probabilities or Silver behavioral history in a database-only test",
+  "cases": [
+    {
+      "id": "observed-zero",
+      "priorHints": 0,
+      "hintEvidenceComplete": true,
+      "expected": "eligible only if all other support/authority/consent checks pass"
+    },
+    {
+      "id": "missing-hints",
+      "priorHints": null,
+      "hintEvidenceComplete": false,
+      "expected": "MISSING_HINT_EVIDENCE; no probability"
+    },
+    {
+      "id": "future-15",
+      "priorAttempts": 15,
+      "expected": "OUTSIDE_SERVING_DOMAIN under current max14; never clamp"
+    },
+    {
+      "id": "cold-start",
+      "priorAttempts": 0,
+      "rawHistoryComplete": false,
+      "expected": "INSUFFICIENT_HISTORY or missingness abstention; no invented outcome/hints"
+    },
+    {
+      "id": "late-arrival",
+      "observedAt": 90,
+      "receivedAt": 110,
+      "predictionCutoff": 100,
+      "expected": "exclude from cutoff100; event time alone insufficient"
+    },
+    {
+      "id": "same-time",
+      "observedAt": 100,
+      "predictionCutoff": 100,
+      "expected": "exclude under strict earlier-than cutoff; deterministic event-ID tie-break for earlier equal-time history"
+    },
+    {
+      "id": "untrusted-practice",
+      "authority": "browser_practice_v1",
+      "expected": "UNTRUSTED_OUTCOME for research target; preserve practice evidence without promotion"
+    },
+    {
+      "id": "unsupported-revision",
+      "activityId": "reverse-linked-list",
+      "assessmentRevision": "unpublished",
+      "expected": "UNSUPPORTED_TASK_OR_ASSESSMENT"
+    },
+    {
+      "id": "old-generation",
+      "recordGeneration": 0,
+      "currentGeneration": 1,
+      "expected": "STALE_GENERATION; no reconstruction/inference"
+    },
+    {
+      "id": "no-consent",
+      "permittedUse": false,
+      "expected": "REVOKED_CONSENT; deterministic nonpersonalized fallback"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ test.beforeEach(async({page})=>{
  await page.route('**/api/v2/ai/plan-action',r=>r.fulfill({json:platformProposal(r.request().postDataJSON().context)}));
  await page.route('**/api/v2/ai/generate-lesson',r=>{const c=r.request().postDataJSON().context;return r.fulfill({json:platformLesson(c.experiment_id,c.parameters)});});
  await page.route('**/api/v2/ai/evaluate-observation',r=>{const b=r.request().postDataJSON();return r.fulfill({json:platformFeedback(b.context,b.lesson,b.step_id)});});
- await page.goto('/');
+ await page.goto('/?lab=physics');
 });
 test('same platform runs electric and Lorentz, explains, confirms B doubling, completes a lesson step and isolates state',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -26,8 +26,9 @@ test('electric uses the same v2 action and lesson flow; switching invalidates pe
  await page.getByRole('button',{name:'Guided Learning',exact:true}).click();await page.getByLabel('Learning goal',{exact:true}).fill('Teach charge polarity.');await page.getByRole('button',{name:'Generate lesson',exact:true}).click();await page.getByRole('button',{name:'Preview step setup',exact:true}).click();await page.locator('#plugin-charge').fill('-2');await expect(page.getByRole('button',{name:'Confirm step setup',exact:true})).toBeDisabled();
  await page.getByLabel('Experiment',{exact:true}).selectOption('lorentz-force-2d');await expect(page.getByRole('button',{name:'Confirm step setup',exact:true})).toHaveCount(0);await page.getByLabel('Experiment',{exact:true}).selectOption('uniform-electric-field');await expect(page.locator('#plugin-charge')).toHaveValue('2');
 });
-test('Lorentz renderer supports resizing, DPR changes and a mobile layout without horizontal overflow',async({page})=>{
+test('Lorentz renderer supports resizing, DPR changes and a mobile layout without horizontal overflow',async({page,browser,browserName})=>{
  await page.getByLabel('Experiment',{exact:true}).selectOption('lorentz-force-2d');const canvas=page.getByLabel('Lorentz particle trajectory and force vectors');
  for(const width of [390,1024,1360]){await page.setViewportSize({width,height:900});await expect.poll(()=>canvas.evaluate(c=>(c as HTMLCanvasElement).width===Math.round(c.getBoundingClientRect().width*window.devicePixelRatio))).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);}
+ if(browserName!=='chromium'){const context=await browser.newContext({viewport:{width:1024,height:900},deviceScaleFactor:2});try{const p=await context.newPage();await p.goto('http://127.0.0.1:5174/?lab=physics');await p.getByLabel('Experiment',{exact:true}).selectOption('lorentz-force-2d');await expect.poll(()=>p.getByLabel('Lorentz particle trajectory and force vectors').evaluate(c=>(c as HTMLCanvasElement).width===Math.round(c.getBoundingClientRect().width*devicePixelRatio))).toBe(true);}finally{await context.close();}return;}
  const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setDeviceMetricsOverride',{width:1024,height:900,deviceScaleFactor:2,mobile:false});await expect.poll(()=>canvas.evaluate(c=>(c as HTMLCanvasElement).width===Math.round(c.getBoundingClientRect().width*2))).toBe(true);
 });

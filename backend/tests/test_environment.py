@@ -15,7 +15,8 @@ def test_backend_env_path_is_absolute_and_independent_of_cwd(tmp_path, monkeypat
 
 
 def test_dotenv_reads_provider_settings_without_overriding_process(tmp_path, monkeypatch):
-    for name in ["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "LLM_TIMEOUT_SECONDS"]:
+    # CI switches dotenv off globally; this test is about loading an explicit file.
+    for name in ["PYTHON_DOTENV_DISABLED", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "LLM_TIMEOUT_SECONDS"]:
         monkeypatch.delenv(name, raising=False)
     env = tmp_path / ".env"
     env.write_text("LLM_API_KEY=unit-test-credential\nLLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/\nLLM_MODEL=gemini-3.5-flash-lite\nLLM_TIMEOUT_SECONDS=30\n")
@@ -36,7 +37,8 @@ def test_missing_local_file_is_safe(tmp_path):
 
 
 def test_environment_file_does_not_interpolate_other_secrets(tmp_path, monkeypatch):
-    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    for name in ["PYTHON_DOTENV_DISABLED", "LLM_API_KEY"]:
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("OTHER_SECRET", "must-not-expand")
     env = tmp_path / ".env"
     env.write_text('LLM_API_KEY=${OTHER_SECRET}\n')

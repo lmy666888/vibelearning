@@ -1,0 +1,2248 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only-current-content-identity-inventory",
+  "counts": {
+    "declaredCourses": 50,
+    "populatedCourses": 21,
+    "plannedCourses": 29,
+    "activityPlacements": 47,
+    "distinctActivities": 47,
+    "generatedLessons": 47,
+    "modules": 21,
+    "distinctConcepts": 55,
+    "authoritativeActivities": 4,
+    "legacyScopes": 5
+  },
+  "stages": [
+    "Objectives",
+    "Concepts",
+    "Prediction",
+    "Exploration",
+    "Practice",
+    "Summary",
+    "Completion"
+  ],
+  "courses": [
+    {
+      "id": "pro:math:single-variable-calculus",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [
+        "math-derivatives",
+        "math-functions",
+        "math-integrals",
+        "unit-circle"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:multivariable-calculus",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [
+        "math-curvature",
+        "math-surfaces"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": [
+        "pro:ml:optimization"
+      ]
+    },
+    {
+      "id": "pro:math:linear-algebra",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [
+        "math-eigensystem",
+        "math-vectors"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:differential-equations",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:probability",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [
+        "math-bayes",
+        "math-probability"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:statistics",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:discrete-mathematics",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:numerical-methods",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:convex-optimization",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [
+        "math-constrained-optimization"
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:numerical-optimization",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": [
+        "pro:ml:optimization"
+      ]
+    },
+    {
+      "id": "pro:math:stochastic-processes",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:numerical-linear-algebra",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:advanced-probability",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:math:ml-mathematics",
+      "lab": "math",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:classical-mechanics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [
+        "harmonic-motion",
+        "kepler-orbital-mechanics",
+        "momentum-collisions"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:electromagnetism",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [
+        "lorentz-force-2d",
+        "multi-zone-em",
+        "uniform-electric-field"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:waves-optics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [
+        "double-slit-interference"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:thermodynamics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:modern-physics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:computational-physics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:analytical-mechanics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:electrodynamics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:quantum-mechanics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:statistical-mechanics",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:physics:numerical-simulation",
+      "lab": "physics",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:physics:classical-mechanics"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:data-structures",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [
+        "binary-tree-traversal",
+        "bst",
+        "hash-table",
+        "min-heap",
+        "reverse-linked-list"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:algorithms",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [
+        "binary-search",
+        "heap-sort",
+        "quick-sort"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:computer-organization",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [
+        "computer-hardware",
+        "cpu-gpu-transfer"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:operating-systems",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [
+        "boot-sequence",
+        "process-threads",
+        "system-call",
+        "virtual-memory"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:programming-languages",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [
+        "cpp-allocation",
+        "cpp-call",
+        "garbage-collection",
+        "java-allocation",
+        "java-method"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:compilers",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:database-systems",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:computer-networks",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:distributed-systems",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:computer-security",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:advanced-algorithms",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:consistency",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:advanced-os",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:parallel-systems",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:compiler-optimization",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:performance-engineering",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:cs:systems-security",
+      "lab": "cs",
+      "version": 1,
+      "activityIds": [],
+      "prerequisiteCourseIds": [
+        "pro:cs:operating-systems"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:optimization",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-gradient-descent"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:neural-networks",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-neural-network"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:deep-learning",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-cnn"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:language-representation",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-embeddings",
+        "ml-tokenization"
+      ],
+      "prerequisiteCourseIds": [],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:transformers",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-attention",
+        "ml-transformers"
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:retrieval",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-rag"
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:inference",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-inference"
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:linear-algebra",
+        "pro:ml:language-representation"
+      ],
+      "relatedCourseIds": []
+    },
+    {
+      "id": "pro:ml:evaluation",
+      "lab": "ml",
+      "version": 1,
+      "activityIds": [
+        "ml-evaluation"
+      ],
+      "prerequisiteCourseIds": [
+        "pro:math:probability"
+      ],
+      "relatedCourseIds": []
+    }
+  ],
+  "activities": [
+    {
+      "activityId": "binary-search",
+      "lab": "cs",
+      "courseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:binary-search",
+      "conceptIds": [
+        "search-invariant"
+      ],
+      "contextConceptId": "search-invariant",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=binary-search&topic=binary-search",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "binary-search:prediction:v1",
+        "practiceItemId": "binary-search:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "binary-tree-traversal",
+      "lab": "cs",
+      "courseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:binary-tree-traversal",
+      "conceptIds": [
+        "tree-traversal"
+      ],
+      "contextConceptId": "tree-traversal",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=binary-tree-traversal&topic=binary-tree-traversal",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "binary-tree-traversal:prediction:v1",
+        "practiceItemId": "binary-tree-traversal:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "boot-sequence",
+      "lab": "cs",
+      "courseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:boot-sequence",
+      "conceptIds": [
+        "boot-sequence-model"
+      ],
+      "contextConceptId": "boot-sequence-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=boot-sequence&topic=boot-sequence",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "boot-sequence:prediction:v1",
+        "practiceItemId": "boot-sequence:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "bst",
+      "lab": "cs",
+      "courseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:bst",
+      "conceptIds": [
+        "bst-order"
+      ],
+      "contextConceptId": "bst-order",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=bst&topic=bst",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "bst:prediction:v1",
+        "practiceItemId": "bst:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "computer-hardware",
+      "lab": "cs",
+      "courseId": "pro:cs:computer-organization",
+      "moduleId": "pro:cs:computer-organization:core",
+      "lessonId": "pro:lesson:computer-hardware",
+      "conceptIds": [
+        "computer-hardware-model"
+      ],
+      "contextConceptId": "computer-hardware-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=computer-hardware&topic=computer-hardware",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "computer-hardware:prediction:v1",
+        "practiceItemId": "computer-hardware:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "cpp-allocation",
+      "lab": "cs",
+      "courseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:cpp-allocation",
+      "conceptIds": [
+        "cpp-allocation-model"
+      ],
+      "contextConceptId": "cpp-allocation-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=cpp-allocation&topic=cpp-allocation",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "cpp-allocation:prediction:v1",
+        "practiceItemId": "cpp-allocation:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "cpp-call",
+      "lab": "cs",
+      "courseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:cpp-call",
+      "conceptIds": [
+        "cpp-call-model"
+      ],
+      "contextConceptId": "cpp-call-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=cpp-call&topic=cpp-call",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "cpp-call:prediction:v1",
+        "practiceItemId": "cpp-call:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "cpu-gpu-transfer",
+      "lab": "cs",
+      "courseId": "pro:cs:computer-organization",
+      "moduleId": "pro:cs:computer-organization:core",
+      "lessonId": "pro:lesson:cpu-gpu-transfer",
+      "conceptIds": [
+        "cpu-gpu-transfer-model"
+      ],
+      "contextConceptId": "cpu-gpu-transfer-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=cpu-gpu-transfer&topic=cpu-gpu-transfer",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "cpu-gpu-transfer:prediction:v1",
+        "practiceItemId": "cpu-gpu-transfer:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "double-slit-interference",
+      "lab": "physics",
+      "courseId": "pro:physics:waves-optics",
+      "moduleId": "pro:physics:waves-optics:core",
+      "lessonId": "pro:lesson:double-slit-interference",
+      "conceptIds": [
+        "wave-interference"
+      ],
+      "contextConceptId": "wave-interference",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=double-slit-interference&topic=double-slit-interference",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "double-slit-interference:prediction:v1",
+        "practiceItemId": "double-slit-interference:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "garbage-collection",
+      "lab": "cs",
+      "courseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:garbage-collection",
+      "conceptIds": [
+        "garbage-collection-model"
+      ],
+      "contextConceptId": "garbage-collection-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=garbage-collection&topic=garbage-collection",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "garbage-collection:prediction:v1",
+        "practiceItemId": "garbage-collection:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "harmonic-motion",
+      "lab": "physics",
+      "courseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:harmonic-motion",
+      "conceptIds": [
+        "restoring-force"
+      ],
+      "contextConceptId": "restoring-force",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=harmonic-motion&topic=harmonic-motion&module=harmonic-motion",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "harmonic-motion:prediction:v1",
+        "practiceItemId": "harmonic-motion:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "hash-table",
+      "lab": "cs",
+      "courseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:hash-table",
+      "conceptIds": [
+        "hash-collisions"
+      ],
+      "contextConceptId": "hash-collisions",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=hash-table&topic=hash-table",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "hash-table:prediction:v1",
+        "practiceItemId": "hash-table:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "heap-sort",
+      "lab": "cs",
+      "courseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:heap-sort",
+      "conceptIds": [
+        "heap-order"
+      ],
+      "contextConceptId": "heap-order",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=heap-sort&topic=heap-sort",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "heap-sort:prediction:v1",
+        "practiceItemId": "heap-sort:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "java-allocation",
+      "lab": "cs",
+      "courseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:java-allocation",
+      "conceptIds": [
+        "java-allocation-model"
+      ],
+      "contextConceptId": "java-allocation-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=java-allocation&topic=java-allocation",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "java-allocation:prediction:v1",
+        "practiceItemId": "java-allocation:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "java-method",
+      "lab": "cs",
+      "courseId": "pro:cs:programming-languages",
+      "moduleId": "pro:cs:programming-languages:core",
+      "lessonId": "pro:lesson:java-method",
+      "conceptIds": [
+        "java-method-model"
+      ],
+      "contextConceptId": "java-method-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=java-method&topic=java-method",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "java-method:prediction:v1",
+        "practiceItemId": "java-method:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "kepler-orbital-mechanics",
+      "lab": "physics",
+      "courseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:kepler-orbital-mechanics",
+      "conceptIds": [
+        "kepler-orbits"
+      ],
+      "contextConceptId": "kepler-orbits",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=kepler-orbital-mechanics&topic=kepler-orbital-mechanics",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "kepler-orbital-mechanics:prediction:v1",
+        "practiceItemId": "kepler-orbital-mechanics:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "lorentz-force-2d",
+      "lab": "physics",
+      "courseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:lorentz-force-2d",
+      "conceptIds": [
+        "lorentz-direction"
+      ],
+      "contextConceptId": "lorentz-direction",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=lorentz-force-2d&topic=lorentz-force-2d",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "lorentz-force-2d:prediction:v1",
+        "practiceItemId": "lorentz-force-2d:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-bayes",
+      "lab": "math",
+      "courseId": "pro:math:probability",
+      "moduleId": "pro:math:probability:core",
+      "lessonId": "pro:lesson:math-bayes",
+      "conceptIds": [
+        "math-bayes-model"
+      ],
+      "contextConceptId": "math-bayes-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-bayes&topic=math-bayes",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-bayes:prediction:v1",
+        "practiceItemId": "math-bayes:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-constrained-optimization",
+      "lab": "math",
+      "courseId": "pro:math:convex-optimization",
+      "moduleId": "pro:math:convex-optimization:core",
+      "lessonId": "pro:lesson:math-constrained-optimization",
+      "conceptIds": [
+        "math-constrained-optimization-model"
+      ],
+      "contextConceptId": "math-constrained-optimization-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-constrained-optimization&topic=math-constrained-optimization",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-constrained-optimization:prediction:v1",
+        "practiceItemId": "math-constrained-optimization:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-curvature",
+      "lab": "math",
+      "courseId": "pro:math:multivariable-calculus",
+      "moduleId": "pro:math:multivariable-calculus:core",
+      "lessonId": "pro:lesson:math-curvature",
+      "conceptIds": [
+        "math-curvature-model"
+      ],
+      "contextConceptId": "math-curvature-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-curvature&topic=math-curvature",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-curvature:prediction:v1",
+        "practiceItemId": "math-curvature:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-derivatives",
+      "lab": "math",
+      "courseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-derivatives",
+      "conceptIds": [
+        "secant-derivative"
+      ],
+      "contextConceptId": "secant-derivative",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-derivatives&topic=math-derivatives",
+      "legacyLesson": "mathDerivatives",
+      "localAssessment": {
+        "owner": "original-math-v1",
+        "predictionItemId": "math-derivatives:prediction:v1",
+        "practiceItemId": "math-derivatives:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": true,
+        "releaseId": "m52-2026-11-23",
+        "contentRevision": "1",
+        "assessmentRevision": "1",
+        "conceptId": "secant-derivative",
+        "lessonId": "pro:lesson:math-derivatives",
+        "assessmentIds": [
+          "math-derivatives:prediction_submitted",
+          "math-derivatives:practice_submitted"
+        ],
+        "assessmentVersion": 1,
+        "authority": "server-validated-formative",
+        "oracleSource": "backend/app/learning_sync/account_contracts.py:expected_answer"
+      },
+      "legacySyncScopes": [
+        {
+          "labId": "math",
+          "topicId": "math-derivatives",
+          "conceptId": "secant-derivative",
+          "activityId": "mathDerivatives"
+        }
+      ]
+    },
+    {
+      "activityId": "math-eigensystem",
+      "lab": "math",
+      "courseId": "pro:math:linear-algebra",
+      "moduleId": "pro:math:linear-algebra:core",
+      "lessonId": "pro:lesson:math-eigensystem",
+      "conceptIds": [
+        "math-eigensystem-model"
+      ],
+      "contextConceptId": "math-eigensystem-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-eigensystem&topic=math-eigensystem",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-eigensystem:prediction:v1",
+        "practiceItemId": "math-eigensystem:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-functions",
+      "lab": "math",
+      "courseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-functions",
+      "conceptIds": [
+        "function-translations"
+      ],
+      "contextConceptId": "function-translations",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-functions&topic=math-functions",
+      "legacyLesson": "mathFunctions",
+      "localAssessment": {
+        "owner": "original-math-v1",
+        "predictionItemId": "math-functions:prediction:v1",
+        "practiceItemId": "math-functions:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": [
+        {
+          "labId": "math",
+          "topicId": "math-functions",
+          "conceptId": "function-translations",
+          "activityId": "mathFunctions"
+        }
+      ]
+    },
+    {
+      "activityId": "math-integrals",
+      "lab": "math",
+      "courseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:math-integrals",
+      "conceptIds": [
+        "signed-area"
+      ],
+      "contextConceptId": "signed-area",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-integrals&topic=math-integrals",
+      "legacyLesson": "mathIntegrals",
+      "localAssessment": {
+        "owner": "original-math-v1",
+        "predictionItemId": "math-integrals:prediction:v1",
+        "practiceItemId": "math-integrals:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": [
+        {
+          "labId": "math",
+          "topicId": "math-integrals",
+          "conceptId": "signed-area",
+          "activityId": "mathIntegrals"
+        }
+      ]
+    },
+    {
+      "activityId": "math-probability",
+      "lab": "math",
+      "courseId": "pro:math:probability",
+      "moduleId": "pro:math:probability:core",
+      "lessonId": "pro:lesson:math-probability",
+      "conceptIds": [
+        "discrete-statistics"
+      ],
+      "contextConceptId": "discrete-statistics",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-probability&topic=math-probability",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-probability:prediction:v1",
+        "practiceItemId": "math-probability:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-surfaces",
+      "lab": "math",
+      "courseId": "pro:math:multivariable-calculus",
+      "moduleId": "pro:math:multivariable-calculus:core",
+      "lessonId": "pro:lesson:math-surfaces",
+      "conceptIds": [
+        "multivariable-gradient"
+      ],
+      "contextConceptId": "multivariable-gradient",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-surfaces&topic=math-surfaces",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-surfaces:prediction:v1",
+        "practiceItemId": "math-surfaces:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "math-vectors",
+      "lab": "math",
+      "courseId": "pro:math:linear-algebra",
+      "moduleId": "pro:math:linear-algebra:core",
+      "lessonId": "pro:lesson:math-vectors",
+      "conceptIds": [
+        "matrix-transform"
+      ],
+      "contextConceptId": "matrix-transform",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=math-vectors&topic=math-vectors",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "math-vectors:prediction:v1",
+        "practiceItemId": "math-vectors:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "min-heap",
+      "lab": "cs",
+      "courseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:min-heap",
+      "conceptIds": [
+        "min-heap-order"
+      ],
+      "contextConceptId": "min-heap-order",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=min-heap&topic=min-heap",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "min-heap:prediction:v1",
+        "practiceItemId": "min-heap:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-attention",
+      "lab": "ml",
+      "courseId": "pro:ml:transformers",
+      "moduleId": "pro:ml:transformers:core",
+      "lessonId": "pro:lesson:ml-attention",
+      "conceptIds": [
+        "ml-attention-model"
+      ],
+      "contextConceptId": "ml-attention-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-attention&topic=ml-attention",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-attention:prediction:v1",
+        "practiceItemId": "ml-attention:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": true,
+        "releaseId": "m52-2026-11-23",
+        "contentRevision": "1",
+        "assessmentRevision": "1",
+        "conceptId": "ml-attention-model",
+        "lessonId": "pro:lesson:ml-attention",
+        "assessmentIds": [
+          "ml-attention:prediction_submitted",
+          "ml-attention:practice_submitted"
+        ],
+        "assessmentVersion": 1,
+        "authority": "server-validated-formative",
+        "oracleSource": "backend/app/learning_sync/account_contracts.py:expected_answer"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-cnn",
+      "lab": "ml",
+      "courseId": "pro:ml:deep-learning",
+      "moduleId": "pro:ml:deep-learning:core",
+      "lessonId": "pro:lesson:ml-cnn",
+      "conceptIds": [
+        "ml-cnn-model"
+      ],
+      "contextConceptId": "ml-cnn-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-cnn&topic=ml-cnn",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-cnn:prediction:v1",
+        "practiceItemId": "ml-cnn:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-embeddings",
+      "lab": "ml",
+      "courseId": "pro:ml:language-representation",
+      "moduleId": "pro:ml:language-representation:core",
+      "lessonId": "pro:lesson:ml-embeddings",
+      "conceptIds": [
+        "ml-embeddings-model"
+      ],
+      "contextConceptId": "ml-embeddings-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-embeddings&topic=ml-embeddings",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-embeddings:prediction:v1",
+        "practiceItemId": "ml-embeddings:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-evaluation",
+      "lab": "ml",
+      "courseId": "pro:ml:evaluation",
+      "moduleId": "pro:ml:evaluation:core",
+      "lessonId": "pro:lesson:ml-evaluation",
+      "conceptIds": [
+        "ml-evaluation-model"
+      ],
+      "contextConceptId": "ml-evaluation-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-evaluation&topic=ml-evaluation",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-evaluation:prediction:v1",
+        "practiceItemId": "ml-evaluation:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-gradient-descent",
+      "lab": "ml",
+      "courseId": "pro:ml:optimization",
+      "moduleId": "pro:ml:optimization:core",
+      "lessonId": "pro:lesson:ml-gradient-descent",
+      "conceptIds": [
+        "ml-regression",
+        "ml-loss",
+        "ml-gradient",
+        "ml-learning-rate"
+      ],
+      "contextConceptId": "ml-gradient",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-gradient-descent&topic=ml-gradient-descent",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-gradient-descent:prediction:v1",
+        "practiceItemId": "ml-gradient-descent:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-inference",
+      "lab": "ml",
+      "courseId": "pro:ml:inference",
+      "moduleId": "pro:ml:inference:core",
+      "lessonId": "pro:lesson:ml-inference",
+      "conceptIds": [
+        "ml-inference-model"
+      ],
+      "contextConceptId": "ml-inference-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-inference&topic=ml-inference",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-inference:prediction:v1",
+        "practiceItemId": "ml-inference:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-neural-network",
+      "lab": "ml",
+      "courseId": "pro:ml:neural-networks",
+      "moduleId": "pro:ml:neural-networks:core",
+      "lessonId": "pro:lesson:ml-neural-network",
+      "conceptIds": [
+        "ml-network",
+        "ml-forward",
+        "ml-backprop",
+        "ml-weights",
+        "ml-classification",
+        "ml-generalization"
+      ],
+      "contextConceptId": "ml-network",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-neural-network&topic=ml-neural-network",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-neural-network:prediction:v1",
+        "practiceItemId": "ml-neural-network:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-rag",
+      "lab": "ml",
+      "courseId": "pro:ml:retrieval",
+      "moduleId": "pro:ml:retrieval:core",
+      "lessonId": "pro:lesson:ml-rag",
+      "conceptIds": [
+        "ml-rag-model"
+      ],
+      "contextConceptId": "ml-rag-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-rag&topic=ml-rag",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-rag:prediction:v1",
+        "practiceItemId": "ml-rag:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-tokenization",
+      "lab": "ml",
+      "courseId": "pro:ml:language-representation",
+      "moduleId": "pro:ml:language-representation:core",
+      "lessonId": "pro:lesson:ml-tokenization",
+      "conceptIds": [
+        "ml-tokenization-model"
+      ],
+      "contextConceptId": "ml-tokenization-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-tokenization&topic=ml-tokenization",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-tokenization:prediction:v1",
+        "practiceItemId": "ml-tokenization:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "ml-transformers",
+      "lab": "ml",
+      "courseId": "pro:ml:transformers",
+      "moduleId": "pro:ml:transformers:core",
+      "lessonId": "pro:lesson:ml-transformers",
+      "conceptIds": [
+        "ml-transformers-model"
+      ],
+      "contextConceptId": "ml-transformers-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=ml&course=ml-transformers&topic=ml-transformers",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "ml-transformers:prediction:v1",
+        "practiceItemId": "ml-transformers:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "momentum-collisions",
+      "lab": "physics",
+      "courseId": "pro:physics:classical-mechanics",
+      "moduleId": "pro:physics:classical-mechanics:core",
+      "lessonId": "pro:lesson:momentum-collisions",
+      "conceptIds": [
+        "momentum-conservation"
+      ],
+      "contextConceptId": "momentum-conservation",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=momentum-collisions&topic=momentum-collisions",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "momentum-collisions:prediction:v1",
+        "practiceItemId": "momentum-collisions:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "multi-zone-em",
+      "lab": "physics",
+      "courseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:multi-zone-em",
+      "conceptIds": [
+        "piecewise-fields"
+      ],
+      "contextConceptId": "piecewise-fields",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=multi-zone-em&topic=multi-zone-em",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "multi-zone-em:prediction:v1",
+        "practiceItemId": "multi-zone-em:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "process-threads",
+      "lab": "cs",
+      "courseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:process-threads",
+      "conceptIds": [
+        "process-threads-model"
+      ],
+      "contextConceptId": "process-threads-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=process-threads&topic=process-threads",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "process-threads:prediction:v1",
+        "practiceItemId": "process-threads:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "quick-sort",
+      "lab": "cs",
+      "courseId": "pro:cs:algorithms",
+      "moduleId": "pro:cs:algorithms:core",
+      "lessonId": "pro:lesson:quick-sort",
+      "conceptIds": [
+        "partition-recursion"
+      ],
+      "contextConceptId": "partition-recursion",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=quick-sort&topic=quick-sort",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "quick-sort:prediction:v1",
+        "practiceItemId": "quick-sort:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "reverse-linked-list",
+      "lab": "cs",
+      "courseId": "pro:cs:data-structures",
+      "moduleId": "pro:cs:data-structures:core",
+      "lessonId": "pro:lesson:reverse-linked-list",
+      "conceptIds": [
+        "saved-successor"
+      ],
+      "contextConceptId": "saved-successor",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=reverse-linked-list&topic=reverse-linked-list",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "reverse-linked-list:prediction:v1",
+        "practiceItemId": "reverse-linked-list:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": true,
+        "releaseId": "m52-2026-11-23",
+        "contentRevision": "1",
+        "assessmentRevision": "1",
+        "conceptId": "saved-successor",
+        "lessonId": "pro:lesson:reverse-linked-list",
+        "assessmentIds": [
+          "reverse-linked-list:prediction_submitted",
+          "reverse-linked-list:practice_submitted"
+        ],
+        "assessmentVersion": 1,
+        "authority": "server-validated-formative",
+        "oracleSource": "backend/app/learning_sync/account_contracts.py:expected_answer"
+      },
+      "legacySyncScopes": [
+        {
+          "labId": "cs",
+          "topicId": "reverse-linked-list",
+          "conceptId": "saved-successor",
+          "activityId": "cs"
+        }
+      ]
+    },
+    {
+      "activityId": "system-call",
+      "lab": "cs",
+      "courseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:system-call",
+      "conceptIds": [
+        "system-call-model"
+      ],
+      "contextConceptId": "system-call-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=system-call&topic=system-call",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "system-call:prediction:v1",
+        "practiceItemId": "system-call:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "uniform-electric-field",
+      "lab": "physics",
+      "courseId": "pro:physics:electromagnetism",
+      "moduleId": "pro:physics:electromagnetism:core",
+      "lessonId": "pro:lesson:uniform-electric-field",
+      "conceptIds": [
+        "charge-direction"
+      ],
+      "contextConceptId": "charge-direction",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=physics&course=uniform-electric-field&topic=uniform-electric-field",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "uniform-electric-field:prediction:v1",
+        "practiceItemId": "uniform-electric-field:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": true,
+        "releaseId": "m52-2026-11-23",
+        "contentRevision": "1",
+        "assessmentRevision": "1",
+        "conceptId": "charge-direction",
+        "lessonId": "pro:lesson:uniform-electric-field",
+        "assessmentIds": [
+          "uniform-electric-field:prediction_submitted",
+          "uniform-electric-field:practice_submitted"
+        ],
+        "assessmentVersion": 1,
+        "authority": "server-validated-formative",
+        "oracleSource": "backend/app/learning_sync/account_contracts.py:expected_answer"
+      },
+      "legacySyncScopes": [
+        {
+          "labId": "physics",
+          "topicId": "uniform-electric-field",
+          "conceptId": "charge-direction",
+          "activityId": "physics"
+        }
+      ]
+    },
+    {
+      "activityId": "unit-circle",
+      "lab": "math",
+      "courseId": "pro:math:single-variable-calculus",
+      "moduleId": "pro:math:single-variable-calculus:core",
+      "lessonId": "pro:lesson:unit-circle",
+      "conceptIds": [
+        "unit-circle-coordinates"
+      ],
+      "contextConceptId": "unit-circle-coordinates",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=math&course=unit-circle&topic=unit-circle",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "unit-circle:prediction:v1",
+        "practiceItemId": "unit-circle:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    },
+    {
+      "activityId": "virtual-memory",
+      "lab": "cs",
+      "courseId": "pro:cs:operating-systems",
+      "moduleId": "pro:cs:operating-systems:core",
+      "lessonId": "pro:lesson:virtual-memory",
+      "conceptIds": [
+        "virtual-memory-model"
+      ],
+      "contextConceptId": "virtual-memory-model",
+      "definitionVersion": 1,
+      "progressVersion": 1,
+      "href": "/?demo=local&lab=cs&course=virtual-memory&topic=virtual-memory",
+      "legacyLesson": null,
+      "localAssessment": {
+        "owner": "local-formative-course-v1",
+        "predictionItemId": "virtual-memory:prediction:v1",
+        "practiceItemId": "virtual-memory:practice:v1",
+        "version": 1,
+        "authority": "deterministic-model",
+        "mastery": false
+      },
+      "account": {
+        "supported": false,
+        "releaseId": null,
+        "contentRevision": null,
+        "assessmentRevision": null,
+        "authority": "local-only; no account scorer claimed"
+      },
+      "legacySyncScopes": []
+    }
+  ],
+  "legacySync": {
+    "version": 1,
+    "authority": "client-reported-only",
+    "maxBatch": 20,
+    "scopes": [
+      {
+        "labId": "math",
+        "topicId": "math-functions",
+        "conceptId": "function-translations",
+        "activityId": "mathFunctions"
+      },
+      {
+        "labId": "math",
+        "topicId": "math-derivatives",
+        "conceptId": "secant-derivative",
+        "activityId": "mathDerivatives"
+      },
+      {
+        "labId": "math",
+        "topicId": "math-integrals",
+        "conceptId": "signed-area",
+        "activityId": "mathIntegrals"
+      },
+      {
+        "labId": "physics",
+        "topicId": "uniform-electric-field",
+        "conceptId": "charge-direction",
+        "activityId": "physics"
+      },
+      {
+        "labId": "cs",
+        "topicId": "reverse-linked-list",
+        "conceptId": "saved-successor",
+        "activityId": "cs"
+      }
+    ],
+    "eventTypes": [
+      "activity_opened",
+      "interaction_recorded",
+      "practice_attempted",
+      "completion_reported"
+    ]
+  },
+  "accountSync": {
+    "version": 2,
+    "releaseId": "m52-2026-11-23",
+    "contentRevision": "1",
+    "assessmentRevision": "1",
+    "maxBatch": 10,
+    "activities": {
+      "ml-attention": {
+        "lessonId": "pro:lesson:ml-attention",
+        "conceptId": "ml-attention-model"
+      },
+      "math-derivatives": {
+        "lessonId": "pro:lesson:math-derivatives",
+        "conceptId": "secant-derivative"
+      },
+      "uniform-electric-field": {
+        "lessonId": "pro:lesson:uniform-electric-field",
+        "conceptId": "charge-direction"
+      },
+      "reverse-linked-list": {
+        "lessonId": "pro:lesson:reverse-linked-list",
+        "conceptId": "saved-successor"
+      }
+    }
+  },
+  "conceptEdges": [
+    {
+      "version": 1,
+      "from": "math-vectors",
+      "to": "ml-embeddings",
+      "kind": "mathematical-foundation",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "math-vectors",
+      "to": "ml-attention",
+      "kind": "prerequisite",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "math-derivatives",
+      "to": "ml-gradient-descent",
+      "kind": "mathematical-foundation",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "math-probability",
+      "to": "ml-evaluation",
+      "kind": "mathematical-foundation",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "computer-hardware",
+      "to": "ml-neural-network",
+      "kind": "related",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "hash-table",
+      "to": "ml-rag",
+      "kind": "related",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "java-allocation",
+      "to": "garbage-collection",
+      "kind": "suggested-next",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "harmonic-motion",
+      "to": "math-surfaces",
+      "kind": "related",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "ml-tokenization",
+      "to": "ml-embeddings",
+      "kind": "suggested-next",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "ml-embeddings",
+      "to": "ml-attention",
+      "kind": "prerequisite",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "ml-attention",
+      "to": "ml-transformers",
+      "kind": "prerequisite",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "ml-transformers",
+      "to": "ml-inference",
+      "kind": "suggested-next",
+      "claim": "pedagogical-not-mastery"
+    },
+    {
+      "version": 1,
+      "from": "ml-inference",
+      "to": "ml-rag",
+      "kind": "suggested-next",
+      "claim": "pedagogical-not-mastery"
+    }
+  ],
+  "limitations": [
+    "Placement is not a complete course.",
+    "Definition version is not a published content revision.",
+    "Local item IDs and server assessment IDs have different namespaces.",
+    "Only four account activities have current server numerical oracles.",
+    "Concept edge endpoints are activity IDs, not canonical concept IDs."
+  ]
+}

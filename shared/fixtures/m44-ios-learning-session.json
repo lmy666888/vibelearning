@@ -1,0 +1,37 @@
+{
+  "fixtureVersion": 1,
+  "purpose": "Offline iOS-oriented contract example, never real learner history or a production issuer.",
+  "now": 1793664000000,
+  "session": {
+    "schemaVersion": 1,
+    "subjectId": "math",
+    "activityId": "mathDerivatives",
+    "durability": "derived-in-memory",
+    "contentVersion": 1,
+    "capturedAt": 1793664000000,
+    "resourceIds": [
+      "3b1b-derivative"
+    ],
+    "progress": {
+      "schemaVersion": 1,
+      "subjectId": "math",
+      "conceptId": "secant-derivative",
+      "activityId": "mathDerivatives",
+      "state": "not-started",
+      "provenance": null,
+      "assessmentReference": null,
+      "lastInteractionAt": null,
+      "nextActivityId": null
+    }
+  },
+  "resource": {
+    "schemaVersion": 1,
+    "id": "3b1b-derivative",
+    "subjectId": "math",
+    "conceptId": "secant-derivative",
+    "language": "en",
+    "sourceVersion": 1,
+    "reviewStatus": "human_review_required",
+    "metadataVerification": "historical-metadata-record"
+  }
+}

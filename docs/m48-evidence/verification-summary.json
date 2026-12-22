@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-04",
+  "baselineHead": "3f51e2a7e36befda340ce2df27d242130a661a74",
+  "snapshotScope": "working-tree source, credential-free safe backend copy; source hashes checked; not remote CI or real provider",
+  "baseline": {
+    "vitest": {
+      "passed": 1106,
+      "files": 66
+    },
+    "pytest": {
+      "passed": 960,
+      "skipped": 27,
+      "deselected": 1,
+      "separateGitMetadataPassed": 1
+    },
+    "e2e": {
+      "passed": 476,
+      "skipped": 31,
+      "failed": 0
+    }
+  },
+  "final": {
+    "vitest": {
+      "passed": 1115,
+      "files": 69,
+      "failed": 0
+    },
+    "pytest": {
+      "passed": 991,
+      "skipped": 27,
+      "deselected": 1,
+      "separateGitMetadataPassed": 1,
+      "failed": 0,
+      "warning": "existing httpx testclient deprecation"
+    },
+    "e2e": {
+      "passed": 485,
+      "skipped": 31,
+      "failed": 0,
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    "typecheck": "passed",
+    "build": "passed with existing large chunk warning",
+    "science": {
+      "experiments": 6,
+      "samples": 704,
+      "status": "passed"
+    },
+    "targetedM48BackendPassed": 31,
+    "layoutRepairTargetedPassed": 87
+  },
+  "notExecuted": [
+    "real IdP",
+    "real Gemini",
+    "external search",
+    "external analytics",
+    "formal Judge",
+    "physical devices or screenreader",
+    "production PG TLS/backup restore",
+    "nginx/container runtime smoke",
+    "GitHub CI",
+    "deployment"
+  ],
+  "initialFinalE2EFailure": {
+    "passed": 454,
+    "failed": 31,
+    "skipped": 31,
+    "cause": "top publication notice displaced existing first-screen layout; moved below workspace; assertions unchanged"
+  },
+  "externalCallsToGemini": 0,
+  "publicRegistration": false,
+  "pushed": false,
+  "deployed": false,
+  "sourceCommits": [
+    "3466a316e2f887365e0f022ac15d54c11292ba26",
+    "9bbf47b18daa66466a8fd717460250d9b55afd32"
+  ],
+  "provenance": {
+    "testsRunOn": "pre-commit working tree / credential-free safe backend copy",
+    "implementationFilesByteIdenticalToSourceCommits": 43,
+    "separateCommitSnapshotFullSuiteExecuted": false,
+    "historicalScreenshotsPreservedUncommitted": 14,
+    "allowlistedFiles": 79
+  }
+}

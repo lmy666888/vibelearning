@@ -1,0 +1,93 @@
+{
+  "version": "part3-research-v1",
+  "synthetic": true,
+  "python": [
+    3,
+    13,
+    15
+  ],
+  "dependencies": {
+    "joblib": "1.5.2",
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "files": {
+    "models/future_time-dummy.joblib": "2262cfa0707a8b3a2e775345bcc76c4d05a8d955b56e824b3cb8c35466aff50e",
+    "models/student_grouped-rf_behavior.joblib": "cc1da49a64cf1f0646bb8118f34f9163f213555c0f14fe2f7fc8fc900baaab33",
+    "models/student_grouped-rf_hybrid.joblib": "c77f695911761c2fcc88c5176509b2fdad004186614488f6b46d8b2bbf3d8526",
+    "models/future_time-rf_hybrid.joblib": "7809129d54b2df9a80aa48808f4e286f148eeca84d404816674e75ff57ee60bb",
+    "models/student_grouped-lr_behavior.joblib": "d2fa7ea189e76d328588b3584c97856e6da65202419946f725726feed917309b",
+    "models/student_grouped-dummy.joblib": "4f7af966ecd5397e9d045239bdd998839c01a523a5dd2dc797e88401be7e4fa7",
+    "models/future_time-lr_behavior.joblib": "dd9d8a4b1371a84fff8ae100f7555dafb731792d5371bf3fbb7708abaf45c31f",
+    "models/future_time-lr_hybrid.joblib": "1c7b1c386418fb5ca64af6bd1a1817b317bcee072759dca677c1d2595ff9478e",
+    "models/student_grouped-lr_hybrid.joblib": "48b24c8eb356e67a3bc59debfc93a74788d1819ee171491d60bb1658e89997f5",
+    "models/future_time-rf_behavior.joblib": "25433c44b82bf3296d958f196b9b6d8ec8b3a6fafbae2eb24899f05961aa6270",
+    "evidence/ml_evaluation.json": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14",
+    "inputs/problem_text.json": "c12f42ea12dc883b03712977ae47d6584c716a52b26abd0b5f9562f37fd52d11",
+    "src/train.py": "c79cfcdec3d93d3018e73968de69ca93989d48785a801c3e8e9f7ebd0766a88a",
+    "src/experiment.py": "3a99131791d1c13bdfd53a1915a2e32607a408a20c036ded64b4fe2589226317",
+    "datasets/silver/attempts.jsonl": "d633fefa269b25ceb9b244fdee4fcc9eb1c5ebffd8cc3cb5aff2cc4a38363fec",
+    "requirements.lock": "b631a55200efc02cd2e7f9f0869e38095bbf675b9b8e789beb936993a1ed0c50"
+  },
+  "features": [
+    {
+      "name": "prior_attempts",
+      "order": 0,
+      "unit": "attempts",
+      "minimum": 0,
+      "maximum": 14,
+      "integer": true,
+      "default": 5
+    },
+    {
+      "name": "prior_accuracy",
+      "order": 1,
+      "unit": "fraction correct",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "integer": false,
+      "default": 0.5
+    },
+    {
+      "name": "recent_failure_rate",
+      "order": 2,
+      "unit": "fraction failed over last 5",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "integer": false,
+      "default": 0.5
+    },
+    {
+      "name": "gap_days",
+      "order": 3,
+      "unit": "days",
+      "minimum": 0.0002894144588046604,
+      "maximum": 8.221866881783914,
+      "integer": false,
+      "default": 1
+    },
+    {
+      "name": "difficulty",
+      "order": 4,
+      "unit": "ordinal normalized difficulty",
+      "minimum": 0.25,
+      "maximum": 0.75,
+      "integer": false,
+      "default": 0.5
+    },
+    {
+      "name": "prior_hints",
+      "order": 5,
+      "unit": "hints over last 5",
+      "minimum": 0,
+      "maximum": 5,
+      "integer": true,
+      "default": 1
+    }
+  ],
+  "validity": "UI safety bounds equal observed synthetic training corpus ranges, not scientifically validated real-world limits. Difficulty was trained only at 0.25, 0.5, 0.75. Counts and priors are concept-specific; all evidence must precede prediction.",
+  "training_rows": 22500,
+  "source": "Part III src/train.py and src/experiment.py; synthetic seed 2026; group split 70/30 and chronological cutoff 70% with 1-hour label gap."
+}

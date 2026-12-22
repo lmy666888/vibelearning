@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "startedLocalDate": "2026-11-05",
+  "verificationFinishedUtc": "2026-11-06T04:58:53Z",
+  "gitBaseline": "8886cd474674d246bca59c70a160f1561efa0682",
+  "testScope": "frozen local worktree; backend uses source-identical safe copy without dotenv; not an isolated commit test",
+  "results": {
+    "vitest": {
+      "passed": 1264,
+      "failed": 0,
+      "skipped": 0,
+      "files": 88
+    },
+    "pytest": {
+      "passed": 1071,
+      "failed": 0,
+      "skipped": 27
+    },
+    "browser": {
+      "passed": 713,
+      "failed": 0,
+      "skipped": 31,
+      "byProject": {
+        "chromium": {
+          "passed": 245,
+          "skipped": 3
+        },
+        "firefox": {
+          "passed": 234,
+          "skipped": 14
+        },
+        "webkit": {
+          "passed": 234,
+          "skipped": 14
+        }
+      }
+    },
+    "scientific": {
+      "passed": 704,
+      "failed": 0
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed-with-large-chunk-warning"
+  },
+  "sourceSha256": {
+    "backend/app/governance/gemini_dev.py": "dabbd203bda184aca3d0d44e16a33a73adaffe259a27738826c0dcf1d771bf2e",
+    "backend/app/governance/learning_context.py": "ec2099ed0443268bc606467a69d0807521fcddd8fc9117d0e362dc0590d7940d",
+    "backend/app/governance/model_reference.py": "6479d88da85ebd137079e2757433fbc29bdd1012a317d4323e0ec4a687515311",
+    "backend/app/governance/pro_reference.py": "c16c61e6b179e96af7d7b451ae761522b0d831c49dbe9e9f46515e3d9f1768c2",
+    "backend/tests/test_m50_context.py": "c4abd0c5fd1d2881286c6a68a9075e3638d142489a01d893526c9baeb38f6ca7",
+    "backend/tests/test_m50_reference.py": "72509775ed7381cb1e63f29f7f74ed45366009e7d19892a61ab16d9992f9ce3c",
+    "frontend/e2e/m49-ml.spec.ts": "0c06c23d133ed260d493245c024542a39d72ffcfe3ccf85ab19615c6d0b4bb34",
+    "frontend/e2e/m49-physical.spec.ts": "ef3f3e8b5820910f273f2a321a812716075540f34da88c59ba67e9f22f008d23",
+    "frontend/e2e/m50-curriculum.spec.ts": "a7c07e48bb35f561f361122ada146f8237af6a02d42934f200a7121e3a0591d7",
+    "frontend/e2e/m50-math.spec.ts": "3516b149d3e53a58fc74fb7975dd92e90633de13a2da610201dd0159ce005bcb",
+    "frontend/e2e/m50-ml.spec.ts": "4f5c1bd46d9a86f0c69f4505711df20f76fec041b5a248cf2ec505ba5821d443",
+    "frontend/e2e/m50-teaching-twin.spec.ts": "75d3084ff2e3d3a21ce5b3a984f052dfeee81ba9ff495f7d1a8a015b530f16d4",
+    "frontend/src/computerTwin/ComputerTwin.tsx": "3e0aae62a3719483becc6bedcff0d6b7ead1d744696f0489611532466deb0a3e",
+    "frontend/src/computerTwin/physical/PhysicalAssembly.tsx": "cddd94431f4b95c08b57997aa3b751f5f49f23d39d25b79e8cbdfb81f09c4469",
+    "frontend/src/computerTwin/physical/assembly.ts": "96fdf6b214f023ee6aa7d1ec29a291a0457a966fa0b8862a5ec598a40ceb7c1c",
+    "frontend/src/computerTwin/physical/m50.test.ts": "35eb8a96b9147abc899aa01a998522e87187b16b91cf071a47b362a5fdd32261",
+    "frontend/src/computerTwin/systems/SystemsWorkspace.tsx": "d819ff5a5b97b6a3170f7d4a170125bf4dbd38f817694acc49883d44f3f6c431",
+    "frontend/src/computerTwin/systems/flow.tsx": "0693a1b20dd944f0b8329a4a720cd967a15b4a3df99c31ccf6b602ca2dfaba0c",
+    "frontend/src/computerTwin/twin.css": "3ae20e8666aca9ff129f3a9db8b8bd667779542e301a0d1718c9be455c51c7a8",
+    "frontend/src/curriculum/TierNavigation.tsx": "905c9f3cea72e55fcee6d89e0b3720cb8f88f802f98265a25adf8906f9e65129",
+    "frontend/src/curriculum/catalog.test.ts": "153aa802168bc86a64b25ebb51681e5206e2915aa0242cf94ee0fd17e8cd7f0a",
+    "frontend/src/curriculum/catalog.ts": "f3854446947f35f14b3b210289776a39439bf49d17bc17712874e39797e7506f",
+    "frontend/src/curriculum/contracts.ts": "37bca5e832f243de6039794f44b2be8c50125d414a988ab086a2af2fa62b7e43",
+    "frontend/src/intelligence/publication.test.ts": "be2cbc9e064421cc83790e11ffce7bbaf058d9d95efc8fc1a03bc3c33deda420",
+    "frontend/src/intelligence/resources.ts": "79779b694d6a6e6fbc66e32d4ade59e19a0d728bf0de963cf7cb90ff90182f92",
+    "frontend/src/learning/courses/CourseCatalog.tsx": "ab2c7b1b079e2936b43a9dd7fa6c9baabf448410311fb86a1fbd4bfb5ab6257b",
+    "frontend/src/learning/courses/CourseWorkspace.tsx": "e3980037106c2d14b09ad9e4caefb74578861212cdb5f13d4ef0fc7737265b13",
+    "frontend/src/learning/courses/UnifiedJourney.tsx": "2c9b157eb575dd88d229afc28c9bf32df3d1a451892a4b3b1c36b60d775b040b",
+    "frontend/src/learning/courses/catalog.ts": "24058ae132cfbc8c8b961b1e2fb6ebf040150396760f2d351eede7f753be75e3",
+    "frontend/src/learning/courses/courses.css": "1510ce8d0b749cfe4b7752ffd06a1467f9d7b932826fc03c0da98189786dc951",
+    "frontend/src/learning/courses/progress.test.ts": "b4b1074c954c63aed99d1ab645659634c4c1bb8e1e55bfb17fa6a64631136d56",
+    "frontend/src/learningContext/ConceptLinks.tsx": "3fba53d210fd494d074a07491c0dcc80dfb7838ec744b6d67e837d6a78647bc5",
+    "frontend/src/learningContext/ContextTutor.tsx": "b623db43b0422503d5d9e8bbbf94d71a8eb45b816194c16ffec541ec68f3b234",
+    "frontend/src/learningContext/ReviewResources.tsx": "f4c0ef1940957b88f3e0d1d5060b0cab3f0eb2eb88ee6796953eabc1ffe02c76",
+    "frontend/src/learningContext/context.ts": "7533d692727b2077dfdff8bcf7adf15e583ac2dfdd1517aeb59612eb0383d8a0",
+    "frontend/src/learningContext/gateway.ts": "a45834960cad7e41354d895610d3ea104d192f02573678b8ad8d974ca6dc01d2",
+    "frontend/src/machineLearning/advanced/AdvancedLab.tsx": "9a7053821d27320a919024b3816b497964396d72e96b878eac9e3802d4caf462",
+    "frontend/src/machineLearning/advanced/advanced.css": "2822907d571414938c9ce321c6f21cd6ce8ed42d2bd2ac1bf65b0568c5fcfaef",
+    "frontend/src/machineLearning/advanced/context.ts": "2a3fb84b24cc07dd523156a063d3ec294604ffdb102fa5547ef657df5180d35e",
+    "frontend/src/machineLearning/advanced/corpus.ts": "70da6ab754d9c94ac60b1689cdeba041d38b9123a695c97cc8e582d8bc29e26d",
+    "frontend/src/machineLearning/advanced/definitions.ts": "5d60d5c8129df6dfc1fee1f950a8501d3a802af73f6e7c8453ffaf5a1158f7c1",
+    "frontend/src/machineLearning/advanced/numerics.test.ts": "0f6a155bc00c4317330c10075bd2873efce71fc4d6794972fd5048d0595075a1",
+    "frontend/src/machineLearning/advanced/numerics.ts": "7414c13f0e37350a110175490d48d2223669d394750cf4331b65ffc20eca1063",
+    "frontend/src/machineLearning/advanced/state.ts": "1e0b720614045baf923b3266bb9249b9965c59931c1dc226943c3dfca7cf9ffb",
+    "frontend/src/math/advanced/AdvancedMathLab.tsx": "c033ca985d920ef49713dc12af730cbc74b1dc636f351b55207d361d66f588bb",
+    "frontend/src/math/advanced/core.test.ts": "a7be9fe1a21b83cca20fb425076c709e00cab2fce928a7c77c0b26a63104df0d",
+    "frontend/src/math/advanced/core.ts": "8617f827bbbcb6d1b8ed781d4fbfd3109b56df6b14aa1a4f6e5e82166b25f0d0",
+    "frontend/src/math/components/MathLab.tsx": "09386787f6ad89b0cc914ca16a134e05f026f510256f9561fe505e33e96e5d17",
+    "frontend/src/platform/LabWorkspace.tsx": "55da8e7b926ddb2008efba9d39badd684f37dd371989653ad55e45af281484fb",
+    "frontend/src/teaching/HintPanel.tsx": "678dc0f4f944f1446d669bc42e26b2edaca831e734d2d4e6eaf3fdc7f86e330a",
+    "frontend/src/teaching/PracticePanel.tsx": "2bbdfb3123a3951d82a08ec31458be8122149f777c6241c3643e333b372e5c08",
+    "frontend/src/teaching/evaluation.test.ts": "361484e827089dd01d3c4dc2b43e228591c83b4e99923c28e9519891d4f93fda",
+    "frontend/src/teaching/exercises.ts": "87fbf75f75929b9cdf62aba3e59ec2de435ca034197a5f018a32f93cf9af6738",
+    "frontend/src/teaching/loop.test.ts": "91be3d88b1615c267e575b1c63979babd78d9a79cc22abf4749a4ae8b3aa0dc5",
+    "frontend/src/teaching/loop.ts": "bd3f4af61dc01edd75145eb80b3a5fbe695fd6b00cbbecf94e9cdba0b195e98e",
+    "frontend/src/teaching/physicsDepth.ts": "e335474bd1fa7f4f70d7efdd3d35e883070d4a1a4195bedd6f57340800a3faf4",
+    "shared/learning-context-policy.json": "1a651d925304867fa997d153ada912492b20b9be49455042f8ca9c605eafc150",
+    "shared/pro-curriculum.json": "9e1926650548dab9bd06d688432a08d29e291d366100f197487633a7ff3cc5cf",
+    "shared/pro-readings.json": "dc1b0a8dec59fd792b75bb4ef1f0ffd1eeee2bddaae2a5632c451e714e29f63e"
+  },
+  "scientificReference": {
+    "schema_version": 1,
+    "seed": 20261015,
+    "status": "passed",
+    "experiments": {
+      "uniform-electric-field": {
+        "position_m": {
+          "max_error": 0.0,
+          "tolerance": 1e-11,
+          "samples": 40
+        }
+      },
+      "lorentz-force-2d": {
+        "phase_relative_to_bound": {
+          "max_error": 0.9999950500494026,
+          "tolerance": 1.0,
+          "samples": 3
+        },
+        "speed_m_per_s": {
+          "max_error": 4.884981308350689e-15,
+          "tolerance": 1e-10,
+          "samples": 3
+        }
+      },
+      "multi-zone-em": {
+        "boundary_membership": {
+          "max_error": 0.0,
+          "tolerance": 0.0,
+          "samples": 8
+        },
+        "grazing_linear_position_m": {
+          "max_error": 1.1102230246251565e-15,
+          "tolerance": 1e-10,
+          "samples": 4
+        },
+        "charged_corner_error_over_bound": {
+          "max_error": 0.00023961702066976895,
+          "tolerance": 1.0,
+          "samples": 3
+        },
+        "diagonal_symmetry_m": {
+          "max_error": 0.0,
+          "tolerance": 1e-12,
+          "samples": 3
+        }
+      },
+      "double-slit-interference": {
+        "symmetry": {
+          "max_error": 0.0,
+          "tolerance": 1e-12,
+          "samples": 40
+        },
+        "normalization": {
+          "max_error": 1.1102230246251565e-16,
+          "tolerance": 1e-12,
+          "samples": 40
+        }
+      },
+      "kepler-orbital-mechanics": {
+        "kepler_residual_rad": {
+          "max_error": 7.815970093361102e-14,
+          "tolerance": 1e-12,
+          "samples": 80
+        },
+        "independent_x_relative": {
+          "max_error": 4.7628567756419216e-14,
+          "tolerance": 2e-11,
+          "samples": 80
+        },
+        "energy_relative": {
+          "max_error": 6.315493587455911e-15,
+          "tolerance": 1e-11,
+          "samples": 80
+        },
+        "angular_momentum_relative": {
+          "max_error": 7.723047695862643e-16,
+          "tolerance": 1e-11,
+          "samples": 80
+        }
+      },
+      "momentum-collisions": {
+        "post_velocity_m_per_s": {
+          "max_error": 7.105427357601002e-15,
+          "tolerance": 1e-11,
+          "samples": 80
+        },
+        "momentum_kg_m_per_s": {
+          "max_error": 2.842170943040401e-14,
+          "tolerance": 1e-10,
+          "samples": 80
+        },
+        "loss_J": {
+          "max_error": 5.115907697472721e-13,
+          "tolerance": 1e-09,
+          "samples": 80
+        }
+      }
+    },
+    "limitations": "fixed-domain deterministic property samples and independent references, not proof of every real-world regime"
+  },
+  "performance": {
+    "durationMs": 147174,
+    "rounds": 8,
+    "physicalMountUnmounts": 24,
+    "notes": "Synthetic Chromium development-server test, forced GC between rounds; no proof of unbounded-session leak freedom.",
+    "rows": [
+      {
+        "round": 0,
+        "elapsedMs": 3406,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14345780
+        }
+      },
+      {
+        "round": 1,
+        "elapsedMs": 21774,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14270356
+        }
+      },
+      {
+        "round": 2,
+        "elapsedMs": 40177,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14268780
+        }
+      },
+      {
+        "round": 3,
+        "elapsedMs": 58563,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14263080
+        }
+      },
+      {
+        "round": 4,
+        "elapsedMs": 76859,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14273876
+        }
+      },
+      {
+        "round": 5,
+        "elapsedMs": 95307,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14282148
+        }
+      },
+      {
+        "round": 6,
+        "elapsedMs": 113740,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14264696
+        }
+      },
+      {
+        "round": 7,
+        "elapsedMs": 132174,
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 210,
+          "Nodes": 842,
+          "JSHeapUsedSize": 14269404
+        }
+      }
+    ]
+  },
+  "security": {
+    "version": 1,
+    "sourceFiles": 59,
+    "hashChangesSinceFreeze": [],
+    "secretPatternMatches": [],
+    "excluded": "All .env, private approval and ledger files; no credential values read or printed. Pattern scanning is not a proof of absence."
+  },
+  "preservation": {
+    "date": "2026-11-05",
+    "historicalScreenshotsPreserved": true,
+    "unchangedScientificEngines": true,
+    "files": {
+      "backend/app/experiments/ai.py": true,
+      "backend/app/experiments/collisions.py": true,
+      "backend/app/experiments/context.py": true,
+      "backend/app/experiments/kepler.py": true,
+      "backend/app/experiments/lorentz.py": true,
+      "backend/app/experiments/optics.py": true,
+      "backend/app/experiments/region_actions.py": true,
+      "backend/app/experiments/registry.py": true,
+      "backend/app/experiments/spatial.py": true,
+      "frontend/src/cs/core/algorithms.test.ts": true,
+      "frontend/src/cs/core/contracts.ts": true,
+      "frontend/src/cs/core/trace.ts": true
+    }
+  },
+  "liveGemini": {
+    "approvedMaximumRequests": 10,
+    "approvedMaximumMicroUsd": 20000,
+    "attempted": 1,
+    "successfulGenerations": 0,
+    "remainingPreparedNotExecuted": 7,
+    "gatewayHttp": 502,
+    "error": "MODEL_UNAVAILABLE",
+    "upstream404InferredFromAdapterMapping": true,
+    "failedSubrequestStage": "not-recorded",
+    "reservedMicroUsd": 1024,
+    "actualBilledCost": "unknown",
+    "active": false,
+    "killed": true
+  },
+  "humanReview": "not-executed",
+  "learnerStudy": "not-executed",
+  "sourceCommit": "ef46f8dbfefae497bbc99c95fe4dc7009cea635e",
+  "postCommitFreshLocalMockSmoke": [
+    {
+      "id": "math-bayes",
+      "httpMock": "passed",
+      "externalRequests": 0
+    },
+    {
+      "id": "uniform-electric-field",
+      "httpMock": "passed",
+      "externalRequests": 0
+    },
+    {
+      "id": "virtual-memory",
+      "httpMock": "passed",
+      "externalRequests": 0
+    },
+    {
+      "id": "ml-attention",
+      "httpMock": "passed",
+      "externalRequests": 0
+    }
+  ],
+  "deliveryLocalDate": "2026-11-06"
+}

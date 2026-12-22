@@ -1,0 +1,1646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vibelearning:learning-domain:v1",
+  "title": "VibeLearning portable learning domain v1",
+  "description": "Structural wire reference. Apply TypeScript semantic validation for graphs, ownership, capabilities, provenance combinations and timestamps. No API or authority is created by this schema. verified-mastery is reserved and unavailable in v1.",
+  "$defs": {
+    "Localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh-CN"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "Subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "name",
+        "description",
+        "languages",
+        "conceptIds",
+        "moduleIds",
+        "pathIds",
+        "interactionIds",
+        "availability",
+        "resources",
+        "assessment",
+        "clients"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "$ref": "#/$defs/Localized"
+        },
+        "description": {
+          "$ref": "#/$defs/Localized"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "en",
+              "zh-CN"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "moduleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "pathIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "interactionIds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "numeric-simulation",
+              "algorithm-visualization",
+              "scientific-experiment",
+              "guided-practice",
+              "reassessment",
+              "argument-mapping",
+              "scenario-decision",
+              "guided-reflection"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        },
+        "resources": {
+          "enum": [
+            "curated-local",
+            "required-unavailable"
+          ]
+        },
+        "assessment": {
+          "enum": [
+            "deterministic-local",
+            "advisory-only"
+          ]
+        },
+        "clients": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "web",
+            "ios"
+          ],
+          "properties": {
+            "web": {
+              "enum": [
+                "implemented",
+                "supported-unavailable",
+                "experimental",
+                "planned"
+              ]
+            },
+            "ios": {
+              "const": "planned"
+            }
+          }
+        }
+      }
+    },
+    "Module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "name",
+        "topicIds",
+        "availability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "$ref": "#/$defs/Localized"
+        },
+        "topicIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        }
+      }
+    },
+    "Topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "moduleId",
+        "name",
+        "description",
+        "conceptIds",
+        "prerequisiteIds",
+        "objectiveIds",
+        "availability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "moduleId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "$ref": "#/$defs/Localized"
+        },
+        "description": {
+          "$ref": "#/$defs/Localized"
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "prerequisiteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "objectiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        }
+      }
+    },
+    "Concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "topicId",
+        "name",
+        "prerequisiteIds",
+        "objectiveIds",
+        "availability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "$ref": "#/$defs/Localized"
+        },
+        "prerequisiteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "objectiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        }
+      }
+    },
+    "Objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "conceptIds",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "description": {
+          "$ref": "#/$defs/Localized"
+        }
+      }
+    },
+    "Activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "topicId",
+        "conceptIds",
+        "objectiveIds",
+        "interactionId",
+        "availability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "objectiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "interactionId": {
+          "enum": [
+            "numeric-simulation",
+            "algorithm-visualization",
+            "scientific-experiment",
+            "guided-practice",
+            "reassessment",
+            "argument-mapping",
+            "scenario-decision",
+            "guided-reflection"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subjectId",
+        "name",
+        "activityIds",
+        "optional",
+        "availability"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "$ref": "#/$defs/Localized"
+        },
+        "activityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        }
+      }
+    },
+    "Interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "availability",
+        "renderer"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "numeric-simulation",
+            "algorithm-visualization",
+            "scientific-experiment",
+            "guided-practice",
+            "reassessment",
+            "argument-mapping",
+            "scenario-decision",
+            "guided-reflection"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "implemented",
+            "supported-unavailable",
+            "experimental",
+            "planned"
+          ]
+        },
+        "renderer": {
+          "enum": [
+            "existing-web",
+            "none"
+          ]
+        }
+      }
+    },
+    "Catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "subjects",
+        "modules",
+        "topics",
+        "concepts",
+        "objectives",
+        "activities",
+        "paths",
+        "interactions"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Subject"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Module"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Topic"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Concept"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Activity"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Path"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Interaction"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        }
+      }
+    },
+    "EngineProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "engineId",
+        "referenceIds",
+        "trust"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local-engine"
+        },
+        "engineId": {
+          "enum": [
+            "existing-lesson-v1",
+            "local-reassessment-v1"
+          ]
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "trust": {
+          "const": "local-practice-only"
+        }
+      }
+    },
+    "UIProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "referenceIds",
+        "trust"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local-ui"
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "trust": {
+          "const": "unverified"
+        }
+      }
+    },
+    "UserProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "referenceIds",
+        "trust"
+      ],
+      "properties": {
+        "kind": {
+          "const": "user-report"
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "trust": {
+          "const": "unverified"
+        }
+      }
+    },
+    "RubricProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "referenceIds",
+        "trust",
+        "reviewStatus",
+        "humanReviewRequired"
+      ],
+      "properties": {
+        "kind": {
+          "const": "rubric"
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "trust": {
+          "const": "advisory"
+        },
+        "reviewStatus": {
+          "enum": [
+            "unreviewed",
+            "pending",
+            "reviewed"
+          ]
+        },
+        "humanReviewRequired": {
+          "const": true
+        }
+      }
+    },
+    "AIProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "referenceIds",
+        "trust",
+        "provider"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ai-formative"
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "trust": {
+          "const": "informational"
+        },
+        "provider": {
+          "enum": [
+            "local-reviewed-tutor",
+            "mock",
+            "disabled-ai-gateway"
+          ]
+        }
+      }
+    },
+    "Provenance": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/EngineProvenance"
+        },
+        {
+          "$ref": "#/$defs/UIProvenance"
+        },
+        {
+          "$ref": "#/$defs/UserProvenance"
+        },
+        {
+          "$ref": "#/$defs/RubricProvenance"
+        },
+        {
+          "$ref": "#/$defs/AIProvenance"
+        }
+      ]
+    },
+    "AssessmentReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sessionId",
+        "attemptId",
+        "itemId",
+        "itemVersion"
+      ],
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "itemId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "itemVersion": {
+          "const": 1
+        }
+      }
+    },
+    "DeterministicAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "subjectId",
+        "conceptId",
+        "activityId",
+        "recordedAt",
+        "trustedExam",
+        "masteryAuthority",
+        "kind",
+        "authority",
+        "outcome",
+        "reference",
+        "provenance"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recordedAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "trustedExam": {
+          "const": false
+        },
+        "masteryAuthority": {
+          "const": false
+        },
+        "kind": {
+          "const": "deterministic"
+        },
+        "authority": {
+          "const": "local-practice"
+        },
+        "outcome": {
+          "enum": [
+            "correct",
+            "incorrect"
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/AssessmentReference"
+        },
+        "provenance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EngineProvenance"
+            },
+            {
+              "properties": {
+                "engineId": {
+                  "const": "local-reassessment-v1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "RubricAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "subjectId",
+        "conceptId",
+        "activityId",
+        "recordedAt",
+        "trustedExam",
+        "masteryAuthority",
+        "kind",
+        "authority",
+        "criteria",
+        "provenance",
+        "confidence",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recordedAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "trustedExam": {
+          "const": false
+        },
+        "masteryAuthority": {
+          "const": false
+        },
+        "kind": {
+          "const": "rubric"
+        },
+        "authority": {
+          "const": "advisory"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "feedback"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "feedback": {
+                "$ref": "#/$defs/Localized"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "#/$defs/RubricProvenance"
+        },
+        "confidence": {
+          "const": "not-calibrated"
+        },
+        "limitations": {
+          "$ref": "#/$defs/Localized"
+        }
+      }
+    },
+    "AIFormativeAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "subjectId",
+        "conceptId",
+        "activityId",
+        "recordedAt",
+        "trustedExam",
+        "masteryAuthority",
+        "kind",
+        "authority",
+        "feedback",
+        "provenance",
+        "confidence",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recordedAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "trustedExam": {
+          "const": false
+        },
+        "masteryAuthority": {
+          "const": false
+        },
+        "kind": {
+          "const": "ai-formative"
+        },
+        "authority": {
+          "const": "informational"
+        },
+        "feedback": {
+          "$ref": "#/$defs/Localized"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AIProvenance"
+        },
+        "confidence": {
+          "const": "not-calibrated"
+        },
+        "limitations": {
+          "$ref": "#/$defs/Localized"
+        }
+      }
+    },
+    "Assessment": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DeterministicAssessment"
+        },
+        {
+          "$ref": "#/$defs/RubricAssessment"
+        },
+        {
+          "$ref": "#/$defs/AIFormativeAssessment"
+        }
+      ]
+    },
+    "Progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "subjectId",
+        "conceptId",
+        "activityId",
+        "state",
+        "provenance",
+        "assessmentReference",
+        "lastInteractionAt",
+        "nextActivityId"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "state": {
+          "enum": [
+            "not-started",
+            "activity-opened",
+            "resource-opened",
+            "user-reported-completion",
+            "practice-attempted",
+            "reassessment-completed"
+          ]
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessmentReference": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AssessmentReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastInteractionAt": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextActivityId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "not-started"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "type": "null"
+              },
+              "lastInteractionAt": {
+                "type": "null"
+              },
+              "assessmentReference": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              },
+              "lastInteractionAt": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "activity-opened",
+                  "resource-opened"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "$ref": "#/$defs/UIProvenance"
+              },
+              "assessmentReference": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "user-reported-completion"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "$ref": "#/$defs/UserProvenance"
+              },
+              "assessmentReference": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "practice-attempted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/EngineProvenance"
+                  },
+                  {
+                    "properties": {
+                      "engineId": {
+                        "const": "existing-lesson-v1"
+                      }
+                    }
+                  }
+                ]
+              },
+              "assessmentReference": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "reassessment-completed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/EngineProvenance"
+                  },
+                  {
+                    "properties": {
+                      "engineId": {
+                        "const": "local-reassessment-v1"
+                      }
+                    }
+                  }
+                ]
+              },
+              "assessmentReference": {
+                "$ref": "#/$defs/AssessmentReference"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "subjectId",
+        "activityId",
+        "progress",
+        "durability"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        },
+        "durability": {
+          "const": "derived-in-memory"
+        }
+      }
+    },
+    "Outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "assessment",
+        "usage"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "assessment": {
+          "$ref": "#/$defs/Assessment"
+        },
+        "usage": {
+          "const": "formative-only"
+        }
+      }
+    },
+    "Recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "subjectId",
+        "activityId",
+        "reason",
+        "evidenceIds",
+        "authority"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reason": {
+          "const": "existing-feedback"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "authority": {
+          "const": "advisory"
+        }
+      }
+    },
+    "ResourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "conceptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "language": {
+          "enum": [
+            "en",
+            "zh-CN"
+          ]
+        },
+        "sourceVersion": {
+          "const": 1
+        },
+        "reviewStatus": {
+          "enum": [
+            "unreviewed",
+            "automated_checked",
+            "human_review_required",
+            "human_approved"
+          ]
+        },
+        "metadataVerification": {
+          "enum": [
+            "historical-metadata-record",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "subjectId",
+        "conceptId",
+        "language",
+        "sourceVersion",
+        "reviewStatus",
+        "metadataVerification"
+      ]
+    },
+    "SessionSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activityId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        },
+        "durability": {
+          "const": "derived-in-memory"
+        },
+        "contentVersion": {
+          "const": 1
+        },
+        "capturedAt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resourceIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "subjectId",
+        "activityId",
+        "progress",
+        "durability",
+        "contentVersion",
+        "capturedAt"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Catalog"
+    },
+    {
+      "$ref": "#/$defs/Progress"
+    },
+    {
+      "$ref": "#/$defs/Assessment"
+    },
+    {
+      "$ref": "#/$defs/Session"
+    },
+    {
+      "$ref": "#/$defs/Outcome"
+    },
+    {
+      "$ref": "#/$defs/Recommendation"
+    },
+    {
+      "$ref": "#/$defs/ResourceReference"
+    },
+    {
+      "$ref": "#/$defs/SessionSnapshot"
+    }
+  ]
+}

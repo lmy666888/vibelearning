@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "releaseId": "m52-2026-11-23",
+  "contentRevision": "1",
+  "assessmentRevision": "1",
+  "maxBatch": 10,
+  "activities": {
+    "ml-attention": {
+      "lessonId": "pro:lesson:ml-attention",
+      "conceptId": "ml-attention-model"
+    },
+    "math-derivatives": {
+      "lessonId": "pro:lesson:math-derivatives",
+      "conceptId": "secant-derivative"
+    },
+    "uniform-electric-field": {
+      "lessonId": "pro:lesson:uniform-electric-field",
+      "conceptId": "charge-direction"
+    },
+    "reverse-linked-list": {
+      "lessonId": "pro:lesson:reverse-linked-list",
+      "conceptId": "saved-successor"
+    }
+  }
+}

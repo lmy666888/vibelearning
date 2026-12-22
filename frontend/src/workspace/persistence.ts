@@ -1,3 +1,4 @@
+import {learningStorage} from '../sync/scope';
 import {experiment} from '../experiments/registry';
 import type {Data} from '../experiments/contract';
 import {validCamera,type Camera} from './camera';
@@ -13,5 +14,5 @@ export function validateSaved(raw:unknown):SavedWorkspace{
  if(s.lesson){const l=s.lesson,plan=validateLesson(l.plan,e);if(!Number.isInteger(l.index)||l.index<0||l.index>=plan.steps.length||!Array.isArray(l.progress)||l.progress.length>5||l.progress.some(i=>!Number.isInteger(i)||i<0||i>=plan.steps.length)||typeof l.answer!=='string'||l.answer.length>2000)throw new Error('Invalid saved lesson.');result.lesson={plan,index:l.index,progress:[...l.progress],answer:l.answer};}
  return result;
 }
-export function readSaved(storage:Pick<Storage,'getItem'>=localStorage):{value:SavedWorkspace|null;error:string}{try{const raw=storage.getItem(STORAGE_KEY);if(!raw)return {value:null,error:''};if(raw.length>100000)throw new Error('Saved workspace is too large.');return {value:validateSaved(JSON.parse(raw)),error:''};}catch{return {value:null,error:'Saved workspace was incompatible or invalid. Loaded paused defaults.'};}}
-export function writeSaved(value:SavedWorkspace,storage:Pick<Storage,'setItem'>=localStorage){const safe=validateSaved(value),json=JSON.stringify(safe);if(json.length>100000)throw new Error('Workspace storage limit exceeded.');storage.setItem(STORAGE_KEY,json);}
+export function readSaved(storage:Pick<Storage,'getItem'>=learningStorage()):{value:SavedWorkspace|null;error:string}{try{const raw=storage.getItem(STORAGE_KEY);if(!raw)return {value:null,error:''};if(raw.length>100000)throw new Error('Saved workspace is too large.');return {value:validateSaved(JSON.parse(raw)),error:''};}catch{return {value:null,error:'Saved workspace was incompatible or invalid. Loaded paused defaults.'};}}
+export function writeSaved(value:SavedWorkspace,storage:Pick<Storage,'setItem'>&Partial<Pick<Storage,'getItem'>>=learningStorage()){const prior=storage.getItem?.(STORAGE_KEY);if(prior){if(prior.length>100000)throw new Error('Saved workspace is preserved.');validateSaved(JSON.parse(prior));}const safe=validateSaved(value),json=JSON.stringify(safe);if(json.length>100000)throw new Error('Workspace storage limit exceeded.');storage.setItem(STORAGE_KEY,json);}

@@ -1,0 +1,4 @@
+import type {LearningContext} from '../learningContext/context';
+import type {TeachingContext} from './loop';
+import {progressiveHint} from './loop';
+export function HintPanel({context,stage,onStage}:{context:LearningContext;stage:TeachingContext['hintStage'];onStage:(n:TeachingContext['hintStage'])=>void}){const zh=context.locale==='zh-CN';return <aside data-testid="progressive-hints"><h4>{zh?'循序提示 · 本地确定性教学':'Progressive hints · local deterministic teaching'}</h4><p>{progressiveHint(context,stage)}</p><button disabled={stage>=2} onClick={()=>onStage((stage+1) as TeachingContext['hintStage'])}>{zh?'下一层提示':'Next hint level'}</button><button onClick={()=>onStage(3)}>{zh?'显示完整参考解':'Show complete reference answer'}</button><p>{zh?'不会授予掌握或代替原测评；真实 Gemini 尚未激活。':'No mastery awarded or original assessment replaced; real Gemini is not activated.'}</p></aside>;}

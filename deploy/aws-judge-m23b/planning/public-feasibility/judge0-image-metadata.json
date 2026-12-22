@@ -1,0 +1,12 @@
+{
+  "image": "judge0/judge0:1.13.1",
+  "digest": "sha256:6b5d6a66aa19a8e878a52ea3c6a560afc1086734d96e2885b561fd5c6018f082",
+  "os": "linux",
+  "architecture": "amd64",
+  "imageUser": "judge0",
+  "layerCompressedBytes": 3297236526,
+  "layersPulled": false,
+  "verificationDate": "2026-10-29",
+  "compatibilityOnly": true,
+  "sandboxVerified": false
+}

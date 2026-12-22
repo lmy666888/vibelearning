@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED_PENDING_APPROVAL_AND_TRUSTED_RESULT_DESIGN",
+  "executableDeployment": false,
+  "vm": {
+    "name": "vibelearning-judge-m22",
+    "managerCandidate": "UTM 5.0.8",
+    "guestArchitecture": "amd64",
+    "mode": "QEMU full-system emulation on arm64; no native-speed claim",
+    "guestOsCandidate": "Ubuntu Server 22.04 amd64, latest reviewed security point image",
+    "guestImageSha256": null,
+    "vcpus": 4,
+    "ramMiB": 8192,
+    "diskGiB": 48,
+    "sharedDirectories": [],
+    "sharedClipboard": false,
+    "usbPassthrough": false,
+    "networkPlan": "host-only API via loopback-bound SSH tunnel; no public listener; no host routing changes without approval"
+  },
+  "judge0": {
+    "compatibilityVersion": "1.13.1",
+    "upstreamReferenceImage": "judge0/judge0:1.13.1@sha256:6b5d6a66aa19a8e878a52ea3c6a560afc1086734d96e2885b561fd5c6018f082",
+    "referenceImagePlatform": "linux/amd64",
+    "referenceImageSecurityApproved": false,
+    "approvedWorkerImage": null,
+    "upstreamPrivilegedServerAndWorkers": true,
+    "guestPrivilegesAuthorized": false,
+    "languageId": null,
+    "exactPythonVersion": null,
+    "privateEndpoint": null,
+    "credentialsIncluded": false,
+    "trustedFunctionResultExtraction": false
+  },
+  "acceptance": {
+    "studentJobsEnabled": false,
+    "actualRuntimeTestsRun": false,
+    "isolationVerified": false,
+    "returnProvenanceVerified": false
+  }
+}

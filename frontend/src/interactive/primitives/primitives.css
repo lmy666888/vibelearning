@@ -1,0 +1,53 @@
+/* Visual primitives — tokens only. States always carry a text label or shape, not colour alone. */
+.ip-invalid{padding:var(--sp-3);border:1px dashed var(--danger,#f87171);color:var(--danger,#f87171);border-radius:var(--r-sm);font-size:var(--fs-sm)}
+.ip-scroll{overflow:auto;max-width:100%}
+.ip-eval,.ip-stackheap,.ip-graph,.ip-timeline{margin:0;color:var(--text);font-family:var(--font-sans)}
+.ip-eval figcaption,.ip-graph figcaption,.ip-timeline figcaption{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-2)}
+.ip-source{margin:0;padding:var(--sp-4);background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--font-mono,ui-monospace,monospace);font-size:var(--fs-md);line-height:1.7;white-space:pre-wrap;overflow-x:auto}
+.ip-source mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text);border-radius:3px;outline:2px solid var(--accent);outline-offset:1px;transition:all var(--dur-fast) var(--ease-out)}
+.ip-steps{margin:var(--sp-3) 0 0;padding-left:var(--sp-6);display:grid;gap:var(--sp-1);font-size:var(--fs-sm);color:var(--text-muted);font-family:var(--font-mono,ui-monospace,monospace)}
+.ip-steps li[aria-current=step]{color:var(--text);font-weight:600}
+.ip-kind{display:inline-block;min-width:5ch;margin-right:var(--sp-2);padding:0 4px;border-radius:3px;background:var(--surface-2);font-size:var(--fs-xs);text-transform:uppercase}
+.ip-steps li[data-kind=force] .ip-kind{background:color-mix(in srgb,var(--warning) 35%,var(--surface-2))}
+.ip-steps li[data-kind=hit] .ip-kind{background:color-mix(in srgb,var(--success) 35%,var(--surface-2))}
+.ip-stackheap{position:relative;display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.4fr);gap:var(--sp-6)}
+.ip-stackheap h4{margin:0 0 var(--sp-2);font-size:var(--fs-sm);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.ip-frame,.ip-object{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);font-size:var(--fs-sm)}
+.ip-frame[data-top=true]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.ip-frame-name{font-weight:600}.ip-frame-name small{color:var(--text-muted);font-weight:400}
+.ip-stackheap dl{margin:var(--sp-1) 0 0;display:grid;gap:2px}.ip-stackheap dl>div{display:flex;justify-content:space-between;gap:var(--sp-3)}
+.ip-stackheap dt{color:var(--text-muted)}.ip-stackheap dd{margin:0}
+.ip-ref{color:var(--accent);font-weight:600}
+.ip-heap{display:grid;gap:var(--sp-2);grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.ip-object{margin:0;transition:opacity var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out)}
+.ip-object-head{display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}
+.ip-state{margin-left:auto;font-size:var(--fs-xs);padding:0 6px;border-radius:var(--r-pill);border:1px solid var(--border);color:var(--text-muted)}
+.ip-object[data-kind=thunk]{border-style:dashed}
+.ip-object[data-state=escaped]{border-color:var(--warning)}.ip-object[data-state=escaped] .ip-state{border-color:var(--warning);color:var(--warning)}
+.ip-object[data-state=unreachable],.ip-object[data-state=freed]{opacity:.45;border-style:dotted}
+.ip-object[data-state=leaked]{border-color:var(--danger,#f87171)}.ip-object[data-state=leaked] .ip-state{color:var(--danger,#f87171);border-color:var(--danger,#f87171)}
+.ip-object[data-state=marked] .ip-state,.ip-object[data-state=promoted] .ip-state{color:var(--success);border-color:var(--success)}
+.ip-object[data-hot=true]{outline:2px solid var(--accent);outline-offset:2px}
+.ip-empty{margin:0;color:var(--text-muted);font-size:var(--fs-sm)!important}
+.ip-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ip-arrows path{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.7}.ip-arrows path[data-hot=true]{stroke-width:3;opacity:1}
+.ip-arrows marker path,#ip-arrow path,#ip-garrow path,#ip-tarrow path{fill:var(--accent);stroke:none}
+.ip-node rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.ip-node text{fill:var(--text);font-size:12px}
+.ip-node .ip-badge{fill:var(--text-muted);font-size:10px}
+.ip-node[data-state=marked] rect,.ip-node[data-state=promoted] rect{stroke:var(--success);stroke-width:2.5}
+.ip-node[data-state=unreachable] rect,.ip-node[data-state=freed] rect{fill:transparent;stroke:var(--text-muted);stroke-dasharray:4 3}.ip-node[data-state=unreachable] text,.ip-node[data-state=freed] text{fill:var(--text-muted)}
+.ip-node[data-state=leaked] rect{stroke:var(--danger,#f87171);stroke-width:2.5;stroke-dasharray:6 2}
+.ip-node[data-state=old] rect{fill:var(--surface-2)}
+.ip-node[data-state=class] rect{stroke:var(--accent)}
+.ip-edge path{fill:none;stroke:var(--text-muted);stroke-width:1.5}.ip-edge text{fill:var(--text-muted);font-size:11px}
+.ip-edge[data-state=highlight] path{stroke:var(--accent);stroke-width:3}.ip-edge[data-state=remembered] path{stroke:var(--warning);stroke-dasharray:5 3;stroke-width:2.5}
+.ip-edge[data-state=cut] path{stroke-dasharray:2 4;opacity:.4}
+.ip-tl-lane{stroke:var(--border)}.ip-tl-tick{stroke:var(--border);stroke-dasharray:2 4;opacity:.6}
+.ip-tl-lanelabel{fill:var(--text-muted);font-size:12px;font-weight:600}.ip-tl-year{fill:var(--text-muted);font-size:10px}
+.ip-tl-link{fill:none;stroke:var(--text-muted);stroke-width:1.2;opacity:.45}.ip-tl-link[data-hot=true]{stroke:var(--accent);opacity:1;stroke-width:2.5}
+.ip-tl-event{cursor:pointer;outline:none}.ip-tl-event circle{fill:var(--surface-2);stroke:var(--accent);stroke-width:2}
+.ip-tl-event text{fill:var(--text);font-size:11px}.ip-tl-event[data-hot=true] circle,.ip-tl-event[data-selected=true] circle:first-child{fill:var(--accent)}
+.ip-tl-ring{fill:none!important;stroke:var(--accent);stroke-dasharray:3 3}
+.ip-tl-event:focus-visible circle:first-child{stroke:var(--focus);stroke-width:4}
+@media(max-width:700px){.ip-stackheap{grid-template-columns:1fr}.ip-arrows{display:none}}
+.ip-node[data-state=checked] rect{stroke:var(--warning);stroke-width:2;stroke-dasharray:5 3}

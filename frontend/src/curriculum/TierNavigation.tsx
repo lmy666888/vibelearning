@@ -1,0 +1,4 @@
+import {useLocale} from '../i18n/core';
+import {tiers} from './catalog';
+export function selectedTier(){return new URLSearchParams(location.search).get('tier')==='foundations'?'foundations':'pro';}
+export function TierNavigation(){const locale=useLocale(),tier=selectedTier();return <section className="curriculum-tier"><nav aria-label={locale==='en'?'Curriculum tier':'课程层级'}>{tiers.map(t=>{const u=new URL(location.href);if(t.id==='pro')u.searchParams.delete('tier');else u.searchParams.set('tier',t.id);return <a key={t.id} href={u.pathname+u.search} aria-current={tier===t.id?'page':undefined}>{t.name[locale]}{t.availability==='reserved'?(locale==='en'?' · reserved':' · 预留'):''}</a>;})}</nav><p>{locale==='en'?'Pro is curriculum depth, not a paid plan or permission role.':'Pro表示课程深度，不是付费订阅或权限角色。'}</p>{tier==='foundations'&&<p role="status">{tiers[1].audience[locale]}</p>}</section>;}

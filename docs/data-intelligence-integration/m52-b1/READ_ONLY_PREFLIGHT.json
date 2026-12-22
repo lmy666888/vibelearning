@@ -1,0 +1,76 @@
+{
+  "scope": "Non-invasive binary/version/hash and OS listener metadata only; no connection or SQL",
+  "port": 55434,
+  "tcp_exit": 1,
+  "tcp_matches": "",
+  "unix_exit": 0,
+  "unix_marker_matches": [],
+  "port_state": "UNUSED_IN_OBSERVED_METADATA",
+  "reservation": false,
+  "directories": [
+    {
+      "path": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1",
+      "exists": false,
+      "symlink": false,
+      "parent_exists": true,
+      "parent_mode": "0o755"
+    },
+    {
+      "path": "/Users/mingyi/.local/run/vl-m52b1-20261207-v1",
+      "exists": false,
+      "symlink": false,
+      "parent_exists": true,
+      "parent_mode": "0o700"
+    }
+  ],
+  "binaries": [
+    {
+      "name": "postgres",
+      "resolved_path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/postgres",
+      "sha256": "9d1930da02e11e446b42f9d79cf2e6bce307a6decb6a089591f8726d0f49b6f2",
+      "version_output": "postgres (PostgreSQL) 17.11 (Homebrew)"
+    },
+    {
+      "name": "initdb",
+      "resolved_path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/initdb",
+      "sha256": "0b6e460ed82fabebd4d42bdf85ebbf7ff1922ebad20ef349930a9b0fd2bfffb6",
+      "version_output": "initdb (PostgreSQL) 17.11 (Homebrew)"
+    },
+    {
+      "name": "pg_ctl",
+      "resolved_path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_ctl",
+      "sha256": "e35b9b7312ac500b2943eced2952f3836e606860c04f057380719855b9833cf3",
+      "version_output": "pg_ctl (PostgreSQL) 17.11 (Homebrew)"
+    },
+    {
+      "name": "pg_controldata",
+      "resolved_path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_controldata",
+      "sha256": "242c9754c85091ee3cf4b038a0ebeb943dc3d295b62836131077b97457f3a739",
+      "version_output": "pg_controldata (PostgreSQL) 17.11 (Homebrew)"
+    },
+    {
+      "name": "psql",
+      "resolved_path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/psql",
+      "sha256": "489412cf78f2745d95a5cf5778b6d2731406e98529ff32964007140135011557",
+      "version_output": "psql (PostgreSQL) 17.11 (Homebrew)"
+    },
+    {
+      "name": "backend_python",
+      "resolved_path": "/Users/mingyi/Documents/Codex/2026-10-14/yo/work/python/cpython-3.13.15-macos-aarch64-none/bin/python3.13",
+      "sha256": "7710b0490e6af648676d7ad163fa1d54bffb75d8505162609a1c3c9b76e1929d",
+      "version_output": "Python 3.13.15"
+    }
+  ],
+  "kernel_tcp": {
+    "command": "/usr/sbin/netstat -an -p tcp",
+    "exit_status": 0,
+    "matching_marker_lines": [],
+    "stderr_present": false
+  },
+  "kernel_unix": {
+    "command": "/usr/sbin/netstat -an -f unix",
+    "exit_status": 0,
+    "matching_marker_lines": [],
+    "stderr_present": false
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "deserialization": false,
+  "dependenciesVerified": "contract pins only; original runtime not executed",
+  "files": [
+    {
+      "relativePath": "models/future_time-dummy.joblib",
+      "expectedSHA256": "2262cfa0707a8b3a2e775345bcc76c4d05a8d955b56e824b3cb8c35466aff50e",
+      "actualSHA256": "2262cfa0707a8b3a2e775345bcc76c4d05a8d955b56e824b3cb8c35466aff50e",
+      "matches": true
+    },
+    {
+      "relativePath": "models/student_grouped-rf_behavior.joblib",
+      "expectedSHA256": "cc1da49a64cf1f0646bb8118f34f9163f213555c0f14fe2f7fc8fc900baaab33",
+      "actualSHA256": "cc1da49a64cf1f0646bb8118f34f9163f213555c0f14fe2f7fc8fc900baaab33",
+      "matches": true
+    },
+    {
+      "relativePath": "models/student_grouped-rf_hybrid.joblib",
+      "expectedSHA256": "c77f695911761c2fcc88c5176509b2fdad004186614488f6b46d8b2bbf3d8526",
+      "actualSHA256": "c77f695911761c2fcc88c5176509b2fdad004186614488f6b46d8b2bbf3d8526",
+      "matches": true
+    },
+    {
+      "relativePath": "models/future_time-rf_hybrid.joblib",
+      "expectedSHA256": "7809129d54b2df9a80aa48808f4e286f148eeca84d404816674e75ff57ee60bb",
+      "actualSHA256": "7809129d54b2df9a80aa48808f4e286f148eeca84d404816674e75ff57ee60bb",
+      "matches": true
+    },
+    {
+      "relativePath": "models/student_grouped-lr_behavior.joblib",
+      "expectedSHA256": "d2fa7ea189e76d328588b3584c97856e6da65202419946f725726feed917309b",
+      "actualSHA256": "d2fa7ea189e76d328588b3584c97856e6da65202419946f725726feed917309b",
+      "matches": true
+    },
+    {
+      "relativePath": "models/student_grouped-dummy.joblib",
+      "expectedSHA256": "4f7af966ecd5397e9d045239bdd998839c01a523a5dd2dc797e88401be7e4fa7",
+      "actualSHA256": "4f7af966ecd5397e9d045239bdd998839c01a523a5dd2dc797e88401be7e4fa7",
+      "matches": true
+    },
+    {
+      "relativePath": "models/future_time-lr_behavior.joblib",
+      "expectedSHA256": "dd9d8a4b1371a84fff8ae100f7555dafb731792d5371bf3fbb7708abaf45c31f",
+      "actualSHA256": "dd9d8a4b1371a84fff8ae100f7555dafb731792d5371bf3fbb7708abaf45c31f",
+      "matches": true
+    },
+    {
+      "relativePath": "models/future_time-lr_hybrid.joblib",
+      "expectedSHA256": "1c7b1c386418fb5ca64af6bd1a1817b317bcee072759dca677c1d2595ff9478e",
+      "actualSHA256": "1c7b1c386418fb5ca64af6bd1a1817b317bcee072759dca677c1d2595ff9478e",
+      "matches": true
+    },
+    {
+      "relativePath": "models/student_grouped-lr_hybrid.joblib",
+      "expectedSHA256": "48b24c8eb356e67a3bc59debfc93a74788d1819ee171491d60bb1658e89997f5",
+      "actualSHA256": "48b24c8eb356e67a3bc59debfc93a74788d1819ee171491d60bb1658e89997f5",
+      "matches": true
+    },
+    {
+      "relativePath": "models/future_time-rf_behavior.joblib",
+      "expectedSHA256": "25433c44b82bf3296d958f196b9b6d8ec8b3a6fafbae2eb24899f05961aa6270",
+      "actualSHA256": "25433c44b82bf3296d958f196b9b6d8ec8b3a6fafbae2eb24899f05961aa6270",
+      "matches": true
+    },
+    {
+      "relativePath": "evidence/ml_evaluation.json",
+      "expectedSHA256": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14",
+      "actualSHA256": "e7fc0236e8b7d64397e8a80d82489ee1980027d09f3846b1d21daa86ae46fb14",
+      "matches": true
+    },
+    {
+      "relativePath": "inputs/problem_text.json",
+      "expectedSHA256": "c12f42ea12dc883b03712977ae47d6584c716a52b26abd0b5f9562f37fd52d11",
+      "actualSHA256": "c12f42ea12dc883b03712977ae47d6584c716a52b26abd0b5f9562f37fd52d11",
+      "matches": true
+    },
+    {
+      "relativePath": "src/train.py",
+      "expectedSHA256": "c79cfcdec3d93d3018e73968de69ca93989d48785a801c3e8e9f7ebd0766a88a",
+      "actualSHA256": "c79cfcdec3d93d3018e73968de69ca93989d48785a801c3e8e9f7ebd0766a88a",
+      "matches": true
+    },
+    {
+      "relativePath": "src/experiment.py",
+      "expectedSHA256": "3a99131791d1c13bdfd53a1915a2e32607a408a20c036ded64b4fe2589226317",
+      "actualSHA256": "3a99131791d1c13bdfd53a1915a2e32607a408a20c036ded64b4fe2589226317",
+      "matches": true
+    },
+    {
+      "relativePath": "datasets/silver/attempts.jsonl",
+      "expectedSHA256": "d633fefa269b25ceb9b244fdee4fcc9eb1c5ebffd8cc3cb5aff2cc4a38363fec",
+      "actualSHA256": "d633fefa269b25ceb9b244fdee4fcc9eb1c5ebffd8cc3cb5aff2cc4a38363fec",
+      "matches": true
+    },
+    {
+      "relativePath": "requirements.lock",
+      "expectedSHA256": "b631a55200efc02cd2e7f9f0869e38095bbf675b9b8e789beb936993a1ed0c50",
+      "actualSHA256": "b631a55200efc02cd2e7f9f0869e38095bbf675b9b8e789beb936993a1ed0c50",
+      "matches": true
+    }
+  ]
+}

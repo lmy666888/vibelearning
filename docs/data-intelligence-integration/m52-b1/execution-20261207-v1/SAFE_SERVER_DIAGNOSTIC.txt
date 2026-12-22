@@ -1,0 +1,2 @@
+2026-12-07 19:15:00.080 EST [12961] FATAL:  password authentication failed for user "vl_m52b1_app"
+2026-12-07 19:15:12.273 EST [12844] LOG:  database system is shut down

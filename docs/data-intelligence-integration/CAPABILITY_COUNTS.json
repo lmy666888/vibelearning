@@ -1,0 +1,18 @@
+{
+  "total": 99,
+  "by_part": {
+    "I": 20,
+    "II": 34,
+    "III": 45
+  },
+  "by_disposition": {
+    "ADAPT": 71,
+    "NOT APPLICABLE": 1,
+    "REUSE DIRECTLY": 3,
+    "RESEARCH ONLY": 17,
+    "DEFERRED": 3,
+    "REIMPLEMENT": 1,
+    "ALREADY INTEGRATED": 3
+  },
+  "already_integrated_product_user_feedback_loops": 0
+}

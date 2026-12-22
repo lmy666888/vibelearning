@@ -19,3 +19,12 @@ credentials*.json
 .netrc
 .aws/
 .ssh/
+
+# Production configuration/secrets stay outside source control.
+deploy/secrets/
+deploy/production.env
+
+backend/.evaluation-budget.json
+
+# Reproducible local Pyodide core; generated from the pinned npm dependency.
+frontend/public/practice-runtime/v0.29.3/

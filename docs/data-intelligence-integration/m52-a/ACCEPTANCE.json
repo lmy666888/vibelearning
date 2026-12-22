@@ -1,0 +1,201 @@
+{
+  "milestone": "M5.2-A",
+  "date": "2026-12-07",
+  "verdict": "PASS",
+  "scope": "source/pure-contract only; NOT database activation, real OAuth, production readiness or real-learner ML validity",
+  "criteria": [
+    {
+      "criterion": "Authorized source scope complete",
+      "status": "PASS",
+      "evidence": "Two surgical existing-file changes and four new source/test files; no vertical slice implementation"
+    },
+    {
+      "criterion": "Owner and academic preservation",
+      "status": "PASS",
+      "evidence": "1114 baseline files, exact inverse patch proof,38 academic index hashes,16 ML pins"
+    },
+    {
+      "criterion": "Security and exact schema admission",
+      "status": "PASS",
+      "evidence": "Guard sources/SQL unchanged;42 gate and admission/config mock tests; no004 support"
+    },
+    {
+      "criterion": "Confirmed in-scope omission repaired",
+      "status": "PASS",
+      "evidence": "Account session revisions exported; legacy export unchanged"
+    },
+    {
+      "criterion": "New/affected pure tests and typecheck",
+      "status": "PASS",
+      "evidence": "97 unique scoped tests, TypeScript noEmit exit0"
+    },
+    {
+      "criterion": "Migration compatibility documented",
+      "status": "PASS",
+      "evidence": "02 plus61-reference machine inventory"
+    },
+    {
+      "criterion": "Reproducible content identity inventory",
+      "status": "PASS",
+      "evidence": "Executable current TS projection; repeat7 pass and identical SHA"
+    },
+    {
+      "criterion": "Export/deletion dispositions explicit",
+      "status": "PASS",
+      "evidence": "04, recording-fake owner/generation/replay checks and jsdom delayed response tests"
+    },
+    {
+      "criterion": "ML discrepancy preserved and documented",
+      "status": "PASS",
+      "evidence": "Max14 still rejects15; no coercion/loading; proposed abstention fixtures"
+    },
+    {
+      "criterion": "First slice plan ready for review",
+      "status": "PASS",
+      "evidence": "11-step deterministic-first plan; ML target mismatch explicit"
+    }
+  ],
+  "tests": {
+    "date": "2026-12-07",
+    "status": "PASS",
+    "unique_tests_passed": 97,
+    "results": [
+      {
+        "name": "foundation",
+        "command": "PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -B -m unittest discover -s backend/tests -p m52_foundation_unit.py -v",
+        "log": "TEST_FOUNDATION.log",
+        "status": "PASS",
+        "exit_status": 0,
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "deselected": 0,
+        "scope": "pure/mocked repository, readiness, configuration and ML input contracts",
+        "not_collected": "All other suites; not counted as skipped or deselected"
+      },
+      {
+        "name": "gate",
+        "command": "PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -B -m unittest discover -s backend/tests -p test_m52_gate_v2_unit.py -v",
+        "log": "TEST_GATE_V2.log",
+        "status": "PASS",
+        "exit_status": 0,
+        "passed": 42,
+        "failed": 0,
+        "skipped": 0,
+        "deselected": 0,
+        "scope": "stdlib/synthetic filesystem/fake SQL; independent process audit hook",
+        "not_collected": "All other suites; not counted as skipped or deselected"
+      },
+      {
+        "name": "frontend",
+        "command": "M52_A_CONTENT_INVENTORY=/Users/mingyi/Projects/vibelearning-ai/docs/data-intelligence-integration/m52-a/CONTENT_IDENTITY_INVENTORY.json frontend/node_modules/.bin/vitest run --root frontend src/curriculum/identityInventory.test.ts src/account/foundation.test.ts src/sync/account.test.ts",
+        "log": "TEST_FRONTEND.log",
+        "status": "PASS",
+        "exit_status": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "deselected": 0,
+        "scope": "pure TS catalogs and jsdom mocked HTTP/storage/hooks",
+        "not_collected": "All other suites; not counted as skipped or deselected"
+      },
+      {
+        "name": "TypeScript",
+        "command": "frontend/node_modules/.bin/tsc --project frontend/tsconfig.json --noEmit",
+        "log": "TEST_TYPESCRIPT.log",
+        "status": "PASS",
+        "exit_status": 0,
+        "scope": "Static only; no emitted build or server",
+        "passed": null,
+        "failed": 0,
+        "skipped": 0,
+        "deselected": 0
+      }
+    ],
+    "development_history": [
+      {
+        "check": "First TypeScript attempt",
+        "exit_status": 1,
+        "finding": "New test imported node standard-library typings absent from browser tsconfig",
+        "resolution": "Existing Vitest typed importActual pattern; no dependency or tsconfig change; final typecheck passed"
+      },
+      {
+        "check": "Initial foundation run",
+        "passed": 28,
+        "note": "Superseded by final33, not added to total"
+      },
+      {
+        "check": "Frontend repeated during correction",
+        "passed": 22,
+        "note": "Final unique scope22; reruns not added to total"
+      }
+    ],
+    "not_executed": [
+      "Any PostgreSQL connection/lifecycle/SQL/migration/grant/RLS acceptance",
+      "Full Pytest/Vitest suites, E2E or production build",
+      "Real Google/invitations/user-data export or deletion",
+      "Model deserialization, inference, training or environment activation",
+      "Cloud/provider/network calls",
+      "Future point-in-time feature builder or vertical slice"
+    ]
+  },
+  "content_counts": {
+    "declaredCourses": 50,
+    "populatedCourses": 21,
+    "plannedCourses": 29,
+    "activityPlacements": 47,
+    "distinctActivities": 47,
+    "generatedLessons": 47,
+    "modules": 21,
+    "distinctConcepts": 55,
+    "authoritativeActivities": 4,
+    "legacyScopes": 5
+  },
+  "preservation": {
+    "status": "PASS",
+    "baseline_files": 1114,
+    "unchanged_baseline_files": 1112,
+    "expected_modified_existing_files": [
+      "backend/app/learning_sync/runtime.py",
+      "backend/app/learning_sync/account_repository.py"
+    ],
+    "unexpected_modified_or_missing_files": [],
+    "unexpected_git_status": [],
+    "new_source_files": [
+      "backend/app/learning_sync/schema_contract.py",
+      "backend/tests/m52_foundation_unit.py",
+      "frontend/src/curriculum/identityInventory.test.ts",
+      "frontend/src/account/foundation.test.ts"
+    ],
+    "academic_index_files_checked": 38,
+    "academic_index_hashes_match": true,
+    "ten_model_hashes_and_six_support_pins_match": true,
+    "head_unchanged": true,
+    "branch_unchanged": true,
+    "preexisting_owner_edits_preserved": true,
+    "private_files_read": false,
+    "database_or_cloud_access": false
+  },
+  "no_new_migration": true,
+  "schema_admission": {
+    "legacy": [
+      "002",
+      "003"
+    ],
+    "account": [
+      "003"
+    ],
+    "unknown": "REJECT",
+    "account_registry": "exact four revision1 rows"
+  },
+  "stop_after": "M5.2-A; next milestones and activation not authorized",
+  "remaining_empirical_checks": "NOT_EXECUTED: database/SCRAM/RLS/grants/locking/IdP/model inference/cloud/E2E/full regression",
+  "remaining_decisions": [
+    "Review source closure before Gate DB",
+    "Approve exact disposable test scope if desired",
+    "Persistent Gate DB v2 separate",
+    "Real Google/real user invitations separate",
+    "Serving domain15 and task/label equivalence separate",
+    "Future event collection, privacy/lifecycle and M5.3 separate"
+  ]
+}

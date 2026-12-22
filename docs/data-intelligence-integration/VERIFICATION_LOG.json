@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-07",
+  "phase": 0,
+  "checks": [
+    {
+      "check": "Original repository and indexed evidence preservation",
+      "status": "PASS",
+      "details": {
+        "status": "PASS",
+        "scope": "Preexisting nonsecret repository files and indexed academic/product evidence only; credential/private paths excluded",
+        "repository_files_checked": 1089,
+        "source_evidence_files_checked": 113,
+        "changed_repository_files": [],
+        "changed_evidence_ids": [],
+        "unexpected_git_status_entries": [],
+        "head_unchanged": true,
+        "branch_unchanged": true,
+        "only_authorized_new_directory": "docs/data-intelligence-integration/",
+        "git_comparison_method": "Expanded untracked paths normalized against original collapsed directory entries and original hashed files."
+      }
+    },
+    {
+      "check": "Required numbered documents",
+      "status": "PASS",
+      "count": 16
+    },
+    {
+      "check": "Portable review packet embeds all numbered documents",
+      "status": "PASS"
+    },
+    {
+      "check": "Capability records have consistent nonempty fields and unique IDs",
+      "status": "PASS",
+      "records": 99,
+      "fields": 16
+    },
+    {
+      "check": "Nine milestone planning records",
+      "status": "PASS",
+      "milestones": 9
+    },
+    {
+      "check": "JSON parse validation",
+      "status": "PASS",
+      "files": 8
+    },
+    {
+      "check": "Current frozen artifact/static verification",
+      "status": "PASS",
+      "details": {
+        "mode": "read-only static / frozen-file verification",
+        "date": "2026-12-07",
+        "product_tables_from_create": 21,
+        "part2_tables": 20,
+        "part1_entities": 18,
+        "part1_relationship_edges": 22,
+        "current_activity_placements": 47,
+        "activities_by_lab": {
+          "math": 11,
+          "physics": 7,
+          "cs": 19,
+          "ml": 10
+        },
+        "declared_academic_courses": 50,
+        "populated_academic_courses": 21,
+        "all_activity_placements_in_policy": true,
+        "models_hash_match": 10,
+        "model_count": 10,
+        "source_pin_matches": true,
+        "live_connections": 0,
+        "model_deserializations": 0,
+        "runtime_tests_executed": [],
+        "not_executed": [
+          "Vitest/Pytest/Playwright runtime suites",
+          "PostgreSQL connections or SQL",
+          "Cloud/provider calls",
+          "Fresh rebuild",
+          "Load/capacity benchmarks"
+        ],
+        "part2_final_payload": {
+          "entries": 134,
+          "all_match": true,
+          "final_zip_at_receipt_path": "NOT_AVAILABLE",
+          "payload_located_by_receipt": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26"
+        },
+        "part3_final_archive": {
+          "sha_matches": true,
+          "crc_pass": true,
+          "embedded_checksum_entries": 260,
+          "all_match": true
+        }
+      }
+    },
+    {
+      "check": "Vitest/Pytest/Playwright runtime suites",
+      "status": "NOT_EXECUTED",
+      "reason": "Phase0 read-only planning scope; no runtime/database/cloud or model deserialization authorization exercised."
+    },
+    {
+      "check": "PostgreSQL connections or SQL",
+      "status": "NOT_EXECUTED",
+      "reason": "Phase0 read-only planning scope; no runtime/database/cloud or model deserialization authorization exercised."
+    },
+    {
+      "check": "Cloud/provider calls",
+      "status": "NOT_EXECUTED",
+      "reason": "Phase0 read-only planning scope; no runtime/database/cloud or model deserialization authorization exercised."
+    },
+    {
+      "check": "Fresh rebuild",
+      "status": "NOT_EXECUTED",
+      "reason": "Phase0 read-only planning scope; no runtime/database/cloud or model deserialization authorization exercised."
+    },
+    {
+      "check": "Load/capacity benchmarks",
+      "status": "NOT_EXECUTED",
+      "reason": "Phase0 read-only planning scope; no runtime/database/cloud or model deserialization authorization exercised."
+    },
+    {
+      "check": "Receipt-named Part II ZIP availability",
+      "status": "NOT_AVAILABLE",
+      "reason": "Final verified payload exists; older archives not substituted. Nonblocking archival question."
+    }
+  ],
+  "academic_execution_results": "Historical receipts inspected, not rerun. See numbered documents.",
+  "runtime_test_count_this_task": 0,
+  "live_database_connections": 0,
+  "cloud_calls": 0,
+  "model_deserializations": 0,
+  "documentation_only": true,
+  "verdict": "READY FOR ARCHITECTURE REVIEW",
+  "verification_method_correction": "Initial status comparison falsely treated expanded preexisting untracked directories as new files. Normalized against baseline prefixes and hashes; no file drift found."
+}

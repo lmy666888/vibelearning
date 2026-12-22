@@ -1,5 +1,6 @@
-import {lazy,Suspense} from 'react';
-import LegacyApp from './LegacyApp';
-const ExperimentPlatform=lazy(()=>import('../experiments/components/Platform').then(module=>({default:module.ExperimentPlatform})));
-/** The v1 view never initializes a v2 runtime or changes legacy clock semantics. */
-export default function App(){return new URLSearchParams(location.search).get('context')==='v1'?<LegacyApp/>:<Suspense fallback={<p role="status">Loading experiments…</p>}><ExperimentPlatform/></Suspense>;}
+import {useState} from 'react';
+import {RouterProvider} from 'react-router';
+import {createRouter} from './router';
+import {initialURL} from '../demo/navigation';
+/** Router shell. Legacy query links are served by the index route unchanged; see routes/legacy.ts. */
+export default function App(){const [router]=useState(()=>{initialURL();return createRouter();});return <RouterProvider router={router}/>;}

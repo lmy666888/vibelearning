@@ -1,0 +1,9 @@
+
+ RUN  v5.0.4 /Users/mingyi/Projects/vibelearning-ai/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:53:54
+   Duration  73ms (import 41%, tests 29%, transform 26%, worker 4%)
+

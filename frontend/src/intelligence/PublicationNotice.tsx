@@ -1,0 +1,2 @@
+import {useLocale} from '../i18n/core';
+export function PublicationNotice(){const zh=useLocale()==='zh-CN';return <aside aria-label={zh?'内容说明':'About this content'} data-testid="publication-notice" className="demo-privacy"><p>{zh?'实验性教学内容：人工教学审核尚未完成。模型和练习结果不构成掌握认证；公开 Beta 发布仍需审核。':'Experimental learning content: human instructional review is pending. Models and practice results are not mastery certification; public Beta publication still requires review.'}</p></aside>;}

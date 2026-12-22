@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_files": 159,
+  "binary_pins": 6,
+  "approved_plan_sha256": "68ef150e246ead8661ebd5e368817e8e251da538e0c6c2ccb06a79b8ca64b309",
+  "approved_manifest_sha256": "065b0cf4a2d1c84a08b80be5c64b618d0d76d3448163cc6304fc9291d57a6a6a",
+  "postgres_version": "postgres (PostgreSQL) 17.11 (Homebrew)",
+  "namespace_absent": true,
+  "parents_safe": true,
+  "port_marker_observed_unused": true,
+  "inherited_PG_environment_absent": true,
+  "production_guards_match_pins": true
+}

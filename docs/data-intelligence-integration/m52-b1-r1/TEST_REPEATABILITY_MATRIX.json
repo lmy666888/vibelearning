@@ -1,0 +1,164 @@
+[
+  {
+    "actual_prior_case_name": "test_migration_registry",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_exact_registry_and_constraints",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_duplicate_registry_primary_key_rejected",
+    "classification": "READ-MOSTLY/ROLLBACK",
+    "assessment": "Copies existing published row only to trigger23505 inside rollback; no cleanup. Requires intact003 constraints.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_invalid_revision_fk_and_check_rejected",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_registry_lesson_unique_rejected",
+    "classification": "FIXED-SENTINEL/ROLLBACK",
+    "assessment": "duplicate-lesson is fixed, attempted only inside rollback. Later preflight must reject unexpected persisted sentinel rather than delete it.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_actual_roles_and_scram",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_wrong_password_rejected",
+    "classification": "DIAGNOSTIC-CANDIDATE",
+    "assessment": "Newly generated retained credentials unchanged; known wrong string. Corrected only in candidate, no actual rerun.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_runtime_denied_ddl_and_invitations",
+    "classification": "DENIED-PROBE",
+    "assessment": "Fixed1111 UUID/a hash/object names; expected permission denial with rollback. Must stop if privileges differ, never clean conflicting existing objects.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_inviter_denied_unrelated_tables",
+    "classification": "BROAD-NEGATIVE-PROBE",
+    "assessment": "Unqualified UPDATE invitations SET accepted_at=now() is expected denied, but is a broad attempted mutation. Propose per-run/absent sentinel WHERE for defense in depth, separately approved.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_twelve_force_rls_tables",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_database_cross_user_tenant_and_no_context",
+    "classification": "NEW-UUID-SCOPED",
+    "assessment": "New module identities use uuid4 tenants/users; foreign INSERT denied/DELETE0. Old identities are not reused.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_pool_local_context_reset",
+    "classification": "NEW-UUID-SCOPED",
+    "assessment": "Fresh identities add three users/rows; owner context isolates old users. Current offline audit cannot query old data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_four_activity_evidence_export[ml-attention-cp0]",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_four_activity_evidence_export[math-derivatives-cp1]",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_four_activity_evidence_export[uniform-electric-field-cp2]",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_four_activity_evidence_export[reverse-linked-list-cp3]",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_invalid_batch_rolls_back_all_facts",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_duplicate_digest_conflict_and_revision_conflict",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_concurrent_events_one_revision_winner",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_delete_replay_generation_and_identity_retention",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_bff_csrf_cookie_logout_denial_and_expiry",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_production_target_guard_still_rejects_disposable",
+    "classification": "READ-ONLY",
+    "assessment": "Schema/role/flag/production-target rejection probe; no intended persisted fixture data.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_missing_and_future_head_and_extra_registry_rejected",
+    "classification": "BLOCKED-ADDITIONAL-APPROVAL",
+    "assessment": "Commits global head changes and unqualified DELETE FROM public.alembic_version; fixed b1-extra insert/delete. Propose bounded guarded head mutation and unique run sentinel; not applied.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_concurrent_delete_and_ingest_no_resurrection",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_owner_qualified_session_invitation_fk",
+    "classification": "FIXED-HASH/ROLLBACK",
+    "assessment": "New UUID owners/invite; fixed b/c/d hashes in rollback. Global email-hash uniqueness can collide if unexpected residue exists. Requires future read-only sentinel check, no automatic cleanup.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_bff_rotation_uninvited_and_revocation",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  },
+  {
+    "actual_prior_case_name": "test_two_account_users_owner_export_and_no_cross_delete",
+    "classification": "BLOCKED-GLOBAL-HOUSEKEEPING",
+    "assessment": "Fresh account tenant/user/session/event/idempotency/deletion IDs, but BFF.start/callback may delete expired records from earlier runs globally. Per-run UUIDs alone do not preserve those historical records.",
+    "R1_database_execution": "NOT_EXECUTED"
+  }
+]

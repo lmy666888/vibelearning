@@ -1,0 +1,21 @@
+{
+  "status": "PASS_OFFLINE_PRESERVATION",
+  "baseline_source_reference_files_checked": 1202,
+  "changed_files": [],
+  "V1_filesystem_metadata_entries_checked": 1401,
+  "V1_metadata_drift": [],
+  "indexed_academic_assets_checked": 38,
+  "academic_drift": [],
+  "branch_HEAD_unchanged": true,
+  "production_application_files_modified": false,
+  "V1_R1_files_modified": false,
+  "V1_database_operations": 0,
+  "V2_database_operations": 0,
+  "private_credential_values_read": false,
+  "V2_credentials_generated": false,
+  "V2_namespace_created": false,
+  "candidate_sources_match_manifest": true,
+  "binary_pins_match": true,
+  "AST_files": 9,
+  "git_diff_check_exit": 0
+}

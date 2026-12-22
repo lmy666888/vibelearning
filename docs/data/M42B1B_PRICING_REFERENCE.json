@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "gemini-public-standard-text-2026-11-02-v1",
+  "activationAllowed": false,
+  "currency": "USD",
+  "unit": "per_1000000_tokens",
+  "effectiveDate": null,
+  "effectiveDateNote": "Official historical effective price date not stated; snapshot observed on verification date, not a price guarantee.",
+  "lastVerified": "2026-11-02",
+  "sourceUrl": "https://aistudio.google.com/docs/pricing",
+  "models": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "inputUsdPerMillionTextTokens": "0.30",
+      "outputUsdPerMillionTokensIncludingThinking": "2.50",
+      "freeTierPublished": true,
+      "projectEligibilityVerified": false,
+      "toolsAllowed": false,
+      "searchUsdPer1000BillableUnits": "14",
+      "searchBillingUnit": "individual search request/query for 3.x; grounded prompt for 2.5; consult source for allowances",
+      "cachingAllowed": false,
+      "priceEffectiveDate": null
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "inputUsdPerMillionTextTokens": "0.25",
+      "outputUsdPerMillionTokensIncludingThinking": "1.50",
+      "freeTierPublished": true,
+      "projectEligibilityVerified": false,
+      "toolsAllowed": false,
+      "searchUsdPer1000BillableUnits": "14",
+      "searchBillingUnit": "individual search request/query for 3.x; grounded prompt for 2.5; consult source for allowances",
+      "cachingAllowed": false,
+      "priceEffectiveDate": null
+    },
+    {
+      "model": "gemini-2.5-flash-lite",
+      "inputUsdPerMillionTextTokens": "0.10",
+      "outputUsdPerMillionTokensIncludingThinking": "0.40",
+      "freeTierPublished": true,
+      "projectEligibilityVerified": false,
+      "toolsAllowed": false,
+      "searchUsdPer1000BillableUnits": "35",
+      "searchBillingUnit": "individual search request/query for 3.x; grounded prompt for 2.5; consult source for allowances",
+      "cachingAllowed": false,
+      "priceEffectiveDate": null
+    }
+  ],
+  "futureApproval": {
+    "model": null,
+    "maxRequests": null,
+    "maxTotalUsd": null,
+    "expiresAt": null
+  },
+  "runtimeRequired": {
+    "enabled": false,
+    "requests": 0,
+    "dailyMicroUsd": 0,
+    "monthlyMicroUsd": 0,
+    "globalConcurrency": 0
+  }
+}

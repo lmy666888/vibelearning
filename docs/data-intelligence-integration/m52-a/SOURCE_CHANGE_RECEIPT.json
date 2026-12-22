@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "path": "backend/app/learning_sync/runtime.py",
+      "beforeSHA256": "d03494b99ea0e888ff8e678b9193cd5d4809cdcc5815e52a755c59d0af700a08",
+      "afterSHA256": "1c5845d25565a647c23d08c47323e1794625aa0bcad020656c2c1edd9274b413",
+      "owner_baseline_recovered_by_exact_patch_reversal": true
+    },
+    {
+      "path": "backend/app/learning_sync/account_repository.py",
+      "beforeSHA256": "3bc823889659e65774e96070c9665f31c7060408daa4e0e4aee44e1eef674fc6",
+      "afterSHA256": "f4a112d658b16981b0be0de3f757e4cfcd1020709309896f125336aee6ef0299",
+      "owner_baseline_recovered_by_exact_patch_reversal": true
+    },
+    {
+      "path": "backend/app/learning_sync/schema_contract.py",
+      "before": "ABSENT",
+      "afterSHA256": "20438950f40450d378cff2ca4109e2851dbad161a1c320d19a3861a9ab98ae38"
+    },
+    {
+      "path": "backend/tests/m52_foundation_unit.py",
+      "before": "ABSENT",
+      "afterSHA256": "68e5502f6be44af0b66b7635d254277e93bd6c25ba4a04ca4fb3d57faf97be67"
+    },
+    {
+      "path": "frontend/src/curriculum/identityInventory.test.ts",
+      "before": "ABSENT",
+      "afterSHA256": "ca9a42f6d413305f2b43efcb6b205f25f8425a6ae4b88c2441d4f52988c3804b"
+    },
+    {
+      "path": "frontend/src/account/foundation.test.ts",
+      "before": "ABSENT",
+      "afterSHA256": "685abcc45577ee480e325d0dd66b90b679d6163233c76fc547eb5e25d36fc7f1"
+    }
+  ],
+  "activation": "NOT APPROVED; later source closure must include new schema_contract dependency"
+}

@@ -1,0 +1,2199 @@
+{
+  "date": "2026-11-06",
+  "baseline": "1110cb0b6d9de3c838144fcde39008588ed10781",
+  "branch": "feat/release-hardening-scientific-qa",
+  "environment": {
+    "architecture": "arm64",
+    "node": "24.20.0",
+    "python": "3.13.15",
+    "playwright": "1.64.0"
+  },
+  "baselineVitest": {
+    "passed": 1264,
+    "files": 88
+  },
+  "vitest": {
+    "passed": 1289,
+    "files": 89,
+    "failed": 0
+  },
+  "pytest": {
+    "passed": 1081,
+    "skipped": 27,
+    "failed": 0,
+    "warningCount": 1
+  },
+  "browsers": {
+    "chromium": {
+      "passed": 264,
+      "skipped": 3,
+      "failed": 0
+    },
+    "firefox": {
+      "passed": 253,
+      "skipped": 14,
+      "failed": 0
+    },
+    "webkit": {
+      "passed": 253,
+      "skipped": 14,
+      "failed": 0
+    }
+  },
+  "browserDuration": "10.5m",
+  "browserTotal": 801,
+  "scientificReferenceSamples": 704,
+  "typecheck": "passed",
+  "productionBuild": "passed-with-existing-large-chunk-warnings",
+  "freeze": {
+    "files": 589,
+    "changedDuringFinalRun": 0,
+    "manifestSha256": "08ed50a2b0323e9696b742677d79c737815acc4daded73deeaa1b1169fc696f9"
+  },
+  "sourceFileHashes": {
+    "backend/app/governance/gemini_dev.py": "79937961c55b24e7ff06ff21d9867cde7692c5a864bffde4bb6d6333119c3fce",
+    "backend/tests/test_m51_provider_diagnostics.py": "21ed433f459c2582c739c5406930762c45d3b1d598ac336bb51eae536ccff58d",
+    "frontend/e2e/m49-physical.spec.ts": "936b982e406e8d9bc94048662d9dbe6382da48866f3b52f076504a29f8786800",
+    "frontend/e2e/m50-teaching-twin.spec.ts": "82836c7525f20b48ddc201676a9dd097f549e5f1ea66343996581767f94299ae",
+    "frontend/e2e/m51-teaching.spec.ts": "23fe93a7e256864c702012a76bcf19a060272cc1395ebe6ce175a79ba9aabe5d",
+    "frontend/e2e/m51-ux.spec.ts": "7c19afe92fc07d2a9aa5f8a7457607bcbd900352e9c18bc1e26740870a733ac4",
+    "frontend/src/computerTwin/ComputerTwin.tsx": "73abfa6ee396a2a88f74c1e30e3cb35984a04a768d0cbf23bc031ce6ea283a26",
+    "frontend/src/computerTwin/Scene.tsx": "e095d93058148ba3d1af2d641651309efb4bc4996486573864b91e39487e7212",
+    "frontend/src/computerTwin/physical/PhysicalAssembly.tsx": "250b21ffbcec9388096782bbc86510cd7ce719a8e25d043b6ef2219be4c38d29",
+    "frontend/src/computerTwin/systems/SystemsWorkspace.tsx": "ee980bd1792823428df2f958f25f3b13844331dfc7bd30d64dc612f86d1dbad4",
+    "frontend/src/computerTwin/twin.css": "16b5a10f9128ec9b27be1346714cda3b8af29382cc24ebb433754b09283ee8ce",
+    "frontend/src/intelligence/resources.ts": "41e202b789001a919bc4baffc8f3a88844fac8b7d11fc700813501d62bce3529",
+    "frontend/src/learning/LearningLink.tsx": "5cda07214d8e387f8b4f00af8e38bf60bda22f44c7913863aaac9aa0c3ae64e4",
+    "frontend/src/learning/courses/CourseCatalog.tsx": "80073748f2515eecf6297e3e45e49417116b2362fc7ef65be5fa9fe1876b775b",
+    "frontend/src/learning/courses/CourseOutline.tsx": "16468353cf05eb069bf304d6845a06b1b4a6774bd1ce6ee96c81035a40bdd237",
+    "frontend/src/learning/courses/UnifiedJourney.tsx": "906b2a6b72dcc0905b61a999929ccc5610e950d44bde17a5e4fe6e8f68f4193e",
+    "frontend/src/learning/courses/courses.css": "903b6b13bea3a3d6c3300a6e620a83002e8d1967c285152904fa4c5e38fd28f3",
+    "frontend/src/math/multivariable/Surface3D.tsx": "48e0225719795f43fbea79d43a7ddb9e89a6afe67f5538da3cfc2ca48d6d2a1c",
+    "frontend/src/teaching/LessonInstruction.tsx": "15410d19f81b6b85043a69d62d4f1d47cf4a8347862a7e20d2f766dd8f7f9c5c",
+    "frontend/src/teaching/instruction.test.ts": "8006ca2d2adb37b10570c159846029c621eed59d6cafa3149849f40582c4ff94",
+    "frontend/src/teaching/instruction.ts": "3543ccb1a042526988a5ded13120a5194e586d7188f8efc6648e6d9dcfe295c5",
+    "frontend/src/teaching/loop.ts": "e985b4d88d200628e478cef8c72fc6e3bb7cd0e7681a1561b8cd9331cef46118",
+    "frontend/src/visualization/CameraControls.tsx": "4373b727d3f0b15e3a7378c606aae09eb4cbfc7874f266461403c156249a8870",
+    "frontend/src/visualization/SynchronizedWorkspace.tsx": "48f5853f3e0c9d69070ff29598bbd9520f54c3322e6ff527d5dd2da54d82bdfe",
+    "frontend/src/visualization/cameraInteraction.ts": "6f50db1a6027dbb61eb7114c94af6bb3aaf553eba5544a9ded612d06c1cb305f",
+    "frontend/src/visualization/workspace.css": "534fd47968bf3feb55cdd07a40db34e5bfe5563b376f64c956f131824e81ef5c",
+    "shared/pro-readings.json": "14fd66f3c283c1eaa939195be5094ddbc3f62c93d2cef401517a76553f428fc1"
+  },
+  "userScreenshotsPreserved": 14,
+  "newScreenshots": {
+    "docs/m51-visual/after-system-1024.png": "cd7392cef4a8d162b4475f8f28b8bfbfb0d086385a02cc1334c5ab94d36ab581",
+    "docs/m51-visual/after-system-1366.png": "07a2dfee6739b3400910f302f0999a8f869b94e79a60c9f2becbbe78d2881cad",
+    "docs/m51-visual/after-system-1920.png": "50b0a7a1cc48dc30643a1233ee7e4842fc83ffe54758fb85e333fc330386357f",
+    "docs/m51-visual/after-system-375.png": "24eabf5601b7f3597403268af3580a342bbfb1d5c644f4fa6e1e0bc8843cd4c0",
+    "docs/m51-visual/after-system-390.png": "8623100dcbac0f5a5d77948920b65393d61f88944a3f01cf3e0d595d4442c792",
+    "docs/m51-visual/before-system-1366.png": "c221806140203f1b3619714d7e90d9ef4987468057d3f014ad7a0cda416324b9",
+    "docs/m51-visual/before-system-390.png": "d116c30e33bec36b938b29db4a75771d6b7f7472d9c3a9126179942c450a00ab",
+    "docs/m51-visual/before-wheel-ordinary-zoomed.png": "c2fd0354edffef32a1b0ad48f0966f903c430f16b1644675dadf7092ed55dd72",
+    "docs/m51-visual/before-wheel-original.png": "84be9ef73d3cf72e0f81ab10b8cd1a202a78d04e04d6d714c0d6423ec8656ecf"
+  },
+  "modelConnectivity": "not-executed-no-new-authorization",
+  "geminiLiveRequests": 0,
+  "productionJudgeActivated": false,
+  "githubCI": "not-executed-no-push",
+  "performance": [
+    {
+      "variant": "before-component-only",
+      "loadMs": 1432.2641250000001,
+      "updateMs": 1453.4819169999998,
+      "mounts": {
+        "added": 5,
+        "removed": 5
+      },
+      "limitations": "Same current surrounding UI; only baseline Surface3D restored in control copy. Vite development timings include arbitrary scheduling, not production speed certification."
+    },
+    {
+      "variant": "after",
+      "loadMs": 1256.5671669999997,
+      "updateMs": 1372.7348330000004,
+      "mounts": {
+        "added": 0,
+        "removed": 0
+      },
+      "limitations": "Same current surrounding UI; only baseline Surface3D restored in control copy. Vite development timings include arbitrary scheduling, not production speed certification."
+    },
+    {
+      "variant": "after-route-cycles",
+      "cycles": 12,
+      "transitionMs": [
+        43.500082999999904,
+        30.25316699999985,
+        31.06524999999965,
+        62.45058400000016,
+        38.67637500000001,
+        37.86908299999959,
+        370.3747919999996,
+        43.263584000000264,
+        36.55549999999948,
+        370.9948749999994,
+        41.672583999999915,
+        38.26941600000009
+      ],
+      "documentPreserved": true,
+      "canvasCount": 0,
+      "beforeHeap": {
+        "usedSize": 10750412,
+        "totalSize": 11894784,
+        "embedderHeapUsedSize": 1277808,
+        "backingStorageSize": 8231323
+      },
+      "afterHeap": {
+        "usedSize": 21468456,
+        "totalSize": 23150592,
+        "embedderHeapUsedSize": 2137912,
+        "backingStorageSize": 15092156
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 924,
+        "jsEventListeners": 230
+      },
+      "limitations": "Short synthetic Chromium session, not a proof of absence of leaks or real long-session RAM bounds."
+    }
+  ],
+  "beforeLayout": [
+    {
+      "id": "computer-hardware",
+      "width": 1920,
+      "height": 1080,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1920,
+      "height": 1080,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 486.421875,
+        "height": 486
+      },
+      "toolbar": {
+        "top": 1282.5625,
+        "bottom": 1324.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1382.5625,
+        "bottom": 1405.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1440,
+      "height": 900,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1440,
+      "height": 900,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 405.421875,
+        "height": 405
+      },
+      "toolbar": {
+        "top": 1201.5625,
+        "bottom": 1243.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1301.5625,
+        "bottom": 1324.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1366,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1366,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 346.015625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1142.15625,
+        "bottom": 1184.15625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1242.15625,
+        "bottom": 1265.546875,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1280,
+      "height": 720,
+      "physical": false,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 298.203125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 804.171875,
+        "bottom": 846.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 904.171875,
+        "bottom": 927.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1280,
+      "height": 720,
+      "physical": true,
+      "scene": {
+        "top": -0.1875,
+        "bottom": 323.8125,
+        "height": 324
+      },
+      "toolbar": {
+        "top": 1143.34375,
+        "bottom": 1185.34375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1243.34375,
+        "bottom": 1266.734375,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1024,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 297.3125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.28125,
+        "bottom": 845.28125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.28125,
+        "bottom": 926.671875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 1024,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.3125,
+        "bottom": 345.90625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1215.4375,
+        "bottom": 1257.4375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1315.4375,
+        "bottom": 1338.828125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 768,
+      "height": 1024,
+      "physical": false,
+      "scene": {
+        "top": 0.234375,
+        "bottom": 348.015625,
+        "height": 347.78125
+      },
+      "toolbar": {
+        "top": 872.109375,
+        "bottom": 914.109375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 972.109375,
+        "bottom": 995.5,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 768,
+      "height": 1024,
+      "physical": true,
+      "scene": {
+        "top": 0.015625,
+        "bottom": 460.8125,
+        "height": 460.796875
+      },
+      "toolbar": {
+        "top": 1371.859375,
+        "bottom": 1413.859375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1471.859375,
+        "bottom": 1495.25,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 390,
+      "height": 844,
+      "physical": false,
+      "scene": {
+        "top": -0.25,
+        "bottom": 585.921875,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1106.875,
+        "bottom": 1200.875,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1282.875,
+        "bottom": 1329.65625,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 390,
+      "height": 844,
+      "physical": true,
+      "scene": {
+        "top": -0.078125,
+        "bottom": 359.921875,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1538,
+        "bottom": 1632,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1714,
+        "bottom": 1760.78125,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 375,
+      "height": 667,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 585.703125,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1180.078125,
+        "bottom": 1274.078125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1356.078125,
+        "bottom": 1402.859375,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "computer-hardware",
+      "width": 375,
+      "height": 667,
+      "physical": true,
+      "scene": {
+        "top": -0.296875,
+        "bottom": 359.703125,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1611.203125,
+        "bottom": 1705.203125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1787.203125,
+        "bottom": 1833.984375,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1920,
+      "height": 1080,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1920,
+      "height": 1080,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 486.421875,
+        "height": 486
+      },
+      "toolbar": {
+        "top": 1282.5625,
+        "bottom": 1324.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1382.5625,
+        "bottom": 1405.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1440,
+      "height": 900,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1440,
+      "height": 900,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 405.421875,
+        "height": 405
+      },
+      "toolbar": {
+        "top": 1201.5625,
+        "bottom": 1243.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1301.5625,
+        "bottom": 1324.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1366,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1366,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 346.015625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1142.15625,
+        "bottom": 1184.15625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1242.15625,
+        "bottom": 1265.546875,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1280,
+      "height": 720,
+      "physical": false,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 298.203125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 804.171875,
+        "bottom": 846.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 904.171875,
+        "bottom": 927.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1280,
+      "height": 720,
+      "physical": true,
+      "scene": {
+        "top": -0.1875,
+        "bottom": 323.8125,
+        "height": 324
+      },
+      "toolbar": {
+        "top": 1143.34375,
+        "bottom": 1185.34375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1243.34375,
+        "bottom": 1266.734375,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1024,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 297.3125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.28125,
+        "bottom": 845.28125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.28125,
+        "bottom": 926.671875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 1024,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.3125,
+        "bottom": 345.90625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1215.4375,
+        "bottom": 1257.4375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1315.4375,
+        "bottom": 1338.828125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 768,
+      "height": 1024,
+      "physical": false,
+      "scene": {
+        "top": 0.234375,
+        "bottom": 348.015625,
+        "height": 347.78125
+      },
+      "toolbar": {
+        "top": 872.109375,
+        "bottom": 914.109375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 972.109375,
+        "bottom": 995.5,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 768,
+      "height": 1024,
+      "physical": true,
+      "scene": {
+        "top": 0.015625,
+        "bottom": 460.8125,
+        "height": 460.796875
+      },
+      "toolbar": {
+        "top": 1371.859375,
+        "bottom": 1413.859375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1471.859375,
+        "bottom": 1495.25,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 390,
+      "height": 844,
+      "physical": false,
+      "scene": {
+        "top": -0.25,
+        "bottom": 585.921875,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1106.875,
+        "bottom": 1200.875,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1282.875,
+        "bottom": 1329.65625,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 390,
+      "height": 844,
+      "physical": true,
+      "scene": {
+        "top": -0.078125,
+        "bottom": 359.921875,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1538,
+        "bottom": 1632,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1714,
+        "bottom": 1760.78125,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 375,
+      "height": 667,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 585.703125,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1104.078125,
+        "bottom": 1198.078125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1280.078125,
+        "bottom": 1326.859375,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "virtual-memory",
+      "width": 375,
+      "height": 667,
+      "physical": true,
+      "scene": {
+        "top": -0.296875,
+        "bottom": 359.703125,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1535.203125,
+        "bottom": 1629.203125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1711.203125,
+        "bottom": 1757.984375,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 1920,
+      "height": 1080,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 1920,
+      "height": 1080,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 486.421875,
+        "height": 486
+      },
+      "toolbar": {
+        "top": 1282.5625,
+        "bottom": 1324.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1382.5625,
+        "bottom": 1405.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 1440,
+      "height": 900,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 1440,
+      "height": 900,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 405.421875,
+        "height": 405
+      },
+      "toolbar": {
+        "top": 1201.5625,
+        "bottom": 1243.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1301.5625,
+        "bottom": 1324.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 1366,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 1366,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 346.015625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1142.15625,
+        "bottom": 1184.15625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1242.15625,
+        "bottom": 1265.546875,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 1280,
+      "height": 720,
+      "physical": false,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 298.203125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 804.171875,
+        "bottom": 846.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 904.171875,
+        "bottom": 927.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 1280,
+      "height": 720,
+      "physical": true,
+      "scene": {
+        "top": -0.1875,
+        "bottom": 323.8125,
+        "height": 324
+      },
+      "toolbar": {
+        "top": 1143.34375,
+        "bottom": 1185.34375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1243.34375,
+        "bottom": 1266.734375,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 1024,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 297.3125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.28125,
+        "bottom": 845.28125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.28125,
+        "bottom": 926.671875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 1024,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.3125,
+        "bottom": 345.90625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1215.4375,
+        "bottom": 1257.4375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1315.4375,
+        "bottom": 1338.828125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 768,
+      "height": 1024,
+      "physical": false,
+      "scene": {
+        "top": 0.234375,
+        "bottom": 348.015625,
+        "height": 347.78125
+      },
+      "toolbar": {
+        "top": 872.109375,
+        "bottom": 914.109375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 972.109375,
+        "bottom": 995.5,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 768,
+      "height": 1024,
+      "physical": true,
+      "scene": {
+        "top": 0.015625,
+        "bottom": 460.8125,
+        "height": 460.796875
+      },
+      "toolbar": {
+        "top": 1371.859375,
+        "bottom": 1413.859375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1471.859375,
+        "bottom": 1495.25,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 390,
+      "height": 844,
+      "physical": false,
+      "scene": {
+        "top": -0.25,
+        "bottom": 585.921875,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1106.875,
+        "bottom": 1200.875,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1282.875,
+        "bottom": 1329.65625,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 390,
+      "height": 844,
+      "physical": true,
+      "scene": {
+        "top": -0.078125,
+        "bottom": 359.921875,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1538,
+        "bottom": 1632,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1714,
+        "bottom": 1760.78125,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "system-call",
+      "width": 375,
+      "height": 667,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 585.703125,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1156.078125,
+        "bottom": 1250.078125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1332.078125,
+        "bottom": 1378.859375,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "system-call",
+      "width": 375,
+      "height": 667,
+      "physical": true,
+      "scene": {
+        "top": -0.296875,
+        "bottom": 359.703125,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1587.203125,
+        "bottom": 1681.203125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1763.203125,
+        "bottom": 1809.984375,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1920,
+      "height": 1080,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 329.203125,
+        "height": 329.171875
+      },
+      "toolbar": {
+        "top": 835.171875,
+        "bottom": 877.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 935.171875,
+        "bottom": 958.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1920,
+      "height": 1080,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 486.421875,
+        "height": 486
+      },
+      "toolbar": {
+        "top": 1282.5625,
+        "bottom": 1324.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1382.5625,
+        "bottom": 1405.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1440,
+      "height": 900,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 329.203125,
+        "height": 329.171875
+      },
+      "toolbar": {
+        "top": 835.171875,
+        "bottom": 877.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 935.171875,
+        "bottom": 958.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1440,
+      "height": 900,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 405.421875,
+        "height": 405
+      },
+      "toolbar": {
+        "top": 1201.5625,
+        "bottom": 1243.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1301.5625,
+        "bottom": 1324.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1366,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 329.203125,
+        "height": 329.171875
+      },
+      "toolbar": {
+        "top": 835.171875,
+        "bottom": 877.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 935.171875,
+        "bottom": 958.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1366,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 346.015625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1142.15625,
+        "bottom": 1184.15625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1242.15625,
+        "bottom": 1265.546875,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1280,
+      "height": 720,
+      "physical": false,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 329.59375,
+        "height": 329.171875
+      },
+      "toolbar": {
+        "top": 835.5625,
+        "bottom": 877.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 935.5625,
+        "bottom": 958.953125,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1280,
+      "height": 720,
+      "physical": true,
+      "scene": {
+        "top": -0.1875,
+        "bottom": 323.8125,
+        "height": 324
+      },
+      "toolbar": {
+        "top": 1143.34375,
+        "bottom": 1185.34375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1243.34375,
+        "bottom": 1266.734375,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1024,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 352.09375,
+        "height": 352.5625
+      },
+      "toolbar": {
+        "top": 858.0625,
+        "bottom": 900.0625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 958.0625,
+        "bottom": 981.453125,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 1024,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.3125,
+        "bottom": 345.90625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1215.4375,
+        "bottom": 1257.4375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1315.4375,
+        "bottom": 1338.828125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 768,
+      "height": 1024,
+      "physical": false,
+      "scene": {
+        "top": 0.234375,
+        "bottom": 402.796875,
+        "height": 402.5625
+      },
+      "toolbar": {
+        "top": 926.890625,
+        "bottom": 968.890625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1026.890625,
+        "bottom": 1050.28125,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 768,
+      "height": 1024,
+      "physical": true,
+      "scene": {
+        "top": 0.015625,
+        "bottom": 460.8125,
+        "height": 460.796875
+      },
+      "toolbar": {
+        "top": 1371.859375,
+        "bottom": 1413.859375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1471.859375,
+        "bottom": 1495.25,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 390,
+      "height": 844,
+      "physical": false,
+      "scene": {
+        "top": -0.25,
+        "bottom": 687.484375,
+        "height": 687.734375
+      },
+      "toolbar": {
+        "top": 1208.4375,
+        "bottom": 1302.4375,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1384.4375,
+        "bottom": 1431.21875,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 390,
+      "height": 844,
+      "physical": true,
+      "scene": {
+        "top": -0.078125,
+        "bottom": 359.921875,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1538,
+        "bottom": 1632,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1714,
+        "bottom": 1760.78125,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 375,
+      "height": 667,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 687.265625,
+        "height": 687.734375
+      },
+      "toolbar": {
+        "top": 1205.640625,
+        "bottom": 1299.640625,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1381.640625,
+        "bottom": 1428.421875,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "cpu-gpu-transfer",
+      "width": 375,
+      "height": 667,
+      "physical": true,
+      "scene": {
+        "top": -0.296875,
+        "bottom": 359.703125,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1535.203125,
+        "bottom": 1629.203125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1711.203125,
+        "bottom": 1757.984375,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1920,
+      "height": 1080,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1920,
+      "height": 1080,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 486.421875,
+        "height": 486
+      },
+      "toolbar": {
+        "top": 1282.5625,
+        "bottom": 1324.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1382.5625,
+        "bottom": 1405.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1440,
+      "height": 900,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1440,
+      "height": 900,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 405.421875,
+        "height": 405
+      },
+      "toolbar": {
+        "top": 1201.5625,
+        "bottom": 1243.5625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1301.5625,
+        "bottom": 1324.953125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1366,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": 0.03125,
+        "bottom": 297.8125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.78125,
+        "bottom": 845.78125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.78125,
+        "bottom": 927.171875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1366,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 346.015625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1142.15625,
+        "bottom": 1184.15625,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1242.15625,
+        "bottom": 1265.546875,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1280,
+      "height": 720,
+      "physical": false,
+      "scene": {
+        "top": 0.421875,
+        "bottom": 298.203125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 804.171875,
+        "bottom": 846.171875,
+        "height": 42
+      },
+      "explanation": {
+        "top": 904.171875,
+        "bottom": 927.5625,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1280,
+      "height": 720,
+      "physical": true,
+      "scene": {
+        "top": -0.1875,
+        "bottom": 323.8125,
+        "height": 324
+      },
+      "toolbar": {
+        "top": 1143.34375,
+        "bottom": 1185.34375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1243.34375,
+        "bottom": 1266.734375,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1024,
+      "height": 768,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 297.3125,
+        "height": 297.78125
+      },
+      "toolbar": {
+        "top": 803.28125,
+        "bottom": 845.28125,
+        "height": 42
+      },
+      "explanation": {
+        "top": 903.28125,
+        "bottom": 926.671875,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 1024,
+      "height": 768,
+      "physical": true,
+      "scene": {
+        "top": 0.3125,
+        "bottom": 345.90625,
+        "height": 345.59375
+      },
+      "toolbar": {
+        "top": 1215.4375,
+        "bottom": 1257.4375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1315.4375,
+        "bottom": 1338.828125,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 768,
+      "height": 1024,
+      "physical": false,
+      "scene": {
+        "top": 0.234375,
+        "bottom": 348.015625,
+        "height": 347.78125
+      },
+      "toolbar": {
+        "top": 872.109375,
+        "bottom": 914.109375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 972.109375,
+        "bottom": 995.5,
+        "height": 23.390625
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 768,
+      "height": 1024,
+      "physical": true,
+      "scene": {
+        "top": 0.015625,
+        "bottom": 460.8125,
+        "height": 460.796875
+      },
+      "toolbar": {
+        "top": 1371.859375,
+        "bottom": 1413.859375,
+        "height": 42
+      },
+      "explanation": {
+        "top": 1471.859375,
+        "bottom": 1495.25,
+        "height": 23.390625
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 390,
+      "height": 844,
+      "physical": false,
+      "scene": {
+        "top": -0.25,
+        "bottom": 585.921875,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1106.875,
+        "bottom": 1200.875,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1282.875,
+        "bottom": 1329.65625,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 390,
+      "height": 844,
+      "physical": true,
+      "scene": {
+        "top": -0.078125,
+        "bottom": 359.921875,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1538,
+        "bottom": 1632,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1714,
+        "bottom": 1760.78125,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 375,
+      "height": 667,
+      "physical": false,
+      "scene": {
+        "top": -0.46875,
+        "bottom": 585.703125,
+        "height": 586.171875
+      },
+      "toolbar": {
+        "top": 1180.078125,
+        "bottom": 1274.078125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1356.078125,
+        "bottom": 1402.859375,
+        "height": 46.78125
+      },
+      "overflow": false
+    },
+    {
+      "id": "garbage-collection",
+      "width": 375,
+      "height": 667,
+      "physical": true,
+      "scene": {
+        "top": -0.296875,
+        "bottom": 359.703125,
+        "height": 360
+      },
+      "toolbar": {
+        "top": 1611.203125,
+        "bottom": 1705.203125,
+        "height": 94
+      },
+      "explanation": {
+        "top": 1787.203125,
+        "bottom": 1833.984375,
+        "height": 46.78125
+      },
+      "overflow": false,
+      "pageScrollDelta": 0,
+      "renderChanged": false
+    },
+    {
+      "zoom": 1,
+      "reflowProxy": true,
+      "overflow": false
+    },
+    {
+      "zoom": 1.25,
+      "reflowProxy": true,
+      "overflow": false
+    },
+    {
+      "zoom": 1.5,
+      "reflowProxy": true,
+      "overflow": false
+    },
+    {
+      "zoom": 2,
+      "reflowProxy": true,
+      "overflow": false
+    }
+  ],
+  "afterLayout": [
+    {
+      "width": 1920,
+      "height": 768,
+      "overflow": false,
+      "toolbar": {
+        "x": 250,
+        "y": 0.015625,
+        "width": 1420,
+        "height": 162,
+        "top": 0.015625,
+        "right": 1670,
+        "bottom": 162.015625,
+        "left": 250
+      },
+      "explanation": {
+        "x": 1050.8125,
+        "y": 237.015625,
+        "width": 600.1875,
+        "height": 26.390625,
+        "top": 237.015625,
+        "right": 1651,
+        "bottom": 263.40625,
+        "left": 1050.8125
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "toolbar": {
+        "x": 40,
+        "y": 0.015625,
+        "width": 1286,
+        "height": 162,
+        "top": 0.015625,
+        "right": 1326,
+        "bottom": 162.015625,
+        "left": 40
+      },
+      "explanation": {
+        "x": 767.71875,
+        "y": 237.015625,
+        "width": 539.28125,
+        "height": 52.78125,
+        "top": 237.015625,
+        "right": 1307,
+        "bottom": 289.796875,
+        "left": 767.71875
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "toolbar": {
+        "x": 30.71875,
+        "y": 0,
+        "width": 962.5625,
+        "height": 162,
+        "top": 0,
+        "right": 993.28125,
+        "bottom": 162,
+        "left": 30.71875
+      },
+      "explanation": {
+        "x": 582.015625,
+        "y": 236.515625,
+        "width": 392.265625,
+        "height": 52.78125,
+        "top": 236.515625,
+        "right": 974.28125,
+        "bottom": 289.296875,
+        "left": 582.015625
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "toolbar": {
+        "x": 12,
+        "y": -0.0625,
+        "width": 366,
+        "height": 210,
+        "top": -0.0625,
+        "right": 378,
+        "bottom": 209.9375,
+        "left": 12
+      },
+      "explanation": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "overflow": false,
+      "toolbar": {
+        "x": 12,
+        "y": -0.28125,
+        "width": 351,
+        "height": 262,
+        "top": -0.28125,
+        "right": 363,
+        "bottom": 261.71875,
+        "left": 12
+      },
+      "explanation": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  ],
+  "layoutLimitations": "Before scene top-aligned; after toolbar top-aligned, so coordinates are not direct speed/size comparisons. Hidden mobile explanation bounding boxes are zero; use panel-switch tests instead. Zoom cases are reflow proxies, not native zoom.",
+  "skipReasons": {
+    "pytest": [
+      "24 real Judge/worker cases require approved isolated runtime",
+      "3 dedicated Redis integrations unavailable"
+    ],
+    "browsers": [
+      "6 real Judge",
+      "3 external continuous playback",
+      "22 existing Chromium-only browser-Python/journey cases"
+    ]
+  },
+  "staticRelease": {
+    "staticSafety": "passed",
+    "publicBetaReady": false,
+    "launchBlockers": [
+      "real-identity-signin-and-revocation",
+      "production-postgres-role-tls-backup-restore",
+      "account-sync-browser-e2e",
+      "durable-budget-provider-dispatch-review",
+      "human-content-approval",
+      "physical-mobile-and-screenreader",
+      "canonical-https-csp-smoke",
+      "mainland-network-tests-if-targeted",
+      "operator-support-and-spending-approval"
+    ]
+  },
+  "staticJudgePlan": {
+    "status": "OFFLINE_STRUCTURAL_CHECKS_PASSED",
+    "errors": [],
+    "terraform_validate": "NOT_EXECUTED",
+    "deployment_approved": false,
+    "sandbox_verified": false,
+    "student_execution_enabled": false
+  },
+  "sourceCommit": "5bc2e52045ba240c9f720ef21a026904f29af2a6",
+  "acceptanceHealth": {
+    "frontend": {
+      "http": 200
+    },
+    "backend": {
+      "http": 200
+    },
+    "judge": {
+      "http": 200,
+      "executionEnabled": false
+    },
+    "liveGateway": {
+      "http": 503,
+      "code": "LIVE_DEV_DISABLED"
+    }
+  }
+}

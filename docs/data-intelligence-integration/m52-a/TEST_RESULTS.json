@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS",
+  "unique_tests_passed": 97,
+  "results": [
+    {
+      "name": "foundation",
+      "command": "PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -B -m unittest discover -s backend/tests -p m52_foundation_unit.py -v",
+      "log": "TEST_FOUNDATION.log",
+      "status": "PASS",
+      "exit_status": 0,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "scope": "pure/mocked repository, readiness, configuration and ML input contracts",
+      "not_collected": "All other suites; not counted as skipped or deselected"
+    },
+    {
+      "name": "gate",
+      "command": "PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -B -m unittest discover -s backend/tests -p test_m52_gate_v2_unit.py -v",
+      "log": "TEST_GATE_V2.log",
+      "status": "PASS",
+      "exit_status": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "scope": "stdlib/synthetic filesystem/fake SQL; independent process audit hook",
+      "not_collected": "All other suites; not counted as skipped or deselected"
+    },
+    {
+      "name": "frontend",
+      "command": "M52_A_CONTENT_INVENTORY=/Users/mingyi/Projects/vibelearning-ai/docs/data-intelligence-integration/m52-a/CONTENT_IDENTITY_INVENTORY.json frontend/node_modules/.bin/vitest run --root frontend src/curriculum/identityInventory.test.ts src/account/foundation.test.ts src/sync/account.test.ts",
+      "log": "TEST_FRONTEND.log",
+      "status": "PASS",
+      "exit_status": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "scope": "pure TS catalogs and jsdom mocked HTTP/storage/hooks",
+      "not_collected": "All other suites; not counted as skipped or deselected"
+    },
+    {
+      "name": "TypeScript",
+      "command": "frontend/node_modules/.bin/tsc --project frontend/tsconfig.json --noEmit",
+      "log": "TEST_TYPESCRIPT.log",
+      "status": "PASS",
+      "exit_status": 0,
+      "scope": "Static only; no emitted build or server",
+      "passed": null,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0
+    }
+  ],
+  "development_history": [
+    {
+      "check": "First TypeScript attempt",
+      "exit_status": 1,
+      "finding": "New test imported node standard-library typings absent from browser tsconfig",
+      "resolution": "Existing Vitest typed importActual pattern; no dependency or tsconfig change; final typecheck passed"
+    },
+    {
+      "check": "Initial foundation run",
+      "passed": 28,
+      "note": "Superseded by final33, not added to total"
+    },
+    {
+      "check": "Frontend repeated during correction",
+      "passed": 22,
+      "note": "Final unique scope22; reruns not added to total"
+    }
+  ],
+  "not_executed": [
+    "Any PostgreSQL connection/lifecycle/SQL/migration/grant/RLS acceptance",
+    "Full Pytest/Vitest suites, E2E or production build",
+    "Real Google/invitations/user-data export or deletion",
+    "Model deserialization, inference, training or environment activation",
+    "Cloud/provider/network calls",
+    "Future point-in-time feature builder or vertical slice"
+  ]
+}

@@ -1,9 +1,11 @@
+import {GeneratedLanguageNotice} from '../../i18n/GeneratedLanguageNotice';
+import {t,l,useLocale,errorText} from '../../i18n/index';
 import { PhysicsPreviewTable } from './PhysicsPreviewTable';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSimulationStore } from '../../stores/simulationStore';
 import { capturePlanRequest, planAction, planIsCurrent, type PlanRequest, type PlanResult } from '../../services/actions';
 import { TutorRequestError } from '../../services/tutor';
-export function ExperimentActionForm() {
+export function ExperimentActionForm() {useLocale();
   const [instruction, setInstruction] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,24 +49,25 @@ export function ExperimentActionForm() {
   }
   function cancel() { captured.current = null; setResult(null); setStale(false); setFeedback('Proposal cancelled. Experiment unchanged.'); }
   return <div>
-    <p>Describe one experiment change. Review the verified preview and confirm before anything changes. Values are shown in SI units.</p>
+    <p>{t("tutor:describe_one_experiment_change_review_the_verified_preview_and_confirm_before_anything_changes_")}</p>
     <form onSubmit={submit} aria-busy={loading}>
-      <label htmlFor="experiment-instruction">Experiment change instruction</label>
+      <label htmlFor="experiment-instruction">{t("tutor:experiment_change_instruction")}</label>
       <textarea id="experiment-instruction" rows={3} maxLength={2000} value={instruction} disabled={loading}
-        onChange={event => setInstruction(event.target.value)} placeholder="Double the vertical electric field." />
-      <div className="tutor-actions"><small>{instruction.length}/2000 · One proposal per request.</small>
-        <button type="submit" className="primary" disabled={loading || !instruction.trim()}>{loading ? 'Planning…' : 'Preview experiment change'}</button></div>
+        onChange={event => setInstruction(event.target.value)} placeholder={t("tutor:double_the_vertical_electric_field")} />
+      <div className="tutor-actions"><small>{instruction.length}{t("tutor:2000_one_proposal_per_request")}</small>
+        <button type="submit" className="primary" disabled={loading || !instruction.trim()}>{loading ? t('tutor:planning') : t("tutor:preview_experiment_change")}</button></div>
     </form>
-    {loading && <p role="status">Planning from a captured snapshot… Playback remains available.</p>}
-    {error && <p role="alert">{error}</p>}
-    {result?.status === 'clarification_needed' && <p role="status">Clarification needed: {result.explanation}</p>}
-    {result?.status === 'proposal' && <article className="tutor-result" aria-label="AI action proposal">
-      <h3>Proposed experiment change</h3><p>{result.explanation}</p>
-      <p><strong>Confirmation required.</strong> Preview calculated with F = qE and a = F/m. Confirmation pauses playback and resets time and trajectory to t = 0.</p>
+    {loading && <p role="status">{t("tutor:planning_from_a_captured_snapshot_playback_remains_available")}</p>}
+    {error && <p role="alert">{errorText(error)}</p>}
+    {result&&<GeneratedLanguageNotice text={result.explanation}/>}
+    {result?.status === 'clarification_needed' && <p role="status">{t("tutor:clarification_needed")} {result.explanation}</p>}
+    {result?.status === 'proposal' && <article className="tutor-result" aria-label={t("tutor:ai_action_proposal")}>
+      <h3>{t("tutor:proposed_experiment_change")}</h3><p>{result.explanation}</p>
+      <p><strong>{t("tutor:confirmation_required_2")}</strong> {t("tutor:preview_calculated_with_f_qe_and_a_f_m_confirmation_pauses_playback_and_resets_time_and_traject")}</p>
       <PhysicsPreviewTable before={result.before} after={result.after} />
-      {stale && <p role="status" className="stale-notice">Stale proposal: experiment parameters or reset state changed. Regenerate the proposal.</p>}
-      <div className="buttons"><button className="primary" disabled={stale} onClick={confirm}>Confirm experiment change</button><button onClick={cancel}>Cancel proposal</button></div>
+      {stale && <p role="status" className="stale-notice">{t("tutor:stale_proposal_experiment_parameters_or_reset_state_changed_regenerate_the_proposal")}</p>}
+      <div className="buttons"><button className="primary" disabled={stale} onClick={confirm}>{t("tutor:confirm_experiment_change")}</button><button onClick={cancel}>{t("tutor:cancel_proposal")}</button></div>
     </article>}
-    {feedback && <p role="status">{feedback}</p>}
+    {feedback && <p role="status">{l(feedback)}</p>}
   </div>;
 }

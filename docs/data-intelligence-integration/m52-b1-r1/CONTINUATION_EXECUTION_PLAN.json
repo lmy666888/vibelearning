@@ -1,0 +1,137 @@
+{
+  "plan_id": "m52-b1-r1-continuation-candidate-20261207-v1",
+  "status": "NEEDS_CHANGES_NOT_EXECUTION_READY",
+  "execution_authorized": false,
+  "source_only_authorization": "Diagnostic candidate correction and offline preparation only",
+  "original_plan_id": "m52-b1-disposable-20261207-v1",
+  "original_plan_sha256": "68ef150e246ead8661ebd5e368817e8e251da538e0c6c2ccb06a79b8ca64b309",
+  "original_source_manifest_sha256": "065b0cf4a2d1c84a08b80be5c64b618d0d76d3448163cc6304fc9291d57a6a6a",
+  "original_shutdown_receipt_sha256": "9d1c205e908543e1bc3b55849e6e018e1699fc873321325ec213c105a0209ae1",
+  "original_junit_sha256": "9238ee410cf3cd94a1ffeacd2e02364ac9579065898cc197931b1a2ae1e8e87c",
+  "expected_system_identifier": "7716719885741437435",
+  "target": {
+    "postgres": "17.11",
+    "port": 55434,
+    "database": "vl_m52_b1",
+    "root": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1",
+    "data": "/Users/mingyi/Documents/Codex/tmp-vl-m52b1-20261207-v1/data",
+    "socket": "/Users/mingyi/.local/run/vl-m52b1-20261207-v1",
+    "tcp": false
+  },
+  "mandatory_blocking_decisions": [
+    "Approve a historical-data-preserving test-only BFF cleanup design or explicitly revise the preservation requirement; not silently applied",
+    "Approve bounded catalog/denied-write probes and exclusive metadata-test strategy; no bulk deletion",
+    "Review/approve versioned new-journal target adapter and actual bounded process/lifecycle operator; original state is immutable"
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "stage": "verify-inputs",
+      "required_behavior": "Verify new separately approved source/plan hashes plus original immutable source/plan/failure/state references. Refuse unresolved fixture decisions.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 2,
+      "stage": "attest-stopped",
+      "required_behavior": "Offline control ID7716719885741437435, exact data/root inode/device/uid/config/bin/private modes, absent PID/socket and available55434 metadata.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 3,
+      "stage": "start-existing",
+      "required_behavior": "New approved operator starts only existing exact pg_ctl -D; no init/config rewrite or credentials/roles/database changes. Record new journal PID; old receipt remains stopped/failed.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 4,
+      "stage": "attest-live-head",
+      "required_behavior": "Bootstrap read-only actual system ID/data_directory/db/version/no TCP and head003; save historical-row baseline privately before any test writes.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 5,
+      "stage": "verify-security",
+      "required_behavior": "Actual existing role flags/memberships/ACL/RLS policies, SCRAM boolean/HBA rules; no grants replay or repairs.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 6,
+      "stage": "run27",
+      "required_behavior": "Run all27 candidate integration cases only after separately approved isolation/target adapter; preserve actual numeric code, bounded sanitized streams and original private JUnit before propagating failure.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 7,
+      "stage": "require27",
+      "required_behavior": "Require collected27/passed27/failed0/errors0/skipped0/deselected0 from actual process and actual JUnit; no prospective counts.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 8,
+      "stage": "snapshot-before",
+      "required_behavior": "Snapshot deterministic per-table counts/row digest multisets after tests; independently compare preserved historical memberships to pre-test private baseline.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 9,
+      "stage": "restart-existing",
+      "required_behavior": "Close pools and perform exact verified stop/start of same cluster; no data import/rebuild/reseed. Record new PID in new attempt only.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 10,
+      "stage": "compare-after",
+      "required_behavior": "Revalidate live identity/head/security as required, compare all before/after table counts/digests and old-row preservation.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 11,
+      "stage": "collect-safe-evidence",
+      "required_behavior": "Actual complete constraints/PK/FK/UQ/CHECK/index/policy/role/HBA/SCRAM metadata, no passwords, tokens, DSNs or raw rows.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 12,
+      "stage": "stop-existing",
+      "required_behavior": "Normal verified shutdown of exact new-attempt process; confirm stopped control/PID/socket/listener state; retain all files.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 13,
+      "stage": "preserve",
+      "required_behavior": "Rehash source/binaries/original evidence and academic indexed assets; no original receipt/history edits; no other DB operations.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    },
+    {
+      "order": 14,
+      "stage": "acceptance",
+      "required_behavior": "New self-contained actual acceptance packet with numeric exits/JUnit/restart/shutdown/preservation evidence. Original B.1 PARTIAL stays historical; no onward milestone.",
+      "execution_status": "NOT_EXECUTED",
+      "mandatory_failure": "Persist safe evidence and stop normal progression; verified same-target failure-stop only if identity complete"
+    }
+  ],
+  "prohibited": [
+    "Cluster/database/role/credential recreation",
+    "initdb/reconstruct/reset",
+    "Migration/grant replay",
+    "Original state or historical evidence mutation",
+    "5432/5433/55432/55433 access",
+    "Real Google/cloud/providers/models/dependencies/Git/deployment/new milestones"
+  ],
+  "candidate_operator_state": "Only offline protocol/evidence helper implemented; no start/connect/SQL/lifecycle executable prepared as ready",
+  "acceptance_requirement": "All remaining conditions need actual separately approved execution. Offline29 tests cannot satisfy real27.",
+  "source_manifest_sha256": "af094290a030392ba6104524dbe5cdfa8f785e69dd6427c0368da9052dcc231c"
+}

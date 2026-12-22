@@ -1,0 +1,34 @@
+test_accept_28p01_with_attested_context (__main__.Diagnostics.test_accept_28p01_with_attested_context) ... ok
+test_accept_actual_shaped_none_sqlstate (__main__.Diagnostics.test_accept_actual_shaped_none_sqlstate) ... ok
+test_actual_candidate_test_accepts_observed_rejection_without_connecting (__main__.Diagnostics.test_actual_candidate_test_accepts_observed_rejection_without_connecting) ... ok
+test_actual_candidate_test_rejects_wrong_password_success (__main__.Diagnostics.test_actual_candidate_test_rejects_wrong_password_success) ... ok
+test_bounds (__main__.Diagnostics.test_bounds) ... ok
+test_missing_socket (__main__.Diagnostics.test_missing_socket) ... ok
+test_no_error_is_not_rejection (__main__.Diagnostics.test_no_error_is_not_rejection) ... ok
+test_require_actual_operational_error_type (__main__.Diagnostics.test_require_actual_operational_error_type) ... ok
+test_require_independent_attestation (__main__.Diagnostics.test_require_independent_attestation) ... ok
+test_substring_spoof_or_multiple_target_lines (__main__.Diagnostics.test_substring_spoof_or_multiple_target_lines) ... ok
+test_timeout (__main__.Diagnostics.test_timeout) ... ok
+test_unexpected_sqlstate (__main__.Diagnostics.test_unexpected_sqlstate) ... ok
+test_unreachable (__main__.Diagnostics.test_unreachable) ... ok
+test_unrelated_operational_error (__main__.Diagnostics.test_unrelated_operational_error) ... ok
+test_wrong_role (__main__.Diagnostics.test_wrong_role) ... ok
+test_wrong_role_even_with_28p01 (__main__.Diagnostics.test_wrong_role_even_with_28p01) ... ok
+test_wrong_socket (__main__.Diagnostics.test_wrong_socket) ... ok
+test_wrong_socket_even_with_28p01 (__main__.Diagnostics.test_wrong_socket_even_with_28p01) ... ok
+test_blocked_fixture_review_cannot_start (__main__.Protocol.test_blocked_fixture_review_cannot_start) ... ok
+test_exact27_required (__main__.Protocol.test_exact27_required) ... ok
+test_failed_attempt_cannot_resume_as_pass (__main__.Protocol.test_failed_attempt_cannot_resume_as_pass) ... ok
+test_identity_no_unrelated_targets (__main__.Protocol.test_identity_no_unrelated_targets) ... ok
+test_missing_junit_does_not_lose_child_code (__main__.Protocol.test_missing_junit_does_not_lose_child_code) ... ok
+test_no_execution_approval (__main__.Protocol.test_no_execution_approval) ... ok
+test_nonzero_code_persisted_before_raise_and_junit_kept (__main__.Protocol.test_nonzero_code_persisted_before_raise_and_junit_kept) ... ok
+test_numeric_row_is_not_logged (__main__.Protocol.test_numeric_row_is_not_logged) ... ok
+test_output_redaction_and_bounds (__main__.Protocol.test_output_redaction_and_bounds) ... ok
+test_reject_out_of_order_stage (__main__.Protocol.test_reject_out_of_order_stage) ... ok
+test_signal_code_not_suppressed (__main__.Protocol.test_signal_code_not_suppressed) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.008s
+
+OK

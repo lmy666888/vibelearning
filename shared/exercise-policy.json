@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "maxCandidates": 16,
+  "maxResults": 4,
+  "externalEnabled": false,
+  "sources": [{
+    "id": "openstax-derivative-section",
+    "title": "OpenStax Calculus Volume 1 — Defining the Derivative",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+    "language": "en",
+    "conceptId": "secant-derivative",
+    "difficulty": "introductory",
+    "verification": "public-page-metadata-verified",
+    "verifiedAt": "2026-11-04",
+    "license": "CC-BY-NC-SA-4.0; metadata/link only here",
+    "authority": "retrieved-unreviewed-candidate",
+    "display": "link-only",
+    "answerVerified": false,
+    "humanReview": "pending"
+  }]
+}

@@ -1,0 +1,75 @@
+{
+  "milestone": "M5.2-B.1",
+  "date": "2026-12-07",
+  "verdict": "READY FOR EXECUTION APPROVAL",
+  "meaning": "Prepared exact scope/source/test plan only; NOT a PostgreSQL integration PASS",
+  "owner_execution_approval": "PENDING",
+  "plan_id": "m52-b1-disposable-20261207-v1",
+  "execution_plan_sha256": "68ef150e246ead8661ebd5e368817e8e251da538e0c6c2ccb06a79b8ca64b309",
+  "candidate_source_manifest_sha256": "065b0cf4a2d1c84a08b80be5c64b618d0d76d3448163cc6304fc9291d57a6a6a",
+  "source_files": 159,
+  "binary_pins": 6,
+  "current_checks": [
+    {
+      "name": "Pure readiness unit",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "exit_status": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -B docs/data-intelligence-integration/m52-b1/prepared/readiness_unit.py -v",
+      "log": "READINESS_UNIT.log"
+    },
+    {
+      "name": "AST only",
+      "status": "PASS",
+      "files": 4
+    },
+    {
+      "name": "Source/binary candidate hash reconciliation",
+      "status": "PASS"
+    },
+    {
+      "name": "Grant byte derivation",
+      "status": "PASS; no SQL execution"
+    },
+    {
+      "name": "OS listener and binary metadata",
+      "status": "OBSERVED; not a reservation",
+      "receipt": "READ_ONLY_PREFLIGHT.json"
+    },
+    {
+      "name": "git diff --check",
+      "status": "PASS",
+      "exit_status": 0
+    },
+    {
+      "name": "Preservation",
+      "status": "PASS",
+      "receipt": "PRESERVATION_ACCEPTANCE.json"
+    }
+  ],
+  "prepared_not_executed": {
+    "db_test_functions": 24,
+    "prospective_parameterized_cases": 27,
+    "operator_stages": 14,
+    "failure_stop": "PREPARED_NOT_EXECUTED"
+  },
+  "not_verified": [
+    "Fresh migration001\u2013003",
+    "SQL syntax/constraints/effective grants/SCRAM/RLS/locking",
+    "Restart/persistence/cleanup",
+    "Real configured_runtime55432 receipt/passfile/IdP/main composition",
+    "Real Google/invitation CLI/HTTPS/browser",
+    "Runtime dependency/shared-library compatibility"
+  ],
+  "new_findings": [
+    "Set-based registry readiness relies on real PK; no observed DB duplicate asserted",
+    "Historical v2 explicit18 hash entries unchanged but do not cover full changed runtime/repository dependency closure"
+  ],
+  "production_guards_weakened": false,
+  "persistent_gate_db_approved": false,
+  "stop_before": "Any operator stage / DB connection / init / SQL / lifecycle",
+  "next_approval": "Exact plan ID and hash, synthetic disposable target only, no-delete cleanup"
+}

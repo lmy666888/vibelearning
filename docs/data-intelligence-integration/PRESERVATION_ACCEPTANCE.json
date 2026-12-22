@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Preexisting nonsecret repository files and indexed academic/product evidence only; credential/private paths excluded",
+  "repository_files_checked": 1089,
+  "source_evidence_files_checked": 113,
+  "changed_repository_files": [],
+  "changed_evidence_ids": [],
+  "unexpected_git_status_entries": [],
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "only_authorized_new_directory": "docs/data-intelligence-integration/",
+  "git_comparison_method": "Expanded untracked paths normalized against original collapsed directory entries and original hashed files."
+}

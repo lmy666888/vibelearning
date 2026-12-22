@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "review": "primary-page-metadata-checked-human-pending",
+  "verifiedAt": "2026-11-06",
+  "readings": [
+    {
+      "id": "pro-tokens",
+      "kind": "reading",
+      "title": "Words and Tokens — Jurafsky & Martin",
+      "canonicalUrl": "https://web.stanford.edu/~jurafsky/slp3/2.pdf",
+      "language": "en",
+      "activityIds": [
+        "ml-tokenization",
+        "ml-embeddings",
+        "ml-inference"
+      ]
+    },
+    {
+      "id": "pro-attention",
+      "kind": "reading",
+      "title": "Attention Is All You Need",
+      "canonicalUrl": "https://arxiv.org/abs/1706.03762",
+      "language": "en",
+      "activityIds": [
+        "ml-attention",
+        "ml-transformers",
+        "ml-embeddings",
+        "ml-inference"
+      ]
+    },
+    {
+      "id": "pro-rag",
+      "kind": "reading",
+      "title": "Retrieval-Augmented Generation",
+      "canonicalUrl": "https://arxiv.org/abs/2005.11401",
+      "language": "en",
+      "activityIds": [
+        "ml-rag"
+      ]
+    },
+    {
+      "id": "pro-cnn",
+      "kind": "reading",
+      "title": "Stanford CS231n: Convolutional Networks",
+      "canonicalUrl": "https://cs231n.github.io/convolutional-networks/",
+      "language": "en",
+      "activityIds": [
+        "ml-cnn"
+      ]
+    },
+    {
+      "id": "pro-calibration",
+      "kind": "reading",
+      "title": "scikit-learn: Probability calibration",
+      "canonicalUrl": "https://scikit-learn.org/stable/modules/calibration.html",
+      "language": "en",
+      "activityIds": [
+        "ml-evaluation",
+        "math-probability"
+      ]
+    },
+    {
+      "id": "pro-linear",
+      "kind": "reading",
+      "title": "MIT 18.06 Linear Algebra",
+      "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "language": "en",
+      "activityIds": [
+        "math-eigensystem",
+        "math-vectors",
+        "ml-embeddings"
+      ]
+    },
+    {
+      "id": "pro-convex",
+      "kind": "reading",
+      "title": "Boyd & Vandenberghe: Convex Optimization",
+      "canonicalUrl": "https://web.stanford.edu/~boyd/cvxbook/",
+      "language": "en",
+      "activityIds": [
+        "math-curvature",
+        "math-constrained-optimization",
+        "math-surfaces",
+        "ml-gradient-descent"
+      ]
+    },
+    {
+      "id": "pro-derivative",
+      "kind": "reading",
+      "title": "OpenStax: Defining the Derivative",
+      "canonicalUrl": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+      "language": "en",
+      "activityIds": [
+        "math-derivatives",
+        "math-curvature"
+      ]
+    },
+    {
+      "id": "pro-field",
+      "kind": "reading",
+      "title": "OpenStax: Electric Field",
+      "canonicalUrl": "https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field",
+      "language": "en",
+      "activityIds": [
+        "uniform-electric-field",
+        "multi-zone-em"
+      ]
+    },
+    {
+      "id": "pro-pages",
+      "kind": "reading",
+      "title": "Linux: Page Tables",
+      "canonicalUrl": "https://docs.kernel.org/mm/page_tables.html",
+      "language": "en",
+      "activityIds": [
+        "virtual-memory",
+        "computer-hardware",
+        "system-call"
+      ]
+    },
+    {
+      "id": "pro-projection",
+      "kind": "reading",
+      "title": "MIT 18.06SC — Projections onto Subspaces",
+      "canonicalUrl": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/",
+      "language": "en",
+      "activityIds": [
+        "math-vectors",
+        "math-constrained-optimization"
+      ]
+    },
+    {
+      "id": "pro-cnn-zh",
+      "kind": "reading",
+      "title": "动手学深度学习 — 填充和步幅",
+      "canonicalUrl": "https://zh.d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html",
+      "language": "zh-CN",
+      "activityIds": [
+        "ml-cnn"
+      ]
+    }
+  ]
+}

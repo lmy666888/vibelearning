@@ -1,0 +1,1012 @@
+{
+  "verification": {
+    "mode": "read-only static / frozen-file verification",
+    "date": "2026-12-07",
+    "product_tables_from_create": 21,
+    "part2_tables": 20,
+    "part1_entities": 18,
+    "part1_relationship_edges": 22,
+    "current_activity_placements": 47,
+    "activities_by_lab": {
+      "math": 11,
+      "physics": 7,
+      "cs": 19,
+      "ml": 10
+    },
+    "declared_academic_courses": 50,
+    "populated_academic_courses": 21,
+    "all_activity_placements_in_policy": true,
+    "models_hash_match": 10,
+    "model_count": 10,
+    "source_pin_matches": true,
+    "live_connections": 0,
+    "model_deserializations": 0,
+    "runtime_tests_executed": [],
+    "not_executed": [
+      "Vitest/Pytest/Playwright runtime suites",
+      "PostgreSQL connections or SQL",
+      "Cloud/provider calls",
+      "Fresh rebuild",
+      "Load/capacity benchmarks"
+    ],
+    "part2_final_payload": {
+      "entries": 134,
+      "all_match": true,
+      "final_zip_at_receipt_path": "NOT_AVAILABLE",
+      "payload_located_by_receipt": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-18-vibelearning-part2/submission-final-2026-11-19/li_p2_su26"
+    },
+    "part3_final_archive": {
+      "sha_matches": true,
+      "crc_pass": true,
+      "embedded_checksum_entries": 260,
+      "all_match": true
+    }
+  },
+  "part1": {
+    "source_sha256": "614b001ca34432488917fa1c5caca6197ce306802c4f54baadac4acfc9f1c9f7",
+    "entities": [
+      {
+        "entity": "USER",
+        "attributes_from_original": "USER | PK user_id | status | created_at |  | "
+      },
+      {
+        "entity": "ENROLLMENT",
+        "attributes_from_original": "ENROLLMENT | PK enrollment_id | FK user_id | FK course_id | status |  | "
+      },
+      {
+        "entity": "COURSE",
+        "attributes_from_original": "COURSE | PK course_id | title | subject | status |  | "
+      },
+      {
+        "entity": "MODULE",
+        "attributes_from_original": "MODULE | PK module_id | FK course_id | title | position |  | "
+      },
+      {
+        "entity": "LESSON",
+        "attributes_from_original": "LESSON | PK lesson_id | FK module_id | title | content_ref |  | "
+      },
+      {
+        "entity": "KNOWLEDGE_CONCEPT",
+        "attributes_from_original": "KNOWLEDGE_CONCEPT | PK concept_id | name | subject |  | "
+      },
+      {
+        "entity": "LESSON_CONCEPT",
+        "attributes_from_original": "LESSON_CONCEPT | PK/FK lesson_id | PK/FK concept_id |  | "
+      },
+      {
+        "entity": "CONCEPT_PREREQUISITE",
+        "attributes_from_original": "CONCEPT_PREREQUISITE | PK/FK concept_id | PK/FK prerequisite_id |  | "
+      },
+      {
+        "entity": "LEARNING_SESSION",
+        "attributes_from_original": "LEARNING_SESSION | PK session_id | FK user_id | FK concept_id | started_at |  | "
+      },
+      {
+        "entity": "LEARNING_EVENT",
+        "attributes_from_original": "LEARNING_EVENT | PK event_id | FK session_id | event_type | sequence |  | "
+      },
+      {
+        "entity": "LEARNING_PROGRESS",
+        "attributes_from_original": "LEARNING_PROGRESS | PK/FK user_id | PK/FK concept_id | state |  | "
+      },
+      {
+        "entity": "PROGRAMMING_PROBLEM",
+        "attributes_from_original": "PROGRAMMING_PROBLEM | PK problem_id | FK lesson_id | title |  | "
+      },
+      {
+        "entity": "TEST_CASE",
+        "attributes_from_original": "TEST_CASE | PK test_case_id | FK problem_id | visibility |  | "
+      },
+      {
+        "entity": "SUBMISSION",
+        "attributes_from_original": "SUBMISSION | PK submission_id | FK user_id | FK problem_id | submitted_at |  | "
+      },
+      {
+        "entity": "SUBMISSION_RESULT",
+        "attributes_from_original": "SUBMISSION_RESULT | PK/FK submission_id | PK/FK test_case_id | status |  | "
+      },
+      {
+        "entity": "LEARNING_GOAL",
+        "attributes_from_original": "LEARNING_GOAL | PK goal_id | FK user_id | description |  | "
+      },
+      {
+        "entity": "LEARNING_PLAN",
+        "attributes_from_original": "LEARNING_PLAN | PK plan_id | FK goal_id | version |  | "
+      },
+      {
+        "entity": "PLAN_ITEM",
+        "attributes_from_original": "PLAN_ITEM | PK plan_item_id | FK plan_id | FK lesson_id (nullable) | position |  | "
+      }
+    ],
+    "relationships": [
+      {
+        "parent": "USER",
+        "child": "ENROLLMENT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "USER",
+        "child": "LEARNING_SESSION",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "USER",
+        "child": "LEARNING_PROGRESS",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "USER",
+        "child": "SUBMISSION",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "USER",
+        "child": "LEARNING_GOAL",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "COURSE",
+        "child": "ENROLLMENT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "COURSE",
+        "child": "MODULE",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "MODULE",
+        "child": "LESSON",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LESSON",
+        "child": "LESSON_CONCEPT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LESSON",
+        "child": "PROGRAMMING_PROBLEM",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LESSON",
+        "child": "PLAN_ITEM",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "KNOWLEDGE_CONCEPT",
+        "child": "LESSON_CONCEPT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "KNOWLEDGE_CONCEPT",
+        "child": "CONCEPT_PREREQUISITE",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "KNOWLEDGE_CONCEPT",
+        "child": "LEARNING_SESSION",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "KNOWLEDGE_CONCEPT",
+        "child": "LEARNING_PROGRESS",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LEARNING_SESSION",
+        "child": "LEARNING_EVENT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "PROGRAMMING_PROBLEM",
+        "child": "TEST_CASE",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "PROGRAMMING_PROBLEM",
+        "child": "SUBMISSION",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "TEST_CASE",
+        "child": "SUBMISSION_RESULT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "SUBMISSION",
+        "child": "SUBMISSION_RESULT",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LEARNING_GOAL",
+        "child": "LEARNING_PLAN",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      },
+      {
+        "parent": "LEARNING_PLAN",
+        "child": "PLAN_ITEM",
+        "style": "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=1.35;startArrow=ERmandOne;startFill=0;startSize=16;endArrow=ERzeroToMany;endFill=0;endSize=18;"
+      }
+    ]
+  },
+  "part2_tables": [
+    {
+      "table": "\"user\"",
+      "definition": "user_id uuid PRIMARY KEY,\n status text NOT NULL CHECK (status IN ('active','suspended')),\n created_at timestamptz NOT NULL,\n is_synthetic boolean NOT NULL CHECK (is_synthetic)"
+    },
+    {
+      "table": "course",
+      "definition": "course_id text PRIMARY KEY CHECK (length(course_id) BETWEEN 1 AND 120),\n title text NOT NULL CHECK (length(trim(title))>0),\n subject text NOT NULL CHECK (subject IN ('math','physics','cs','ml')),\n status text NOT NULL CHECK (status IN ('implemented','declared')),\n content_version integer NOT NULL CHECK (content_version>0),\n source_commit char(40) NOT NULL CHECK (source_commit ~ '^[0-9a-f]{40}$')"
+    },
+    {
+      "table": "enrollment",
+      "definition": "enrollment_id uuid PRIMARY KEY,\n user_id uuid NOT NULL REFERENCES \"user\"(user_id) ON DELETE RESTRICT,\n course_id text NOT NULL REFERENCES course(course_id) ON DELETE RESTRICT,\n status text NOT NULL CHECK (status IN ('enrolled','completed','withdrawn')),\n enrolled_at timestamptz NOT NULL,\n is_synthetic boolean NOT NULL CHECK (is_synthetic),\n CONSTRAINT enrollment_one_per_user_course UNIQUE(user_id,course_id)"
+    },
+    {
+      "table": "module",
+      "definition": "module_id text PRIMARY KEY,\n course_id text NOT NULL REFERENCES course(course_id) ON DELETE RESTRICT,\n title text NOT NULL CHECK (length(trim(title))>0),\n position integer NOT NULL CHECK (position>0),\n CONSTRAINT module_course_position UNIQUE(course_id,position)"
+    },
+    {
+      "table": "lesson",
+      "definition": "lesson_id text PRIMARY KEY,\n module_id text NOT NULL REFERENCES module(module_id) ON DELETE RESTRICT,\n title text NOT NULL CHECK (length(trim(title))>0),\n content_ref text NOT NULL CHECK (length(trim(content_ref))>0),\n position integer NOT NULL CHECK (position>0),\n activity_id text NOT NULL UNIQUE,\n content_version integer NOT NULL CHECK (content_version>0),\n CONSTRAINT lesson_module_position UNIQUE(module_id,position)"
+    },
+    {
+      "table": "knowledge_concept",
+      "definition": "concept_id text PRIMARY KEY,\n name text NOT NULL CHECK (length(trim(name))>0),\n subject text NOT NULL CHECK (subject IN ('math','physics','cs','ml'))"
+    },
+    {
+      "table": "lesson_concept",
+      "definition": "lesson_id text NOT NULL REFERENCES lesson(lesson_id) ON DELETE RESTRICT,\n concept_id text NOT NULL REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT,\n PRIMARY KEY(lesson_id,concept_id)"
+    },
+    {
+      "table": "concept_prerequisite",
+      "definition": "concept_id text NOT NULL REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT,\n prerequisite_id text NOT NULL REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT,\n PRIMARY KEY(concept_id,prerequisite_id),\n CONSTRAINT prerequisite_not_self CHECK (concept_id<>prerequisite_id)\n -- Longer cycles require the recursive publication validator; not a false row-level DAG guarantee."
+    },
+    {
+      "table": "learning_session",
+      "definition": "session_id uuid PRIMARY KEY,\n user_id uuid NOT NULL REFERENCES \"user\"(user_id) ON DELETE RESTRICT,\n concept_id text NOT NULL REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT,\n lesson_id text NOT NULL,\n started_at timestamptz NOT NULL,\n ended_at timestamptz,\n is_synthetic boolean NOT NULL CHECK (is_synthetic),\n CONSTRAINT session_lesson_covers_concept FOREIGN KEY(lesson_id,concept_id)\n   REFERENCES lesson_concept(lesson_id,concept_id) ON DELETE RESTRICT,\n CHECK (ended_at IS NULL OR ended_at>=started_at)"
+    },
+    {
+      "table": "learning_event",
+      "definition": "event_id uuid PRIMARY KEY,\n session_id uuid NOT NULL REFERENCES learning_session(session_id) ON DELETE RESTRICT,\n event_type text NOT NULL CHECK(event_type IN ('activity_opened','interaction_recorded','practice_attempted','completion_reported')),\n sequence integer NOT NULL CHECK (sequence>0),\n occurred_at timestamptz NOT NULL,\n event_version integer NOT NULL CHECK (event_version=1),\n idempotency_key uuid NOT NULL UNIQUE,\n outcome text CHECK (outcome IN ('correct','incorrect')),\n assessment_item_id text,\n evidence_authority text NOT NULL CHECK (evidence_authority='synthetic-client-report'),\n is_synthetic boolean NOT NULL CHECK (is_synthetic),\n UNIQUE(session_id,sequence),\n CHECK ((event_type='practice_attempted' AND outcome IS NOT NULL AND assessment_item_id IS NOT NULL)\n     OR (event_type<>'practice_attempted' AND outcome IS NULL AND assessment_item_id IS NULL))"
+    },
+    {
+      "table": "learning_progress",
+      "definition": "user_id uuid NOT NULL REFERENCES \"user\"(user_id) ON DELETE RESTRICT,\n concept_id text NOT NULL REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT,\n state text NOT NULL CHECK(state IN ('not-started','activity-opened','practice-attempted','user-reported-completion')),\n last_event_at timestamptz NOT NULL,\n projection_version integer NOT NULL CHECK(projection_version>0),\n is_synthetic boolean NOT NULL CHECK(is_synthetic),\n PRIMARY KEY(user_id,concept_id)"
+    },
+    {
+      "table": "programming_problem",
+      "definition": "problem_id text PRIMARY KEY,\n lesson_id text NOT NULL REFERENCES lesson(lesson_id) ON DELETE RESTRICT,\n title text NOT NULL CHECK(length(trim(title))>0),\n problem_version text NOT NULL CHECK(problem_version='1'),\n algorithm_id text NOT NULL,\n language text NOT NULL CHECK(language='python3'),\n description text NOT NULL,\n signature text NOT NULL"
+    },
+    {
+      "table": "test_case",
+      "definition": "test_case_id text PRIMARY KEY,\n problem_id text NOT NULL REFERENCES programming_problem(problem_id) ON DELETE RESTRICT,\n visibility text NOT NULL CHECK(visibility IN ('public','hidden')),\n position integer NOT NULL CHECK(position>0),\n input_data jsonb NOT NULL CHECK(jsonb_typeof(input_data)='array'),\n expected_output jsonb NOT NULL CHECK(jsonb_typeof(expected_output)='array'),\n UNIQUE(problem_id,position),\n UNIQUE(test_case_id,problem_id)"
+    },
+    {
+      "table": "submission",
+      "definition": "submission_id uuid PRIMARY KEY,\n user_id uuid NOT NULL REFERENCES \"user\"(user_id) ON DELETE RESTRICT,\n problem_id text NOT NULL REFERENCES programming_problem(problem_id) ON DELETE RESTRICT,\n submitted_at timestamptz NOT NULL,\n status text NOT NULL CHECK(status IN ('QUEUED','RUNNING','COMPLETED','CANCELLED')),\n language text NOT NULL CHECK(language='python3'),\n source_code text NOT NULL CHECK(octet_length(source_code) BETWEEN 1 AND 20000),\n evidence_authority text NOT NULL CHECK(evidence_authority='synthetic-no-execution'),\n is_synthetic boolean NOT NULL CHECK(is_synthetic),\n UNIQUE(submission_id,problem_id)"
+    },
+    {
+      "table": "submission_result",
+      "definition": "submission_id uuid NOT NULL,\n test_case_id text NOT NULL,\n problem_id text NOT NULL,\n status text NOT NULL CHECK(status IN ('ACCEPTED','WRONG_ANSWER','TIME_LIMIT_EXCEEDED','MEMORY_LIMIT_EXCEEDED','RUNTIME_ERROR','COMPILATION_ERROR','INTERNAL_ERROR')),\n duration_ms numeric(10,3) NOT NULL CHECK(duration_ms>=0),\n is_synthetic boolean NOT NULL CHECK(is_synthetic),\n PRIMARY KEY(submission_id,test_case_id),\n CONSTRAINT result_submission_problem FOREIGN KEY(submission_id,problem_id)\n   REFERENCES submission(submission_id,problem_id) ON DELETE RESTRICT,\n CONSTRAINT result_case_problem FOREIGN KEY(test_case_id,problem_id)\n   REFERENCES test_case(test_case_id,problem_id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "learning_goal",
+      "definition": "goal_id uuid PRIMARY KEY,\n user_id uuid NOT NULL REFERENCES \"user\"(user_id) ON DELETE RESTRICT,\n description text NOT NULL CHECK(length(trim(description))>0),\n is_synthetic boolean NOT NULL CHECK(is_synthetic)"
+    },
+    {
+      "table": "learning_plan",
+      "definition": "plan_id uuid PRIMARY KEY,\n goal_id uuid NOT NULL REFERENCES learning_goal(goal_id) ON DELETE RESTRICT,\n version integer NOT NULL CHECK(version>0),\n created_at timestamptz NOT NULL,\n origin text NOT NULL CHECK(origin='synthetic-authored-not-ai'),\n is_synthetic boolean NOT NULL CHECK(is_synthetic),\n UNIQUE(goal_id,version)"
+    },
+    {
+      "table": "plan_item",
+      "definition": "plan_item_id uuid PRIMARY KEY,\n plan_id uuid NOT NULL REFERENCES learning_plan(plan_id) ON DELETE RESTRICT,\n lesson_id text REFERENCES lesson(lesson_id) ON DELETE RESTRICT,\n position integer NOT NULL CHECK(position>0),\n item_kind text NOT NULL CHECK(item_kind IN ('lesson','reflection')),\n instruction text NOT NULL CHECK(length(trim(instruction))>0),\n is_synthetic boolean NOT NULL CHECK(is_synthetic),\n UNIQUE(plan_id,position),\n CHECK((item_kind='lesson' AND lesson_id IS NOT NULL) OR (item_kind='reflection' AND lesson_id IS NULL))"
+    },
+    {
+      "table": "dataset_catalog",
+      "definition": "dataset_id text PRIMARY KEY,\n name text NOT NULL,\n layer text NOT NULL CHECK(layer IN ('bronze','silver','gold')),\n schema_version integer NOT NULL CHECK(schema_version>0),\n privacy_classification text NOT NULL CHECK(privacy_classification IN ('public-metadata','synthetic-only','mixed-nonsensitive')),\n provenance_kind text NOT NULL CHECK(provenance_kind IN ('repository-extract','synthetic','derived')),\n license_note text NOT NULL,\n retention_days integer NOT NULL CHECK(retention_days BETWEEN 1 AND 3650),\n metadata jsonb NOT NULL CHECK(jsonb_typeof(metadata)='object')"
+    },
+    {
+      "table": "data_asset",
+      "definition": "asset_id text PRIMARY KEY,\n dataset_id text NOT NULL REFERENCES dataset_catalog(dataset_id) ON DELETE RESTRICT,\n object_path text NOT NULL UNIQUE CHECK(object_path ~ '^(bronze|silver|gold)/' AND object_path !~ '(^|/)\\.\\.(/|$)' AND position('://' IN object_path)=0 AND position('?' IN object_path)=0),\n media_type text NOT NULL,\n size_bytes bigint NOT NULL CHECK(size_bytes>=0),\n sha256 char(64) NOT NULL CHECK(sha256 ~ '^[0-9a-f]{64}$'),\n schema_version integer NOT NULL CHECK(schema_version>0),\n privacy_classification text NOT NULL CHECK(privacy_classification IN ('public-metadata','synthetic-only','mixed-nonsensitive')),\n provenance jsonb NOT NULL CHECK(jsonb_typeof(provenance)='object'),\n created_at timestamptz NOT NULL,\n lesson_id text REFERENCES lesson(lesson_id) ON DELETE RESTRICT,\n problem_id text REFERENCES programming_problem(problem_id) ON DELETE RESTRICT,\n concept_id text REFERENCES knowledge_concept(concept_id) ON DELETE RESTRICT\n -- Nullable semantic anchors: asset may describe a whole dataset, one lesson, one problem, or one concept."
+    }
+  ],
+  "product_create_tables": [
+    {
+      "table": "learning.schema_migrations",
+      "definition": "version integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now()",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.users",
+      "definition": "tenant_id uuid NOT NULL, id uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),\n status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended')),\n generation bigint NOT NULL DEFAULT 0 CHECK(generation >= 0), PRIMARY KEY(tenant_id,id)",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.learning_sessions",
+      "definition": "tenant_id uuid NOT NULL, user_id uuid NOT NULL, id uuid NOT NULL, concept_id text NOT NULL,\n activity_id text NOT NULL, topic_id text NOT NULL, started_at timestamptz NOT NULL DEFAULT now(), ended_at timestamptz,\n schema_version integer NOT NULL CHECK(schema_version=1), state_version bigint NOT NULL DEFAULT 0 CHECK(state_version>=0),\n generation bigint NOT NULL CHECK(generation>=0), state text NOT NULL DEFAULT 'not-started'\n CHECK(state IN ('not-started','activity-opened','practice-attempted','user-reported-completion')),\n PRIMARY KEY(tenant_id,user_id,id), FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.learning_events",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,id uuid NOT NULL,session_id uuid NOT NULL,concept_id text NOT NULL,\n event_type text NOT NULL CHECK(event_type IN ('activity_opened','interaction_recorded','practice_attempted','completion_reported')),\n event_version integer NOT NULL CHECK(event_version=1),idempotency_key uuid NOT NULL,content_digest char(64) NOT NULL,\n occurred_at timestamptz NOT NULL,received_at timestamptz NOT NULL DEFAULT now(),sequence bigint NOT NULL CHECK(sequence>0),\n validated_payload jsonb NOT NULL CHECK(validated_payload='{}'::jsonb),\n PRIMARY KEY(tenant_id,user_id,id),UNIQUE(tenant_id,user_id,idempotency_key),UNIQUE(tenant_id,user_id,session_id,sequence),\n FOREIGN KEY(tenant_id,user_id,session_id) REFERENCES learning.learning_sessions(tenant_id,user_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.assessment_attempts",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,id uuid NOT NULL,concept_id text NOT NULL,\n assessment_id text NOT NULL,assessment_version integer NOT NULL CHECK(assessment_version>0),\n evidence_reference uuid NOT NULL,result text NOT NULL CHECK(result IN ('correct','incorrect')),created_at timestamptz NOT NULL DEFAULT now(),\n PRIMARY KEY(tenant_id,user_id,id),FOREIGN KEY(tenant_id,user_id,evidence_reference) REFERENCES learning.learning_events(tenant_id,user_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.learning_progress",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,concept_id text NOT NULL,progress_version bigint NOT NULL CHECK(progress_version>=0),\n last_activity_at timestamptz NOT NULL DEFAULT now(),derived_state text NOT NULL\n CHECK(derived_state IN ('not-started','activity-opened','practice-attempted','user-reported-completion')),\n PRIMARY KEY(tenant_id,user_id,concept_id),FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.user_preferences",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,language text NOT NULL CHECK(language IN ('en','zh-CN')),\n updated_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(tenant_id,user_id),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.feedback",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,id uuid NOT NULL,\n understanding text NOT NULL CHECK(understanding IN ('clear','mixed','unclear')),\n confusing text NOT NULL CHECK(confusing IN ('none','graph','controls','explanation','practice')),\n reuse text NOT NULL CHECK(reuse IN ('yes','maybe','no')),created_at timestamptz NOT NULL DEFAULT now(),\n PRIMARY KEY(tenant_id,user_id,id),FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.ai_usage_ledger",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,id uuid NOT NULL,provider text NOT NULL,model text NOT NULL,\n request_count bigint NOT NULL CHECK(request_count>=0),input_tokens bigint NOT NULL CHECK(input_tokens>=0),\n output_tokens bigint NOT NULL CHECK(output_tokens>=0),estimated_cost numeric(14,6) NOT NULL CHECK(estimated_cost>=0),\n created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(tenant_id,user_id,id),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.deletion_receipts",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,request_id uuid NOT NULL,prior_generation bigint NOT NULL,\n generation bigint NOT NULL CHECK(generation>prior_generation),created_at timestamptz NOT NULL DEFAULT now(),\n PRIMARY KEY(tenant_id,user_id,request_id),FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/001_learning.up.sql"
+    },
+    {
+      "table": "learning.identity_bindings",
+      "definition": "subject_hash char(64) PRIMARY KEY, tenant_id uuid NOT NULL, user_id uuid NOT NULL,\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "learning.revoked_tokens",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,token_hash char(64) NOT NULL,\n expires_at timestamptz NOT NULL,PRIMARY KEY(tenant_id,user_id,token_hash),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "learning.rate_counters",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,bucket bigint NOT NULL,count integer NOT NULL CHECK(count>0),\n PRIMARY KEY(tenant_id,user_id,bucket),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "ai_operations.control",
+      "definition": "id integer PRIMARY KEY CHECK(id=1),killed boolean NOT NULL DEFAULT false",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "ai_operations.counters",
+      "definition": "bucket text PRIMARY KEY,used bigint NOT NULL CHECK(used>=0)",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "ai_operations.reservations",
+      "definition": "user_key char(64) NOT NULL,request_id uuid NOT NULL,day text NOT NULL,month text NOT NULL,\n reserved bigint NOT NULL CHECK(reserved>=0),settled bigint CHECK(settled>=0),\n active boolean NOT NULL DEFAULT true,lease_until timestamptz NOT NULL,\n created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(user_key,request_id)",
+      "source": "backend/migrations/002_operations.up.sql"
+    },
+    {
+      "table": "learning.invitations",
+      "definition": "id uuid PRIMARY KEY, tenant_id uuid NOT NULL, email_hash char(64) NOT NULL UNIQUE,\n created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL,\n revoked_at timestamptz, accepted_at timestamptz, user_id uuid, subject_hash char(64),\n created_by text NOT NULL CHECK(length(created_by) BETWEEN 1 AND 80),\n CHECK(expires_at>created_at), CHECK((accepted_at IS NULL)=(user_id IS NULL)),\n CHECK((user_id IS NULL)=(subject_hash IS NULL)), UNIQUE(tenant_id,user_id,id),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id)",
+      "source": "backend/migrations/003_account_learning.up.sql"
+    },
+    {
+      "table": "learning.app_sessions",
+      "definition": "token_hash char(64) PRIMARY KEY, tenant_id uuid NOT NULL, user_id uuid NOT NULL,\n invitation_id uuid NOT NULL,\n generation bigint NOT NULL CHECK(generation>=0), created_at timestamptz NOT NULL DEFAULT now(),\n expires_at timestamptz NOT NULL, CHECK(expires_at>created_at),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE",
+      "source": "backend/migrations/003_account_learning.up.sql"
+    },
+    {
+      "table": "learning.login_transactions",
+      "definition": "state_hash char(64) PRIMARY KEY, browser_hash char(64) NOT NULL, nonce_hash char(64) NOT NULL,\n verifier_encrypted text NOT NULL CHECK(length(verifier_encrypted)<512),\n return_path text NOT NULL CHECK(return_path IN ('/','/?view=my-learning')),\n created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL,\n CHECK(expires_at>created_at)",
+      "source": "backend/migrations/003_account_learning.up.sql"
+    },
+    {
+      "table": "learning.content_revisions",
+      "definition": "activity_id text NOT NULL, content_revision text NOT NULL, assessment_revision text NOT NULL,\n lesson_id text NOT NULL, release_id text NOT NULL,\n PRIMARY KEY(activity_id,content_revision,assessment_revision),\n UNIQUE(lesson_id,content_revision,assessment_revision)",
+      "source": "backend/migrations/003_account_learning.up.sql"
+    },
+    {
+      "table": "learning.lesson_progress",
+      "definition": "tenant_id uuid NOT NULL,user_id uuid NOT NULL,activity_id text NOT NULL,content_revision text NOT NULL,assessment_revision text NOT NULL,\n stage integer NOT NULL DEFAULT 0 CHECK(stage BETWEEN 0 AND 6),completed_stages integer[] NOT NULL DEFAULT '{}'\n CHECK(completed_stages <@ ARRAY[0,1,2,3,4,5,6]),\n prediction_attempts integer NOT NULL DEFAULT 0 CHECK(prediction_attempts>=0),practice_attempts integer NOT NULL DEFAULT 0 CHECK(practice_attempts>=0),\n prediction_correct boolean NOT NULL DEFAULT false,practice_correct boolean NOT NULL DEFAULT false,explored boolean NOT NULL DEFAULT false,\n completed boolean NOT NULL DEFAULT false,checkpoint jsonb NOT NULL DEFAULT '{}' CHECK(jsonb_typeof(checkpoint)='object' AND octet_length(checkpoint::text)<=4096),\n revision bigint NOT NULL DEFAULT 0 CHECK(revision>=0),last_activity_at timestamptz NOT NULL DEFAULT now(),\n PRIMARY KEY(tenant_id,user_id,activity_id,content_revision,assessment_revision),\n FOREIGN KEY(tenant_id,user_id) REFERENCES learning.users(tenant_id,id) ON DELETE CASCADE,\n FOREIGN KEY(activity_id,content_revision,assessment_revision) REFERENCES learning.content_revisions(activity_id,content_revision,assessment_revision),\n CHECK(NOT completed OR (prediction_correct AND practice_correct AND explored))",
+      "source": "backend/migrations/003_account_learning.up.sql"
+    }
+  ],
+  "product_alter_source_files": [
+    "backend/migrations/003_account_learning.up.sql"
+  ],
+  "models": [
+    {
+      "id": "future_time-dummy",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/future_time-dummy.joblib",
+      "sha256": "2262cfa0707a8b3a2e775345bcc76c4d05a8d955b56e824b3cb8c35466aff50e",
+      "current_hash_matches": true,
+      "split": "future_time",
+      "kind": "dummy",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.553037037037037,
+        "pr_auc": 0.553037037037037,
+        "roc_auc": 0.5,
+        "precision": 0.553037037037037,
+        "recall": 1.0,
+        "f1": 0.7122007059047982,
+        "log_loss": 0.6959011807126725,
+        "brier": 0.2512252813103203,
+        "confusion_matrix": [
+          [
+            0,
+            3017
+          ],
+          [
+            0,
+            3733
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.6165839378896901
+          ],
+          "fraction_positive": [
+            0.553037037037037
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.007191790999058867
+      }
+    },
+    {
+      "id": "student_grouped-rf_behavior",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/student_grouped-rf_behavior.joblib",
+      "sha256": "cc1da49a64cf1f0646bb8118f34f9163f213555c0f14fe2f7fc8fc900baaab33",
+      "current_hash_matches": true,
+      "split": "student_grouped",
+      "kind": "rf_behavior",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.6017777777777777,
+        "pr_auc": 0.7439876573327308,
+        "roc_auc": 0.6813965473406249,
+        "precision": 0.6731987331749802,
+        "recall": 0.8372722796651896,
+        "f1": 0.7463243361860873,
+        "log_loss": 0.6222707304969863,
+        "brier": 0.2162416493524169,
+        "confusion_matrix": [
+          [
+            1037,
+            1651
+          ],
+          [
+            661,
+            3401
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.1940421091987792,
+            0.3360912248637295,
+            0.518974291337071,
+            0.6893199047287906,
+            0.8249218137487936
+          ],
+          "fraction_positive": [
+            0.0,
+            0.3086253369272237,
+            0.5325399776868724,
+            0.697495183044316,
+            0.8208333333333333
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.26665320900065126
+      }
+    },
+    {
+      "id": "student_grouped-rf_hybrid",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/student_grouped-rf_hybrid.joblib",
+      "sha256": "c77f695911761c2fcc88c5176509b2fdad004186614488f6b46d8b2bbf3d8526",
+      "current_hash_matches": true,
+      "split": "student_grouped",
+      "kind": "rf_hybrid",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.6017777777777777,
+        "pr_auc": 0.7372973914295102,
+        "roc_auc": 0.6751078612605801,
+        "precision": 0.6660926138538079,
+        "recall": 0.8569670113244707,
+        "f1": 0.7495693367786391,
+        "log_loss": 0.6278725226578129,
+        "brier": 0.21872912985381054,
+        "confusion_matrix": [
+          [
+            943,
+            1745
+          ],
+          [
+            581,
+            3481
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.35634459672446644,
+            0.517759421530312,
+            0.6916982372495697,
+            0.8134787534898653
+          ],
+          "fraction_positive": [
+            0.2803234501347709,
+            0.5094339622641509,
+            0.7195121951219512,
+            0.8504672897196262
+          ]
+        },
+        "fit_and_evaluate_seconds": 1.7087783749993832
+      }
+    },
+    {
+      "id": "future_time-rf_hybrid",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/future_time-rf_hybrid.joblib",
+      "sha256": "7809129d54b2df9a80aa48808f4e286f148eeca84d404816674e75ff57ee60bb",
+      "current_hash_matches": true,
+      "split": "future_time",
+      "kind": "rf_hybrid",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.553037037037037,
+        "pr_auc": 0.7149807060015229,
+        "roc_auc": 0.681812882637285,
+        "precision": 0.6361908783783784,
+        "recall": 0.8071256362175194,
+        "f1": 0.7115361908135553,
+        "log_loss": 0.6437284684778467,
+        "brier": 0.2260933563003219,
+        "confusion_matrix": [
+          [
+            1294,
+            1723
+          ],
+          [
+            720,
+            3013
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.3593830036737218,
+            0.5163483143118736,
+            0.6597758707049625,
+            0.8087328072724417
+          ],
+          "fraction_positive": [
+            0.28402366863905326,
+            0.4932364729458918,
+            0.7181899641577061,
+            0.8947368421052632
+          ]
+        },
+        "fit_and_evaluate_seconds": 1.6878174580015184
+      }
+    },
+    {
+      "id": "student_grouped-lr_behavior",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/student_grouped-lr_behavior.joblib",
+      "sha256": "d2fa7ea189e76d328588b3584c97856e6da65202419946f725726feed917309b",
+      "current_hash_matches": true,
+      "split": "student_grouped",
+      "kind": "lr_behavior",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.6017777777777777,
+        "pr_auc": 0.7446534131495278,
+        "roc_auc": 0.6795378020884623,
+        "precision": 0.6737817156665324,
+        "recall": 0.8237321516494338,
+        "f1": 0.741249446167479,
+        "log_loss": 0.6233917218679719,
+        "brier": 0.216788926843625,
+        "confusion_matrix": [
+          [
+            1068,
+            1620
+          ],
+          [
+            716,
+            3346
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.3333117193464092,
+            0.5091020632568073,
+            0.6979819409071817,
+            0.8412805767640035
+          ],
+          "fraction_positive": [
+            0.2997076023391813,
+            0.5186753946861764,
+            0.7061736546715087,
+            0.8431818181818181
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.011569916998269036
+      }
+    },
+    {
+      "id": "student_grouped-dummy",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/student_grouped-dummy.joblib",
+      "sha256": "4f7af966ecd5397e9d045239bdd998839c01a523a5dd2dc797e88401be7e4fa7",
+      "current_hash_matches": true,
+      "split": "student_grouped",
+      "kind": "dummy",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.6017777777777777,
+        "pr_auc": 0.6017777777777777,
+        "roc_auc": 0.5,
+        "precision": 0.6017777777777777,
+        "recall": 1.0,
+        "f1": 0.7513873473917869,
+        "log_loss": 0.6723664031384563,
+        "brier": 0.23968079415469887,
+        "confusion_matrix": [
+          [
+            0,
+            2688
+          ],
+          [
+            0,
+            4062
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.5954920634921133
+          ],
+          "fraction_positive": [
+            0.6017777777777777
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.008288250002806308
+      }
+    },
+    {
+      "id": "future_time-lr_behavior",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/future_time-lr_behavior.joblib",
+      "sha256": "dd9d8a4b1371a84fff8ae100f7555dafb731792d5371bf3fbb7708abaf45c31f",
+      "current_hash_matches": true,
+      "split": "future_time",
+      "kind": "lr_behavior",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.553037037037037,
+        "pr_auc": 0.7167665757642874,
+        "roc_auc": 0.6846746905494279,
+        "precision": 0.6702441642071371,
+        "recall": 0.669166889900884,
+        "f1": 0.6697050938337802,
+        "log_loss": 0.6379692811499768,
+        "brier": 0.22349594925094965,
+        "confusion_matrix": [
+          [
+            1788,
+            1229
+          ],
+          [
+            1235,
+            2498
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.194060923744832,
+            0.33755841486051924,
+            0.501926475525236,
+            0.6722357335308887,
+            0.8091548297616917
+          ],
+          "fraction_positive": [
+            0.0,
+            0.3198867657466384,
+            0.5416666666666666,
+            0.7270531400966184,
+            0.8076923076923077
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.011692583000694867
+      }
+    },
+    {
+      "id": "future_time-lr_hybrid",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/future_time-lr_hybrid.joblib",
+      "sha256": "1c7b1c386418fb5ca64af6bd1a1817b317bcee072759dca677c1d2595ff9478e",
+      "current_hash_matches": true,
+      "split": "future_time",
+      "kind": "lr_hybrid",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.553037037037037,
+        "pr_auc": 0.7167161814905494,
+        "roc_auc": 0.6846502731507793,
+        "precision": 0.6706263498920086,
+        "recall": 0.665416555049558,
+        "f1": 0.6680112948769665,
+        "log_loss": 0.6381292273960674,
+        "brier": 0.22356913600207223,
+        "confusion_matrix": [
+          [
+            1797,
+            1220
+          ],
+          [
+            1249,
+            2484
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.1954005250453345,
+            0.33690981649119944,
+            0.5013940470329886,
+            0.6717637483136218,
+            0.8090756454208837
+          ],
+          "fraction_positive": [
+            0.0,
+            0.31946403385049366,
+            0.5414483821263483,
+            0.7293889427740058,
+            0.7916666666666666
+          ]
+        },
+        "fit_and_evaluate_seconds": 1.3892631659982726
+      }
+    },
+    {
+      "id": "student_grouped-lr_hybrid",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/student_grouped-lr_hybrid.joblib",
+      "sha256": "48b24c8eb356e67a3bc59debfc93a74788d1819ee171491d60bb1658e89997f5",
+      "current_hash_matches": true,
+      "split": "student_grouped",
+      "kind": "lr_hybrid",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.6017777777777777,
+        "pr_auc": 0.7447410985627178,
+        "roc_auc": 0.6794780419861199,
+        "precision": 0.6737817156665324,
+        "recall": 0.8237321516494338,
+        "f1": 0.741249446167479,
+        "log_loss": 0.6234019412813583,
+        "brier": 0.21679316528257536,
+        "confusion_matrix": [
+          [
+            1068,
+            1620
+          ],
+          [
+            716,
+            3346
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.33324446422997356,
+            0.509020297259856,
+            0.6979836792659475,
+            0.8413798578432161
+          ],
+          "fraction_positive": [
+            0.3001464128843338,
+            0.5196456086286595,
+            0.7050478389970307,
+            0.8431818181818181
+          ]
+        },
+        "fit_and_evaluate_seconds": 1.3915214170010586
+      }
+    },
+    {
+      "id": "future_time-rf_behavior",
+      "path": "/Users/mingyi/Documents/Codex/academic-deliverables/2026-11-30-vibelearning-part3/models/future_time-rf_behavior.joblib",
+      "sha256": "25433c44b82bf3296d958f196b9b6d8ec8b3a6fafbae2eb24899f05961aa6270",
+      "current_hash_matches": true,
+      "split": "future_time",
+      "kind": "rf_behavior",
+      "metrics": {
+        "n": 6750,
+        "failure_prevalence": 0.553037037037037,
+        "pr_auc": 0.7167675580248392,
+        "roc_auc": 0.68768273648184,
+        "precision": 0.6523419736243747,
+        "recall": 0.7685507634610234,
+        "f1": 0.70569425654901,
+        "log_loss": 0.6350897546219543,
+        "brier": 0.22221729368898985,
+        "confusion_matrix": [
+          [
+            1488,
+            1529
+          ],
+          [
+            864,
+            2869
+          ]
+        ],
+        "calibration": {
+          "mean_predicted": [
+            0.19327401490676735,
+            0.33248154557039067,
+            0.5066757947118774,
+            0.6823163703587604,
+            0.8140826703358054
+          ],
+          "fraction_positive": [
+            0.0,
+            0.27225806451612905,
+            0.49210064365125805,
+            0.7110187110187111,
+            0.8666666666666667
+          ]
+        },
+        "fit_and_evaluate_seconds": 0.2522224170024856
+      }
+    }
+  ],
+  "model_contract": {
+    "python": [
+      3,
+      13,
+      15
+    ],
+    "dependencies": {
+      "joblib": "1.5.2",
+      "numpy": "2.3.4",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "threadpoolctl": "3.6.0"
+    },
+    "features": [
+      {
+        "name": "prior_attempts",
+        "order": 0,
+        "unit": "attempts",
+        "minimum": 0,
+        "maximum": 14,
+        "integer": true,
+        "default": 5
+      },
+      {
+        "name": "prior_accuracy",
+        "order": 1,
+        "unit": "fraction correct",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "integer": false,
+        "default": 0.5
+      },
+      {
+        "name": "recent_failure_rate",
+        "order": 2,
+        "unit": "fraction failed over last 5",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "integer": false,
+        "default": 0.5
+      },
+      {
+        "name": "gap_days",
+        "order": 3,
+        "unit": "days",
+        "minimum": 0.0002894144588046604,
+        "maximum": 8.221866881783914,
+        "integer": false,
+        "default": 1
+      },
+      {
+        "name": "difficulty",
+        "order": 4,
+        "unit": "ordinal normalized difficulty",
+        "minimum": 0.25,
+        "maximum": 0.75,
+        "integer": false,
+        "default": 0.5
+      },
+      {
+        "name": "prior_hints",
+        "order": 5,
+        "unit": "hints over last 5",
+        "minimum": 0,
+        "maximum": 5,
+        "integer": true,
+        "default": 1
+      }
+    ]
+  },
+  "academic_physical_catalog_summary": {
+    "tables": 33,
+    "foreign_keys": 44
+  },
+  "catalog": {
+    "activities": [
+      "math-functions",
+      "math-derivatives",
+      "math-integrals",
+      "unit-circle",
+      "math-surfaces",
+      "math-curvature",
+      "math-vectors",
+      "math-eigensystem",
+      "math-probability",
+      "math-bayes",
+      "math-constrained-optimization",
+      "uniform-electric-field",
+      "lorentz-force-2d",
+      "multi-zone-em",
+      "kepler-orbital-mechanics",
+      "momentum-collisions",
+      "harmonic-motion",
+      "double-slit-interference",
+      "reverse-linked-list",
+      "binary-tree-traversal",
+      "min-heap",
+      "bst",
+      "hash-table",
+      "quick-sort",
+      "heap-sort",
+      "binary-search",
+      "computer-hardware",
+      "cpu-gpu-transfer",
+      "system-call",
+      "virtual-memory",
+      "process-threads",
+      "boot-sequence",
+      "cpp-call",
+      "cpp-allocation",
+      "java-method",
+      "java-allocation",
+      "garbage-collection",
+      "ml-gradient-descent",
+      "ml-neural-network",
+      "ml-cnn",
+      "ml-tokenization",
+      "ml-embeddings",
+      "ml-attention",
+      "ml-transformers",
+      "ml-rag",
+      "ml-inference",
+      "ml-evaluation"
+    ],
+    "course_ids_with_activities": [
+      "pro:cs:algorithms",
+      "pro:cs:computer-organization",
+      "pro:cs:data-structures",
+      "pro:cs:operating-systems",
+      "pro:cs:programming-languages",
+      "pro:math:convex-optimization",
+      "pro:math:linear-algebra",
+      "pro:math:multivariable-calculus",
+      "pro:math:probability",
+      "pro:math:single-variable-calculus",
+      "pro:ml:deep-learning",
+      "pro:ml:evaluation",
+      "pro:ml:inference",
+      "pro:ml:language-representation",
+      "pro:ml:neural-networks",
+      "pro:ml:optimization",
+      "pro:ml:retrieval",
+      "pro:ml:transformers",
+      "pro:physics:classical-mechanics",
+      "pro:physics:electromagnetism",
+      "pro:physics:waves-optics"
+    ]
+  }
+}

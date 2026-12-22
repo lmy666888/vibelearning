@@ -1,0 +1,1511 @@
+{
+ "$schema": "./catalog-taxonomy.schema.json",
+ "version": 1,
+ "domains": [
+  {
+   "id": "science",
+   "name": {
+    "en": "Science",
+    "zh-CN": "理科"
+   }
+  },
+  {
+   "id": "engineering",
+   "name": {
+    "en": "Engineering",
+    "zh-CN": "工科"
+   }
+  },
+  {
+   "id": "humanities",
+   "name": {
+    "en": "Humanities",
+    "zh-CN": "文科"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "primary",
+   "name": {
+    "en": "Primary school",
+    "zh-CN": "小学"
+   }
+  },
+  {
+   "id": "middle",
+   "name": {
+    "en": "Middle school",
+    "zh-CN": "初中"
+   }
+  },
+  {
+   "id": "high",
+   "name": {
+    "en": "High school",
+    "zh-CN": "高中"
+   }
+  },
+  {
+   "id": "undergrad",
+   "name": {
+    "en": "University",
+    "zh-CN": "大学"
+   }
+  },
+  {
+   "id": "advanced",
+   "name": {
+    "en": "Graduate / professional",
+    "zh-CN": "研究生/专业"
+   }
+  },
+  {
+   "id": "self",
+   "name": {
+    "en": "Lifelong self-study",
+    "zh-CN": "终身自学"
+   }
+  }
+ ],
+ "kinds": [
+  "interactive",
+  "experiment",
+  "practice",
+  "review"
+ ],
+ "subjects": [
+  {
+   "id": "math",
+   "domain": "science",
+   "name": {
+    "en": "Mathematics",
+    "zh-CN": "数学"
+   },
+   "legacyLab": "math"
+  },
+  {
+   "id": "physics",
+   "domain": "science",
+   "name": {
+    "en": "Physics",
+    "zh-CN": "物理"
+   },
+   "legacyLab": "physics"
+  },
+  {
+   "id": "chemistry",
+   "domain": "science",
+   "name": {
+    "en": "Chemistry",
+    "zh-CN": "化学"
+   }
+  },
+  {
+   "id": "biology",
+   "domain": "science",
+   "name": {
+    "en": "Biology",
+    "zh-CN": "生物"
+   }
+  },
+  {
+   "id": "cs",
+   "domain": "engineering",
+   "name": {
+    "en": "Computer Science",
+    "zh-CN": "计算机"
+   },
+   "legacyLab": "cs"
+  },
+  {
+   "id": "electronics",
+   "domain": "engineering",
+   "name": {
+    "en": "Electronics & Chips",
+    "zh-CN": "电子与芯片"
+   }
+  },
+  {
+   "id": "ml",
+   "domain": "engineering",
+   "name": {
+    "en": "Machine Learning",
+    "zh-CN": "机器学习"
+   },
+   "legacyLab": "ml"
+  },
+  {
+   "id": "history",
+   "domain": "humanities",
+   "name": {
+    "en": "History",
+    "zh-CN": "历史"
+   }
+  },
+  {
+   "id": "literature",
+   "domain": "humanities",
+   "name": {
+    "en": "Language & Literature",
+    "zh-CN": "语言文学"
+   }
+  },
+  {
+   "id": "economics",
+   "domain": "humanities",
+   "name": {
+    "en": "Economics",
+    "zh-CN": "经济"
+   }
+  },
+  {
+   "id": "philosophy",
+   "domain": "humanities",
+   "name": {
+    "en": "Philosophy",
+    "zh-CN": "哲学"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "single-variable-calculus",
+   "subject": "math",
+   "name": {
+    "en": "Single-variable calculus",
+    "zh-CN": "一元微积分"
+   },
+   "academicCourseId": "pro:math:single-variable-calculus",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "multivariable-calculus",
+   "subject": "math",
+   "name": {
+    "en": "Multivariable calculus",
+    "zh-CN": "多元微积分"
+   },
+   "academicCourseId": "pro:math:multivariable-calculus",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "linear-algebra",
+   "subject": "math",
+   "name": {
+    "en": "Linear algebra",
+    "zh-CN": "线性代数"
+   },
+   "academicCourseId": "pro:math:linear-algebra",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "differential-equations",
+   "subject": "math",
+   "name": {
+    "en": "Differential equations",
+    "zh-CN": "微分方程"
+   },
+   "academicCourseId": "pro:math:differential-equations",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "probability",
+   "subject": "math",
+   "name": {
+    "en": "Probability",
+    "zh-CN": "概率论"
+   },
+   "academicCourseId": "pro:math:probability",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "statistics",
+   "subject": "math",
+   "name": {
+    "en": "Statistics",
+    "zh-CN": "统计学"
+   },
+   "academicCourseId": "pro:math:statistics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "discrete-mathematics",
+   "subject": "math",
+   "name": {
+    "en": "Discrete mathematics",
+    "zh-CN": "离散数学"
+   },
+   "academicCourseId": "pro:math:discrete-mathematics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "numerical-methods",
+   "subject": "math",
+   "name": {
+    "en": "Numerical methods",
+    "zh-CN": "数值方法"
+   },
+   "academicCourseId": "pro:math:numerical-methods",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "convex-optimization",
+   "subject": "math",
+   "name": {
+    "en": "Convex optimization",
+    "zh-CN": "凸优化"
+   },
+   "academicCourseId": "pro:math:convex-optimization",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "numerical-optimization",
+   "subject": "math",
+   "name": {
+    "en": "Numerical optimization",
+    "zh-CN": "数值优化"
+   },
+   "academicCourseId": "pro:math:numerical-optimization",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "stochastic-processes",
+   "subject": "math",
+   "name": {
+    "en": "Stochastic processes",
+    "zh-CN": "随机过程"
+   },
+   "academicCourseId": "pro:math:stochastic-processes",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "numerical-linear-algebra",
+   "subject": "math",
+   "name": {
+    "en": "Numerical linear algebra",
+    "zh-CN": "数值线性代数"
+   },
+   "academicCourseId": "pro:math:numerical-linear-algebra",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "advanced-probability",
+   "subject": "math",
+   "name": {
+    "en": "Advanced probability",
+    "zh-CN": "高等概率"
+   },
+   "academicCourseId": "pro:math:advanced-probability",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "ml-mathematics",
+   "subject": "math",
+   "name": {
+    "en": "Mathematical foundations of ML",
+    "zh-CN": "机器学习数学基础"
+   },
+   "academicCourseId": "pro:math:ml-mathematics",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "classical-mechanics",
+   "subject": "physics",
+   "name": {
+    "en": "Classical mechanics",
+    "zh-CN": "经典力学"
+   },
+   "academicCourseId": "pro:physics:classical-mechanics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "electromagnetism",
+   "subject": "physics",
+   "name": {
+    "en": "Electromagnetism",
+    "zh-CN": "电磁学"
+   },
+   "academicCourseId": "pro:physics:electromagnetism",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "waves-optics",
+   "subject": "physics",
+   "name": {
+    "en": "Waves and optics",
+    "zh-CN": "波与光学"
+   },
+   "academicCourseId": "pro:physics:waves-optics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "thermodynamics",
+   "subject": "physics",
+   "name": {
+    "en": "Thermodynamics",
+    "zh-CN": "热力学"
+   },
+   "academicCourseId": "pro:physics:thermodynamics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "modern-physics",
+   "subject": "physics",
+   "name": {
+    "en": "Modern physics",
+    "zh-CN": "近代物理"
+   },
+   "academicCourseId": "pro:physics:modern-physics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "computational-physics",
+   "subject": "physics",
+   "name": {
+    "en": "Computational physics",
+    "zh-CN": "计算物理"
+   },
+   "academicCourseId": "pro:physics:computational-physics",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "analytical-mechanics",
+   "subject": "physics",
+   "name": {
+    "en": "Analytical mechanics",
+    "zh-CN": "分析力学"
+   },
+   "academicCourseId": "pro:physics:analytical-mechanics",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "electrodynamics",
+   "subject": "physics",
+   "name": {
+    "en": "Electrodynamics",
+    "zh-CN": "电动力学"
+   },
+   "academicCourseId": "pro:physics:electrodynamics",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "quantum-mechanics",
+   "subject": "physics",
+   "name": {
+    "en": "Quantum mechanics",
+    "zh-CN": "量子力学"
+   },
+   "academicCourseId": "pro:physics:quantum-mechanics",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "statistical-mechanics",
+   "subject": "physics",
+   "name": {
+    "en": "Statistical mechanics",
+    "zh-CN": "统计力学"
+   },
+   "academicCourseId": "pro:physics:statistical-mechanics",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "numerical-simulation",
+   "subject": "physics",
+   "name": {
+    "en": "Numerical simulation",
+    "zh-CN": "数值模拟"
+   },
+   "academicCourseId": "pro:physics:numerical-simulation",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "data-structures",
+   "subject": "cs",
+   "name": {
+    "en": "Data structures",
+    "zh-CN": "数据结构"
+   },
+   "academicCourseId": "pro:cs:data-structures",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "algorithms",
+   "subject": "cs",
+   "name": {
+    "en": "Algorithms",
+    "zh-CN": "算法"
+   },
+   "academicCourseId": "pro:cs:algorithms",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "computer-organization",
+   "subject": "cs",
+   "name": {
+    "en": "Computer organization",
+    "zh-CN": "计算机组成"
+   },
+   "academicCourseId": "pro:cs:computer-organization",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "operating-systems",
+   "subject": "cs",
+   "name": {
+    "en": "Operating systems",
+    "zh-CN": "操作系统"
+   },
+   "academicCourseId": "pro:cs:operating-systems",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "programming-languages",
+   "subject": "cs",
+   "name": {
+    "en": "Programming languages",
+    "zh-CN": "程序设计语言"
+   },
+   "academicCourseId": "pro:cs:programming-languages",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "compilers",
+   "subject": "cs",
+   "name": {
+    "en": "Compilers",
+    "zh-CN": "编译原理"
+   },
+   "academicCourseId": "pro:cs:compilers",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "database-systems",
+   "subject": "cs",
+   "name": {
+    "en": "Database systems",
+    "zh-CN": "数据库系统"
+   },
+   "academicCourseId": "pro:cs:database-systems",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "computer-networks",
+   "subject": "cs",
+   "name": {
+    "en": "Computer networks",
+    "zh-CN": "计算机网络"
+   },
+   "academicCourseId": "pro:cs:computer-networks",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "distributed-systems",
+   "subject": "cs",
+   "name": {
+    "en": "Distributed systems",
+    "zh-CN": "分布式系统"
+   },
+   "academicCourseId": "pro:cs:distributed-systems",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "computer-security",
+   "subject": "cs",
+   "name": {
+    "en": "Computer security",
+    "zh-CN": "计算机安全"
+   },
+   "academicCourseId": "pro:cs:computer-security",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "advanced-algorithms",
+   "subject": "cs",
+   "name": {
+    "en": "Advanced algorithms",
+    "zh-CN": "高级算法"
+   },
+   "academicCourseId": "pro:cs:advanced-algorithms",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "consistency",
+   "subject": "cs",
+   "name": {
+    "en": "Distributed consistency",
+    "zh-CN": "分布式一致性"
+   },
+   "academicCourseId": "pro:cs:consistency",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "advanced-os",
+   "subject": "cs",
+   "name": {
+    "en": "Advanced operating systems",
+    "zh-CN": "高级操作系统"
+   },
+   "academicCourseId": "pro:cs:advanced-os",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "parallel-systems",
+   "subject": "cs",
+   "name": {
+    "en": "Parallel and multicore systems",
+    "zh-CN": "并行与多核系统"
+   },
+   "academicCourseId": "pro:cs:parallel-systems",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "compiler-optimization",
+   "subject": "cs",
+   "name": {
+    "en": "Compiler optimization",
+    "zh-CN": "编译优化"
+   },
+   "academicCourseId": "pro:cs:compiler-optimization",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "performance-engineering",
+   "subject": "cs",
+   "name": {
+    "en": "Performance engineering",
+    "zh-CN": "性能工程"
+   },
+   "academicCourseId": "pro:cs:performance-engineering",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "systems-security",
+   "subject": "cs",
+   "name": {
+    "en": "Systems security",
+    "zh-CN": "系统安全"
+   },
+   "academicCourseId": "pro:cs:systems-security",
+   "stages": [
+    "advanced"
+   ],
+   "availability": "coming-soon"
+  },
+  {
+   "id": "optimization",
+   "subject": "ml",
+   "name": {
+    "en": "Optimization for ML",
+    "zh-CN": "机器学习优化"
+   },
+   "academicCourseId": "pro:ml:optimization",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "neural-networks",
+   "subject": "ml",
+   "name": {
+    "en": "Neural networks",
+    "zh-CN": "神经网络"
+   },
+   "academicCourseId": "pro:ml:neural-networks",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "deep-learning",
+   "subject": "ml",
+   "name": {
+    "en": "Deep learning",
+    "zh-CN": "深度学习"
+   },
+   "academicCourseId": "pro:ml:deep-learning",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "language-representation",
+   "subject": "ml",
+   "name": {
+    "en": "Language representation",
+    "zh-CN": "语言表示"
+   },
+   "academicCourseId": "pro:ml:language-representation",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "transformers",
+   "subject": "ml",
+   "name": {
+    "en": "Transformer architectures",
+    "zh-CN": "Transformer架构"
+   },
+   "academicCourseId": "pro:ml:transformers",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "retrieval",
+   "subject": "ml",
+   "name": {
+    "en": "Retrieval and grounded generation",
+    "zh-CN": "检索与有据生成"
+   },
+   "academicCourseId": "pro:ml:retrieval",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "inference",
+   "subject": "ml",
+   "name": {
+    "en": "Inference and decoding",
+    "zh-CN": "推理与解码"
+   },
+   "academicCourseId": "pro:ml:inference",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "evaluation",
+   "subject": "ml",
+   "name": {
+    "en": "Model evaluation",
+    "zh-CN": "模型评估"
+   },
+   "academicCourseId": "pro:ml:evaluation",
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "acid-base",
+   "subject": "chemistry",
+   "name": {
+    "en": "Acid–base chemistry",
+    "zh-CN": "酸碱化学"
+   },
+   "stages": [
+    "high"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "digital-logic",
+   "subject": "electronics",
+   "name": {
+    "en": "Digital logic design",
+    "zh-CN": "数字逻辑设计"
+   },
+   "stages": [
+    "self"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "industrial-revolution",
+   "subject": "history",
+   "name": {
+    "en": "Industrial Revolution",
+    "zh-CN": "工业革命"
+   },
+   "stages": [
+    "high"
+   ],
+   "availability": "available"
+  },
+  {
+   "id": "analog-circuits",
+   "subject": "electronics",
+   "name": {
+    "en": "Analog circuits",
+    "zh-CN": "模拟电路"
+   },
+   "stages": [
+    "high",
+    "undergrad"
+   ],
+   "availability": "available"
+  }
+ ],
+ "content": [
+  {
+   "id": "math-functions",
+   "activityId": "math-functions",
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-derivatives",
+   "activityId": "math-derivatives",
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-integrals",
+   "activityId": "math-integrals",
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "unit-circle",
+   "activityId": "unit-circle",
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-surfaces",
+   "activityId": "math-surfaces",
+   "subject": "math",
+   "topic": "multivariable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-curvature",
+   "activityId": "math-curvature",
+   "subject": "math",
+   "topic": "multivariable-calculus",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-vectors",
+   "activityId": "math-vectors",
+   "subject": "math",
+   "topic": "linear-algebra",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-eigensystem",
+   "activityId": "math-eigensystem",
+   "subject": "math",
+   "topic": "linear-algebra",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-probability",
+   "activityId": "math-probability",
+   "subject": "math",
+   "topic": "probability",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-bayes",
+   "activityId": "math-bayes",
+   "subject": "math",
+   "topic": "probability",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "math-constrained-optimization",
+   "activityId": "math-constrained-optimization",
+   "subject": "math",
+   "topic": "convex-optimization",
+   "stage": "advanced",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "kepler-orbital-mechanics",
+   "activityId": "kepler-orbital-mechanics",
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "momentum-collisions",
+   "activityId": "momentum-collisions",
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "harmonic-motion",
+   "activityId": "harmonic-motion",
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "uniform-electric-field",
+   "activityId": "uniform-electric-field",
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "lorentz-force-2d",
+   "activityId": "lorentz-force-2d",
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "multi-zone-em",
+   "activityId": "multi-zone-em",
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "double-slit-interference",
+   "activityId": "double-slit-interference",
+   "subject": "physics",
+   "topic": "waves-optics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "reverse-linked-list",
+   "activityId": "reverse-linked-list",
+   "subject": "cs",
+   "topic": "data-structures",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "binary-tree-traversal",
+   "activityId": "binary-tree-traversal",
+   "subject": "cs",
+   "topic": "data-structures",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "min-heap",
+   "activityId": "min-heap",
+   "subject": "cs",
+   "topic": "data-structures",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "bst",
+   "activityId": "bst",
+   "subject": "cs",
+   "topic": "data-structures",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "hash-table",
+   "activityId": "hash-table",
+   "subject": "cs",
+   "topic": "data-structures",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "quick-sort",
+   "activityId": "quick-sort",
+   "subject": "cs",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "heap-sort",
+   "activityId": "heap-sort",
+   "subject": "cs",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "binary-search",
+   "activityId": "binary-search",
+   "subject": "cs",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "computer-hardware",
+   "activityId": "computer-hardware",
+   "subject": "cs",
+   "topic": "computer-organization",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "cpu-gpu-transfer",
+   "activityId": "cpu-gpu-transfer",
+   "subject": "cs",
+   "topic": "computer-organization",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "system-call",
+   "activityId": "system-call",
+   "subject": "cs",
+   "topic": "operating-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "virtual-memory",
+   "activityId": "virtual-memory",
+   "subject": "cs",
+   "topic": "operating-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "process-threads",
+   "activityId": "process-threads",
+   "subject": "cs",
+   "topic": "operating-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "boot-sequence",
+   "activityId": "boot-sequence",
+   "subject": "cs",
+   "topic": "operating-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "cpp-call",
+   "activityId": "cpp-call",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "cpp-allocation",
+   "activityId": "cpp-allocation",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "java-method",
+   "activityId": "java-method",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "java-allocation",
+   "activityId": "java-allocation",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "garbage-collection",
+   "activityId": "garbage-collection",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-gradient-descent",
+   "activityId": "ml-gradient-descent",
+   "subject": "ml",
+   "topic": "optimization",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-neural-network",
+   "activityId": "ml-neural-network",
+   "subject": "ml",
+   "topic": "neural-networks",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-cnn",
+   "activityId": "ml-cnn",
+   "subject": "ml",
+   "topic": "deep-learning",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-tokenization",
+   "activityId": "ml-tokenization",
+   "subject": "ml",
+   "topic": "language-representation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-embeddings",
+   "activityId": "ml-embeddings",
+   "subject": "ml",
+   "topic": "language-representation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-attention",
+   "activityId": "ml-attention",
+   "subject": "ml",
+   "topic": "transformers",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-transformers",
+   "activityId": "ml-transformers",
+   "subject": "ml",
+   "topic": "transformers",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-rag",
+   "activityId": "ml-rag",
+   "subject": "ml",
+   "topic": "retrieval",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-inference",
+   "activityId": "ml-inference",
+   "subject": "ml",
+   "topic": "inference",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "ml-evaluation",
+   "activityId": "ml-evaluation",
+   "subject": "ml",
+   "topic": "evaluation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "availability": "available",
+   "origin": "curated",
+   "verified": true
+  },
+  {
+   "id": "acid-base-titration",
+   "subject": "chemistry",
+   "topic": "acid-base",
+   "stage": "high",
+   "kind": "experiment",
+   "name": {
+    "en": "Acid–base titration",
+    "zh-CN": "酸碱滴定"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lab"
+  },
+  {
+   "id": "digital-logic-adder",
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "stage": "self",
+   "kind": "experiment",
+   "name": {
+    "en": "From NAND to a 4-bit adder",
+    "zh-CN": "从与非门到 4 位加法器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lab"
+  },
+  {
+   "id": "industrial-revolution-timeline",
+   "subject": "history",
+   "topic": "industrial-revolution",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Technology chains of the Industrial Revolution",
+    "zh-CN": "工业革命中的技术链条"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lesson"
+  },
+  {
+   "id": "pl-evaluation-strategy",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Call-by-value vs call-by-name vs call-by-need",
+    "zh-CN": "传值、传名与传需求调用"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lesson"
+  },
+  {
+   "id": "pl-stack-heap",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Stack vs heap",
+    "zh-CN": "栈与堆"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lesson"
+  },
+  {
+   "id": "pl-garbage-collection",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Garbage collection strategies",
+    "zh-CN": "垃圾回收策略"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lesson"
+  },
+  {
+   "id": "pl-dynamic-dispatch",
+   "subject": "cs",
+   "topic": "programming-languages",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "OOP dynamic dispatch",
+    "zh-CN": "面向对象的动态分派"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lesson"
+  },
+  {
+   "id": "rc-circuit-basics",
+   "subject": "electronics",
+   "topic": "analog-circuits",
+   "stage": "high",
+   "kind": "experiment",
+   "name": {
+    "en": "DC and RC circuits (nodal analysis)",
+    "zh-CN": "直流与 RC 电路（节点分析）"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": false,
+   "player": "lab"
+  }
+ ]
+}
