@@ -1,4 +1,6 @@
 import {test,expect} from '@playwright/test';
+// Needs the separate ML service and its token: `playwright test -c playwright.ml-lab.config.ts`.
+test.skip(!(globalThis as unknown as {process:{env:Record<string,string|undefined>}}).process.env.ML_LAB_TEST_TOKEN_FILE,'Requires the local machine-learning service.');
 async function capability(){const moduleName:string='node:fs';const fs=await import(moduleName);const env=(globalThis as unknown as {process:{env:Record<string,string>}}).process.env;return fs.readFileSync(env.ML_LAB_TEST_TOKEN_FILE,'utf8') as string;}
 async function unlock(page:import('@playwright/test').Page){await page.goto('/?view=developer-ml');await page.getByLabel('Developer capability').fill(await capability());await page.getByRole('button',{name:'Unlock model inventory'}).click();await expect(page.getByRole('heading',{name:'All ten research models'})).toBeVisible();}
 test('capability required, no public or fake fallback',async({page})=>{await page.goto('/?view=developer-ml');await page.getByLabel('Developer capability').fill('wrong-capability');await page.getByRole('button',{name:'Unlock model inventory'}).click();await expect(page.getByRole('alert')).toContainText('DEVELOPER_CAPABILITY_REQUIRED');await expect(page.getByRole('heading',{name:'All ten research models'})).toHaveCount(0);});

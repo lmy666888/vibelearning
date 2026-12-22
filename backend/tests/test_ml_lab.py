@@ -48,7 +48,8 @@ def test_unknown_fields_rejected(client):
     assert client.post('/api/developer/ml-lab/predict',json={'features':[1,.5,.5,1,.5,1],'problem_id':'p','user_id':'private'},headers=HEADERS).status_code==422
 
 def test_dependency_rejected_before_files(tmp_path):
-    with patch('app.ml_lab.worker.importlib.metadata.version',return_value='0'):
+    # The interpreter patch version is checked first and differs between machines.
+    with patch.dict('app.ml_lab.worker.CONTRACT',{'python':list(sys.version_info[:3])}),patch('app.ml_lab.worker.importlib.metadata.version',return_value='0'):
         with pytest.raises(ValueError,match='dependency_version_mismatch'):verify(tmp_path)
 
 def test_corrupt_pickle_never_deserialized(tmp_path):
