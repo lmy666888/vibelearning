@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const ci = Boolean((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env.CI);
 
 export default defineConfig({
-  testDir: './e2e', testIgnore: '**/local/**', fullyParallel: true, workers: 2, retries: 0,
+  testDir: './e2e', testIgnore: ['**/local/**', '**/hosted/**'], fullyParallel: true, workers: 2, retries: 0,
   // Hosted runners take 3-5x longer than a laptop; the longest journeys already reach 21 s there.
   timeout: ci ? 60000 : 20000, expect: { timeout: 5000 }, reporter: 'list',
   use: { baseURL: 'http://127.0.0.1:5174', trace: 'retain-on-failure', screenshot: 'only-on-failure' },

@@ -121,3 +121,49 @@ jobs:
         run: |
           uv export --locked --format requirements-txt --no-hashes > /tmp/release-requirements.txt
           uvx pip-audit -r /tmp/release-requirements.txt
+
+  hosted:
+    # The production image with TLS PostgreSQL, HTTPS and a mocked Google. No external services or keys.
+    name: Hosted rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.12.7'
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install locked backend dependencies
+        run: uv sync --python 3.13 --locked
+      - name: Install PostgreSQL 17 tools
+        working-directory: .
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Install browser for the acceptance test
+        working-directory: frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Test the hosted profile and backups against PostgreSQL 17
+        run: uv run --locked pytest -q -rs tests/test_hosted_runtime.py tests/test_hosted_backup.py
+      - name: Rehearse the whole hosted life cycle
+        run: uv run --locked python ../deploy/render/rehearsal/rehearse.py
