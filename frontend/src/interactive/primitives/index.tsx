@@ -1,5 +1,6 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
-import {checkSpec,SpecError,type OBJECT_STATES,type EDGE_STATES} from './schema';
+import {checkSpec,type OBJECT_STATES,type EDGE_STATES,type PrimitiveName} from './schema';
+import {Invalid} from './Invalid';
 import './primitives.css';
 
 /** Pure, data-driven visual primitives. Each validates its spec and renders nothing it was not given. */
@@ -10,8 +11,7 @@ export interface CallStackHeapSpec {frames:{id:number;name:string;vars:{name:str
 export interface GraphSpec {direction:'down'|'right';nodes:{id:string;label:string;state:ObjectState|'class'|'checked';badge?:string}[];edges:{from:string;to:string;label?:string;state:typeof EDGE_STATES[number]}[]}
 export interface TimelineSpec {range:[number,number];lanes:{id:string;label:string}[];events:{id:string;year:number;lane:string;label:string}[];links:{from:string;to:string;label?:string}[];selected:string|null;highlight?:string[]}
 
-function Invalid({error}:{error:unknown}){return <div className="ip-invalid" role="alert">{error instanceof SpecError?`Invalid ${error.primitive} spec: ${error.errors.slice(0,3).join('; ')}`:'Invalid visual spec'}</div>;}
-function useChecked<T>(name:Parameters<typeof checkSpec>[0],spec:T){return useMemo(()=>{try{return {spec:checkSpec(name,spec),error:null};}catch(error){return {spec:null,error};}},[name,spec]);}
+function useChecked<T>(name:PrimitiveName,spec:T){return useMemo(()=>{try{return {spec:checkSpec(name,spec),error:null};}catch(error){return {spec:null,error};}},[name,spec]);}
 
 /** Source with the expression being evaluated highlighted, plus the recent evaluation steps. */
 export function EvalTrace({spec:raw,label}:{spec:EvalTraceSpec;label:string}){
