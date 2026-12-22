@@ -1,0 +1,31 @@
+import {useState} from 'react';
+import {harmonic,partial,squarePeak,wave,type Wave} from '../../engines/signals';
+import {ParamSim} from '../primitives/ParamSim';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Table,isZh,no,span} from './parts';
+
+/** Overshoot as a share of the jump from −1 to 1. */
+export const over=(top:number)=>(squarePeak(top)-1)/2;
+export const inSquare=[2,2.5,3].filter(k=>Number.isInteger(k)&&harmonic('square',k)!==0);
+const grid=span(0,2,800);
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[w,setW]=useState<Wave>('square'),[n,setN]=useState(3),top=w==='square'||w==='triangle'?2*n-1:n;
+ return <><Visual><ParamSim lang={lang} label={zh?'由正弦波相加':'Built from sine waves'} onChange={(_,v)=>setN(v)} spec={{params:[{id:'n',label:zh?'正弦波的个数':'Number of sine waves',min:1,max:40,step:1,value:n}],readouts:[{label:zh?'最高的谐波':'Highest harmonic',value:top},...(w==='square'?[{label:zh?'过冲（占跳变的比例）':'Overshoot (share of the jump)',value:100*over(top),unit:'%'}]:[])],plot:{x:{label:zh?'时间（周期）':'Time (periods)',min:0,max:2},y:{label:zh?'值':'Value',min:-1.4,max:1.4},series:[{id:'w',label:zh?'目标波形':'Target',kind:'line',points:grid.map(t=>[t,wave(w,t)])},{id:'p',label:zh?'正弦波之和':'Sum of sines',kind:'line',points:grid.map(t=>[t,partial(w,top,t)])}]}}}/>
+  <Plot2D lang={lang} label={zh?'各谐波的振幅':'Amplitude of each harmonic'} spec={{x:{label:zh?'谐波':'Harmonic',min:0,max:21},y:{label:zh?'振幅':'Amplitude',min:0,max:1.35},series:[{id:'b',label:zh?'振幅':'Amplitude',kind:'bars',points:Array.from({length:20},(_,i)=>[i+1,Math.abs(harmonic(w,i+1))])}]}}/></Visual>
+  <Controls label={zh?'波形':'Wave'}><Pick label={zh?'波形':'Wave'} value={w} options={[['square',zh?'方波':'square'],['triangle',zh?'三角波':'triangle'],['sawtooth',zh?'锯齿波':'sawtooth'],['sine',zh?'正弦波':'sine']]} onChange={setW}/><Note id="wave-build">{zh?`最高谐波：${top}。`:`Harmonics up to number ${top}.`}</Note></Controls></>;
+}
+function Peak({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'方波：跳变处的过冲':'Square wave: overshoot at the jump'} head={[zh?'最高谐波':'Highest harmonic',zh?'过冲（占跳变的比例）':'Overshoot (share of the jump)',zh?'尖峰离跳变的距离（周期）':'Distance of the peak from the jump (periods)']} rows={[1,9,99,999].map(n=>[n,`${(100*over(n)).toFixed(1)}%`,(1/(2*(n+1))).toFixed(4)])}/></Visual>;}
+const c1=[choice('gone','It disappears','会消失'),choice('stays','It keeps its height but gets narrower','高度不变，但变得更窄'),choice('grows','It grows without limit','无限增大')],c2=[choice('2','200 Hz','200 Hz'),choice('2.5','250 Hz','250 Hz'),choice('3','300 Hz','300 Hz')];
+export const lesson:LessonDef={id:'ss-harmonics',title:L('Corners made of curves','用曲线拼出直角'),lead:L('Add smooth sine waves until they form a square wave, and look closely at the corner.','把光滑的正弦波相加，拼成方波，再仔细看看拐角处。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('A square wave jumps between −1 and 1. It can be built from sine waves. With only a few of them the sum shoots a little beyond 1 next to each jump.\n\nMore and more sine waves are added.','方波在 −1 和 1 之间跳变，可以由正弦波拼成。只用少数几个时，和在每个跳变旁边会稍微超过 1。\n\n现在加入越来越多的正弦波。'),
+  question:{prompt:L('What happens to the overshoot?','这个过冲会怎样？'),choices:c1,answer:ensureChoice(over(999)<.01?'gone':over(999)>2*over(9)?'grows':'stays',c1),correct:L('It stays at about 9 % of the jump and only moves closer to it. At every fixed point the sum does approach the square wave.','它保持在跳变的约 9%，只是越来越靠近跳变处。而在每个固定的点上，和确实趋近方波。'),hint:L('Look at the height of the peak, not at its width.','看尖峰的高度，而不是宽度。'),
+   wrong:{gone:no(['Its area goes to zero, its height does not.','它的面积趋于零，高度却不会。'],['A finite sum of smooth waves cannot follow a jump exactly.','有限个光滑波的和不能精确跟随跳变。'],['Add 40 waves in the next step and read the overshoot.','到下一步加到 40 个波，读出过冲。']),grows:no(['It stays bounded.','它是有界的。'],['Each new wave is smaller than the last.','每个新加的波都比前一个小。'],['Add 40 waves in the next step and read the overshoot.','到下一步加到 40 个波，读出过冲。'])}}},
+ {id:'explore',kind:'explore',title:L('Add sine waves','叠加正弦波'),Stage:Explore,body:L('Build each wave. Which one is good with only two or three sine waves? Compare the heights of the harmonics.','拼出每种波形。哪一种只用两三个正弦波就很接近？比较各谐波的高度。')},
+ {id:'explain',kind:'explain',title:L('The recipe of a wave','波的配方'),Stage:Peak,body:L('Every periodic wave is a sum of sines at whole multiples of its frequency. The amplitudes are its recipe, the spectrum.\n\nJumps need many strong harmonics: their amplitudes fall only like 1/k. A triangle has kinks but no jumps; its amplitudes fall like 1/k², so few sines suffice. The overshoot at a jump is called the Gibbs phenomenon.','任何周期波都是频率为其整数倍的正弦波之和。各振幅就是它的配方，即频谱。\n\n跳变需要许多强的谐波：振幅只按 1/k 减小。三角波有折角但没有跳变，振幅按 1/k² 减小，所以少数几个正弦波就够。跳变处的过冲叫作吉布斯现象。')},
+ {id:'practice',kind:'practice',title:L('Variation: listening to a square wave','变式：听一听方波'),body:L('A square wave repeats 100 times per second; high and low last equally long. A filter lets only one narrow frequency range through.','一个方波每秒重复 100 次，高电平和低电平一样长。滤波器只让一个很窄的频率范围通过。'),
+  question:{prompt:L('At which setting can you hear a tone?','滤波器调到哪里能听到声音？'),choices:c2,answer:ensureChoice(String(inSquare[0]),c2),correct:L('At 300 Hz. This square wave contains only the odd multiples: 100, 300, 500 Hz …','300 Hz。这个方波只含奇数倍：100、300、500 Hz……'),hint:L('Look at the bars of the square wave.','看方波的柱状图。'),
+   wrong:{'2':no(['That multiple is missing here.','这里没有这个倍数。'],['The second half of the period is the mirror image of the first, and all even harmonics cancel.','后半周期是前半周期的翻转，所有偶次谐波都抵消了。'],['Look at the bars of the square wave.','看方波的柱状图。']),'2.5':no(['Only whole multiples can occur.','只可能出现整数倍。'],['A sine of 250 Hz would not repeat 100 times per second.','250 Hz 的正弦波不会每秒重复 100 次。'],['Look at the bars of the square wave.','看方波的柱状图。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Peak,body:L('Frequency and shape are two views of the same signal. Smooth shapes need few harmonics, jumps need many, and at a jump the overshoot never quite goes away.\n\nThis is why pictures show faint ripples next to sharp edges after strong compression.','频率和形状是同一信号的两种看法。光滑的形状只需少数谐波，跳变需要很多，而跳变处的过冲永远不会完全消失。\n\n这就是强压缩后的图片在锐利边缘旁边出现淡淡波纹的原因。')},
+]};
