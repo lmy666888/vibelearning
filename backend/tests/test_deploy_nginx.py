@@ -8,7 +8,7 @@ ACCOUNT, STATIC = ((ROOT / 'deploy' / n).read_text() for n in ('nginx.conf', 'ng
 
 def test_both_configs_share_headers_caching_and_fallback():
     headers = lambda s: re.findall(r'^    add_header .*$', s, re.M)
-    assert len(headers(ACCOUNT)) == 4 and headers(ACCOUNT) == headers(STATIC)
+    assert len(headers(ACCOUNT)) == 5 and headers(ACCOUNT) == headers(STATIC)
     for s in (ACCOUNT, STATIC):
         assert 'immutable' in s and 'default "no-cache";' in s
         assert 'location /assets/ { try_files $uri =404; }' in s and 'location / { try_files $uri $uri/ /index.html; }' in s

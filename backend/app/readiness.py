@@ -29,7 +29,7 @@ async def checks():
             except Exception:errors.append('ai_dependencies_unavailable')
     return errors
 @router.get('/live')
-async def live():return {'status':'alive'}
+async def live():return {'status':'alive','version':os.getenv('RENDER_GIT_COMMIT','')[:12] or None}
 @router.get('/ready')
 async def ready():
     errors=await checks()

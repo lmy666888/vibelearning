@@ -125,7 +125,7 @@ def test_owner_isolation_erasure_and_schema_gate(loop):
     try:
         assert review(s).status_code == 503 and review(s).json()['detail']['code'] == 'migration_required'
         assert s['c'].get('/api/v1/learning/dashboard').status_code == 200
-    finally: s['admin'].execute("UPDATE public.alembic_version SET version_num='004'")
+    finally: s['admin'].execute("UPDATE public.alembic_version SET version_num='005'")
 
 def test_ml_shadow_is_recorded_beside_bkt_and_never_changes_the_queue(loop):
     s = loop; s['login'](); now = NOW()

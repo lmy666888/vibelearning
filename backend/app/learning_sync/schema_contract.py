@@ -1,13 +1,14 @@
 """Current schema admission only; adding a migration never grants admission.
 
-Legacy bearer repositories support 002/003/004. Account BFF admits 003 and the
-additive M6.5 head 004, with the exact revision-1 registry. The learning-loop
-endpoints (events v3, review) need exactly 004. Future heads need an explicit review.
+Legacy bearer repositories support 002-005. Account BFF admits 003 and the additive
+heads 004 (M6.5 learning loop) and 005 (M7.1 job policies, no table changes), with the
+exact revision-1 registry. The learning-loop endpoints (events v3, review) need 004 or
+005. Future heads need an explicit review.
 No database, environment, credential or filesystem access occurs here.
 """
-LEGACY_SCHEMA_HEADS = frozenset(('002', '003', '004'))
-ACCOUNT_SCHEMA_HEADS = frozenset(('003', '004'))
-LOOP_SCHEMA_HEAD = '004'
+LEGACY_SCHEMA_HEADS = frozenset(('002', '003', '004', '005'))
+ACCOUNT_SCHEMA_HEADS = frozenset(('003', '004', '005'))
+LOOP_SCHEMA_HEADS = frozenset(('004', '005'))
 REGISTRY_COLUMNS = ('activity_id', 'content_revision', 'assessment_revision',
                     'lesson_id', 'release_id')
 
@@ -17,7 +18,7 @@ def admits_head(head, *, account):
 
 
 def admits_loop(head):
-    return head == LOOP_SCHEMA_HEAD
+    return head in LOOP_SCHEMA_HEADS
 
 
 def expected_registry_rows(catalog):

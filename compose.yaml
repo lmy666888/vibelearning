@@ -36,7 +36,7 @@ services:
   etl:   # refreshes the signed-in review queue every 15 seconds
     <<: *backend
     command: ["sh", "-c", "while true; do .venv/bin/python -m app.learning_loop.etl || true; sleep 15; done"]
-    environment: {LEARNING_ETL_DSN: "host=db user=vl_owner dbname=vibelearning"}
+    environment: {LEARNING_ETL_DSN: "host=db user=vl_etl dbname=vibelearning"}
     depends_on: {setup: {condition: service_completed_successfully}}
     init: true
   frontend:
