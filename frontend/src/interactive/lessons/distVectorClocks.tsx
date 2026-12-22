@@ -1,0 +1,32 @@
+import {useState} from 'react';
+import {clocks,compare,type ClockEvent,type Relation} from '../../engines/distributed';
+import {Sequence} from '../primitives/Sequence';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Table,isZh,no} from './parts';
+
+/** Events in the order they are drawn. */
+export const EVENTS:ClockEvent[]=[{id:'a1',process:'A'},{id:'c1',process:'C'},{id:'b1',process:'B',receives:'a1'},{id:'c2',process:'C'},{id:'b2',process:'B'},{id:'a2',process:'A'},{id:'c3',process:'C',receives:'b2'}];
+export const at=clocks(EVENTS),relation=(x:string,y:string)=>compare(at[x].vector,at[y].vector);
+const text=(v:Record<string,number>)=>`[${Object.values(v).join(', ')}]`,order=Object.keys(at.a1.vector),t=(id:string)=>EVENTS.findIndex(e=>e.id===id)+.4;
+const REL:Record<Relation,[string,string]>={before:['happened before','发生在前'],after:['happened after','发生在后'],concurrent:['is concurrent with','并发于'],same:['is the same event as','就是同一事件']};
+function Diagram({lang,vectors}:{lang:StageProps['lang'];vectors:boolean}){const zh=isZh(lang);return <Sequence lang={lang} label={zh?'三个进程的事件':'Events of three processes'} spec={{scale:46,actors:['A','B','C'].map(p=>({id:p,label:p})),messages:EVENTS.filter(e=>e.receives).map(e=>({from:EVENTS.find(x=>x.id===e.receives)!.process,to:e.process,sent:t(e.receives!),received:t(e.id),label:zh?'消息':'message'})),notes:EVENTS.map(e=>({actor:e.process,at:t(e.id)-.25,text:`● ${e.id}${vectors?` ${text(at[e.id].vector)}`:''}`}))}}/>;}
+function Plain({lang}:StageProps){return <Visual><Diagram lang={lang} vectors={false}/></Visual>;}
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[x,setX]=useState('a1'),[y,setY]=useState('c3'),r=relation(x,y),ids=EVENTS.map(e=>[e.id,e.id] as const);
+ return <><Visual><Diagram lang={lang} vectors/><Table caption={zh?'比较两个向量':'Compare two vectors'} head={['',...order]} rows={[[x,...order.map(p=>at[x].vector[p])],[y,...order.map(p=>at[y].vector[p])]]}/></Visual><Controls label={zh?'选择两个事件':'Choose two events'}><Pick label={zh?'第一个':'First'} value={x} options={ids} onChange={setX}/><Pick label={zh?'第二个':'Second'} value={y} options={ids} onChange={setY}/><Note id="clock-note">{`${x} ${REL[r][zh?1:0]} ${y}`}{zh?`。Lamport 时间：${at[x].lamport} 和 ${at[y].lamport}。`:`. Lamport times: ${at[x].lamport} and ${at[y].lamport}.`}</Note></Controls></>;
+}
+function Lamport({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两种逻辑时钟':'Two logical clocks'} head={[zh?'事件':'Event','Lamport',zh?`向量 [${order.join(', ')}]`:`Vector [${order.join(', ')}]`]} rows={EVENTS.map(e=>[e.id,at[e.id].lamport,text(at[e.id].vector)])}/></Visual>;}
+const rel=[choice('before','c2 happened first','c2 先发生'),choice('after','b2 happened first','b2 先发生'),choice('concurrent','Nobody can tell: they are concurrent','无法判断：两者并发')];
+const implies=[choice('yes','Yes, the smaller time is always earlier','能，时间小的一定先发生'),choice('no','No, they may be concurrent','不能，它们可能并发')],counter=EVENTS.some(x=>EVENTS.some(y=>at[x.id].lamport<at[y.id].lamport&&relation(x.id,y.id)==='concurrent'));
+export const lesson:LessonDef={id:'dist-vector-clocks',title:L('Vector clocks','向量时钟'),lead:L('Order events without a shared clock, and recognise when there is no order.','没有共享时钟也能给事件排序，并能看出何时没有先后。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),Stage:Plain,body:L('Three processes, two messages. Their real clocks may disagree, so the height in the drawing proves nothing.','三个进程，两条消息。它们各自的时钟可能不一致，所以图中的高低不能说明问题。'),
+  question:{prompt:L('What can the processes know about `c2` and `b2`?','关于 `c2` 和 `b2`，各进程能知道什么？'),choices:rel,answer:ensureChoice(relation('c2','b2'),rel),correct:L('No chain of messages leads from one to the other, so neither can have influenced the other.','没有任何消息链从其中一个通向另一个，所以谁都不可能影响谁。'),hint:L('Is there a path along lifelines and arrows between them?','沿着生命线和箭头，两者之间有路径吗？'),
+   wrong:{before:no(['It is drawn higher, but that is only one possible picture.','它画得更高，但那只是一种可能的画法。'],['Without a message, B never learned about c2 before b2.','没有消息，B 在 b2 之前并不知道 c2。'],['Look for a path of arrows from c2 to b2.','找找从 c2 到 b2 的箭头路径。']),after:no(['The message from b2 arrives at c3, after c2.','b2 发出的消息到达的是 c3，在 c2 之后。'],['So c2 did not know of b2.','所以 c2 并不知道 b2。'],['Follow the arrow that leaves b2.','沿着从 b2 出发的箭头看。'])}}},
+ {id:'explore',kind:'explore',title:L('Compare vectors','比较向量'),Stage:Explore,body:L('Each process counts its own events and keeps the largest counts it has heard of. One event is before another when every number is at most as large, and the vectors differ.','每个进程统计自己的事件数，并保留听说过的最大计数。如果一个向量的每个数都不大于另一个，且两者不同，那么它在前。')},
+ {id:'explain',kind:'explain',title:L('One number or a vector?','一个数还是一个向量？'),Stage:Lamport,body:L('Lamport’s clock keeps one number: larger than everything seen so far. If x happened before y, its number is smaller.\n\nThe vector says more: it can also show that two events are concurrent, which is how some replicated databases detect conflicting writes. The price is one number per process.','Lamport 时钟只保存一个数，比此前见过的都大。如果 x 先于 y 发生，x 的数就更小。\n\n向量能说明更多：它还能显示两个事件并发，有些多副本数据库就用它来发现冲突的写入。代价是每个进程一个数。')},
+ {id:'practice',kind:'practice',title:L('Variation: only Lamport times','变式：只有 Lamport 时间'),Stage:Lamport,body:L('You see only the two Lamport times of two events, and one is smaller.','你只看到两个事件的 Lamport 时间，其中一个更小。'),
+  question:{prompt:L('Does the event with the smaller time have to come first?','时间较小的事件一定先发生吗？'),choices:implies,answer:ensureChoice(counter?'no':'yes',implies),correct:L('The rule works in one direction only: before implies smaller. The table contains concurrent events with different times, such as a1 and c2.','规则只在一个方向成立：先发生意味着数更小。表中就有时间不同却并发的事件，例如 a1 和 c2。'),hint:L('Compare a1 and c2 in the table.','比较表中的 a1 和 c2。'),
+   wrong:{yes:no(['This reverses the rule.','这把规则弄反了。'],['A process that is simply busier has larger numbers without having heard from the others.','一个进程只要更忙，数就更大，哪怕从没收到别人的消息。'],['Look at the vectors of a1 and c2.','看看 a1 和 c2 的向量。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Lamport,body:L('“Before” means: a chain of messages could have carried the information.\n\nLamport time respects that order; vector clocks describe it exactly, including concurrency.','“在前”的意思是：信息可以沿着一条消息链传过去。\n\nLamport 时间不违反这个顺序，向量时钟则精确地描述它，包括并发。')},
+]};
