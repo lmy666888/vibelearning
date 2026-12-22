@@ -454,7 +454,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/classical-mechanics",
     "math/multivariable-calculus"
@@ -471,7 +471,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/waves-optics",
     "physics/electromagnetism"
@@ -488,7 +488,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/classical-mechanics",
     "math/numerical-methods"
@@ -505,7 +505,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/classical-mechanics",
     "math/differential-equations"
@@ -522,7 +522,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/electromagnetism",
     "math/differential-equations"
@@ -539,7 +539,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/modern-physics",
     "math/differential-equations"
@@ -556,7 +556,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/thermodynamics",
     "math/probability"
@@ -573,7 +573,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "physics/computational-physics",
     "math/differential-equations"
@@ -2301,6 +2301,486 @@
    "name": {
     "en": "Raft under faults",
     "zh-CN": "故障中的 Raft"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "th-gas-molecules",
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What temperature and pressure are made of",
+    "zh-CN": "温度和压强从何而来"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "th-heat-engines",
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How good can an engine be?",
+    "zh-CN": "热机最好能有多好？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "th-entropy",
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why heat flows one way",
+    "zh-CN": "热量为什么只朝一个方向流"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "gas-law-syringe",
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Gas in a syringe",
+    "zh-CN": "注射器中的气体"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sm-microstates",
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Counting states",
+    "zh-CN": "数一数微观状态"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sm-boltzmann",
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Who gets the energy?",
+    "zh-CN": "能量归谁？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sm-ising",
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "How a magnet makes up its mind",
+    "zh-CN": "磁体如何“拿定主意”"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ising-magnet",
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "stage": "advanced",
+   "kind": "experiment",
+   "name": {
+    "en": "A magnet near its critical point",
+    "zh-CN": "临界点附近的磁体"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "am-least-action",
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "The path of least action",
+    "zh-CN": "最小作用量的路径"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "am-phase-space",
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Every motion on one map",
+    "zh-CN": "一张图看尽所有运动"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "am-hoop",
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Lagrange’s shortcut",
+    "zh-CN": "拉格朗日的捷径"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "double-pendulum-chaos",
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "stage": "advanced",
+   "kind": "experiment",
+   "name": {
+    "en": "Two nearly equal double pendulums",
+    "zh-CN": "两个几乎相同的双摆"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ed-wave-in-glass",
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Light enters glass",
+    "zh-CN": "光进入玻璃"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ed-reflection",
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Mirrors of water and glass",
+    "zh-CN": "水和玻璃的镜子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ed-dipole",
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "How an antenna radiates",
+    "zh-CN": "天线如何辐射"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "brewster-glass",
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "stage": "advanced",
+   "kind": "experiment",
+   "name": {
+    "en": "Which glass is it?",
+    "zh-CN": "这是哪种玻璃？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "mp-photoelectric",
+   "subject": "physics",
+   "topic": "modern-physics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Light comes in packets",
+    "zh-CN": "光是一份一份的"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "mp-infinite-well",
+   "subject": "physics",
+   "topic": "modern-physics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "An electron in a box",
+    "zh-CN": "盒子里的电子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "photoelectric-effect-lab",
+   "subject": "physics",
+   "topic": "modern-physics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Measuring Planck’s constant",
+    "zh-CN": "测量普朗克常数"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qm-tunnelling",
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Through the wall",
+    "zh-CN": "穿墙而过"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qm-oscillator",
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "A spring that never rests",
+    "zh-CN": "永不静止的弹簧"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qm-superposition",
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Superposition is not ignorance",
+    "zh-CN": "叠加不等于“不知道”"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "stern-gerlach-chain",
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "stage": "advanced",
+   "kind": "experiment",
+   "name": {
+    "en": "Asking an atom about its spin",
+    "zh-CN": "询问原子的自旋"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cp-step-size",
+   "subject": "physics",
+   "topic": "computational-physics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How wrong is my simulation?",
+    "zh-CN": "我的模拟错了多少？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cp-long-runs",
+   "subject": "physics",
+   "topic": "computational-physics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Simulating a planet for a long time",
+    "zh-CN": "长时间模拟一颗行星"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "orbit-simulation-trust",
+   "subject": "physics",
+   "topic": "computational-physics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Can you trust this orbit?",
+    "zh-CN": "这条轨道可信吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ns-heat-stability",
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "When a finer grid makes it worse",
+    "zh-CN": "网格更细，结果反而更糟"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ns-wave-grid",
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Ripples that are not there",
+    "zh-CN": "并不存在的波纹"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "heat-rod-fit",
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "stage": "advanced",
+   "kind": "experiment",
+   "name": {
+    "en": "Fit a simulation to a real rod",
+    "zh-CN": "让模拟吻合真实的金属棒"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "michelson-interferometer",
+   "subject": "physics",
+   "topic": "waves-optics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Michelson interferometer",
+    "zh-CN": "迈克尔逊干涉仪"
    },
    "availability": "available",
    "origin": "curated",
