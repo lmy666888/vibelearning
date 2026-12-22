@@ -1,0 +1,53 @@
+# Local demo: `docker compose up --build`, then open http://localhost:8080
+# Nothing here is for the public internet: sign-in is a local mock and the database trusts its private network.
+# The production-shaped stack is deploy/compose.yaml.
+name: vibelearning-local
+x-backend: &backend
+  build: {context: ., dockerfile: deploy/backend.Dockerfile}
+  image: vibelearning-local-backend
+  volumes: ["./deploy/local:/app/local:ro"]
+  networks: [internal]
+  security_opt: ["no-new-privileges:true"]
+services:
+  db:
+    image: postgres:17-alpine
+    environment: {POSTGRES_USER: vl_owner, POSTGRES_DB: vibelearning, POSTGRES_HOST_AUTH_METHOD: trust}
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    networks: [internal]   # no published port: only the services below can reach it
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U vl_owner -d vibelearning"], interval: 2s, timeout: 3s, retries: 30}
+  setup:   # migrations, roles and the demo invitation; safe to run again
+    <<: *backend
+    command: [".venv/bin/python", "/app/local/setup.py"]
+    environment: {LOCAL_OWNER_DSN: "host=db user=vl_owner dbname=vibelearning"}
+    depends_on: {db: {condition: service_healthy}}
+  backend:
+    <<: *backend
+    command: [".venv/bin/python", "/app/local/server.py"]
+    environment:
+      LOCAL_APP_DSN: "host=db user=vl_app dbname=vibelearning"
+      LOCAL_ORIGIN: "http://localhost:${VIBELEARNING_PORT:-8080}"
+      LOCAL_BIND: 0.0.0.0
+    depends_on: {setup: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/learning/readiness',timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  etl:   # refreshes the signed-in review queue every 15 seconds
+    <<: *backend
+    command: ["sh", "-c", "while true; do .venv/bin/python -m app.learning_loop.etl || true; sleep 15; done"]
+    environment: {LEARNING_ETL_DSN: "host=db user=vl_owner dbname=vibelearning"}
+    depends_on: {setup: {condition: service_completed_successfully}}
+    init: true
+  frontend:
+    build: {context: ., dockerfile: deploy/frontend.Dockerfile}
+    ports: ["127.0.0.1:${VIBELEARNING_PORT:-8080}:8080"]
+    volumes: ["./deploy/local/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [internal, edge]
+    depends_on: {backend: {condition: service_healthy}}
+    security_opt: ["no-new-privileges:true"]
+networks:
+  internal: {internal: true}
+  edge: {}
+volumes:
+  db-data: {}
