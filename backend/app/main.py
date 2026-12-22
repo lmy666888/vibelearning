@@ -1,3 +1,4 @@
+import asyncio
 import os
 from contextlib import asynccontextmanager
 from app.environment import load_backend_environment
@@ -17,7 +18,7 @@ from app.request_limits import TutorBodyLimit
 from app.cs.api import router as cs_router, service as judge_service, runtime_readiness as judge_readiness
 from app.cs.governance import JudgeBoundary
 from app.observability import TelemetryMiddleware,router as telemetry_router
-from app.operations import RequestRecordMiddleware
+from app.operations import RequestRecordMiddleware,runtime_event
 from app.learning_sync.api import router as learning_router, LearningBodyBoundary
 from app.readiness import router as readiness_router
 from app.learning_sync.bff import router as auth_router
@@ -27,17 +28,29 @@ from app.governance.middleware import AIGovernanceMiddleware
 
 load_backend_environment()
 
+RETRY_SECONDS=30
+async def retry_runtime(app):
+    """Hosted only: a database that is briefly away at start-up must not disable accounts until the next restart."""
+    while True:
+        await asyncio.sleep(RETRY_SECONDS)
+        try:app.state.learning_runtime=await asyncio.to_thread(configured_runtime)
+        except Exception as error:runtime_event('not_ready',error);continue
+        app.state.learning_blocker=None;runtime_event('ready');return
+
 @asynccontextmanager
 async def lifespan(app):
+    retry=None
     try:
         if getattr(app.state,'learning_runtime',None) is None:app.state.learning_runtime=configured_runtime()
-    except Exception:
+    except Exception as error:
         # Never log exceptions/DSNs/secrets. Landing and anonymous learning remain available.
         app.state.learning_runtime=None
         app.state.learning_blocker='account_runtime_not_ready'
+        if os.getenv('M52_PROFILE')=='hosted':runtime_event('not_ready',error);retry=asyncio.create_task(retry_runtime(app))
     await judge_readiness.start()
     try:yield
     finally:
+        if retry is not None:retry.cancel()
         runtime=getattr(app.state,'learning_runtime',None)
         if runtime is not None:runtime.close()
         await judge_service.close()

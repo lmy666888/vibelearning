@@ -18,7 +18,7 @@ export function Landing({navigate}:{navigate:(href:string)=>void}){
       <p>{say('No registration · Browser-local progress · English / 中文','无需注册 · 进度仅保存在本浏览器 · 中英双语')}</p>
     </div>
     <article className="demo-feature"><span className="demo-kicker">01 / {say('RECOMMENDED','推荐起点')}</span><h2>{say('When a secant becomes a tangent','当割线趋近切线')}</h2>
-      <svg viewBox="0 0 360 230" aria-hidden="true"><path d="M30 200H340M55 210V15" stroke="#52677e"/><path d="M65 190Q190 195 310 25" fill="none" stroke="#71dccc" strokeWidth="4"/><path d="M115 207L320 52" stroke="#f7c56b" strokeWidth="3" strokeDasharray="7 6"/><path d="M125 185L310 90" stroke="#c2afff" strokeWidth="3"/><circle cx="170" cy="161" r="6" fill="white"/></svg>
+      <svg viewBox="0 0 360 230" aria-hidden="true"><path d="M30 200H340M55 210V15" stroke="var(--border-strong)"/><path d="M65 190Q190 195 310 25" fill="none" stroke="var(--success)" strokeWidth="4"/><path d="M115 207L320 52" stroke="var(--warning)" strokeWidth="3" strokeDasharray="7 6"/><path d="M125 185L310 90" stroke="var(--accent)" strokeWidth="3"/><circle cx="170" cy="161" r="6" fill="var(--text)"/></svg>
       <p>{say('Limits & Derivatives · x² at x = 1','极限与导数 · x² 在 x = 1 处')}</p><p>{say('Compare a finite difference with the analytical derivative in the existing interactive graph.','在交互图像中比较有限差商与解析导数。插图仅为示意。')}</p>
     </article>
   </section>

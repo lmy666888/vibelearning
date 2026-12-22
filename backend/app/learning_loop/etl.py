@@ -2,7 +2,7 @@
 
     LEARNING_ETL_DSN='host=... dbname=... user=vl_etl' uv run python -m app.learning_loop.etl
 
-The ETL role needs BYPASSRLS (it reads every learner). One run is one transaction behind an advisory lock.
+The ETL role reads every learner: either the role vl_etl (migration 005 policies) or one with BYPASSRLS. One run is one transaction behind an advisory lock.
 * outbox_v3          : rows with processed_at IS NULL are claimed (UPDATE ... RETURNING) and copied in the same
                        statement, so a row is either ingested and marked, or neither.
 * learning_events_v2 : keyset watermark on received_at, re-reading a 10-minute overlap; bronze ignores duplicates.
@@ -159,7 +159,7 @@ def main():
     parser.add_argument('--rebuild', action='store_true', help='recompute silver/gold for every learner')
     args = parser.parse_args()
     dsn = os.environ.get('LEARNING_ETL_DSN')
-    if not dsn: raise SystemExit('LEARNING_ETL_DSN is required (an ETL role with BYPASSRLS; never the API role)')
+    if not dsn: raise SystemExit('LEARNING_ETL_DSN is required (the vl_etl role; never the API role)')
     with psycopg.connect(dsn) as conn: print(json.dumps(run(conn, rebuild=args.rebuild)))
 
 if __name__ == '__main__': main()

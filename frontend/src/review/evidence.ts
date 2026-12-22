@@ -1,7 +1,8 @@
 /**
  * Events v3: one bounded, structured record per learning fact (no free text, answers or pointer data).
  * Every fact goes to the current scope's local log (it feeds the local model, so anonymous learners
- * get the loop too). Signed in, the fact is also queued for upload; anonymous facts are never uploaded.
+ * get the loop too). Signed in, the fact is also queued for upload; anonymous facts
+ * leave this browser only through the learner-started import (importLocal.ts).
  */
 import contract from '../../../shared/learning-loop-v3.json';
 import {taxonomy} from '../catalog/taxonomy';
@@ -77,6 +78,11 @@ export function recordLearning(fact:LoopPayload,at=Date.now()):boolean{
  if(!validEvent(event))return false;
  if(settled)commit(event);else held.push(event);
  return true;
+}
+/** Adds facts the server already holds to a scope's local log (no upload). De-duplicated by id, newest kept. */
+export function mergeIntoLog(events:readonly LoopEvent[],scope=currentScope()){
+ const old=readLog(scope),ids=new Set(old.map(e=>e.id)),fresh=events.filter(e=>!ids.has(e.id));if(!fresh.length)return;
+ write(logKey(scope),[...old,...fresh].sort((a,b)=>a.occurredAt-b.occurredAt).slice(-LOG_LIMIT));for(const fn of listeners)fn();
 }
 export function clearEvidence(scope=currentScope()){try{localStorage.removeItem(logKey(scope));localStorage.removeItem(outboxKey(scope));}catch{/* storage unavailable */}for(const fn of listeners)fn();}
 

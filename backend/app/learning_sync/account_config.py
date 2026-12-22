@@ -14,6 +14,9 @@ from .local_gate import (GateError, connection_parameters, credential_path,
 def configured_runtime(env=None):
     env=os.environ if env is None else env
     if env.get('M52_ENABLED')!='true':return None
+    if env.get('M52_PROFILE')=='hosted':
+        from .hosted import hosted_runtime
+        return hosted_runtime(env,GoogleOIDC)
     names=['M52_DATABASE_DSN','M52_GOOGLE_CLIENT_ID','M52_GOOGLE_CLIENT_SECRET','M52_GOOGLE_REDIRECT_URI','M52_FRONTEND_ORIGIN','M52_BACKEND_ORIGIN','M52_SESSION_ENCRYPTION_KEY','M52_BETA_TENANT_ID']
     if any(not env.get(k) for k in names):raise ValueError('m52_configuration_incomplete')
     # Both process environment and injected configuration are checked before a pool

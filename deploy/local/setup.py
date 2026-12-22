@@ -7,6 +7,7 @@ sys.path.insert(0, os.getenv('VIBELEARNING_BACKEND', '/app/backend'))
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from sqlalchemy import URL, create_engine
+from app.hosted_db import GRANTS, LOGIN, NOLOGIN, verify
 from app.learning_sync.bff import email_hash
 from app.learning_sync.migrations import migrate
 sys.path.insert(0, str(Path(__file__).parent))
@@ -19,12 +20,10 @@ def main():
     with engine.begin() as connection: migrate(connection)
     engine.dispose()
     with psycopg.connect(dsn) as db:
-        db.execute("""DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='vl_app') THEN
-          CREATE ROLE vl_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS; END IF; END $$""")
-        db.execute('GRANT USAGE ON SCHEMA learning,gold TO vl_app')
-        db.execute('GRANT SELECT ON public.alembic_version TO vl_app')
-        db.execute('GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA learning TO vl_app')
-        db.execute('GRANT SELECT ON ALL TABLES IN SCHEMA gold TO vl_app')
+        # The same roles and grants as the hosted database; here the private network replaces passwords.
+        for role in LOGIN + NOLOGIN:
+            if not db.execute('SELECT 1 FROM pg_roles WHERE rolname=%s', (role,)).fetchone(): db.execute(f"CREATE ROLE {role} {'LOGIN' if role in LOGIN else 'NOLOGIN'}")
+        db.execute(GRANTS); verify(db)
         known = db.execute('SELECT 1 FROM learning.invitations WHERE tenant_id=%s AND email_hash=%s', (TENANT, email_hash(DEMO_EMAIL))).fetchone()
         if not known:
             db.execute("INSERT INTO learning.invitations(id,tenant_id,email_hash,expires_at,created_by) VALUES(%s,%s,%s,now()+interval '10 years','local-demo')", (uuid4(), TENANT, email_hash(DEMO_EMAIL)))

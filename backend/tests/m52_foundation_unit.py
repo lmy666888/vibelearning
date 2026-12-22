@@ -63,8 +63,8 @@ class Admission(unittest.TestCase):
     def test_legacy_002_003_only(self):
         for head in ('002', '003'): self.assertTrue(self.runtime(ReadinessDB(head), False).readiness()['ready'])
     def test_unknown_heads_fail_closed(self):
-        # 004 (M6.5 learning loop, additive) is admitted; any later head still needs an explicit review.
-        for head in (None, '', '001', '005', '999', '003x', '004x'):
+        # 004 (M6.5 learning loop) and 005 (M7.1 job policies), both additive, are admitted; any later head still needs an explicit review.
+        for head in (None, '', '001', '006', '999', '003x', '004x'):
             for account in (False, True):
                 with self.assertRaises(SyncError) as e: self.runtime(ReadinessDB(head), account).readiness()
                 self.assertEqual((e.exception.code,e.exception.status), ('migration_required',503))
@@ -89,7 +89,8 @@ class Admission(unittest.TestCase):
         changed={**CATALOG,'contentRevision':'2','assessmentRevision':'2'}
         self.assertEqual(expected_registry_rows(changed),expected_registry_rows(CATALOG))
     def test_schema_function_admits_no_future_head(self):
-        self.assertFalse(admits_head('005',account=False));self.assertFalse(admits_head('005',account=True))
+        self.assertFalse(admits_head('006',account=False));self.assertFalse(admits_head('006',account=True))
+        self.assertTrue(admits_head('005',account=True))
         self.assertTrue(admits_head('004',account=True));self.assertFalse(admits_head('002',account=True))
     def test_session_unknown_revisions_and_activity_rejected(self):
         base=dict(version=2,sessionId='11111111-1111-4111-8111-111111111111',generation=0,activityId='reverse-linked-list',contentRevision='1',assessmentRevision='1')

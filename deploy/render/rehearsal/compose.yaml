@@ -1,0 +1,38 @@
+# A local copy of the hosted setup: the same image, TLS to PostgreSQL, HTTPS in front, an owner without superuser.
+# Only Google is replaced (web.py). Started by rehearse.py, which also creates every value used here.
+name: vibelearning-rehearsal
+services:
+  db:
+    image: postgres:${REHEARSAL_PG:?}-alpine
+    environment: {POSTGRES_USER: platform, POSTGRES_PASSWORD_FILE: /rehearsal/platform-password}
+    volumes: ["${REHEARSAL_DIR:?}:/rehearsal:ro", "./init-db.sh:/docker-entrypoint-initdb.d/init.sh:ro"]
+    ports: ["127.0.0.1:${REHEARSAL_DB_PORT:?}:5432"]   # stands in for Render's external connection
+    networks: [inside, outside]
+    mem_limit: 256m
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U vl_owner -d vibelearning"], interval: 1s, timeout: 3s, retries: 60}
+  web:
+    image: vibelearning-hosted-rehearsal
+    command: [python, /rehearsal-code/web_start.py]
+    env_file: ["${REHEARSAL_DIR:?}/web.env"]
+    volumes: ["./:/rehearsal-code:ro", "../../local:/app/local:ro"]
+    networks: [inside]
+    mem_limit: 512m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  job:
+    image: vibelearning-hosted-rehearsal
+    profiles: [manual]
+    command: python -m app.hosted_job
+    env_file: ["${REHEARSAL_DIR:?}/job.env"]
+    networks: [inside]
+  edge:
+    image: vibelearning-hosted-rehearsal
+    command: [nginx, -c, /rehearsal-code/edge.conf]
+    user: root
+    volumes: ["./:/rehearsal-code:ro", "${REHEARSAL_DIR:?}:/rehearsal:ro"]
+    ports: ["127.0.0.1:${REHEARSAL_PORT:?}:8443"]
+    networks: [inside, outside]
+networks:
+  inside: {internal: true}
+  outside: {}
