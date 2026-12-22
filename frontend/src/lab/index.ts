@@ -6,5 +6,14 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'digital-logic-adder':()=>import('./experiments/logic/LogicBench'),
  'rc-circuit-basics':()=>import('./experiments/circuit/CircuitBench'),
  'raft-fault-injection':()=>import('./experiments/raftFaultInjection/RaftFaultInjectionBench'),
+ 'gas-law-syringe':()=>import('./experiments/gasLaw/GasLawBench'),
+ 'ising-magnet':()=>import('./experiments/isingMagnet/IsingMagnetBench'),
+ 'double-pendulum-chaos':()=>import('./experiments/doublePendulum/DoublePendulumBench'),
+ 'brewster-glass':()=>import('./experiments/brewsterGlass/BrewsterGlassBench'),
+ 'photoelectric-effect-lab':()=>import('./experiments/photoelectric/PhotoelectricBench'),
+ 'stern-gerlach-chain':()=>import('./experiments/sternGerlach/SternGerlachBench'),
+ 'orbit-simulation-trust':()=>import('./experiments/simulationTrust/SimulationTrustBench'),
+ 'heat-rod-fit':()=>import('./experiments/heatRod/HeatRodBench'),
+ 'michelson-interferometer':()=>import('./experiments/michelson/MichelsonBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);
