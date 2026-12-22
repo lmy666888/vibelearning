@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {localWorkspace} from '../../learning/localWorkspace';
 import {ContextTutor} from '../../learningContext/ContextTutor';
 import {useCourseSnapshot} from '../../learning/courses/bridge';

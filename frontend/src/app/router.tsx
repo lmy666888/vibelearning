@@ -1,37 +1,45 @@
-import {Suspense,lazy,useEffect,type ReactNode} from 'react';
+import {Suspense,lazy,useEffect,useLayoutEffect,type ReactNode} from 'react';
+import {useStore} from 'zustand';
 import {createBrowserRouter,Navigate,Outlet,useLocation,useNavigate,useRouteError,type RouteObject} from 'react-router';
 import {SubjectNavigation,subjectFromURL} from './SubjectNavigation';
 import {SiteNavigation} from './SiteNavigation';
+import {pageLoaders} from './pages';
 import {legacyRedirect} from './routes/legacy';
 import {applyDocumentPreferences,usePreferences} from '../settings/preferences';
 import {PublicationNotice} from '../intelligence/PublicationNotice';
-import {useLocale} from '../i18n';
+import {accountStore} from '../account/state';
+import {useLocale} from '../i18n/core';
 import '../design/tokens.css';
 import '../pages/pages.css';
 
-const ProductApp=lazy(()=>import('./ProductApp'));
-const Catalog=lazy(()=>import('../pages/Catalog'));
-const Topic=lazy(()=>import('../pages/Topic'));
-const Hubs=()=>import('../pages/Hubs');
+const ProductApp=lazy(pageLoaders.home);
+const Catalog=lazy(pageLoaders.catalog);
+const Topic=lazy(pageLoaders.topic);
+const Hubs=pageLoaders.hubs;
 const InteractiveHub=lazy(()=>Hubs().then(m=>({default:m.InteractiveHub})));
 const ExperimentHub=lazy(()=>Hubs().then(m=>({default:m.ExperimentHub})));
 const InteractiveContent=lazy(()=>Hubs().then(m=>({default:()=> <m.ContentRoute kind="interactive"/>})));
 const ExperimentContent=lazy(()=>Hubs().then(m=>({default:()=> <m.ContentRoute kind="experiment"/>})));
-const Review=lazy(()=>import('../pages/Review'));
-const Me=lazy(()=>import('../pages/MyLearning'));
-const Settings=lazy(()=>import('../pages/Settings'));
+const Review=lazy(pageLoaders.review);
+const Me=lazy(pageLoaders.me);
+const Settings=lazy(pageLoaders.settings);
 const NotFound=lazy(()=>import('../pages/NotFound'));
 const ArchitectureShowcase=import.meta.env.DEV?lazy(()=>import('../developer/architecture/Showcase')):null;
 const DeveloperMLLab=import.meta.env.DEV?lazy(()=>import('../developer/MLLab')):null;
 
-const wait=(node:ReactNode)=> <Suspense fallback={<p role="status">Loading…</p>}>{node}</Suspense>;
+/** Holds a screenful of space so the footer does not jump when the page arrives. */
+function PageLoading(){return <div className="m6-loading"><p role="status">{useLocale()==='zh-CN'?'正在加载…':'Loading…'}</p></div>;}
+const wait=(node:ReactNode)=> <Suspense fallback={<PageLoading/>}>{node}</Suspense>;
 
 /** Lab workspaces must fit one screen: they show the site links inline in their own toolbar row. */
 export const isWorkspace=(search:string,pathname:string)=>pathname==='/'&&['lab','demo','context','experiment'].some(k=>new URLSearchParams(search).has(k));
+export const darkOnly=(pathname:string,search:string,signedIn:boolean)=>pathname==='/'&&(!signedIn||!!search)||pathname.startsWith('/lab/');
 function SkipLink(){const zh=useLocale()==='zh-CN';return <a className="demo-skip" href="#demo-main">{zh?'跳至学习内容':'Skip to learning'}</a>;}
 function Layout(){
- const navigate=useNavigate(),location=useLocation(),{theme,motion}=usePreferences();
- useEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
+ const navigate=useNavigate(),location=useLocation(),{theme:chosen,motion}=usePreferences(),signedIn=useStore(accountStore,s=>!!s.account);
+ // The original workspaces and the demo landing are drawn for a dark page only.
+ const theme=darkOnly(location.pathname,location.search,signedIn)?'dark':chosen;
+ useLayoutEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
  // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
  useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
  useEffect(()=>{void import('../review/upload').then(m=>m.installUploader());},[]);

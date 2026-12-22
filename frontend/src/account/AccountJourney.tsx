@@ -1,6 +1,6 @@
 import {LessonInstruction} from '../teaching/LessonInstruction';
 import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {CourseBridge} from '../learning/courses/bridge';
 import {checkModelAnswer,courseStages,type CourseDefinition,type CourseSnapshot} from '../learning/courses/contracts';
 import {useAccountLearning} from './useLearning';

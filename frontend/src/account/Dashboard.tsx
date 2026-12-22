@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {AppLink} from '../pages/ui';
 import {clearLearningTime,scopeOf} from '../learningTime/runtime';
 import {course,courseHref} from '../learning/courses/catalog';

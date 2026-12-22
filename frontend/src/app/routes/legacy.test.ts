@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
-import {legacyRedirect,contentRedirect} from './legacy';
+import {legacyRedirect} from './legacy';
+import {contentRedirect} from './content';
 
 describe('legacy link compatibility',()=>{
  it('maps the old My Learning view to /me',()=>{expect(legacyRedirect('/','?view=my-learning')).toBe('/me');});
@@ -12,7 +13,7 @@ describe('legacy link compatibility',()=>{
   expect(contentRedirect('experiment','kepler-orbital-mechanics')).toEqual({href:'/?demo=local&lab=physics&course=kepler-orbital-mechanics&topic=kepler-orbital-mechanics'});
   expect(contentRedirect('interactive','bst')).toEqual({href:'/?demo=local&lab=cs&course=bst&topic=bst'});
   expect(contentRedirect('experiment','acid-base-titration')).toEqual({lab:'acid-base-titration'});
-  expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({comingSoon:true,id:'rc-circuit-basics'});
+  expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({lab:'rc-circuit-basics'});
   expect(contentRedirect('interactive','pl-stack-heap')).toEqual({lesson:'pl-stack-heap'});
   expect(contentRedirect('interactive','kepler-orbital-mechanics')).toBeNull();
   expect(contentRedirect('experiment','nope')).toBeNull();

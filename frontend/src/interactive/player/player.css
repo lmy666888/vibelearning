@@ -41,9 +41,17 @@
 .lp-table{border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;width:100%}
 .lp-table th,.lp-table td{padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--border);text-align:left}.lp-table [aria-current=true]{background:color-mix(in srgb,var(--accent) 15%,transparent)}
 .lp-segmented{display:flex;flex-wrap:wrap;gap:var(--sp-1)}.lp-segmented button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.lp p.m6-note,.lp p.m6-meta{color:var(--text-muted)}
+.lp th,.lp td{color:var(--text)}
 .lp-detail{font-size:var(--fs-sm);line-height:1.55;margin:0}
 @keyframes lp-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.lp-feedback{animation:none}}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) .lp-feedback{animation:none!important}}
 :root[data-motion=reduce] .lp-feedback{animation:none}
 @media(max-width:1180px) and (min-width:761px){.lp-grid,.lp-grid[data-nav=closed]{grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-areas:"nav nav" "visual controls" "visual side"}.lp-nav{position:static}.lp-steps{display:flex;flex-wrap:wrap;gap:var(--sp-1)}.lp-steps button{width:auto}}
 @media(max-width:760px){.lp-grid,.lp-grid[data-nav=closed]{grid-template-columns:1fr;grid-template-areas:"nav" "visual" "controls" "side";grid-template-rows:auto}.lp-nav{position:static}}
+/* Correct answer: one ring that grows out of the feedback; the ✓ and text carry the same meaning without it. */
+.lp-feedback[data-result=correct]{animation:lp-in var(--dur-base) var(--ease-out),lp-right var(--dur-slow) var(--ease-out)}
+@keyframes lp-right{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--success) 60%,transparent)}to{box-shadow:0 0 0 14px transparent}}
+.lp-head progress{appearance:none;border:0;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}.lp-head progress::-webkit-progress-bar{background:var(--surface-2)}.lp-head progress::-webkit-progress-value{background:var(--accent);border-radius:var(--r-pill);transition:width var(--dur-slow) var(--ease-out)}.lp-head progress::-moz-progress-bar{background:var(--accent)}
+.lp-next-review{padding:var(--sp-3);border:1px solid var(--accent);border-radius:var(--r-md);font-size:var(--fs-sm);display:grid;gap:var(--sp-1)}.lp-next-review a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.lp-steps{display:flex;overflow-x:auto;gap:var(--sp-1)}.lp-steps li{flex:none}.lp-steps button{width:auto;white-space:nowrap}.lp-steps .lp-kind{display:none}}

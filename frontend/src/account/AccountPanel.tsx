@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {LearningLink} from '../learning/LearningLink';
 import {accountStore,refreshAccount,logout} from './state';
 import './account.css';

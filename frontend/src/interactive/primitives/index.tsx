@@ -70,7 +70,7 @@ export function Graph({spec:raw,label,summary}:{spec:GraphSpec;label:string;summ
  const layout=useMemo(()=>spec?layoutGraph(spec):null,[spec]);
  if(!spec||!layout)return <Invalid error={error}/>;
  const {pos,width,height}=layout;
- return <figure className="ip-graph" aria-label={label}><div className="ip-scroll"><svg width={width} height={height} role="img" aria-label={summary}>
+ return <figure className="ip-graph" aria-label={label}><div className="ip-scroll" tabIndex={0} role="region" aria-label={label}><svg width={width} height={height} role="img" aria-label={summary}>
   <defs><marker id="ip-garrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z"/></marker></defs>
   {spec.edges.map((e,i)=>{const a=pos.get(e.from),b=pos.get(e.to);if(!a||!b)return null;
    const self=e.from===e.to,ax=a.x+NODE_W/2,ay=a.y+NODE_H/2,bx=b.x+NODE_W/2,by=b.y+NODE_H/2,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
@@ -114,7 +114,7 @@ export function Timeline({spec:raw,label,onSelect,summary}:{spec:TimelineSpec;la
    aria-label={`${ev.year}: ${ev.label}`} onClick={()=>onSelect?.(ev.id)} onKeyDown={e=>key(e,ev.id)} data-event={ev.id}>
    <circle cx={p.x} cy={p.y} r={sel?9:7}/>{sel&&<circle cx={p.x} cy={p.y} r={13} className="ip-tl-ring"/>}
    <text x={p.x} y={below?p.y+off+8:p.y-off} textAnchor="middle">{ev.label}</text><text x={p.x} y={below?p.y+off+20:p.y-off-12} textAnchor="middle" className="ip-tl-year">{ev.year}</text></g>;});
- return <figure className="ip-timeline" aria-label={label}><div className="ip-scroll" ref={scroller}><svg width={W} height={H} role="group" aria-label={summary}>
+ return <figure className="ip-timeline" aria-label={label}><div className="ip-scroll" tabIndex={0} role="region" aria-label={label} ref={scroller}><svg width={W} height={H} role="group" aria-label={summary}>
   <defs><marker id="ip-tarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z"/></marker></defs>
   {spec.lanes.map(l=><g key={l.id}><line x1={LEFT-8} x2={W-10} y1={laneY(l.id)} y2={laneY(l.id)} className="ip-tl-lane"/><text x={8} y={laneY(l.id)+4} className="ip-tl-lanelabel">{l.label}</text></g>)}
   {ticks.map(t=><g key={t}><line x1={x(t)} x2={x(t)} y1={22} y2={H-4} className="ip-tl-tick"/><text x={x(t)} y={16} textAnchor="middle" className="ip-tl-year">{t}</text></g>)}

@@ -2,7 +2,7 @@ import {useCourseSnapshot} from '../../learning/courses/bridge';
 import {L,numericItem} from '../../learning/courses/contracts';
 import {useState,useEffect} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {bounded} from './core';
 import {localWorkspace} from '../../learning/localWorkspace';
 import {baseContext} from '../../learningContext/context';

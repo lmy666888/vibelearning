@@ -45,6 +45,7 @@ function Burette({state,zh}:{state:TitrationState;zh:boolean}){
   {Array.from({length:11},(_,i)=>i*5).map(v=><g key={v}><line x1="110" x2="100" y1={yAt(v)} y2={yAt(v)} stroke="var(--text-muted)"/><text x="96" y={yAt(v)+4} textAnchor="end" fontSize="10" fill="var(--text-muted)">{v}</text></g>)}
   <g aria-hidden="true"><circle cx="190" cy={eyeY} r="9" fill="none" stroke="var(--text)"/><circle cx="187" cy={eyeY} r="3" fill="var(--text)"/><line x1="181" y1={eyeY} x2="134" y2={level} stroke="var(--text-muted)" strokeDasharray="3 3"/></g>
   <path d={`M118 ${top+len} l0 18 l4 10 l4 -10 l0 -18`} fill="var(--surface-2)" stroke="var(--border)"/>
+  {state.vb>0&&<circle key={state.vb} className="lab-drop" cx="122" cy="352" r="3.5" aria-hidden="true"/>}
   <g className="lab-flask" data-mixed={String(obs.mixed)}>
    <path d="M108 360 l0 26 l-46 60 q-4 8 6 8 l108 0 q10 0 6 -8 l-46 -60 l0 -26 z" fill="var(--surface-2)" stroke="var(--border)"/>
    <path d="M74 430 l100 0 l8 12 q2 6 -6 6 l-104 0 q-8 0 -6 -6 z" fill={String(obs.color)} data-testid="flask-liquid" data-color={String(obs.color)}/>

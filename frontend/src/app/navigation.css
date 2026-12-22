@@ -5,3 +5,8 @@
 .subject-navigation a,.subject-navigation select{min-height:44px;font-size:.9rem}.subject-navigation label{min-width:0}@media(max-width:600px){.subject-navigation>a{flex:1 1 28%;font-size:.9rem}.subject-navigation .global-language{margin-left:auto}}
 
 @media(min-width:1000px) and (max-width:1100px){.subject-navigation{gap:8px;padding:10px 16px}.subject-navigation small{display:none}.subject-navigation a{padding:8px}.subject-navigation>span{gap:5px}}
+
+.subject-navigation .global-language>span{color:#c7d7e8}
+/* The four original labs: inline on desktop, one swipeable row on phones so the header stays two rows. */
+.nav-labs{display:contents}
+@media(max-width:600px){.subject-navigation>span{flex:1 1 0;width:auto}.nav-labs{order:3;display:flex;flex:1 0 100%;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:none}.subject-navigation .nav-labs a{flex:none;padding:8px 12px;display:flex;align-items:center;white-space:nowrap}}

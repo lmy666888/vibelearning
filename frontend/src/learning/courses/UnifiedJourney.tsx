@@ -4,7 +4,7 @@ import {LearningLink} from '../LearningLink';
 import {ProPracticePanel} from '../../teaching/PracticePanel';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {validateContext} from '../../learningContext/context';
 import {ActivityEvidenceSummary} from '../../learningContext/AnalysisAccess';
 import {ReviewResources} from '../../learningContext/ReviewResources';

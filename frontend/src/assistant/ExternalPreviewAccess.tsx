@@ -1,5 +1,5 @@
 import {lazy,Suspense,useState} from 'react';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import type {Snapshot} from './core';
 const Preview=lazy(()=>import('./ExternalPreview').then(m=>({default:m.ExternalPreview})));
 export function ExternalPreviewAccess({capture}:{capture:()=>Snapshot}){

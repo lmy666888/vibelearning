@@ -49,8 +49,8 @@ function Board({s,dispatch,lang,values}:{s:LogicState;dispatch:(a:Parameters<typ
    const ledOn=c.type==='led'&&value(s.circuit.wires.find(x=>x.to.c===c.id)?portKey(s.circuit.wires.find(x=>x.to.c===c.id)!.from):'')===1;
    return <g key={c.id} className="lab-part" data-type={c.type} data-id={c.id} data-selected={selected===c.id||undefined} data-fixed={c.fixed||undefined} onPointerDown={e=>down(c0,e)}>
     <rect x={c.x} y={c.y} width={w} height={h} rx="8" role={c.fixed?undefined:'button'} tabIndex={c.fixed?undefined:0} aria-label={c.fixed?undefined:`${kindName(c.type,lang)} ${c.id}`} onFocus={()=>{if(!c.fixed)setSelected(c.id);}}/>
-    {c.type==='led'&&<circle cx={c.x+w/2+8} cy={c.y+h/2} r="9" className="lab-led" data-on={ledOn}/>}
-    <text x={c.x+(c.type==='led'?w/2-10:c.type==='bus-in'?w/2+12:c.type==='bus-out'?w/2+8:w/2)} y={c.y+h/2+4} textAnchor="middle" className="lab-part-label">{c.label??GATE_SYMBOL[c.type]??c.type}</text>
+    {c.type==='led'&&<circle cx={c.x+w-14} cy={c.y+h/2} r="8" className="lab-led" data-on={ledOn}/>}
+    <text x={c.x+(c.type==='led'?w/2-9:c.type==='bus-in'?w/2+12:c.type==='bus-out'?w/2+8:w/2)} y={c.y+h/2+4} textAnchor="middle" className="lab-part-label">{c.label??GATE_SYMBOL[c.type]??c.type}</text>
     {(c.type==='bus-in'||c.type==='bus-out')&&(()=>{const bit=(b:number)=>{const k=c.type==='bus-in'?`${c.id}.b${b}`:(()=>{const w0=s.circuit.wires.find(x=>x.to.c===c.id&&x.to.port===`b${b}`);return w0?portKey(w0.from):'';})();return value(k);};
      const bits=[0,1,2,3].map(bit),n=bits.some(b=>b==='x')?null:bits.reduce<number>((t,b,i)=>t|((b as number)<<i),0);
      return <text x={c.x+(c.type==='bus-in'?w/2+12:w/2+8)} y={c.y+h/2+22} textAnchor="middle" className="lab-bus-value" data-testid={`bus-${c.id}`}>{n===null?'?':`= ${n}`}</text>;})()}

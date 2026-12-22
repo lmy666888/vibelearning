@@ -14,6 +14,7 @@
 .lab-grid>section,.lab-notebook{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4);min-width:0}
 .lab-grid h2,.lab-notebook h2{font-size:var(--fs-md);margin:0 0 var(--sp-3)}
 .lab-apparatus,.lab-instruments{display:grid;gap:var(--sp-3);align-content:start;font-size:var(--fs-sm)}
+.lab p{color:var(--text-muted)}.lab .lab-pass{color:var(--success)}.lab th,.lab td{color:var(--text)}
 .lab-field{display:grid;gap:var(--sp-1)}.lab-field>span{color:var(--text-muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em}
 .lab-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .lab-safety summary{cursor:pointer;color:var(--text-muted)}.lab-safety ul{padding-left:var(--sp-5);margin:var(--sp-2) 0 0}
@@ -49,7 +50,7 @@
 .lab-chart .now{stroke:var(--text);stroke-width:1;opacity:.6}
 @media(max-width:1100px){.lab-grid{grid-template-columns:minmax(0,1fr) minmax(240px,320px)}.lab-apparatus{grid-column:1/-1}}
 @media(max-width:760px){.lab{padding:var(--sp-3)}.lab-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.lab *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) .lab *{animation:none!important;transition:none!important}}
 :root[data-motion=reduce] .lab *{animation:none!important;transition:none!important}
 /* Titration workbench */
 .lab-titration{display:grid;gap:var(--sp-3);justify-items:center}.lab-apparatus-svg{width:min(100%,300px);height:auto}
@@ -74,3 +75,31 @@
 .lab-h3{font-size:var(--fs-sm);margin:var(--sp-2) 0 0}.lab-detail{font-size:var(--fs-sm);margin:0}
 .lab-wave text{font-size:11px}
 .lab-bus-value{fill:var(--accent);font-size:13px;font-family:var(--font-mono,ui-monospace,monospace);pointer-events:none}
+/* Circuit board */
+.cir-board{touch-action:manipulation}.cir-edge{cursor:pointer;outline:none}.cir-hit{stroke:transparent;fill:transparent;stroke-width:0}
+.cir-ghost{stroke:var(--border);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.cir-board:not([data-tool=select]):not([data-tool=red]):not([data-tool=black]) .cir-edge:hover .cir-ghost,.cir-edge:focus-visible .cir-ghost{stroke:var(--accent);stroke-dasharray:none;stroke-width:4}
+.cir-symbol{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.cir-symbol circle{fill:var(--bg)}
+.cir-lever{transition:all var(--dur-base) var(--ease-out)}
+.cir-edge[data-selected] .cir-symbol,.cir-edge:hover .cir-symbol{stroke:var(--accent)}.cir-edge[data-selected] .cir-hit{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
+.cir-edge:focus-visible .cir-hit{fill:color-mix(in srgb,var(--focus) 34%,transparent)}
+.cir-dot circle:last-child{fill:var(--text-muted)}.cir-board[data-tool=red] .cir-dot,.cir-board[data-tool=black] .cir-dot{cursor:crosshair;outline:none}
+.cir-board[data-tool=red] .cir-dot circle:last-child,.cir-board[data-tool=black] .cir-dot circle:last-child{r:7px;fill:var(--accent)}.cir-dot:focus-visible .cir-hit{stroke:var(--focus);stroke-width:3}
+.cir-label{fill:var(--text);font-size:14px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.cir-current,.cir-probe{pointer-events:none}.cir-dots{stroke:var(--warning);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 22;animation:cir-flow .5s linear infinite}
+@keyframes cir-flow{to{stroke-dashoffset:-22}}
+.cir-arrow{fill:var(--warning);display:none}
+.cir-probe path{stroke-width:4;stroke-linecap:round}.cir-probe text{fill:#fff;font-size:15px;font-weight:700}.cir-probe[data-lead=red]{stroke:#c22f3a}.cir-probe[data-lead=red] circle{fill:#c22f3a}.cir-probe[data-lead=black]{stroke:#8894a8}.cir-probe[data-lead=black] circle{fill:#2b3546}.cir-probe text{stroke:none}
+/* Without motion, direction is shown by arrows instead of moving dots. */
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) .cir-dots{display:none}:root:not([data-motion=full]) .cir-arrow{display:inline}}
+:root[data-motion=reduce] .cir-dots{display:none}:root[data-motion=reduce] .cir-arrow{display:inline}
+/* A global rule hides every nav on phones; these are the task and level lists, not site navigation. */
+.lab nav{display:block}
+.lab-predict{margin:0 0 var(--sp-4);padding:var(--sp-3) var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-sm);line-height:1.6}.lab p.lab-predict{color:var(--text)}
+.lab-predict button{margin-left:var(--sp-2)}
+.lab-wire,.lab-led,.lab-toggle{transition:stroke var(--dur-fast) var(--ease-out),fill var(--dur-fast) var(--ease-out)}
+@media(max-width:760px){.lab-levels{display:flex;overflow-x:auto}.lab-levels li{flex:none}.lab-levels button{white-space:nowrap}.cir-label{font-size:22px}}
+.lab-grid>*,.lab-apparatus,.lab-apparatus>*,.lab nav,.lab-levels{min-width:0;max-width:100%}
+/* One falling drop per addition; keyed by volume so it replays, and invisible at rest. */
+.lab-drop{fill:var(--accent);opacity:0;animation:lab-drop .32s var(--ease-out)}
+@keyframes lab-drop{from{opacity:.9;transform:none}to{opacity:.9;transform:translateY(76px)}}

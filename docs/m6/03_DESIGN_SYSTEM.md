@@ -19,7 +19,7 @@
 | `--text` | `#e7edf8` | `#141b2b` |
 | `--text-muted` | `#95a3b8` | `#556178` |
 | `--accent` | `#9d8bff` | `#5b47d6` |
-| `--accent-strong` | `#7964e7` | `#4630c2` |
+| `--accent-strong` | `#6d57e0` | `#4630c2` |
 | `--success` | `#62dcc9` | `#0f8a74` |
 | `--warning` | `#f5ba67` | `#a35f00` |
 | `--danger` | `#ff9e9e` | `#c22f3a` |
@@ -28,7 +28,7 @@
 学科色（只用于标签和图表，并且总是带文字或图形作为第二提示）：
 `--subject-math #5ca5ff`、`--subject-physics #c0a2ff`、`--subject-cs #62dcc9`、`--subject-ml #f5ba67`、`--subject-chem #ff8fb1`、`--subject-humanities #d9c27a`。
 
-对比度：正文与 `--text-muted` 相对各自背景 ≥ 4.5:1，M6.6 用工具校验。
+对比度：正文与 `--text-muted` 相对各自背景 ≥ 4.5:1，由 `frontend/e2e/m66-a11y.spec.ts`（axe-core，深/浅色 × 1280/390 px）校验。
 
 ## 字体与字号
 `--font-sans: Inter, -apple-system, "Segoe UI", "PingFang SC", sans-serif`；`--font-mono: "JetBrains Mono", ui-monospace, monospace`。
@@ -67,4 +67,5 @@
 
 ## 实施
 - `frontend/src/design/tokens.css` 定义 `:root[data-theme=dark|light]`。
-- 新组件只用 token；旧 CSS 在 M6.6 中按“首页 → 导航 → 目录 → 课程 → 实验室”的顺序迁移。
+- 新组件只用 token；M6.6 只迁移了 M6 页面；首页、顶部导航和旧实验室工作区仍用原 CSS，因此只有深色。
+- 动效开关：应用内设置优先于系统设置；`:root[data-motion=reduce]` 对全站生效，JS 动画用 `src/settings/motion.ts` 的 `motionReduced()`。

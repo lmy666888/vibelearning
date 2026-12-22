@@ -4,7 +4,7 @@ import {ActivityAnalysisAccess} from '../learningContext/AnalysisAccess';
 import {activityRecords} from '../learning/activityRecords';
 import {useState,useEffect} from 'react';
 import {readVisualSetup,writeVisualSetup} from './persistence';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import {unitCircle,harmonic} from './models';
 import {baseContext} from '../learningContext/context';
 import {ContextTutor} from '../learningContext/ContextTutor';

@@ -5,7 +5,7 @@ import type {RegisteredEngine} from '../../experiments/contract';
 import {fingerprint} from '../../experiments/validation';
 import {baseContext,validateContext,type ActivityId} from '../../learningContext/context';
 import {AU,YEAR} from '../../experiments/kepler';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {useCourseSnapshot,useCourseMode} from './bridge';
 import {L,numericItem,type CourseSnapshot} from './contracts';
 /** Reads real engine results and normalizes large SI quantities only at the Context boundary. */

@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {baseContext,twinContext,validateContext} from '../../learningContext/context';
 import type {PlaybackStore} from '../../cs/playback/store';
 import type {TwinTrace} from '../../computerTwin/engine';

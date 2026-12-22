@@ -1,3 +1,4 @@
+import {setTelemetryExperiment} from '../services/telemetry';
 import {createStore,type StoreApi} from 'zustand/vanilla';
 import {useSimulationStore as electricStore,defaults} from '../stores/simulationStore';
 import {experiment} from './registry';
@@ -58,3 +59,4 @@ const factories:Record<string,(engine:RegisteredEngine)=>Runtime>={'uniform-elec
 export function createRuntime(id:string):Runtime{const engine=experiment(id);return factories[id](engine);}
 /** Switching discards parameter/animation state and invalidates every pending proposal/lesson. */
 export const platformStore=createStore<{runtime:Runtime;epoch:number;switchExperiment:(id:string)=>void}>((set,get)=>({runtime:createRuntime('uniform-electric-field'),epoch:0,switchExperiment:id=>{experiment(id);get().runtime.destroy();set({runtime:createRuntime(id),epoch:get().epoch+1});}}));
+platformStore.subscribe(s=>setTelemetryExperiment(s.runtime.engine.id));

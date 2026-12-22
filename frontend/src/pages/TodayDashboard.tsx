@@ -24,7 +24,7 @@ function Card({title,to,children,testId}:{title:string;to:string;children:ReactN
 /** Signed-in home: every card is a summary that links to the page that owns it. */
 export default function TodayDashboard(){
  const {say,lang,loc}=useSay(),p=usePreferences(),view=useLearningTime(p.dailyGoalMinutes);
- if(!view)return <main className="m6-page" id="demo-main"><p role="status">{say('Loading your day…','正在读取今天的学习…')}</p></main>;
+ if(!view)return <main className="m6-page" id="demo-main"><div className="m6-loading"><p role="status">{say('Loading your day…','正在读取今天的学习…')}</p></div></main>;
  const {summary,recent}=view,last=recent.find(s=>s.activityId)??recent[0],lastLabel=last?activityLabel(last,lang):null;
  const recentIds=[...new Set(recent.map(s=>s.activityId).filter((x):x is string=>!!x))];
  const days=p.goal==='exam'&&p.examDate?daysUntil(p.examDate):null;

@@ -1,6 +1,6 @@
 import {learningOwner} from '../sync/scope';
 import {useStore} from 'zustand';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import {evidence} from '../intelligence/evidence';
 import {reassessment} from '../intelligence/reassessment';
 import {activityObservations,reviewProcess} from './review';

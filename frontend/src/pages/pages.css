@@ -44,3 +44,15 @@
 .workspace-bar{display:flex;align-items:center;min-width:0;max-height:44px}.workspace-bar .demo-home{flex:none}
 .site-navigation-inline{display:block;flex:1;min-width:0;background:none;border:0}.site-navigation-inline ul{margin:0;padding:0 var(--sp-2);max-width:none;justify-content:flex-end}.site-navigation-inline a{padding:var(--sp-2)}
 .demo-skip{position:absolute;left:8px;top:-100px;z-index:100;padding:12px;background:#fff;color:#102030}.demo-skip:focus{top:8px}
+.m6-loading{min-height:100vh;max-width:1200px;margin:0 auto;padding:var(--sp-6) var(--sp-5);color:var(--text-muted);font-family:var(--font-sans);animation:m6-late var(--dur-base) .2s both}
+.m6-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
+.m6-page p a,.m6-foryou p a{text-decoration:underline;text-underline-offset:3px}.m6-page .m6-topic a,.m6-foryou .m6-topic a,.today-pick a{text-decoration:none}
+/* Arriving content: short rise (no fade: that would delay the first readable paint), once per page. Never moves the layout. */
+.m6-page,.lp,.lab,.demo-hero{animation:m6-enter var(--dur-slow) var(--ease-out)}
+@keyframes m6-enter{from{transform:translateY(8px)}to{transform:none}}
+@keyframes m6-late{from{opacity:0}to{opacity:1}}
+.m6-chips button:active,.m6-actions button:active,.lab button:active,.lp button:active{transform:translateY(1px)}
+:root[data-theme=light] .demo-privacy p{color:var(--text-muted)}
+.m6-page~.demo-privacy,.lp~.demo-privacy,.lab~.demo-privacy{max-width:1200px;margin:0 auto;padding:var(--sp-4) var(--sp-5)}
+/* Short pages keep the height of their loading state, so the footer never jumps up. */
+main.m6-page,.lp,.lab{min-height:100vh}

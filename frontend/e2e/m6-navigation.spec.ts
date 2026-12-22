@@ -13,7 +13,7 @@ test('every available activity is reachable from home in at most 3 clicks',async
  await expect(page.locator('nav.subject-navigation')).toBeVisible();
 });
 
-test('catalog filters live in the URL and coming-soon items are honest',async({page})=>{
+test('catalog filters live in the URL',async({page})=>{
  await page.goto('/catalog');
  await page.getByRole('group',{name:'Area'}).getByRole('button',{name:'Science'}).click();
  await page.getByRole('group',{name:'Subject'}).getByRole('button',{name:'Chemistry'}).click();
@@ -22,10 +22,10 @@ test('catalog filters live in the URL and coming-soon items are honest',async({p
  await page.getByRole('group',{name:'Area'}).getByRole('button',{name:'Engineering'}).click();
  await page.getByRole('group',{name:'Subject'}).getByRole('button',{name:'Electronics & Chips'}).click();
  await page.getByLabel('Level').selectOption('high');
- const card=page.getByTestId('content-rc-circuit-basics');
- await expect(card).toContainText('Coming soon');await expect(card.getByRole('heading').getByRole('link')).toHaveCount(0);
- const only=page.getByRole('checkbox',{name:'Available only'});await only.click();await expect(only).toBeChecked();
- await expect(page.getByRole('status').filter({hasText:'Nothing matches'})).toBeVisible();
+ await expect(page.getByTestId('content-rc-circuit-basics').getByRole('heading').getByRole('link')).toHaveCount(1);
+ // Nothing planned is left unbuilt, so the coming-soon control and badge must not appear.
+ await expect(page.getByRole('checkbox',{name:'Available only'})).toHaveCount(0);await expect(page.getByText('Coming soon')).toHaveCount(0);
+ await page.goto('/catalog?q=zzz');await expect(page.getByRole('status').filter({hasText:'Nothing matches'})).toBeVisible();
  await page.goto('/catalog?q=heap');await expect(page.getByTestId('content-min-heap')).toBeVisible();
  await page.goto('/catalog/cs/programming-languages');await expect(page.getByRole('heading',{level:1})).toHaveText('Programming languages');
 });
@@ -33,7 +33,7 @@ test('catalog filters live in the URL and coming-soon items are honest',async({p
 test('legacy and new content links resolve without breaking old URLs',async({page})=>{
  await page.goto('/?view=my-learning');await expect(page).toHaveURL(/\/me$/);await expect(page.getByRole('heading',{name:'My Learning'})).toBeVisible();
  await page.goto('/interactive/bst');await expect(page).toHaveURL(/\/\?demo=local&lab=cs&course=bst&topic=bst$/);
- await page.goto('/experiment/rc-circuit-basics');await expect(page.getByText('planned and not built yet')).toBeVisible();
+ await page.goto('/experiment/rc-circuit-basics');await expect(page.getByRole('heading',{level:1})).toHaveText('DC and RC circuits');
  await page.goto('/experiment/bst');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
  await page.goto('/?lab=cs');await expect(page.locator('nav.subject-navigation').getByRole('link')).toHaveCount(4);
  await page.goBack();await expect(page).toHaveURL(/\/experiment\/bst$/);

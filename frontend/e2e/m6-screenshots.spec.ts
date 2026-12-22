@@ -110,3 +110,16 @@ test('M6.5 review loop (local)',async({page})=>{
  await page.goto('/review');await expect(page.getByTestId('review-item').first()).toBeVisible();await page.waitForTimeout(900);
  await page.screenshot({path:out+'m65-review-zh-mobile.png',fullPage:true});
 });
+
+test('M6.6 circuit, home, light theme',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/');await expect(page.locator('.demo-doors')).toBeVisible();await page.waitForTimeout(500);
+ await page.screenshot({path:out+'m66-home.png',fullPage:true});
+ await page.goto('/experiment/rc-circuit-basics?task=rc');await page.getByLabel('Prediction (s)').fill('1');await page.getByRole('button',{name:'Record prediction'}).click();
+ await page.locator('[data-part=switch]').click();await page.getByRole('button',{name:'+2 s',exact:true}).click();await expect(page.getByTestId('sim-time')).toHaveText('t = 2.00 s');await page.waitForTimeout(300);
+ await page.screenshot({path:out+'m66-circuit-rc.png'});
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);
+ await page.screenshot({path:out+'m66-circuit-zh-mobile.png',fullPage:true});
+ await page.goto('/experiment/digital-logic-adder');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);await page.screenshot({path:out+'m66-logic-zh-mobile.png'});
+ await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>{localStorage.setItem('vibelearning.language.v1','en');const k='vibelearning.preferences.v1';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)??'{"version":1}'),onboarded:true,theme:'light'}));});
+ await page.goto('/experiment/acid-base-titration');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);await page.screenshot({path:out+'m66-titration-light.png'});
+});

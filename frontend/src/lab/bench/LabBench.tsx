@@ -1,7 +1,8 @@
-import {useEffect,useId,type ReactNode} from 'react';
+import {useEffect,useId,useRef,type ReactNode} from 'react';
 import type {Localized} from '../../platform/domain/contracts';
 import type {ExperimentDefinition} from '../engine/types';
 import {useSay} from '../../pages/ui';
+import {motionReduced} from '../../settings/motion';
 import {recordLabEvent} from './events';
 import {downloadText,reportMarkdown} from './report';
 import type {RunApi} from './useRun';
@@ -21,7 +22,7 @@ export function LabBench<S,A>({def,api,apparatus,bench,instruments,notebook,step
  def:ExperimentDefinition<S,A>;api:RunApi<S,A>;apparatus:ReactNode;bench:ReactNode;instruments:ReactNode;notebook:NotebookData;
  steps:Localized[];lead:Localized;extraActions?:ReactNode;
 }){
- const {say,lang,loc}=useSay(),hid=useId(),cid=useId();
+ const {say,lang,loc}=useSay(),hid=useId(),cid=useId(),hyp=useRef<HTMLLIElement>(null);
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{if(!(e.metaKey||e.ctrlKey)||typing(e.target))return;const k=e.key.toLowerCase();
    if(k==='z'&&!e.shiftKey){e.preventDefault();api.undo();}else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();api.redo();}};
@@ -39,6 +40,7 @@ export function LabBench<S,A>({def,api,apparatus,bench,instruments,notebook,step
    <div className="lab-history" role="group" aria-label={say('History','操作历史')}>
     <button onClick={api.undo} disabled={!api.canUndo} aria-keyshortcuts="Control+Z Meta+Z">{say('↶ Undo','↶ 撤销')}</button>
     <button onClick={api.redo} disabled={!api.canRedo} aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">{say('↷ Redo','↷ 重做')}</button>{extraActions}</div></header>
+  {!notebook.hypothesisDone&&<p className="lab-predict">{say('Predict first: ','先预测：')}{loc(notebook.hypothesisPrompt)} <button onClick={()=>{const li=hyp.current;li?.scrollIntoView({block:'center',behavior:motionReduced()?'auto':'smooth'});li?.querySelector<HTMLElement>('input,textarea')?.focus({preventScroll:true});}}>{say('Write my prediction','写下预测')}</button></p>}
   {e&&<div className="lab-error" role="alert"><strong>{loc(e.message)}</strong>
    <dl><dt>{say('Why','为什么')}</dt><dd>{loc(e.why)}</dd><dt>{say('Try','可以这样做')}</dt><dd>{loc(e.fix)}</dd></dl>
    <button onClick={api.dismiss}>{say('OK','知道了')}</button></div>}
@@ -51,11 +53,11 @@ export function LabBench<S,A>({def,api,apparatus,bench,instruments,notebook,step
   <section className="lab-notebook" aria-label={say('Lab notebook','实验记录本')}>
    <h2>{say('Lab notebook','实验记录本')}</h2>
    <ol className="lab-nb">
-    <li className="lab-nb-hyp" data-pending={!notebook.hypothesisDone||undefined}><h3><label htmlFor={hid}>{say('1 · Hypothesis','1 · 假设')}</label></h3><p>{loc(notebook.hypothesisPrompt)}</p>
+    <li ref={hyp} className="lab-nb-hyp" data-pending={!notebook.hypothesisDone||undefined}><h3><label htmlFor={hid}>{say('1 · Hypothesis','1 · 假设')}</label></h3><p>{loc(notebook.hypothesisPrompt)}</p>
      {notebook.hypothesisControl}
      <textarea id={hid} rows={2} maxLength={4000} value={api.hypothesis} onChange={x=>api.setHypothesis(x.target.value)} placeholder={say('Your reasoning (stays in this browser)','你的推理（只保存在本浏览器）')}/></li>
     <li><h3>{say('2 · Steps','2 · 步骤')}</h3>{steps.length?<ol className="lab-steps">{steps.map((s,i)=><li key={i}>{loc(s)}</li>)}</ol>:<p className="m6-note">{say('Steps are logged automatically as you work.','操作步骤会自动记录。')}</p>}</li>
-    <li><h3>{say('3 · Data','3 · 数据')}</h3><div className="lab-table-wrap"><table className="lab-table" data-testid="lab-data"><caption>{notebook.table.caption}</caption>
+    <li><h3>{say('3 · Data','3 · 数据')}</h3><div className="lab-table-wrap" tabIndex={0} role="region" aria-label={say('Data table','数据表')}><table className="lab-table" data-testid="lab-data"><caption>{notebook.table.caption}</caption>
      <thead><tr>{notebook.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
      <tbody>{notebook.table.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>
      {notebook.chart}

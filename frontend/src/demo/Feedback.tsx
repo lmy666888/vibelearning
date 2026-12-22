@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {track,meaningfulInteraction} from '../analytics';
 import {saveFeedback,type Feedback as FeedbackData} from './feedbackState';
 export function Feedback(){

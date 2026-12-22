@@ -1,8 +1,10 @@
 /** No error messages, prompts, stack traces, URLs or identifiers are transmitted. */
-import {platformStore} from '../experiments/runtime';
+/** Set by the experiment runtime; a plain variable keeps the physics engines out of the first page load. */
+let currentExperiment='uniform-electric-field';
+export function setTelemetryExperiment(id:string){currentExperiment=id;}
 const sent=new Map<string,number>();
 export function reportClientError(kind:'runtime'|'scientific'){
- const experiment_id=platformStore.getState().runtime.engine.id,key=kind+':'+experiment_id,now=Date.now();
+ const experiment_id=currentExperiment,key=kind+':'+experiment_id,now=Date.now();
  if(now-(sent.get(key)??0)<60000)return;sent.set(key,now);
  void fetch('/api/telemetry/client-error',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,experiment_id}),credentials:'omit',keepalive:true}).catch(()=>{});
 }

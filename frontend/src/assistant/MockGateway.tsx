@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import type {Snapshot} from './core';
 import {prepareMock,approveMock,executeMock,type MockReply} from './mockGatewayClient';
 type Prepared=Awaited<ReturnType<typeof prepareMock>>;

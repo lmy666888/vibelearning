@@ -23,7 +23,7 @@ export function parsePreferences(raw:string|null):Preferences{
 }
 function load(){try{return parsePreferences(localStorage.getItem(PREFERENCES_KEY));}catch{return {...defaults};}}
 export const usePreferences=create<Preferences&{update:(patch:Partial<Preferences>)=>void}>(set=>({...load(),update:patch=>set(old=>{
- const next=parsePreferences(JSON.stringify({...old,...patch}));try{localStorage.setItem(PREFERENCES_KEY,JSON.stringify(next));}catch{/* memory only */}applyDocumentPreferences(next);return next;})}));
-/** Theme/motion are read by tokens.css via data attributes on <html>. */
+ const next=parsePreferences(JSON.stringify({...old,...patch}));try{localStorage.setItem(PREFERENCES_KEY,JSON.stringify(next));}catch{/* memory only */}return next;})}));
+/** Theme/motion are read by tokens.css via data attributes on <html>. The router layout applies them on every change. */
 export function applyDocumentPreferences(p:Pick<Preferences,'theme'|'motion'>){if(typeof document==='undefined')return;const el=document.documentElement;el.dataset.theme=p.theme;if(p.motion==='system')delete el.dataset.motion;else el.dataset.motion=p.motion;}
 export function daysUntil(date:string,now=new Date()){const t=Date.parse(date+'T00:00:00');const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();return Math.round((t-today)/864e5);}

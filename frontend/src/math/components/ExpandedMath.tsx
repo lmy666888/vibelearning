@@ -1,5 +1,5 @@
 import {lazy,Suspense} from 'react';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {futureMathCatalog} from '../../platform/extensionCurriculum';
 import '../../learning/modelWorkspace.css';
 const SurfaceWorkspace=lazy(()=>import('../multivariable/SurfaceWorkspace'));

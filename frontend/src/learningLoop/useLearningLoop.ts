@@ -2,7 +2,7 @@ import {createCuratedPlatformProvider,type PlatformResourceReference} from '../p
 import {useEffect, useReducer, useState} from 'react';
 import {useStore} from 'zustand';
 import {useShallow} from 'zustand/react/shallow';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import type {Answer, Snapshot} from '../assistant/core';
 import {rules, analyzeEvidence} from '../intelligence/diagnosis';
 import {evidence} from '../intelligence/evidence';

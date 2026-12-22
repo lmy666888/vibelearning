@@ -4,7 +4,7 @@ import {academics,academicActivities,placement} from '../../curriculum/catalog';
 import {plannedMLCourses} from '../../platform/extensionCurriculum';
 import {useEffect} from 'react';
 import {journey} from '../progress';
-import {useLocale} from '../../i18n';
+import {useLocale} from '../../i18n/core';
 import {useStore} from 'zustand';
 import {courses,courseHref,course} from './catalog';
 import {courseProgress} from './progress';

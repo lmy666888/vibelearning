@@ -1,6 +1,6 @@
 import {taxonomy} from '../catalog/taxonomy';
 import {useLanguageStore,type Language} from '../stores/languageStore';
-import {GOAL_MINUTES,usePreferences,type MotionPref} from '../settings/preferences';
+import {GOAL_MINUTES,usePreferences,type MotionPref,type ThemePref} from '../settings/preferences';
 import {Page,useSay} from './ui';
 
 export default function Settings(){
@@ -18,6 +18,7 @@ export default function Settings(){
    </fieldset>
    <label>{say('Daily learning goal','每日学习目标')}<select value={p.dailyGoalMinutes} onChange={e=>p.update({dailyGoalMinutes:Number(e.target.value)})}>{GOAL_MINUTES.map(m=><option key={m} value={m}>{say(`${m} minutes`,`${m} 分钟`)}</option>)}</select></label>
    <label>{say('Language','语言')}<select value={language} onChange={e=>setLanguage(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>
+   <label>{say('Theme','主题')}<select value={p.theme} onChange={e=>p.update({theme:e.target.value as ThemePref})}><option value="dark">{say('Dark','深色')}</option><option value="light">{say('Light','浅色')}</option></select><small>{say('The original lab workspaces and the welcome page are dark only.','原有实验室工作区和欢迎页只有深色。')}</small></label>
    <label>{say('Motion','动效')}<select value={p.motion} onChange={e=>p.update({motion:e.target.value as MotionPref})}><option value="system">{say('Follow system setting','跟随系统')}</option><option value="reduce">{say('Reduce motion','减少动效')}</option><option value="full">{say('Full motion','完整动效')}</option></select></label>
    <button type="button" onClick={()=>p.update({onboarded:false})}>{say('Show the welcome guide again','重新显示新手引导')}</button>
   </form>

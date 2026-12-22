@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react';
 import {useStore} from 'zustand';
 import {accountStore} from '../../account/state';
 import {contentById,contentHref,contentName,taxonomy} from '../../catalog/taxonomy';
@@ -7,6 +7,7 @@ import {answer as nextAnswer,loadProgress,saveProgress,type LessonProgress} from
 import type {LessonDef,StepDef} from './types';
 import {recordLearning} from '../../review/evidence';
 import './player.css';
+const NextReview=lazy(()=>import('../../review/NextReview'));
 
 /** Lesson text is plain; `backticks` mark inline code. No HTML is ever interpreted. */
 export function rich(text:string){return text.split('`').map((part,i)=>i%2?<code key={i}>{part}</code>:part);}
@@ -56,6 +57,7 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
  const questions=lesson.steps.filter(s=>s.question),firstTry=questions.filter(s=>progress.answers[s.id]?.firstTryCorrect).length,answered=questions.filter(s=>progress.answers[s.id]?.correct).length;
  const entry=contentById(lesson.id),related=taxonomy.content.filter(c=>c.id!==lesson.id&&c.topic===entry?.topic&&c.availability==='available').slice(0,3);
  const openAccount=()=>{const d=document.querySelector<HTMLDetailsElement>('.account-panel');if(d){d.open=true;d.querySelector('summary')?.focus();d.scrollIntoView({block:'nearest'});}};
+ const reviewing=typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('review')==='1';
  const Stage=step.Stage;
 
  return <main className="lp" id="demo-main" tabIndex={-1} data-lesson={lesson.id}>
@@ -86,6 +88,7 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
       :<><strong>{say('✗ Not quite — try again','✗ 还不对——再试一次')}</strong>
        <dl><dt>{say('What went wrong','哪里错了')}</dt><dd>{rich(loc(step.question.wrong[record.choice].what))}</dd><dt>{say('Why','为什么')}</dt><dd>{rich(loc(step.question.wrong[record.choice].why))}</dd><dt>{say('Try next','下一步试试')}</dt><dd>{rich(loc(step.question.wrong[record.choice].next))}</dd></dl></>}
     </div>}
+    {reviewing&&step.question&&record?.correct&&<Suspense fallback={null}><NextReview current={lesson.id}/></Suspense>}
     {step.question&&!record?.correct&&<div className="lp-hint">{hint?<p role="note"><strong>{say('Hint: ','提示：')}</strong>{rich(loc(step.question.hint))}</p>:<button onClick={()=>setHint(true)}>{say('Show a hint (H)','显示提示（H）')}</button>}</div>}
     {step.kind==='summary'&&<section className="lp-summary" data-testid="lesson-summary">
      <p className="lp-complete">{say('Lesson complete','本课已完成')}</p>

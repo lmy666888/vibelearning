@@ -1,5 +1,5 @@
 import {lazy,Suspense,useState} from 'react';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import type {Snapshot} from './core';
 const Gateway=lazy(()=>import('./MockGateway').then(m=>({default:m.MockGateway})));
 export function MockGatewayAccess({capture}:{capture:()=>Snapshot}){

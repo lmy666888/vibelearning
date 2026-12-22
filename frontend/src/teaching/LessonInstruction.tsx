@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {activityRecords} from '../learning/activityRecords';
 import {LearningLink} from '../learning/LearningLink';
 import {course,courseHref} from '../learning/courses/catalog';

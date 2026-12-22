@@ -1,4 +1,4 @@
-import {t,l} from '../i18n/index';
+import {t,l} from '../i18n/core';
 import {Component,type ReactNode} from 'react';
 import {reportClientError} from '../services/telemetry';
 export class RuntimeBoundary extends Component<{children:ReactNode},{failed:boolean}>{

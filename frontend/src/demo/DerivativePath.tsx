@@ -1,4 +1,4 @@
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 export function DerivativePath(){const zh=useLocale()==='zh-CN',say=(en:string,cn:string)=>zh?cn:en;return <aside className="demo-path" aria-label={say('Recommended learning path','推荐学习路径')}>
   <strong>{say('Your first experiment · Secant vs tangent','第一个实验 · 割线与切线')}</strong>
   <p>{say('For x² at a = 1, try h = 0.5, then 0.01. Compare the finite slope with the derivative. Ask the local Learning Assistant why, then complete the guided lesson.','在 x²、a = 1 时，试试 h = 0.5，再试 0.01。比较有限斜率和导数，向本地学习助手追问原因，再完成引导课程。')}</p>

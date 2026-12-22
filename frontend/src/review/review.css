@@ -8,15 +8,17 @@
 .rv-bar-num{position:relative;color:var(--text);mix-blend-mode:normal;margin-left:10px;font:600 .8rem var(--font-mono)}
 .rv-delta{white-space:nowrap;font:600 .8rem var(--font-mono);color:var(--success)}
 .rv-delta[data-sign=down]{color:var(--warning)}
-@media (prefers-reduced-motion:reduce){.rv-bar-fill{transition:none}}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) .rv-bar-fill{transition:none}}
 .rv-actions{display:flex;gap:8px;align-items:center;margin-top:auto}
 .rv-go{font-weight:600}
 .rv-table{width:100%;border-collapse:collapse;font-size:.92rem}.rv-table th,.rv-table td{padding:8px;border-bottom:1px solid var(--border);text-align:left}
 .rv-how{margin-top:var(--sp-3);color:var(--text-muted)}
 .rv-return{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4);margin:var(--sp-4) auto;max-width:1200px;background:var(--surface)}
 .rv-return h2{margin-top:0}
+@media(max-width:1240px){.rv-return{margin-inline:var(--sp-3)}}
 .today-review{margin:0;padding-left:1.2em;display:grid;gap:6px}.today-review li{display:flex;flex-direction:column;gap:2px}
 .rv-delta-inline{margin-left:6px}
 .rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rv-scroll{overflow-x:auto;max-width:100%}.rv-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .rv-return a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}.rv-return a:hover{color:var(--accent-strong)}
+.rv-table th,.rv-table td{color:var(--text)}

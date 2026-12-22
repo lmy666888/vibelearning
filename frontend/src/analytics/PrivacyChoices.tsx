@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {betaAnalytics} from './betaConsent';
 export function PrivacyChoices(){
  const zh=useLocale()==='zh-CN',say=(en:string,cn:string)=>zh?cn:en,[choice,setChoice]=useState(betaAnalytics.choice());

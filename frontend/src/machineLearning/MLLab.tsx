@@ -2,7 +2,7 @@ import {useCourseSnapshot} from '../learning/courses/bridge';
 import {L,numericItem} from '../learning/courses/contracts';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../i18n';
+import {useLocale} from '../i18n/core';
 import {localWorkspace} from '../learning/localWorkspace';
 import {activityRecords} from '../learning/activityRecords';
 import {SessionReview} from '../learning/SessionReview';

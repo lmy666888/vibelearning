@@ -6,7 +6,7 @@ import {activityRecords} from '../learning/activityRecords';
 import {StructureView} from './StructureView';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from 'zustand';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import {createTwin,connectTwinClock} from './store';
 import {algorithms,operationText,operations,pseudocode,type TwinAlgorithm} from './engine';
 import {hardware,flowColors,links} from './hardware';

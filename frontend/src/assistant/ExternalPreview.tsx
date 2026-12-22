@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {useLocale} from '../i18n/index';
+import {useLocale} from '../i18n/core';
 import {externalPayload,localPreviewDigest,type ExternalPayload} from './externalConsent';
 import type {Snapshot} from './core';
 export function ExternalPreview({capture,onClose}:{capture:()=>Snapshot;onClose:()=>void}){

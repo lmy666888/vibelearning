@@ -866,7 +866,7 @@
     "high",
     "undergrad"
    ],
-   "availability": "coming-soon"
+   "availability": "available"
   }
  ],
  "content": [
@@ -1502,10 +1502,10 @@
     "en": "DC and RC circuits (nodal analysis)",
     "zh-CN": "直流与 RC 电路（节点分析）"
    },
-   "availability": "coming-soon",
-   "plannedMilestone": "M6.6",
+   "availability": "available",
    "origin": "curated",
-   "verified": false
+   "verified": false,
+   "player": "lab"
   }
  ]
 }
