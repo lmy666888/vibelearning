@@ -4,9 +4,9 @@ import {axisProblems,axisSchema,axisTitle,Figure,fmt,Invalid,Probe,sayer,ticks,u
 import type {Lang} from '../player/types';
 
 /** Values on a regular grid, one per cell, rows from the lowest y upward. `vectors` (same layout, optional) draws a vector field on top. */
-export interface Field2DSpec {x:Axis;y:Axis;nx:number;ny:number;values:number[];quantity:{label:string;unit?:string};/** Diverging puts zero at the neutral midpoint. */scale:'sequential'|'diverging';vectors?:{u:number[];v:number[];label:string}}
-const MAX=128*128,schema=obj({x:axisSchema,y:axisSchema,nx:int(2,128),ny:int(2,128),values:arr(num(),MAX,4),quantity:obj({label:str(60),unit:str(20)},['label']),scale:oneOf('sequential','diverging'),vectors:obj({u:arr(num(),MAX),v:arr(num(),MAX),label:str(60)})},['x','y','nx','ny','values','quantity','scale']);
-export const checkField2D=(s:Field2DSpec)=>checkShape('field-2d',schema,s,v=>[...axisProblems('$.x',v.x),...axisProblems('$.y',v.y),...(v.x.scale==='log'||v.y.scale==='log'?['$: field axes are linear']:[]),
+export interface Field2DSpec {x:Axis;y:Axis;nx:number;ny:number;values:number[];quantity:{label:string;unit?:string};/** Diverging puts zero at the neutral midpoint. Light is brightness from 0 to 1, dark to bright in both themes. */scale:'sequential'|'diverging'|'light';vectors?:{u:number[];v:number[];label:string}}
+const MAX=128*128,schema=obj({x:axisSchema,y:axisSchema,nx:int(2,128),ny:int(2,128),values:arr(num(),MAX,4),quantity:obj({label:str(60),unit:str(20)},['label']),scale:oneOf('sequential','diverging','light'),vectors:obj({u:arr(num(),MAX),v:arr(num(),MAX),label:str(60)})},['x','y','nx','ny','values','quantity','scale']);
+export const checkField2D=(s:Field2DSpec)=>checkShape('field-2d',schema,s,v=>[...axisProblems('$.x',v.x),...axisProblems('$.y',v.y),...(v.scale==='light'&&v.values.some(x=>x<0||x>1)?['$.values: brightness goes from 0 to 1']:[]),...(v.x.scale==='log'||v.y.scale==='log'?['$: field axes are linear']:[]),
  ...([v.values,...(v.vectors?[v.vectors.u,v.vectors.v]:[])].every(a=>a.length===v.nx*v.ny)?[]:['$: expected nx × ny values'])]);
 const extremes=(a:readonly number[])=>{let lo=0,hi=0;for(let i=1;i<a.length;i++){if(a[i]<a[lo])lo=i;if(a[i]>a[hi])hi=i;}return {lo,hi};};
 /** Centre of cell i in data units. */
@@ -21,11 +21,11 @@ const hex=(name:string,fallback:RGB):RGB=>{let h=getComputedStyle(document.docum
 const mix=(stops:RGB[],p:number):RGB=>{const q=Math.max(0,Math.min(1,p))*(stops.length-1),i=Math.min(stops.length-2,Math.floor(q)),f=q-i;return stops[i].map((c,k)=>Math.round(c+(stops[i+1][k]-c)*f)) as RGB;};
 export function Field2D({spec:raw,lang,label}:PrimitiveProps<Field2DSpec>){
  const {spec,error}=useValid(checkField2D,raw),{ref,width}=useWidth(560,620),canvas=useRef<HTMLCanvasElement>(null),theme=useThemeVersion(),[at,setAt]=useState<number|null>(null),say=sayer(lang);
- const {lo,hi}=spec?extremes(spec.values):{lo:0,hi:0},a=spec?.values[lo]??0,b=spec?.values[hi]??1,big=Math.max(Math.abs(a),Math.abs(b))||1,range:[number,number]=spec?.scale==='diverging'?[-big,big]:[a,b>a?b:a+1];
+ const {lo,hi}=spec?extremes(spec.values):{lo:0,hi:0},a=spec?.values[lo]??0,b=spec?.values[hi]??1,big=Math.max(Math.abs(a),Math.abs(b))||1,range:[number,number]=spec?.scale==='light'?[0,1]:spec?.scale==='diverging'?[-big,big]:[a,b>a?b:a+1];
  useEffect(()=>{
   const c=canvas.current;if(!c||!spec)return;const g=c.getContext?.('2d');if(!g)return;
   // Both ramps change lightness steadily in one direction from their neutral end, in either theme.
-  const stops:RGB[]=spec.scale==='sequential'?[hex('--surface-2',[28,40,58]),hex('--accent',[157,139,255]),hex('--text',[231,237,248])]:[hex('--subject-math',[92,165,255]),hex('--surface-2',[28,40,58]),hex('--subject-ml',[245,186,103])];
+  const stops:RGB[]=spec.scale==='light'?[[8,10,20],[120,110,190],[255,255,255]]:spec.scale==='sequential'?[hex('--surface-2',[28,40,58]),hex('--accent',[157,139,255]),hex('--text',[231,237,248])]:[hex('--subject-math',[92,165,255]),hex('--surface-2',[28,40,58]),hex('--subject-ml',[245,186,103])];
   const lut=Array.from({length:256},(_,i)=>mix(stops,i/255)),img=g.createImageData(spec.nx,spec.ny);
   for(let r=0;r<spec.ny;r++)for(let k=0;k<spec.nx;k++){const q=lut[Math.round((spec.values[r*spec.nx+k]-range[0])/(range[1]-range[0])*255)],o=((spec.ny-1-r)*spec.nx+k)*4;img.data[o]=q[0];img.data[o+1]=q[1];img.data[o+2]=q[2];img.data[o+3]=255;}
   g.putImageData(img,0,0);
