@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
   push:
-    branches: [main]
+    branches: [main, feat/m7-launch-generative]
 
 permissions:
   contents: read
