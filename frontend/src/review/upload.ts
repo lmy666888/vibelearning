@@ -13,6 +13,11 @@ export type UploadResult='empty'|'uploaded'|'retry_later'|'dropped'|'anonymous'|
 const reportedKey=(scope:string)=>`vibelearning.loop-segments.v1:${scope}`;
 let busy=false,timer:ReturnType<typeof setTimeout>|null=null;
 
+/** Segments the server already has (after an import), so they are not queued again. */
+export function markReported(segments:readonly {id:string;activeMs:number}[],scope:string){
+ if(!segments.length)return;try{const old=JSON.parse(localStorage.getItem(reportedKey(scope))??'{}')??{};for(const s of segments)old[s.id]=Math.max(old[s.id]??0,s.activeMs);localStorage.setItem(reportedKey(scope),JSON.stringify(old));}catch{/* a repeat upload is harmless: the ETL keeps one row per segment */}
+}
+
 /** Learning-time segments that grew since they were last reported become `time_segment` events. */
 export async function queueSegments(scope=currentScope(),now=Date.now()){
  if(scope==='anonymous')return 0;

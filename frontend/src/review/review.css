@@ -22,3 +22,6 @@
 .rv-scroll{overflow-x:auto;max-width:100%}.rv-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .rv-return a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}.rv-return a:hover{color:var(--accent-strong)}
 .rv-table th,.rv-table td{color:var(--text)}
+.rv-import{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--sp-4) var(--sp-5)}
+.rv-import h2{margin-top:0}.rv-import summary{cursor:pointer;min-height:44px;display:list-item;line-height:44px}.rv-import fieldset{border:0;padding:0;margin:0;min-width:0}.rv-import ul{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-1)}
+.rv-import label{display:flex;gap:var(--sp-3);align-items:center;min-height:44px}.rv-import input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}.rv-import li small{display:block;color:var(--text-muted);font-size:var(--fs-sm)}
