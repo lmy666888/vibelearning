@@ -8,6 +8,8 @@ export function powMod(base:number,exponent:number,m:number):{value:number;steps
 export const isPrime=(n:number)=>{if(!Number.isInteger(n)||n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
 export interface RsaKey {p:number;q:number;n:number;phi:number;e:number;d:number}
 export function rsaKey(p:number,q:number,e:number):RsaKey{if(!isPrime(p)||!isPrime(q)||p===q)throw new SecurityError('primes');const phi=(p-1)*(q-1);return {p,q,n:p*q,phi,e,d:inverseMod(e,phi)};}
+/** Shared keys needed so that each pair of `people` has its own. */
+export const pairKeys=(people:number)=>people*(people-1)/2;
 /** Trial division; `tries` is how many divisors were tested. */
 export function factor(n:number):{p:number;q:number;tries:number}{let tries=0;for(let p=2;p*p<=n;p++){tries++;if(n%p===0)return {p,q:n/p,tries};}throw new SecurityError('prime');}
 

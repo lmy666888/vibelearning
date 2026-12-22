@@ -74,6 +74,8 @@ export function runMachine(m:Machine,input:string,maxSteps=1000,keep=2000):TmRes
   const r=m.rules[k];tape.set(head,r.write);head+=r.move;state=r.next;lo=Math.min(lo,head);hi=Math.max(hi,head);steps++;snap(k);}
  return {status:state===m.accept?'accept':state===m.reject?'reject':'running',steps,configs};
 }
+/** Cantor’s diagonal: flip entry i of row i. The result differs from every row of a square table. */
+export const diagonalFlip=(table:readonly (readonly boolean[])[])=>table.map((row,i)=>!row[i]);
 export const written=(m:Machine,c:Config)=>c.tape.join('').replaceAll(m.blank,' ').trim().replaceAll(' ',m.blank);
 const rules=(text:string):Rule[]=>text.trim().split(/\s*;\s*/).map(l=>{const [state,read,write,mv,next]=l.split(/\s+/);return {state,read,write,move:mv==='R'?1:mv==='L'?-1:0,next};});
 /** Adds 1 to a binary number. */

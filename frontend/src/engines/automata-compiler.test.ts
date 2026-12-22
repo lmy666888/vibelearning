@@ -16,6 +16,7 @@ describe('automata',()=>{
   // "3." reads past the last accepting place and has to back up; "." alone matches nothing.
   const s=A.lex(rules,'3.x');expect(s.map(t=>[t.rule,t.text])).toEqual([['num','3'],[null,'.'],['id','x']]);expect(s[0].reads.length).toBeGreaterThan(s[0].end-s[0].from);
  });
+ it('the flipped diagonal is never a row, for every 3 × 3 table',()=>{for(let m=0;m<512;m++){const t=[0,1,2].map(i=>[0,1,2].map(j=>!!(m>>(3*i+j)&1))),d=A.diagonalFlip(t);expect(t.some(r=>r.join()===d.join())).toBe(false);}});
  it('Turing machines: increment, aⁿbⁿ and the busy beaver records',()=>{
   for(let n=0;n<130;n++){const r=A.runMachine(A.INCREMENT,n.toString(2));expect(r.status).toBe('accept');expect(A.written(A.INCREMENT,r.configs.at(-1)!)).toBe((n+1).toString(2));}
   for(const w of words('ab',8)){const m=/^(a*)(b*)$/.exec(w);expect(A.runMachine(A.ANBN,w).status,w).toBe(m&&m[1].length===m[2].length?'accept':'reject');}

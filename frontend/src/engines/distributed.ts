@@ -39,3 +39,8 @@ export const linearization=(ops:readonly HistoryOp[])=>findOrder(ops,true);
 export const sequentialOrder=(ops:readonly HistoryOp[])=>findOrder(ops,false);
 /** Reads and writes that must overlap in at least one replica: R + W > N. */
 export const quorumsOverlap=(n:number,r:number,w:number)=>r+w>n;
+/** Every read of `r` replicas after a write reached `w` of `n`: how many of the possible read sets see the write. */
+export function quorumReads(n:number,r:number,w:number):{sets:{replicas:number[];fresh:boolean}[];stale:number}{
+ if(![n,r,w].every(Number.isInteger)||n<1||n>7||r<1||r>n||w<1||w>n)throw new DistributedError('quorum');const sets:{replicas:number[];fresh:boolean}[]=[];
+ for(let m=0;m<2**n;m++){const replicas=Array.from({length:n},(_,i)=>i).filter(i=>m>>i&1);if(replicas.length===r)sets.push({replicas,fresh:replicas.some(i=>i<w)});}return {sets,stale:sets.filter(x=>!x.fresh).length};
+}
