@@ -3,7 +3,7 @@
 .lp .lp-table :is(thead,tbody,tr,th,td){color:var(--text)}
 .lp .lp-table :is(thead,th,td),.lp .lp-table tr:not([aria-current]){background:none}
 .lp .lp-table thead th{background:var(--surface-2)}
-.lp label.lp-detail{gap:var(--sp-2);margin:var(--sp-1) 0}.lp label.lp-detail input[type=range]{margin:0;min-height:20px}
+.lp label.lp-detail{gap:var(--sp-2);margin:var(--sp-1) 0}.lp label.lp-detail input[type=range]{margin:0;min-height:20px;accent-color:var(--accent)}
 /* A step without a drawing has no use for an empty frame. */
 .lp .lp-visual:empty{display:none}
 .lp .lp-summary p,.lp .lp-visual .ip-source,.lp .lp-visual code{color:var(--text)}

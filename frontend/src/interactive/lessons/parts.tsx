@@ -27,3 +27,7 @@ export function Note({children,id}:{children:ReactNode;id?:string}){return <p cl
 export function Table({caption,head,rows,current}:{caption:string;head:readonly ReactNode[];rows:readonly (readonly ReactNode[])[];/** Row to mark. */current?:number}){
  return <div style={{overflowX:'auto'}} tabIndex={0} role="region" aria-label={caption}><table className="lp-table"><caption style={{textAlign:'left',fontWeight:600}}>{caption}</caption><thead><tr>{head.map((h,i)=>h===''?<td key={i}/>:<th key={i} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i} aria-current={i===current?true:undefined}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
+/** n + 1 evenly spaced numbers from a to b. */
+export const span=(a:number,b:number,n:number)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+/** The offered value closest to a computed one. */
+export const closest=(x:number,xs:readonly number[])=>String(xs.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a));

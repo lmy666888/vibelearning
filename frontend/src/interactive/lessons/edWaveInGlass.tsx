@@ -1,0 +1,35 @@
+import {useMemo,useState} from 'react';
+import {createYee,fresnel,stepYee} from '../../engines/emwaves';
+import {ParamSim} from '../primitives/ParamSim';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Table,closest,isZh,no,values} from './parts';
+
+const N=600,EDGE=300,SRC=20,WAVE=60;
+export type Light='wave'|'pulse';
+const slab=(n:number)=>Array.from({length:N},(_,i)=>i<EDGE?1:n),drive=(kind:Light)=>(t:number)=>kind==='wave'?Math.min(1,t/60)*Math.sin(2*Math.PI*t/WAVE)*2:2*(t-50)/18*Math.exp(-(((t-50)/18)**2));
+export const run=(n:number,kind:Light,time:number)=>stepYee(createYee(slab(n)),Math.max(1,Math.round(2*time)),drive(kind),SRC);
+/** Mean distance between upward zero crossings. */
+const spacing=(e:readonly number[],from:number,to:number)=>{const z:number[]=[];for(let i=from;i<to;i++)if(e[i]<0&&e[i+1]>=0)z.push(i+e[i]/(e[i]-e[i+1]));return (z.at(-1)!-z[0])/(z.length-1);};
+/** Wavelength in glass, and the period seen by a detector inside it, relative to the source. */
+export function measured(n:number){let s=stepYee(createYee(slab(n)),1900,drive('wave'),SRC);const length=spacing(s.E,EDGE+10,N-10)/WAVE,trace:number[]=[];for(let i=0;i<600;i++){s=stepYee(s,1,drive('wave'),SRC);trace.push(s.E[EDGE+100]);}return {length,period:spacing(trace,0,598)*.5/WAVE};}
+const glass=measured(1.5);
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[n,setN]=useState(1.5),[t,setT]=useState(400),[kind,setKind]=useState<Light>('wave'),s=useMemo(()=>run(n,kind,t),[n,kind,t]),f=fresnel(1,n,0);
+ return <><Visual><ParamSim lang={lang} label={zh?'光进入介质':'Light entering a material'} onChange={(id,v)=>id==='n'?setN(v):setT(v)} spec={{params:[{id:'t',label:zh?'时间（光在真空中走过的格数）':'Time (cells crossed in vacuum)',min:0,max:1400,step:10,value:t},{id:'n',label:zh?'右侧的折射率':'Refractive index on the right',min:1,max:3,step:.1,value:n}],readouts:[{label:zh?'右侧的波速':'Speed on the right',value:1/n,unit:'c'},{label:zh?'反射的功率':'Power reflected',value:100*f.Rs,unit:'%'}],
+  plot:{x:{label:zh?'位置（格）':'Position (cells)',min:0,max:N},y:{label:zh?'电场':'Electric field',min:-2.2,max:2.2},series:[{id:'e',label:zh?'电场':'Electric field',kind:'line',points:s.E.map((e,i)=>[i,e])},{id:'edge',label:zh?'介质从这里开始':'Material starts here',kind:'line',points:[[EDGE,-2.2],[EDGE,2.2]]}]}}}/></Visual><Controls label={zh?'光源':'Source'}><Pick label={zh?'光源':'Source'} value={kind} options={[['wave',zh?'连续波':'steady wave'],['pulse',zh?'短脉冲':'short pulse']]} onChange={setKind}/><Note>{zh?'用短脉冲最容易看出反射；用连续波比较两侧的波长。':'A pulse shows the reflection best; with the steady wave compare the wavelengths on both sides.'}</Note></Controls></>;
+}
+function Compare({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'从模拟的场中测得（折射率 1.5）':'Measured in the simulated field (index 1.5)'} head={['',zh?'真空':'Vacuum',zh?'玻璃':'Glass']} rows={[[zh?'周期（相对光源）':'Period, relative to the source','1.00',glass.period.toFixed(2)],[zh?'波长（相对真空）':'Wavelength, relative to vacuum','1.00',glass.length.toFixed(2)]]}/></Visual>;}
+const lengthChanged=Math.abs(glass.length-1)>.1,periodChanged=Math.abs(glass.period-1)>.02;
+const c1=[choice('length','Its wavelength gets shorter, its frequency stays','波长变短，频率不变'),choice('freq','Its frequency drops, its wavelength stays','频率降低，波长不变'),choice('both','Both change','两者都变')],ps=[0,11,33,50],c2=values(ps,x=>`${x} %`,x=>`${x}%`);
+export const lesson:LessonDef={id:'ed-wave-in-glass',title:L('Light enters glass','光进入玻璃'),lead:L('Solve Maxwell’s equations on a line and watch what a material does to a wave.','在一条线上求解麦克斯韦方程，看介质对波做了什么。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('Red light goes from vacuum into glass, where light travels 1.5 times more slowly.','红光从真空进入玻璃，光在玻璃中的速度慢 1.5 倍。'),
+  question:{prompt:L('What happens to the wave inside the glass?','波在玻璃里会怎样？'),choices:c1,answer:ensureChoice(lengthChanged&&!periodChanged?'length':periodChanged&&!lengthChanged?'freq':'both',c1),correct:L(`Measured in the simulation: the wavelength shrinks to ${glass.length.toFixed(2)} of its value, the period is unchanged. Each crest that arrives at the surface sends exactly one crest on.`,`模拟中测得：波长缩短为原来的 ${glass.length.toFixed(2)}，周期不变。到达表面的每个波峰，都恰好送出一个波峰。`),hint:L('Count the crests that arrive at the surface each second and those that leave it on the other side.','数一数每秒到达表面的波峰，以及从另一侧离开的波峰。'),
+   wrong:{freq:no(['Crests would pile up at the surface.','那样波峰会在表面堆积。'],['As many crests leave the surface as arrive.','离开表面的波峰与到达的一样多。'],['Compare the distance of the crests in the next step.','到下一步比较波峰的间距。']),both:no(['The frequency is fixed by the source.','频率由光源决定。'],['As many crests leave the surface as arrive.','离开表面的波峰与到达的一样多。'],['Compare the distance of the crests in the next step.','到下一步比较波峰的间距。'])}}},
+ {id:'explore',kind:'explore',title:L('Follow the field','跟踪电场'),Stage:Explore,body:L('Move time forward. Compare the wavelengths left and right of the surface, then send a pulse and look for the part that comes back.','推进时间，比较界面左右的波长；再发出一个短脉冲，找出反射回来的部分。')},
+ {id:'explain',kind:'explain',title:L('What the material does','介质做了什么'),Stage:Compare,body:L('The electric field shakes the charges in the glass. Their own radiation adds to the wave, and the sum moves at c/n.\n\nAt the surface the fields on both sides must join. One wave going on cannot do that alone, so a reflected wave is needed. For light falling straight on it, a share ((n₁ − n₂)/(n₁ + n₂))² of the power comes back: 4 % for glass.','电场让玻璃中的电荷振动，它们自己的辐射叠加到波上，总和以 c/n 的速度前进。\n\n在表面处，两侧的场必须衔接。只有一列继续前进的波做不到，所以必须有反射波。垂直入射时，返回的功率比例是 ((n₁ − n₂)/(n₁ + n₂))²：玻璃为 4%。')},
+ {id:'practice',kind:'practice',title:L('Variation: a denser material','变式：折射率更大的介质'),body:L('Light falls straight from vacuum (n = 1) onto a material with n = 2.','光从真空（n = 1）垂直射向 n = 2 的介质。'),
+  question:{prompt:L('How much of the power is reflected?','有多少功率被反射？'),choices:c2,answer:ensureChoice(closest(100*fresnel(1,2,0).Rs,ps),c2),correct:L('(1 − 2)²/(1 + 2)² = 1/9 ≈ 11 %.','(1 − 2)²/(1 + 2)² = 1/9 ≈ 11%。'),hint:L('Power goes with the square of the field.','功率与场的平方成正比。'),
+   wrong:{'0':no(['Every jump of the index reflects something.','折射率只要突变，就会有反射。'],['Only equal indices give no reflection here.','这里只有折射率相等才没有反射。'],['Send a pulse at n = 2 in the explore step.','到探索一步在 n = 2 时发出脉冲。']),'33':no(['That is the reflected field, not the power.','那是反射场的比例，不是功率。'],['Power goes with the square of the field.','功率与场的平方成正比。'],['Square 1/3.','把 1/3 平方。']),'50':no(['Much less comes back.','返回的少得多。'],['Use the formula from the explanation.','使用讲解中的公式。'],['Work out (1/3)².','计算 (1/3)²。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Compare,body:L('Frequency belongs to the source, wavelength to the material. Any sudden change of the index reflects.\n\nThe index is taken as the same for all colours here. In real glass blue light is slightly slower than red, which is why a prism works.','频率由光源决定，波长由介质决定。折射率的任何突变都会引起反射。\n\n这里假设所有颜色的折射率相同。真实玻璃中蓝光比红光稍慢，棱镜正是因此起作用。')},
+]};
