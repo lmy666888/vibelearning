@@ -18,6 +18,7 @@ await withModules(async load=>{
  const three=(_,y)=>{const out=[...y.slice(6),0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){const x=y[2*j]-y[2*i],z=y[2*j+1]-y[2*i+1],k=(x*x+z*z+.01)**-1.5;out[6+2*i]+=k*x;out[7+2*i]+=k*z;}return out;};
  const y3=[1,0,-.5,.8,-.5,-.8,0,.6,-.5,-.3,.5,-.3],kepler=q=>{const c=Math.hypot(q[0],q[1])**-3;return [-c*q[0],-c*q[1]];},chain=Array.from({length:20},(_,i)=>Array.from({length:20},(_,j)=>j===(i+1)%20?.6:j===(i+19)%20?.4:0));
  const queue=d.createQueue({servers:3,arrival:{kind:'exponential',mean:1},service:{kind:'exponential',mean:2.4},seed:1});
+ const [cl,cb,sq,rg,bf,oq,qc,ab]=await Promise.all(['climate','carbon','seismic','regression','beliefs','operations','circuits','abtest'].map(n=>load(`/src/engines/${n}.ts`))),wavy=Array.from({length:20},(_,i)=>[i/19,Math.sin(4*i/19)+.2*Math.cos(9*i)]),parts=rg.folds(20,5,g),genes=Array.from({length:50},(_,i)=>Array.from({length:500},(_,j)=>Math.sin(i*j+i*i))),sick=Array.from({length:50},(_,i)=>i%2?1:-1),fifths=rg.folds(50,5,g);
  const cases=[
   ['ode','RK4, three bodies in a plane (12 variables), 200 steps',()=>o.solveFixed('rk4',three,0,y3,.005,200)],
   ['ode','Dormand–Prince, van der Pol to t = 20, rtol 1e-6',()=>o.solveAdaptive((_,[x,v])=>[v,(1-x*x)*v-x],0,[2,0],20,{rtol:1e-6,atol:1e-9})],
@@ -84,6 +85,17 @@ await withModules(async load=>{
   ['planning','RRT*, 1,500 samples',()=>pl.rrt([1,1],[9,9],boxes,{size:10,step:.6,samples:1500,seed:1,rewire:true})],
   ['tracking','Line with PID, 20 s',()=>tk.followLine({kp:8,kd:6,ki:2,v:.4,off:.1,bias:.2},20)],
   ['tracking','Pure pursuit, 12 m',()=>tk.pursue(zig,{v:1,ahead:.8})],
+  ['climate','Ice followed through 100 strengths of the Sun',()=>cl.follow(16,Array.from({length:100},(_,i)=>1-i/1000))],
+  ['carbon','Four boxes, 1,000 years',()=>cb.pulse(1000)],
+  ['seismic','Place from four stations',()=>sq.locate([{x:0,y:0,d:43},{x:100,y:10,d:71},{x:40,y:90,d:110},{x:-60,y:-50,d:102}])],
+  ['seismic','40 rays through the Earth',()=>{for(let i=1;i<=40;i++)sq.ray(2*i,'P');}],
+  ['regression','Five folds, polynomials of degree 1 to 9',()=>{for(let d=1;d<10;d++)rg.crossValidate(wavy,d,parts);}],
+  ['regression','Choosing among 500 features in five folds',()=>rg.voteAccuracy(genes,sick,10,fifths,false)],
+  ['beliefs','Chance that one option is better',()=>bf.better({a:6,b:1},{a:93,b:9})],
+  ['abtest','2,000 repeated experiments',()=>ab.repeat(g,1,.5,2000)],
+  ['operations','Whole plan by branch and bound',()=>oq.wholePlan({c:[5,8],A:[[1,1],[5,9]],b:[6,45]})],
+  ['circuits','Grover search, 10 qubits, 25 rounds',()=>qc.grover(10,[5],25)],
+  ['circuits','CHSH win rate for a grid of 100 angles',()=>{for(let i=0;i<100;i++)qc.gameWin(qc.BEST.A,[i/50,-i/50]);}],
  ];
  console.log(`${cpus()[0].model}, Node ${process.version}\n| Engine | Work | Median ms | 95th percentile ms |\n|---|---|---|---|`);
  for(const [name,work,run] of cases){for(let i=0;i<20;i++)run();const t=Array.from({length:200},()=>{const s=performance.now();run();return performance.now()-s;}).sort((a,b)=>a-b);
