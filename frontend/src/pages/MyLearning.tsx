@@ -1,5 +1,7 @@
 import {useState} from 'react';
 import {useStore} from 'zustand';
+import {STATIC} from '../deployment';
+import {StaticAccountNote} from '../static/StaticNotice';
 import {accountStore} from '../account/state';
 import {AccountRecords} from '../account/Dashboard';
 import {ImportLocal} from '../review/ImportPanel';
@@ -33,10 +35,10 @@ export default function MyLearning(){
   if(!confirm(say('Delete the learning time recorded in this browser? This cannot be undone.','删除本浏览器记录的学习时长？此操作无法撤销。')))return;
   try{await clearLearningTime(scope);setMessage(say('Learning time deleted from this browser.','已从本浏览器删除学习时长。'));}catch{setMessage(say('Deletion failed. Nothing was changed.','删除失败，数据未改变。'));}
  }
- const lead=account?say('Learning time is counted in this browser and uploaded to your account (events v3), where it feeds your daily activity and review queue.','学习时长在本浏览器计时，并上传到你的账号（事件 v3），用于每日学习统计和复习队列。')
+ const lead=STATIC?say('Everything here is saved only in this browser.','这里的记录只保存在本浏览器。'):account?say('Learning time is counted in this browser and uploaded to your account (events v3), where it feeds your daily activity and review queue.','学习时长在本浏览器计时，并上传到你的账号（事件 v3），用于每日学习统计和复习队列。')
   :say('Learning time is saved only in this browser. It is uploaded only if you sign in and choose to import it.','学习时长仅保存在本浏览器。只有你登录后主动选择导入，才会上传。');
  return <Page title={say('My Learning','我的学习')} lead={lead}>
-  <ImportLocal/>
+  {STATIC?<StaticAccountNote/>:<ImportLocal/>}
   {!view?<div className="m6-loading"><p role="status">{say('Loading learning time…','正在读取学习时长…')}</p></div>:<>
    {!view.durable&&<p className="m6-badge" role="note">{say('This browser blocks local storage (private mode?). Time is kept only until this tab closes.','本浏览器禁用了本地存储（可能是隐私模式），时长只保留到关闭标签页。')}</p>}
    <section className="lt-overview" aria-labelledby="lt-today-h">
@@ -80,6 +82,6 @@ export default function MyLearning(){
    <div className="m6-actions"><button onClick={()=>void download()}>{say('Export learning time (JSON)','导出学习时长（JSON）')}</button><button onClick={()=>void erase()}>{say('Delete learning time in this browser','删除本浏览器中的学习时长')}</button></div>
    {message&&<p role="status">{message}</p>}
   </>}
-  {view&&<><AccountRecords/><ShadowView/></>}
+  {!STATIC&&view&&<><AccountRecords/><ShadowView/></>}
  </Page>;
 }

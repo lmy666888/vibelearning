@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
   push:
-    branches: [main, feat/m7-launch-generative]
+    branches: [main, feat/m7-launch-generative, feat/static-demo]
 
 permissions:
   contents: read
@@ -64,6 +64,32 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run mocked end-to-end tests
         run: npm run test:e2e -- --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/3
+
+  static:
+    # The site without a server, behind the same headers and 404 rules as Cloudflare Pages. No external services or keys.
+    name: Static site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked frontend dependencies
+        run: npm ci
+      - name: Install browser runtime and Linux system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Build the static site
+        run: npm run build:static
+      - name: Test the static site
+        run: npm run test:static -- --project=chromium
 
   backend:
     services:

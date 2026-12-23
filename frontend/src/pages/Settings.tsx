@@ -1,3 +1,5 @@
+import {STATIC} from '../deployment';
+import {StaticNotice,StaticPrivacy} from '../static/StaticNotice';
 import {taxonomy} from '../catalog/taxonomy';
 import {useLanguageStore,type Language} from '../stores/languageStore';
 import {GOAL_MINUTES,usePreferences,type MotionPref,type ThemePref} from '../settings/preferences';
@@ -22,5 +24,6 @@ export default function Settings(){
    <label>{say('Motion','动效')}<select value={p.motion} onChange={e=>p.update({motion:e.target.value as MotionPref})}><option value="system">{say('Follow system setting','跟随系统')}</option><option value="reduce">{say('Reduce motion','减少动效')}</option><option value="full">{say('Full motion','完整动效')}</option></select></label>
    <button type="button" onClick={()=>p.update({onboarded:false})}>{say('Show the welcome guide again','重新显示新手引导')}</button>
   </form>
+  {STATIC&&<section aria-labelledby="static-privacy-h"><h2 id="static-privacy-h">{say('Privacy','隐私说明')}</h2><StaticNotice/><StaticPrivacy/></section>}
  </Page>;
 }

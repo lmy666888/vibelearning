@@ -9,6 +9,8 @@ import {applyDocumentPreferences,usePreferences} from '../settings/preferences';
 import {PublicationNotice} from '../intelligence/PublicationNotice';
 import {accountStore} from '../account/state';
 import {useLocale} from '../i18n/core';
+import {STATIC} from '../deployment';
+import {StaticFooter} from '../static/StaticNotice';
 import '../design/tokens.css';
 import '../pages/pages.css';
 
@@ -39,7 +41,7 @@ function Layout(){
  useLayoutEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
  // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
  useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
- useEffect(()=>{void import('../review/upload').then(m=>m.installUploader());},[]);
+ useEffect(()=>{if(import.meta.env.VITE_DEPLOYMENT!=='static')void import('../review/upload').then(m=>m.installUploader());},[]);
  const go=(to:string)=>{navigate(to);};
  return <>
   <SkipLink/>
@@ -47,6 +49,7 @@ function Layout(){
   {!isWorkspace(location.search,location.pathname)&&<SiteNavigation/>}
   <Outlet/>
   <PublicationNotice/>
+  {STATIC&&!isWorkspace(location.search,location.pathname)&&<StaticFooter/>}
  </>;
 }
 /** Chunk-load and render failures stay inside the page chrome with a recovery action. */

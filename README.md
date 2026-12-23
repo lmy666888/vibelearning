@@ -6,6 +6,8 @@
 
 ![Charging a capacitor: the switch closes, current flows, and the oscilloscope draws the voltage](docs/screenshots/m6/m67-circuit.gif)
 
+> **Static demo**: a free, browser-only version is ready to deploy but not online yet; its address will go here. The demo keeps data only in your browser. The full version (sign-in, sync, server-side learning loop) runs locally with `docker compose up`. How the demo is built and deployed: [static deployment](docs/m7/04_STATIC_DEPLOY.md) (Chinese).
+
 ## Run it
 
 You need Docker with Compose. Nothing else, and no accounts or keys.

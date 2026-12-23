@@ -23,6 +23,8 @@
     "vite.config.ts",
     "vitest.config.ts",
     "playwright.config.ts",
+    "playwright.static.config.ts",
+    "static",
     "e2e"
   ]
 }
