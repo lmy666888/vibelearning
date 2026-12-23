@@ -11,6 +11,7 @@ await withModules(async load=>{
  const gas=ga.createGas({n:100,w:20,h:20,radius:.15,temperature:2,seed:3}),magnet=sm.createIsing(32,1),yee=em.createYee(Array.from({length:600},(_,i)=>i<300?1:1.5)),wave=qu.packet(700,.08,17,2.2,.6),wall=Array.from({length:700},(_,i)=>i>=350&&i<355?1:0),rod=Array.from({length:41},(_,i)=>i%40?100:0);
  const [ds,st,di,nu,op,si,ct,dv,fs,dp]=await Promise.all(['dynsys','statistics','discrete','numerics','optimize','signals','control','devices','fsm','datapath'].map(n=>load(`/src/engines/${n}.ts`)));
  const tone=Array.from({length:4096},(_,i)=>Math.sin(i/7)),petersen={nodes:Array.from({length:10},(_,i)=>`${i}`),edges:Array.from({length:5},(_,i)=>[[`${i}`,`${(i+1)%5}`],[`${i}`,`${i+5}`],[`${i+5}`,`${(i+2)%5+5}`]]).flat()},nodes21=nu.nodes('crowded',20),loop=[{op:'addi',rd:1,ra:0,imm:40},{op:'addi',rd:1,ra:1,imm:-1},{op:'beq',ra:1,rb:0,imm:1},{op:'beq',ra:0,rb:0,imm:-3}];
+ const [mo,ge,ec,nn,al,df,di2,ki,sf]=await Promise.all(['molecules','genetics','ecology','neuron','alloys','diffusion','distillation','kinetics','strength'].map(n=>load(`/src/engines/${n}.ts`)));
  const g=r.createRng(1),square=n=>Array.from({length:n},()=>Array.from({length:n},()=>r.uniform(g)*2-1)),a8=square(8),a16=square(16),a64=square(64),b64=a64.map((_,i)=>i),sym=a16.map((x,i)=>x.map((v,j)=>v+a16[j][i]));
  const three=(_,y)=>{const out=[...y.slice(6),0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){const x=y[2*j]-y[2*i],z=y[2*j+1]-y[2*i+1],k=(x*x+z*z+.01)**-1.5;out[6+2*i]+=k*x;out[7+2*i]+=k*z;}return out;};
  const y3=[1,0,-.5,.8,-.5,-.8,0,.6,-.5,-.3,.5,-.3],kepler=q=>{const c=Math.hypot(q[0],q[1])**-3;return [-c*q[0],-c*q[1]];},chain=Array.from({length:20},(_,i)=>Array.from({length:20},(_,j)=>j===(i+1)%20?.6:j===(i+19)%20?.4:0));
@@ -62,6 +63,15 @@ await withModules(async load=>{
   ['devices','Inverter curve, 121 points',()=>{for(let i=0;i<=120;i++)dv.inverter({k:4e-4,vt:.4,lambda:.05},1.8,1.8*i/120);}],
   ['fsm','Compare two 8-bit detectors',()=>fs.difference(fs.detector('11011011'),fs.detector('11011011'))],
   ['datapath','Loop of 120 instructions',()=>dp.trace(loop)],
+  ['molecules','Six electron pairs until the energy is least',()=>mo.arrange(4,2)],
+  ['genetics','Drift, 10 animals, 80 generations, 40 islands',()=>{for(let i=0;i<40;i++)ge.drift(10,.2,80,i);}],
+  ['ecology','Algae and water fleas, 200 days',()=>ec.web({...ec.WEB,K:10},1.5,1,200,600)],
+  ['neuron','Hodgkin–Huxley, 100 ms',()=>nn.axon([{from:0,to:100,I:10}],100)],
+  ['alloys','Lead–tin diagram at 1,000 points',()=>{for(let i=0;i<1000;i++)al.solder(i/10,20+i*.3);}],
+  ['diffusion','600 walkers, 400 steps',()=>df.walk(600,[400],1)],
+  ['distillation','Column with 40 stages solved',()=>di2.perform({alpha:2.5,xf:.5,top:.5,reflux:2,stages:40,feed:20})],
+  ['kinetics','Approach to equilibrium, 120 points',()=>ki.approach(.006,10,.04,0,60)],
+  ['strength','Stress–strain curve, 300 points, and proof stress',()=>{for(let i=0;i<300;i++)sf.engineering(sf.METALS.steel,i/1e4);sf.proof(sf.METALS.steel);}],
  ];
  console.log(`${cpus()[0].model}, Node ${process.version}\n| Engine | Work | Median ms | 95th percentile ms |\n|---|---|---|---|`);
  for(const [name,work,run] of cases){for(let i=0;i<20;i++)run();const t=Array.from({length:200},()=>{const s=performance.now();run();return performance.now()-s;}).sort((a,b)=>a-b);
