@@ -15,6 +15,7 @@ import {Grid} from './Grid';
 import {Sequence} from './Sequence';
 import {Lanes} from './Lanes';
 import {Network} from './Network';
+import {Balls3D} from './Balls3D';
 import * as D from './demoSpecs';
 
 /** Developer page (`/gallery.html` on the dev server): every STEM primitive with engine-computed data. Not part of the build. */
@@ -37,6 +38,7 @@ function Gallery({lang}:{lang:Lang}){
   <Card title="Grid path"><Grid lang={lang} label="Shortest path" spec={D.maze(lang)}/></Card>
   <Card title="Sequence"><Sequence lang={lang} label="Selective repeat" spec={D.lossyWindow(lang)}/></Card>
   <Card title="Lanes"><Lanes lang={lang} label="Round robin" spec={D.gantt(lang)}/></Card>
+  <Card title="Balls3D"><Balls3D lang={lang} label="Water" spec={D.water(lang)}/></Card>
   <Card title="Network"><Network lang={lang} label="Shortest paths from A" spec={D.routes(lang)}/></Card>
   <div style={{gridColumn:'1/-1',minWidth:0}}><Card title="ConceptMap"><ConceptMap lang={lang} label="Computer science topics" spec={D.subjectMap('cs',sel,lang)} onSelect={setSel}/></Card></div>
  </main>;

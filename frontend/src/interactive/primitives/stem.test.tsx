@@ -16,6 +16,7 @@ import {checkWaveform,summarizeWaveform,Waveform} from './Waveform';
 import {checkSequence,Sequence,summarizeSequence} from './Sequence';
 import {checkLanes,Lanes,summarizeLanes} from './Lanes';
 import {checkNetwork,Network,ring,summarizeNetwork} from './Network';
+import {Balls3D,checkBalls3D,frame,summarizeBalls,turn} from './Balls3D';
 import {cellPath,checkGrid,Grid,summarizeGrid,TONES} from './Grid';
 
 beforeEach(()=>{vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(null);});
@@ -34,6 +35,7 @@ const cases=[
  {name:'Sequence',spec:D.lossyWindow('en'),check:checkSequence,Comp:Sequence,sum:summarizeSequence,bad:[{actors:[{id:'sender',label:'S'}]},{messages:[{from:'sender',to:'x',sent:0,received:1,label:''}]},{messages:[{from:'sender',to:'receiver',sent:2,received:1,label:''}]}]},
  {name:'Lanes',spec:D.gantt('en'),check:checkLanes,Comp:Lanes,sum:summarizeLanes,bad:[{axis:{label:'t',min:1,max:1}},{spans:[{lane:'x',from:0,to:1,label:'',slot:0}]},{spans:[{lane:'A',from:3,to:3,label:'',slot:0}]},{spans:[{lane:'A',from:0,to:1,label:'',slot:7}]}]},
  {name:'Network',spec:D.routes('en'),check:checkNetwork,Comp:Network,sum:summarizeNetwork,bad:[{nodes:[]},{edges:[{from:'A',to:'x',state:'hot'}]},{edges:[{from:'A',to:'A',state:'hot'}]}]},
+ {name:'Balls3D',spec:D.water('en'),check:checkBalls3D,Comp:Balls3D,sum:summarizeBalls,bad:[{balls:[]},{sticks:[[0,9]]},{key:[]},{sticks:[[1,1]]}]},
 ] as unknown as {name:string;spec:object;check:(s:object)=>object;Comp:(p:{spec:object;lang:'en'|'zh-CN';label:string})=>ReactElement;sum:(s:object,l:'en'|'zh-CN')=>string;bad:object[]}[];
 
 describe.each(cases)('$name',({spec,check,Comp,sum,bad})=>{
@@ -54,6 +56,7 @@ describe('what the drawings say',()=>{
  });
  it('Sequence: counts losses and draws only what was sent by `until`',()=>{const s=D.lossyWindow('en');expect(summarizeSequence(s,'en')).toContain('1 lost');const {container}=render(<Sequence spec={{...s,until:0}} lang="en" label="x"/>);expect(container.querySelectorAll('.ip-seq-msg')).toHaveLength(1);});
  it('Lanes: the round-robin chart covers all nine ticks once',()=>{const s=D.gantt('en');expect(s.spans.reduce((n,x)=>n+x.to-x.from,0)).toBe(9);expect(summarizeLanes(s,'en')).toContain('A: A 0–2');});
+ it('Balls3D: turning keeps distances, and the frame holds every ball in any view',()=>{const s=D.water('en'),f=frame(s),l=(p:number[])=>Math.hypot(...p);for(const view of [{yaw:0,pitch:0},{yaw:70,pitch:-40},{yaw:-155,pitch:88}])for(const b of s.balls){const q=turn([b.at[0]-f.centre[0],b.at[1]-f.centre[1],b.at[2]-f.centre[2]],view);expect(l(q)).toBeCloseTo(l(b.at.map((v,i)=>v-f.centre[i])),12);expect(Math.max(Math.abs(q[0]),Math.abs(q[1]))+b.r).toBeLessThanOrEqual(f.reach+1e-9);}expect(turn([0,0,1],{yaw:90,pitch:0})[0]).toBeCloseTo(1,12);});
  it('Network: highlighted links are the shortest-path tree; ring positions stay in range',()=>{expect(summarizeNetwork(D.routes('en'),'en')).toContain('Highlighted: A–B, B–C, C–D, D–E.');for(const p of Object.values(ring([...'ABCDEFG'])))expect(p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100).toBe(true);});
  it('ParamSim: sliders report changes and the readout is the exact damped period',()=>{
   const change=vi.fn(),spec=D.oscillator(1,.2,'en');render(<ParamSim spec={spec} lang="en" label="x" onChange={change}/>);fireEvent.change(screen.getByRole('slider',{name:/Damping/}),{target:{value:'0.5'}});expect(change).toHaveBeenCalledWith('c',.5);
