@@ -1,0 +1,26 @@
+import {useMemo,useState} from 'react';
+import {MOLECULES,build,type MoleculeId} from '../../engines/molecules';
+import {Balls3D} from '../primitives/Balls3D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {FORMULA,SHAPES,built,picture} from './moleculeView';
+import {Note,Pick,Table,isZh,no} from './parts';
+
+const SHOW:MoleculeId[]=['CO2','H2O','NH3','BF3','CH4','CCl4','CHCl3','XeF4'],co2=build(MOLECULES.CO2).moment,h2o=build(MOLECULES.H2O).moment,ccl4=build(MOLECULES.CCl4).moment,chcl3=build(MOLECULES.CHCl3).moment,polar=(m:number)=>m>.01;
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[id,setId]=useState<MoleculeId>('CO2'),spec=useMemo(()=>picture(id,lang,{dipole:true}),[id,lang]),b=built(id);
+ return <><Visual><Balls3D lang={lang} label={zh?'分子与偶极':'Molecule and dipole'} spec={spec}/></Visual><Controls label={zh?'分子':'Molecule'}><Pick label={zh?'分子':'Molecule'} value={id} onChange={setId} options={SHOW.map(x=>[x,FORMULA[x]])}/><Note id="polar-note">{polar(b.moment)?(zh?`极性分子：总偶极矩 ${b.moment.toFixed(2)} D。`:`Polar: the total dipole is ${b.moment.toFixed(2)} D.`):(zh?'非极性分子：各键的偶极互相抵消。':'Not polar: the bond dipoles cancel.')}</Note></Controls></>;
+}
+function Rows({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'键的偶极相加':'Adding the bond dipoles'} head={[zh?'分子':'Molecule',zh?'形状':'Shape',zh?'单个键 (D)':'One bond (D)',zh?'总和 (D)':'Total (D)']} rows={SHOW.map(id=>[FORMULA[id],SHAPES[built(id).shape][zh?1:0],[...new Set(MOLECULES[id].outer.map(o=>Math.abs(o[1]).toFixed(2)))].join(' / '),built(id).moment.toFixed(2)])}/></Visual>;}
+const pick=(a:number,b:number)=>polar(a)?polar(b)?'both':'first':polar(b)?'second':'none',c1=[choice('first','Only carbon dioxide','只有二氧化碳'),choice('second','Only water','只有水'),choice('both','Both','两者都是')],c2=[choice('first','CCl₄, with four polar bonds','CCl₄，有四条极性键'),choice('second','CHCl₃, with only three of them','CHCl₃，只有三条这样的键')];
+export const lesson:LessonDef={id:'vs-polar',title:L('Polar bonds, balanced molecule','键有极性，分子却平衡'),lead:L('Water sticks, carbon dioxide does not. The difference is the shape.','水分子互相吸引，二氧化碳却不会。区别在于形状。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('Oxygen pulls electrons more strongly than carbon and hydrogen do. So all bonds in CO₂ and in H₂O are polar: slightly negative at the oxygen.','氧吸引电子的能力比碳和氢强。所以 CO₂ 和 H₂O 中的键都有极性：氧的一端略带负电。'),
+  question:{prompt:L('Which molecule is polar as a whole?','哪种分子整体上有极性？'),choices:c1,answer:ensureChoice(pick(co2,h2o),c1),correct:L('Only water. CO₂ is straight and its two bonds pull in opposite directions. Water is bent, so they add up to one side.','只有水。CO₂ 是直线形，两条键朝相反方向拉。水是弯的，所以合起来偏向一侧。'),hint:L('Draw an arrow for every bond and add the arrows.','给每条键画一个箭头，再把箭头相加。'),
+   wrong:{first:no(['Its bonds are the more polar ones per bond, but they cancel.','它的单条键极性更强，但互相抵消。'],['The molecule is straight.','这个分子是直线形。'],['Compare both in the next step.','到下一步比较两者。']),both:no(['Polar bonds are not enough.','只有极性键还不够。'],['In a straight molecule equal arrows cancel.','在直线形分子里，相等的箭头互相抵消。'],['Compare both in the next step.','到下一步比较两者。'])}}},
+ {id:'explore',kind:'explore',title:L('Add the arrows','把箭头相加'),Stage:Explore,body:L('Look for all molecules without an arrow. What do their shapes have in common? Then exchange one atom: CCl₄ becomes CHCl₃.','找出所有没有箭头的分子。它们的形状有什么共同点？然后换掉一个原子：CCl₄ 变成 CHCl₃。')},
+ {id:'explain',kind:'explain',title:L('A sum of vectors','向量之和'),Stage:Rows,body:L('Every polar bond is a small arrow. The dipole of the molecule is their sum in space. If equal bonds are spread evenly, the sum is zero, however polar each bond may be.\n\nPolar molecules attract each other. That is why water boils at 100 °C while carbon dioxide is a gas far below room temperature. In water, hydrogen bonds add to this.','每条极性键都是一个小箭头，分子的偶极是它们在空间中的和。如果相同的键均匀分布，总和就为零，无论每条键的极性多强。\n\n极性分子互相吸引。所以水在 100 °C 才沸腾，而二氧化碳在远低于室温时就是气体。水中还有氢键的作用。')},
+ {id:'practice',kind:'practice',title:L('Variation: one atom exchanged','变式：换掉一个原子'),body:L('CCl₄ and CHCl₃ are both tetrahedral. The bond between carbon and chlorine is clearly polar.','CCl₄ 和 CHCl₃ 都是四面体形。碳与氯之间的键有明显的极性。'),
+  question:{prompt:L('Which of the two is polar?','两者中哪一个有极性？'),choices:c2,answer:ensureChoice(pick(ccl4,chcl3),c2),correct:L('CHCl₃. Four equal bonds cancel; with one hydrogen atom the balance is lost.','CHCl₃。四条相同的键互相抵消；换上一个氢原子，平衡就被打破了。'),hint:L('Do more polar bonds always mean more polarity?','极性键越多，分子极性就越强吗？'),
+   wrong:{first:no(['The number of polar bonds does not decide.','极性键的数目不起决定作用。'],['Four equal arrows to the corners of a tetrahedron add up to zero.','指向正四面体四个顶点的四个相等箭头之和为零。'],['Show both molecules in the exploration.','在探索步骤中查看这两种分子。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Rows,body:L('First the shape, then the sum of the bond dipoles. Symmetric molecules are not polar.\n\nThe totals for water, ammonia and chloroform are fitted to measured values; the other bond values are only of a typical size. Adding fixed arrows is a simplification, because bonds influence each other.','先看形状，再把键的偶极相加。对称的分子没有极性。\n\n水、氨和氯仿的总偶极矩按实测值拟合，其他键的数值只是典型大小。把固定的箭头相加是一种简化，因为各条键会互相影响。')},
+]};
