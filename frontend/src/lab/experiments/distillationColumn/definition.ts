@@ -1,0 +1,40 @@
+import {ok,type ExperimentDefinition} from '../../engine/types';
+import {perform,split,stages,vapour,vapourFlow} from '../../../engines/distillation';
+import {createRng,uniform} from '../../../engines/random';
+import {L,predictedCheck,refuse} from '../parts';
+
+/** 100 kmol/h of feed. Yearly cost in thousands: 1 per kmol/h of vapour, 8 per stage. */
+export const WANT=.95,FEED=100,STEAM=1,STAGE=8,CHOICES=['better','same','worse'] as const,LIMITS={stages:[4,40],reflux:[.5,8]} as const;
+export interface ColumnRun {stages:number;feed:number;reflux:number;xd:number;xb:number;x:number[];cost:number}
+export interface ColumnState {seed:number;/** Hidden volatility; the share of the light substance in the feed is known. */alpha:number;xf:number;samples:{x:number;y:number}[];stages:number;feed:number;reflux:number;runs:ColumnRun[];prediction:typeof CHOICES[number]|null;predictedFirst:boolean;claim:number|null}
+export type ColumnAction={type:'predict';value:typeof CHOICES[number]}|{type:'sample';x:number}|{type:'alpha';value:number}|{type:'setup';stages:number;feed:number;reflux:number}|{type:'run'};
+export const topShare=(xf:number)=>split(xf,WANT,1-WANT);
+export const costOf=(xf:number,n:number,reflux:number)=>STEAM*FEED*vapourFlow(topShare(xf),reflux)+STAGE*n;
+export const pure=(r:Pick<ColumnRun,'xd'|'xb'>)=>r.xd>=WANT-5e-4&&r.xb<=1-WANT+5e-4;
+/** Cheapest column by the graphical method, over all reflux settings of the bench. */
+export function cheapest(alpha:number,xf:number){let best={cost:Infinity,stages:0,reflux:0,feed:0};for(let i=5;i<=80;i++){const reflux=i/10,s=stages({alpha,xf,xd:WANT,xb:1-WANT,reflux},LIMITS.stages[1]);if(!s)continue;const n=s.steps.length,cost=costOf(xf,n,reflux);if(cost<best.cost)best={cost,stages:n,reflux,feed:s.feed};}return best;}
+const boil=(s:ColumnState,x:number)=>{const g=createRng(s.seed*1000+s.samples.length);let z=-6;for(let i=0;i<12;i++)z+=uniform(g);return Math.round(1000*(vapour(x,s.alpha)+.002*z))/1000;};
+
+export const distillationColumn:ExperimentDefinition<ColumnState,ColumnAction>={
+ id:'distillation-column',domain:'engineering',stage:'advanced',title:L('Design a distillation column','设计精馏塔'),
+ objectives:[L('Find the relative volatility from boiling tests','由沸腾试验求出相对挥发度'),L('Reach a required purity with stages, feed position and reflux','用级数、进料位置和回流达到要求的纯度'),L('Weigh the cost of a taller column against the cost of heat','在加高塔身与增加热量的成本之间权衡')],
+ safetyRules:[L('This is a simulation. Hot, flammable vapours are handled only in closed and monitored plants.','这是模拟实验。高温可燃蒸气只能在密闭并受监控的装置中处理。')],
+ apparatus:[{id:'still',name:L('Small still for boiling tests','用于沸腾试验的小型蒸馏器'),detail:L('Compositions are right to about 0.002','成分误差约 0.002')},{id:'column',name:L('Column with 4 to 40 stages; the last one is the boiler','4 到 40 级的精馏塔，最后一级是再沸器')},{id:'feed',name:L('100 kmol/h of feed, a boiling liquid','100 kmol/h 的进料，为沸腾的液体')}],
+ instruments:[{id:'top',name:L('Light substance at the top','塔顶的易挥发组分'),observable:'top',unit:'%',digits:1},{id:'bottom',name:L('Light substance at the bottom','塔底的易挥发组分'),observable:'bottom',unit:'%',digits:1}],
+ init(seed){const g=createRng(seed);return {seed,alpha:Math.round(100*(2+1.5*uniform(g)))/100,xf:Math.round(100*(.35+.25*uniform(g)))/100,samples:[],stages:10,feed:3,reflux:2,runs:[],prediction:null,predictedFirst:false,claim:null};},step:s=>s,
+ apply(s,a){switch(a.type){
+  case 'predict':if(!CHOICES.includes(a.value))return refuse('bad_prediction',['Choose one of the answers.','请选择其中一个答案。'],['The notebook compares it with your runs.','记录本会把它与你的运行结果比较。'],['Pick a button.','请点击一个按钮。']);return ok({...s,prediction:a.value,predictedFirst:s.runs.length===0});
+  case 'sample':if(!(a.x>=.1&&a.x<=.9))return refuse('bad_setup',['That mixture is not available.','没有这种混合物。'],['The tests run between 10 and 90 % of the light substance.','试验范围是易挥发组分 10% 到 90%。'],['Choose a value in the range.','请选择范围内的值。']);if(s.samples.length>=20)return refuse('full',['There is no sample material left.','样品用完了。'],['Twenty tests are more than enough here.','这里二十次试验绰绰有余。'],['Undo some of them.','请撤销一些。']);return ok({...s,samples:[...s.samples,{x:a.x,y:boil(s,a.x)}]});
+  case 'alpha':if(s.samples.length<2)return refuse('too_early',['There is not enough data for this yet.','数据还不够。'],['One test can be slightly off.','单次试验可能略有偏差。'],['Boil at least two mixtures.','请至少沸腾两种混合物。']);if(!(a.value>1&&a.value<=20))return refuse('bad_claim',['The relative volatility is larger than 1.','相对挥发度大于 1。'],['The light substance is richer in the vapour.','易挥发组分在蒸气中更多。'],['Use α = y(1 − x)/(x(1 − y)).','请用 α = y(1 − x)/(x(1 − y))。']);return ok({...s,claim:a.value});
+  case 'setup':if(!(Number.isInteger(a.stages)&&a.stages>=LIMITS.stages[0]&&a.stages<=LIMITS.stages[1]&&Number.isInteger(a.feed)&&a.feed>=1&&a.feed<=a.stages&&a.reflux>=LIMITS.reflux[0]&&a.reflux<=LIMITS.reflux[1]))return refuse('bad_setup',['That column cannot be built.','无法建造这样的塔。'],['It has 4 to 40 stages, the feed enters on one of them, and the reflux is 0.5 to 8.','塔有 4 到 40 级，进料加在其中一级，回流比为 0.5 到 8。'],['Choose values in the range.','请选择范围内的值。']);return ok({...s,stages:a.stages,feed:a.feed,reflux:a.reflux});
+  case 'run':{if(s.runs.length>=60)return refuse('full',['The notebook is full.','记录本已满。'],['Sixty runs are more than enough here.','这里六十次运行绰绰有余。'],['Undo some of them.','请撤销一些。']);const r=perform({alpha:s.alpha,xf:s.xf,top:topShare(s.xf),reflux:s.reflux,stages:s.stages,feed:s.feed});return ok({...s,runs:[...s.runs,{stages:s.stages,feed:s.feed,reflux:s.reflux,...r,cost:costOf(s.xf,s.stages,s.reflux)}]});}
+ }},
+ observe:s=>({top:s.runs.length?100*s.runs.at(-1)!.xd:null,bottom:s.runs.length?100*s.runs.at(-1)!.xb:null}),
+ checks:[
+  {id:'hypothesis',label:L('Predicted before the first run','首次运行前做了预测'),check:s=>predictedCheck(s.predictedFirst,L('Compare two runs that differ only in the feed stage.','比较两次只有进料级不同的运行。'))},
+  {id:'alpha',label:L('Relative volatility within 5 %','相对挥发度误差在 5% 以内'),check:s=>s.claim===null?{passed:false,detail:L('Boil two mixtures or more and calculate α = y(1 − x)/(x(1 − y)).','沸腾两种以上的混合物，计算 α = y(1 − x)/(x(1 − y))。')}:Math.abs(s.claim/s.alpha-1)<=.05?{passed:true,detail:L(`Your value ${s.claim}; the mixture has ${s.alpha}.`,`你的结果是 ${s.claim}；混合物的值为 ${s.alpha}。`)}:{passed:false,detail:L('Your value does not fit the tests. Average several of them.','你的结果与试验不符。请对几次试验取平均。')}},
+  {id:'purity',label:L('95 % pure at both ends','两端纯度均达到 95%'),check:s=>{const r=s.runs.find(pure);return r?{passed:true,detail:L(`Reached with ${r.stages} stages and reflux ${r.reflux}.`,`用 ${r.stages} 级、回流比 ${r.reflux} 达到。`)}:{passed:false,detail:L('Wanted: at least 95 % of the light substance at the top, at most 5 % at the bottom.','要求：塔顶易挥发组分至少 95%，塔底最多 5%。')};}},
+  {id:'cost',label:L('Pure, and at most 5 % above the lowest cost','达到纯度，且成本最多高于最低值 5%'),check:s=>{const good=s.runs.filter(pure).sort((a,b)=>a.cost-b.cost)[0];if(!good)return {passed:false,detail:L('First reach the purity, then make it cheaper.','先达到纯度，再降低成本。')};const best=cheapest(s.alpha,s.xf).cost,over=100*(good.cost/best-1);return over<=5?{passed:true,detail:L(`Your column costs ${good.cost.toFixed(0)} thousand a year, the cheapest about ${best.toFixed(0)}.`,`你的塔每年花费 ${good.cost.toFixed(0)} 千，最低约 ${best.toFixed(0)} 千。`)}:{passed:false,detail:L(`Your best pure column is ${over.toFixed(0)} % above the lowest cost. Try more stages with less reflux, or the other way round, and move the feed.`,`你最好的合格方案比最低成本高 ${over.toFixed(0)}%。试试多用级数、少用回流，或者相反，并移动进料位置。`)};}},
+ ],
+ describe(a){switch(a.type){case 'predict':return a.value==='better'?L('Predicted: purer at the top','预测：塔顶更纯'):a.value==='same'?L('Predicted: no difference','预测：没有差别'):L('Predicted: less pure at the top','预测：塔顶更不纯');case 'sample':return L(`Boiled a mixture with ${(100*a.x).toFixed(0)} %`,`沸腾含 ${(100*a.x).toFixed(0)}% 的混合物`);case 'alpha':return L(`Claimed α = ${a.value}`,`提交 α = ${a.value}`);case 'setup':return L(`${a.stages} stages, feed at ${a.feed}, reflux ${a.reflux}`,`${a.stages} 级，进料在第 ${a.feed} 级，回流比 ${a.reflux}`);case 'run':return L('Ran the column','运行精馏塔');}},
+};
