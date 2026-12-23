@@ -19,9 +19,13 @@ import {dyeColorimeter} from '../experiments/dyeColorimeter/definition';
 import {enzymeInhibitor} from '../experiments/enzymeInhibitor/definition';
 import {tensileTest} from '../experiments/tensileTest/definition';
 import {distillationColumn} from '../experiments/distillationColumn/definition';
+import {trussBridge} from '../experiments/trussBridge/definition';
+import {pipeFlow} from '../experiments/pipeFlow/definition';
+import {orbitDocking} from '../experiments/orbitDocking/definition';
+import {lineRobot} from '../experiments/lineRobot/definition';
 import {physicsDefinitions} from './physicsAdapter';
 
 /** One registry for every experiment: new lab engines plus existing physics engines via the adapter. */
-export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,gasLaw,isingMagnet,doublePendulum,brewsterGlass,photoelectricLab,sternGerlach,simulationTrust,heatRodFit,michelsonLab,rcFilterLab,pendulumPid,fsmDesign,dyeColorimeter,enzymeInhibitor,tensileTest,distillationColumn,...physicsDefinitions]);
+export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,gasLaw,isingMagnet,doublePendulum,brewsterGlass,photoelectricLab,sternGerlach,simulationTrust,heatRodFit,michelsonLab,rcFilterLab,pendulumPid,fsmDesign,dyeColorimeter,enzymeInhibitor,tensileTest,distillationColumn,trussBridge,pipeFlow,orbitDocking,lineRobot,...physicsDefinitions]);
 if(new Set(labExperiments.map(d=>d.id)).size!==labExperiments.length)throw Error('duplicate_experiment');
 export const labExperiment=(id:string)=>labExperiments.find(d=>d.id===id);

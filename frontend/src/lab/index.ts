@@ -22,5 +22,9 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'enzyme-inhibitor':()=>import('./experiments/enzymeInhibitor/EnzymeInhibitorBench'),
  'tensile-test':()=>import('./experiments/tensileTest/TensileTestBench'),
  'distillation-column':()=>import('./experiments/distillationColumn/DistillationColumnBench'),
+ 'truss-bridge':()=>import('./experiments/trussBridge/TrussBridgeBench'),
+ 'pipe-flow':()=>import('./experiments/pipeFlow/PipeFlowBench'),
+ 'orbit-docking':()=>import('./experiments/orbitDocking/OrbitDockingBench'),
+ 'line-robot':()=>import('./experiments/lineRobot/LineRobotBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);
