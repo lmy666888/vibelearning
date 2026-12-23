@@ -4820,7 +4820,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sc-tip",
@@ -4836,7 +4836,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bm-diagrams",
@@ -4852,7 +4852,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bm-section",
@@ -4868,7 +4868,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "fl-bernoulli",
@@ -4884,7 +4884,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "fl-pipe",
@@ -4900,7 +4900,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ht-wall",
@@ -4916,7 +4916,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ht-cover",
@@ -4932,7 +4932,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cy-turbine",
@@ -4948,7 +4948,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cy-steam",
@@ -4964,7 +4964,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tr-forces",
@@ -4980,7 +4980,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tr-spare",
@@ -4996,7 +4996,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bd-span",
@@ -5012,7 +5012,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bd-supports",
@@ -5028,7 +5028,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bk-column",
@@ -5044,7 +5044,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bk-snap",
@@ -5060,7 +5060,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ob-burn",
@@ -5076,7 +5076,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ob-catch",
@@ -5092,7 +5092,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hm-transfer",
@@ -5108,7 +5108,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hm-window",
@@ -5124,7 +5124,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "wg-lift",
@@ -5140,7 +5140,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "wg-drag",
@@ -5156,7 +5156,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kn-reach",
@@ -5172,7 +5172,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kn-singular",
@@ -5188,7 +5188,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pp-astar",
@@ -5204,7 +5204,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pp-rrt",
@@ -5220,7 +5220,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tk-line",
@@ -5236,7 +5236,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tk-ahead",
@@ -5252,7 +5252,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "truss-bridge",
@@ -5268,7 +5268,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pipe-flow",
@@ -5284,7 +5284,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "orbit-docking",
@@ -5300,7 +5300,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "line-robot",
@@ -5316,7 +5316,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "eb-blanket",
