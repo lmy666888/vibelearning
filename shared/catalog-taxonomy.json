@@ -143,6 +143,38 @@
    }
   },
   {
+   "id": "mechanical",
+   "domain": "engineering",
+   "name": {
+    "en": "Mechanical Engineering",
+    "zh-CN": "机械工程"
+   }
+  },
+  {
+   "id": "civil",
+   "domain": "engineering",
+   "name": {
+    "en": "Civil Engineering",
+    "zh-CN": "土木工程"
+   }
+  },
+  {
+   "id": "aerospace",
+   "domain": "engineering",
+   "name": {
+    "en": "Aerospace Engineering",
+    "zh-CN": "航空航天"
+   }
+  },
+  {
+   "id": "robotics",
+   "domain": "engineering",
+   "name": {
+    "en": "Robotics",
+    "zh-CN": "机器人"
+   }
+  },
+  {
    "id": "ml",
    "domain": "engineering",
    "name": {
@@ -1374,6 +1406,220 @@
    "prerequisites": [
     "chemical-engineering/material-balances",
     "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "statics",
+   "subject": "mechanical",
+   "name": {
+    "en": "Statics",
+    "zh-CN": "静力学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "beams",
+   "subject": "mechanical",
+   "name": {
+    "en": "Bending of beams",
+    "zh-CN": "梁的弯曲"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "mechanical/statics"
+   ]
+  },
+  {
+   "id": "fluid-mechanics",
+   "subject": "mechanical",
+   "name": {
+    "en": "Fluid mechanics",
+    "zh-CN": "流体力学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "heat-transfer",
+   "subject": "mechanical",
+   "name": {
+    "en": "Heat transfer",
+    "zh-CN": "传热学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "power-cycles",
+   "subject": "mechanical",
+   "name": {
+    "en": "Power cycles",
+    "zh-CN": "热力学循环"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "trusses",
+   "subject": "civil",
+   "name": {
+    "en": "Trusses",
+    "zh-CN": "桁架"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "mechanical/statics",
+    "math/linear-algebra"
+   ]
+  },
+  {
+   "id": "deflection",
+   "subject": "civil",
+   "name": {
+    "en": "Deflection of beams",
+    "zh-CN": "梁的挠度"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "mechanical/beams",
+    "math/differential-equations"
+   ]
+  },
+  {
+   "id": "stability",
+   "subject": "civil",
+   "name": {
+    "en": "Structural stability",
+    "zh-CN": "结构稳定性"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "mechanical/beams"
+   ]
+  },
+  {
+   "id": "orbital-mechanics",
+   "subject": "aerospace",
+   "name": {
+    "en": "Orbital mechanics",
+    "zh-CN": "轨道力学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "orbital-transfer",
+   "subject": "aerospace",
+   "name": {
+    "en": "Orbital transfer",
+    "zh-CN": "轨道转移"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "aerospace/orbital-mechanics"
+   ]
+  },
+  {
+   "id": "aerodynamics",
+   "subject": "aerospace",
+   "name": {
+    "en": "Aerodynamics of wings",
+    "zh-CN": "机翼空气动力学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "mechanical/fluid-mechanics"
+   ]
+  },
+  {
+   "id": "kinematics",
+   "subject": "robotics",
+   "name": {
+    "en": "Robot kinematics",
+    "zh-CN": "机器人运动学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra",
+    "math/multivariable-calculus"
+   ]
+  },
+  {
+   "id": "path-planning",
+   "subject": "robotics",
+   "name": {
+    "en": "Path planning",
+    "zh-CN": "路径规划"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "cs/algorithms"
+   ]
+  },
+  {
+   "id": "path-tracking",
+   "subject": "robotics",
+   "name": {
+    "en": "Path tracking",
+    "zh-CN": "轨迹跟踪"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "electronics/control-systems",
+    "robotics/kinematics"
    ]
   }
  ],
@@ -4255,6 +4501,518 @@
    "name": {
     "en": "Design a distillation column",
     "zh-CN": "设计精馏塔"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sc-ladder",
+   "subject": "mechanical",
+   "topic": "statics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Will the ladder slip?",
+    "zh-CN": "梯子会滑倒吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sc-tip",
+   "subject": "mechanical",
+   "topic": "statics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Slide or topple?",
+    "zh-CN": "滑动还是翻倒？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bm-diagrams",
+   "subject": "mechanical",
+   "topic": "beams",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where would the plank break?",
+    "zh-CN": "木板会在哪里断？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bm-section",
+   "subject": "mechanical",
+   "topic": "beams",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why beams are shaped like an I",
+    "zh-CN": "梁为什么是工字形"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "fl-bernoulli",
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Fast water, low pressure",
+    "zh-CN": "水流越快，压强越低"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "fl-pipe",
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What a narrow pipe costs",
+    "zh-CN": "细管的代价"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ht-wall",
+   "subject": "mechanical",
+   "topic": "heat-transfer",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Heat on its way out",
+    "zh-CN": "热量怎样离开房间"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ht-cover",
+   "subject": "mechanical",
+   "topic": "heat-transfer",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A coat that cools",
+    "zh-CN": "越包越凉"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cy-turbine",
+   "subject": "mechanical",
+   "topic": "power-cycles",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "An engine that feeds itself",
+    "zh-CN": "先喂饱自己的发动机"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cy-steam",
+   "subject": "mechanical",
+   "topic": "power-cycles",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why power plants need cooling towers",
+    "zh-CN": "电厂为什么需要冷却塔"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "tr-forces",
+   "subject": "civil",
+   "topic": "trusses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Reading a bridge",
+    "zh-CN": "读懂一座桥"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "tr-spare",
+   "subject": "civil",
+   "topic": "trusses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One bar too few, one too many",
+    "zh-CN": "少一根杆，多一根杆"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bd-span",
+   "subject": "civil",
+   "topic": "deflection",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The bouncy floor",
+    "zh-CN": "晃动的地板"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bd-supports",
+   "subject": "civil",
+   "topic": "deflection",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where the concrete cracks",
+    "zh-CN": "混凝土在哪里开裂"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bk-column",
+   "subject": "civil",
+   "topic": "stability",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Press a ruler",
+    "zh-CN": "按压一把尺子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "bk-snap",
+   "subject": "civil",
+   "topic": "stability",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The lid that clicks",
+    "zh-CN": "会“咔嗒”响的瓶盖"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ob-burn",
+   "subject": "aerospace",
+   "topic": "orbital-mechanics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Push here, rise there",
+    "zh-CN": "在这里推，在那里升高"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ob-catch",
+   "subject": "aerospace",
+   "topic": "orbital-mechanics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Brake to catch up",
+    "zh-CN": "减速才能追上"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "hm-transfer",
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two pushes to a higher orbit",
+    "zh-CN": "两次推动进入高轨道"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "hm-window",
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "When to leave for Mars",
+    "zh-CN": "什么时候出发去火星"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "wg-lift",
+   "subject": "aerospace",
+   "topic": "aerodynamics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What holds an aircraft up",
+    "zh-CN": "是什么托起飞机"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "wg-drag",
+   "subject": "aerospace",
+   "topic": "aerodynamics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The engine stops: how far?",
+    "zh-CN": "发动机停了：能飞多远？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "kn-reach",
+   "subject": "robotics",
+   "topic": "kinematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How does the hand get there?",
+    "zh-CN": "手怎样到达那里？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "kn-singular",
+   "subject": "robotics",
+   "topic": "kinematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The stretched arm gets stuck",
+    "zh-CN": "伸直的手臂会卡住"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pp-astar",
+   "subject": "robotics",
+   "topic": "path-planning",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Searching with a sense of direction",
+    "zh-CN": "带着方向感搜索"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pp-rrt",
+   "subject": "robotics",
+   "topic": "path-planning",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Growing a way at random",
+    "zh-CN": "随机长出一条路"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "tk-line",
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Follow the line",
+    "zh-CN": "沿着线走"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "tk-ahead",
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where to look while driving",
+    "zh-CN": "开车时该看哪里"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "truss-bridge",
+   "subject": "civil",
+   "topic": "trusses",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Design a light bridge",
+    "zh-CN": "设计一座轻的桥"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pipe-flow",
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Pump an unknown oil",
+    "zh-CN": "抽送一种未知的油"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "orbit-docking",
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Reach the space station",
+    "zh-CN": "到达空间站"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "line-robot",
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Teach a robot to follow a line",
+    "zh-CN": "教机器人沿线行驶"
    },
    "availability": "available",
    "origin": "curated",
