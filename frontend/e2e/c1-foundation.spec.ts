@@ -31,6 +31,7 @@ test('learning paths say plainly what has content today',async({page})=>{
 test('unreviewed explanations are labelled on cards, lessons and experiments',async({page})=>{
  await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=pending]')).toBeVisible();
  for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=pending]')).toContainText('have not been reviewed by a person');}
+ for(const p of ['/interactive/eb-ice','/experiment/grover-circuit']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
 });
 
 const gallery=async(page:Page,query='')=>{await page.goto(`/gallery.html${query}`);await expect(page.getByTestId('ConceptMap')).toBeVisible();};

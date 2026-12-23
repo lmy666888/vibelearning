@@ -5332,7 +5332,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "eb-ice",
@@ -5348,7 +5348,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cc-pulse",
@@ -5364,7 +5364,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cc-bathtub",
@@ -5380,7 +5380,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-stripes",
@@ -5396,7 +5396,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-depth",
@@ -5412,7 +5412,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sq-locate",
@@ -5428,7 +5428,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sq-shadow",
@@ -5444,7 +5444,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hr-size",
@@ -5460,7 +5460,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hr-life",
@@ -5476,7 +5476,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ks-weigh",
@@ -5492,7 +5492,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ks-halo",
@@ -5508,7 +5508,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rs-lines",
@@ -5524,7 +5524,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rs-hubble",
@@ -5540,7 +5540,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rg-outlier",
@@ -5556,7 +5556,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rg-degree",
@@ -5572,7 +5572,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cv-folds",
@@ -5588,7 +5588,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cv-leak",
@@ -5604,7 +5604,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "by-coin",
@@ -5620,7 +5620,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "by-rank",
@@ -5636,7 +5636,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ab-power",
@@ -5652,7 +5652,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ab-curse",
@@ -5668,7 +5668,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "lp-shadow",
@@ -5684,7 +5684,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "lp-whole",
@@ -5700,7 +5700,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qu-busy",
@@ -5716,7 +5716,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qu-pool",
@@ -5732,7 +5732,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "iv-order",
@@ -5748,7 +5748,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "iv-news",
@@ -5764,7 +5764,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qb-bloch",
@@ -5780,7 +5780,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qb-watch",
@@ -5796,7 +5796,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qt-bell",
@@ -5812,7 +5812,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qt-game",
@@ -5828,7 +5828,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qa-deutsch",
@@ -5844,7 +5844,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qa-grover",
@@ -5860,7 +5860,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "seismic-network",
@@ -5876,7 +5876,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cluster-age",
@@ -5892,7 +5892,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ab-launch",
@@ -5908,7 +5908,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "checkout-staff",
@@ -5924,7 +5924,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "grover-circuit",
@@ -5940,7 +5940,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   }
  ]
 }

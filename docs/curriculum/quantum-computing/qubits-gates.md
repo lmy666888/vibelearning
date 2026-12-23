@@ -36,7 +36,7 @@
 
 - 测试：箭头的方向与手算一致（10⁻¹²）；T·T = S；多次读取的概率等于 cos²(π/2k) 的 k 次方。
 - 引擎的全部用例见 [引擎验证](../ENGINE_VALIDATION.md)。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。没有复制教材的文字、图或习题。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.6.md)）。没有复制教材的文字、图或习题。
 
 ## 不做什么
 
