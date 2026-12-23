@@ -127,6 +127,22 @@
    }
   },
   {
+   "id": "materials",
+   "domain": "engineering",
+   "name": {
+    "en": "Materials Science",
+    "zh-CN": "材料科学"
+   }
+  },
+  {
+   "id": "chemical-engineering",
+   "domain": "engineering",
+   "name": {
+    "en": "Chemical Engineering",
+    "zh-CN": "化学工程"
+   }
+  },
+  {
    "id": "ml",
    "domain": "engineering",
    "name": {
@@ -1100,6 +1116,264 @@
    "prerequisites": [
     "physics/electromagnetism",
     "electronics/analog-circuits"
+   ]
+  },
+  {
+   "id": "stoichiometry",
+   "subject": "chemistry",
+   "name": {
+    "en": "Stoichiometry",
+    "zh-CN": "化学计量"
+   },
+   "stages": [
+    "high"
+   ],
+   "availability": "available",
+   "prerequisites": []
+  },
+  {
+   "id": "reaction-kinetics",
+   "subject": "chemistry",
+   "name": {
+    "en": "Reaction rates and equilibrium",
+    "zh-CN": "反应速率与化学平衡"
+   },
+   "stages": [
+    "high",
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemistry/stoichiometry"
+   ]
+  },
+  {
+   "id": "electrochemistry",
+   "subject": "chemistry",
+   "name": {
+    "en": "Electrochemistry",
+    "zh-CN": "电化学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemistry/reaction-kinetics"
+   ]
+  },
+  {
+   "id": "molecular-geometry",
+   "subject": "chemistry",
+   "name": {
+    "en": "Molecular geometry",
+    "zh-CN": "分子几何"
+   },
+   "stages": [
+    "high",
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": []
+  },
+  {
+   "id": "spectroscopy",
+   "subject": "chemistry",
+   "name": {
+    "en": "Spectroscopy",
+    "zh-CN": "光谱分析"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemistry/stoichiometry"
+   ]
+  },
+  {
+   "id": "genetics",
+   "subject": "biology",
+   "name": {
+    "en": "Genetics",
+    "zh-CN": "遗传学"
+   },
+   "stages": [
+    "high"
+   ],
+   "availability": "available",
+   "prerequisites": []
+  },
+  {
+   "id": "population-genetics",
+   "subject": "biology",
+   "name": {
+    "en": "Population genetics",
+    "zh-CN": "种群遗传学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "biology/genetics",
+    "math/probability"
+   ]
+  },
+  {
+   "id": "ecology",
+   "subject": "biology",
+   "name": {
+    "en": "Population ecology",
+    "zh-CN": "种群生态学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/differential-equations"
+   ]
+  },
+  {
+   "id": "enzyme-kinetics",
+   "subject": "biology",
+   "name": {
+    "en": "Enzyme kinetics",
+    "zh-CN": "酶动力学"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemistry/reaction-kinetics"
+   ]
+  },
+  {
+   "id": "neuroscience",
+   "subject": "biology",
+   "name": {
+    "en": "Nerve signals",
+    "zh-CN": "神经信号"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/differential-equations",
+    "electronics/analog-circuits"
+   ]
+  },
+  {
+   "id": "crystal-structure",
+   "subject": "materials",
+   "name": {
+    "en": "Crystal structure",
+    "zh-CN": "晶体结构"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/waves-optics"
+   ]
+  },
+  {
+   "id": "phase-diagrams",
+   "subject": "materials",
+   "name": {
+    "en": "Phase diagrams",
+    "zh-CN": "相图"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "materials/crystal-structure",
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "diffusion",
+   "subject": "materials",
+   "name": {
+    "en": "Diffusion in solids",
+    "zh-CN": "固体中的扩散"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "materials/crystal-structure",
+    "math/probability"
+   ]
+  },
+  {
+   "id": "mechanical-properties",
+   "subject": "materials",
+   "name": {
+    "en": "Mechanical properties",
+    "zh-CN": "力学性能"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "materials/crystal-structure"
+   ]
+  },
+  {
+   "id": "material-balances",
+   "subject": "chemical-engineering",
+   "name": {
+    "en": "Material balances",
+    "zh-CN": "物料衡算"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemistry/stoichiometry"
+   ]
+  },
+  {
+   "id": "reactor-design",
+   "subject": "chemical-engineering",
+   "name": {
+    "en": "Reactor design",
+    "zh-CN": "反应器设计"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemical-engineering/material-balances",
+    "chemistry/reaction-kinetics",
+    "math/single-variable-calculus"
+   ]
+  },
+  {
+   "id": "separations",
+   "subject": "chemical-engineering",
+   "name": {
+    "en": "Separation processes",
+    "zh-CN": "分离过程"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "chemical-engineering/material-balances",
+    "physics/thermodynamics"
    ]
   }
  ],
@@ -3357,6 +3631,630 @@
    "name": {
     "en": "Design a code detector",
     "zh-CN": "设计密码检测器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ch-limiting",
+   "subject": "chemistry",
+   "topic": "stoichiometry",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "What runs out first",
+    "zh-CN": "谁先用完"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ch-balance",
+   "subject": "chemistry",
+   "topic": "stoichiometry",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Nothing gets lost",
+    "zh-CN": "什么都没有消失"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ch-half-life",
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Half, and half again",
+    "zh-CN": "一半，再一半"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ch-arrhenius",
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Ten degrees warmer",
+    "zh-CN": "只热了十度"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ch-equilibrium",
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "A balance that pushes back",
+    "zh-CN": "会回推的平衡"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ec-cell",
+   "subject": "chemistry",
+   "topic": "electrochemistry",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two metals and a voltage",
+    "zh-CN": "两种金属，一个电压"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ec-nernst",
+   "subject": "chemistry",
+   "topic": "electrochemistry",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Almost empty, almost full voltage",
+    "zh-CN": "快用完了，电压几乎不变"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "vs-shapes",
+   "subject": "chemistry",
+   "topic": "molecular-geometry",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Electrons keep their distance",
+    "zh-CN": "电子保持距离"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "vs-polar",
+   "subject": "chemistry",
+   "topic": "molecular-geometry",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Polar bonds, balanced molecule",
+    "zh-CN": "键有极性，分子却平衡"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sp-beer",
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Each layer takes its share",
+    "zh-CN": "每一层取走一部分"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sp-mixture",
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two dyes in one glass",
+    "zh-CN": "一杯水里的两种染料"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ge-punnett",
+   "subject": "biology",
+   "topic": "genetics",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Chance has no memory",
+    "zh-CN": "运气没有记忆"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ge-linked",
+   "subject": "biology",
+   "topic": "genetics",
+   "stage": "high",
+   "kind": "interactive",
+   "name": {
+    "en": "Genes that travel together",
+    "zh-CN": "结伴而行的基因"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pg-hardy",
+   "subject": "biology",
+   "topic": "population-genetics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Dominant does not mean winning",
+    "zh-CN": "显性不等于取胜"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pg-drift",
+   "subject": "biology",
+   "topic": "population-genetics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Evolution by accident",
+    "zh-CN": "偶然造成的演化"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pn-enrichment",
+   "subject": "biology",
+   "topic": "ecology",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Too much of a good thing",
+    "zh-CN": "好东西太多了"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pn-competition",
+   "subject": "biology",
+   "topic": "ecology",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Room for two?",
+    "zh-CN": "容得下两个吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "en-michaelis",
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Busy hands",
+    "zh-CN": "忙不过来的手"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "en-inhibitors",
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Blocked, but how?",
+    "zh-CN": "被阻断了，但怎样阻断？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ne-spike",
+   "subject": "biology",
+   "topic": "neuroscience",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "All or nothing",
+    "zh-CN": "全或无"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ne-rhythm",
+   "subject": "biology",
+   "topic": "neuroscience",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How a nerve says “stronger”",
+    "zh-CN": "神经怎样表达“更强”"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cr-packing",
+   "subject": "materials",
+   "topic": "crystal-structure",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Stacking oranges",
+    "zh-CN": "堆橙子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cr-bragg",
+   "subject": "materials",
+   "topic": "crystal-structure",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Seeing atoms without a microscope",
+    "zh-CN": "不用显微镜看原子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ph-lever",
+   "subject": "materials",
+   "topic": "phase-diagrams",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Half frozen",
+    "zh-CN": "凝固到一半"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ph-eutectic",
+   "subject": "materials",
+   "topic": "phase-diagrams",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two metals melt sooner",
+    "zh-CN": "两种金属熔得更早"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "df-spread",
+   "subject": "materials",
+   "topic": "diffusion",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A drunkard’s hurry",
+    "zh-CN": "醉汉赶路"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "df-heat",
+   "subject": "materials",
+   "topic": "diffusion",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A hundred degrees are worth a lot",
+    "zh-CN": "一百度值很多"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "me-unload",
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What stays after the pull",
+    "zh-CN": "松手之后留下什么"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "me-neck",
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The force drops, the metal does not weaken",
+    "zh-CN": "力下降，金属却没有变弱"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "mb-drying",
+   "subject": "chemical-engineering",
+   "topic": "material-balances",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One per cent less water",
+    "zh-CN": "少了百分之一的水"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "mb-recycle",
+   "subject": "chemical-engineering",
+   "topic": "material-balances",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Send it round again",
+    "zh-CN": "再送回去一次"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "re-tank-tube",
+   "subject": "chemical-engineering",
+   "topic": "reactor-design",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Tank or tube",
+    "zh-CN": "釜还是管"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "re-autocatalysis",
+   "subject": "chemical-engineering",
+   "topic": "reactor-design",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "When stirring wins",
+    "zh-CN": "搅拌取胜的时候"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "di-stages",
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Boil it again",
+    "zh-CN": "再沸腾一次"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "di-reflux",
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Give some of it back",
+    "zh-CN": "把一部分送回去"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dye-colorimeter",
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Measure a dye with light",
+    "zh-CN": "用光测量色素"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "enzyme-inhibitor",
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Identify an enzyme inhibitor",
+    "zh-CN": "识别酶抑制剂"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "tensile-test",
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Tensile test of an unknown metal",
+    "zh-CN": "未知金属的拉伸试验"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "distillation-column",
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Design a distillation column",
+    "zh-CN": "设计精馏塔"
    },
    "availability": "available",
    "origin": "curated",
