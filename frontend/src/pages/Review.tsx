@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
+import {STATIC} from '../deployment';
 import {subjectById} from '../catalog/taxonomy';
 import {usePreferences,daysUntil} from '../settings/preferences';
 import {TODAY,type ReviewItem} from '../review/model';
@@ -48,7 +49,7 @@ export default function Review(){
   {!view?<div className="m6-loading"><p role="status">{say('Loading your review…','正在读取复习队列…')}</p></div>:<>
    <p className="m6-note" data-testid="review-source" data-source={view.source}>{view.source==='server'?say('From your account, so it follows you across devices.','来自你的账号，换设备也一样。')
     :view.note==='server_unavailable'?say('The server is unreachable right now, so this is computed on this device.','暂时连不上服务器，这是在本设备上算出的结果。')
-    :say('Computed on this device from your local practice. Sign in to keep it across devices.','根据本设备上的练习记录计算。登录后可跨设备保留。')}</p>
+    :STATIC?say('Computed on this device from your local practice.','根据本设备上的练习记录计算。'):say('Computed on this device from your local practice. Sign in to keep it across devices.','根据本设备上的练习记录计算。登录后可跨设备保留。')}</p>
    {days!==null&&days>=0&&<p className="m6-note" data-testid="review-exam">{say(`Ordered for your exam on ${p.examDate} (${days} day${days===1?'':'s'} away).`,`已按 ${p.examDate} 的考试排序（还有 ${days} 天）。`)} <AppLink to="/settings">{say('Change','修改')}</AppLink></p>}
    <section aria-labelledby="rv-today"><h2 id="rv-today">{say('Today','今日复习')}</h2>
     {today.length?<ol className="rv-list" data-testid="review-today">{today.map(i=><ReviewCard key={i.concept} item={i} previous={seen[i.concept]} onSwap={swap&&(()=>swap(i.concept))}/>)}</ol>
