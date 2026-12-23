@@ -26,5 +26,10 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'pipe-flow':()=>import('./experiments/pipeFlow/PipeFlowBench'),
  'orbit-docking':()=>import('./experiments/orbitDocking/OrbitDockingBench'),
  'line-robot':()=>import('./experiments/lineRobot/LineRobotBench'),
+ 'seismic-network':()=>import('./experiments/seismicNetwork/SeismicNetworkBench'),
+ 'cluster-age':()=>import('./experiments/clusterAge/ClusterAgeBench'),
+ 'ab-launch':()=>import('./experiments/abLaunch/AbLaunchBench'),
+ 'checkout-staff':()=>import('./experiments/checkoutStaff/CheckoutStaffBench'),
+ 'grover-circuit':()=>import('./experiments/groverCircuit/GroverCircuitBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);

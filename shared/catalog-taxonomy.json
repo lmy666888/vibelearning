@@ -110,6 +110,22 @@
    }
   },
   {
+   "id": "earth",
+   "domain": "science",
+   "name": {
+    "en": "Earth and Environment",
+    "zh-CN": "地球与环境"
+   }
+  },
+  {
+   "id": "astronomy",
+   "domain": "science",
+   "name": {
+    "en": "Astronomy",
+    "zh-CN": "天文"
+   }
+  },
+  {
    "id": "cs",
    "domain": "engineering",
    "name": {
@@ -172,6 +188,30 @@
    "name": {
     "en": "Robotics",
     "zh-CN": "机器人"
+   }
+  },
+  {
+   "id": "data-science",
+   "domain": "engineering",
+   "name": {
+    "en": "Statistics and Data Science",
+    "zh-CN": "统计与数据科学"
+   }
+  },
+  {
+   "id": "operations",
+   "domain": "engineering",
+   "name": {
+    "en": "Operations Research",
+    "zh-CN": "运筹与工业工程"
+   }
+  },
+  {
+   "id": "quantum-computing",
+   "domain": "engineering",
+   "name": {
+    "en": "Quantum Computing",
+    "zh-CN": "量子计算"
    }
   },
   {
@@ -1620,6 +1660,264 @@
    "prerequisites": [
     "electronics/control-systems",
     "robotics/kinematics"
+   ]
+  },
+  {
+   "id": "climate",
+   "subject": "earth",
+   "name": {
+    "en": "Energy balance and greenhouse effect",
+    "zh-CN": "能量平衡与温室效应"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "carbon-cycle",
+   "subject": "earth",
+   "name": {
+    "en": "Carbon cycle",
+    "zh-CN": "碳循环"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "earth/climate",
+    "math/differential-equations"
+   ]
+  },
+  {
+   "id": "plate-tectonics",
+   "subject": "earth",
+   "name": {
+    "en": "Plate tectonics",
+    "zh-CN": "板块构造"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "seismic-waves",
+   "subject": "earth",
+   "name": {
+    "en": "Seismic waves",
+    "zh-CN": "地震波"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/waves-optics"
+   ]
+  },
+  {
+   "id": "stars",
+   "subject": "astronomy",
+   "name": {
+    "en": "Stars and their evolution",
+    "zh-CN": "恒星与演化"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "dynamical-masses",
+   "subject": "astronomy",
+   "name": {
+    "en": "Weighing with orbits",
+    "zh-CN": "用轨道称质量"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "spectra-redshift",
+   "subject": "astronomy",
+   "name": {
+    "en": "Spectra and redshift",
+    "zh-CN": "光谱与红移"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/waves-optics"
+   ]
+  },
+  {
+   "id": "regression",
+   "subject": "data-science",
+   "name": {
+    "en": "Regression and overfitting",
+    "zh-CN": "回归与过拟合"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra",
+    "math/statistics"
+   ]
+  },
+  {
+   "id": "model-validation",
+   "subject": "data-science",
+   "name": {
+    "en": "Cross-validation",
+    "zh-CN": "交叉验证"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "data-science/regression"
+   ]
+  },
+  {
+   "id": "bayesian-updating",
+   "subject": "data-science",
+   "name": {
+    "en": "Bayesian updating",
+    "zh-CN": "贝叶斯更新"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "ab-testing",
+   "subject": "data-science",
+   "name": {
+    "en": "A/B testing and power",
+    "zh-CN": "A/B 测试与统计功效"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/statistics"
+   ]
+  },
+  {
+   "id": "linear-programming",
+   "subject": "operations",
+   "name": {
+    "en": "Linear programming",
+    "zh-CN": "线性规划"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra"
+   ]
+  },
+  {
+   "id": "queueing",
+   "subject": "operations",
+   "name": {
+    "en": "Queueing",
+    "zh-CN": "排队论"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "inventory",
+   "subject": "operations",
+   "name": {
+    "en": "Inventory",
+    "zh-CN": "库存模型"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "qubits-gates",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Qubits and gates",
+    "zh-CN": "量子比特与量子门"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra",
+    "math/probability"
+   ]
+  },
+  {
+   "id": "entanglement",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Entanglement",
+    "zh-CN": "量子纠缠"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "quantum-computing/qubits-gates"
+   ]
+  },
+  {
+   "id": "algorithms",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Quantum algorithms",
+    "zh-CN": "量子算法"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "quantum-computing/qubits-gates"
    ]
   }
  ],
@@ -5013,6 +5311,630 @@
    "name": {
     "en": "Teach a robot to follow a line",
     "zh-CN": "教机器人沿线行驶"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "eb-blanket",
+   "subject": "earth",
+   "topic": "climate",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A blanket of air",
+    "zh-CN": "空气做的毯子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "eb-ice",
+   "subject": "earth",
+   "topic": "climate",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Snowball Earth",
+    "zh-CN": "雪球地球"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cc-pulse",
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where does a tonne of CO₂ go?",
+    "zh-CN": "一吨 CO₂ 去了哪里？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cc-bathtub",
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The tap and the tub",
+    "zh-CN": "水龙头和浴缸"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pl-stripes",
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A tape recorder on the sea floor",
+    "zh-CN": "海底的录音带"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "pl-depth",
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why the sea is deepest far from the ridge",
+    "zh-CN": "为什么离洋脊越远海越深"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sq-locate",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where was the earthquake?",
+    "zh-CN": "地震发生在哪里？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sq-shadow",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The shadow of the core",
+    "zh-CN": "地核的影子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "hr-size",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How big is a point of light?",
+    "zh-CN": "一个光点有多大？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "hr-life",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Bright stars die young",
+    "zh-CN": "明亮的恒星寿命短"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ks-weigh",
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Weighing a black hole",
+    "zh-CN": "给黑洞称重"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ks-halo",
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The galaxy that turns too fast",
+    "zh-CN": "转得太快的星系"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "rs-lines",
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Fingerprints that slide",
+    "zh-CN": "会移动的指纹"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "rs-hubble",
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Everything flees. From us?",
+    "zh-CN": "万物都在远离。远离我们吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "rg-outlier",
+   "subject": "data-science",
+   "topic": "regression",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One wrong point",
+    "zh-CN": "一个错误的点"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "rg-degree",
+   "subject": "data-science",
+   "topic": "regression",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Too good to be true",
+    "zh-CN": "好得不真实"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cv-folds",
+   "subject": "data-science",
+   "topic": "model-validation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Test without new data",
+    "zh-CN": "没有新数据也能检验"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cv-leak",
+   "subject": "data-science",
+   "topic": "model-validation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The test that knew the answers",
+    "zh-CN": "知道答案的检验"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "by-coin",
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two people, one coin",
+    "zh-CN": "两个人，一枚硬币"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "by-rank",
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Five stars from five people",
+    "zh-CN": "五个人给的五星"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ab-power",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How many visitors are enough?",
+    "zh-CN": "多少访客才够？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ab-curse",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The curse of the winner",
+    "zh-CN": "赢家的诅咒"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "lp-shadow",
+   "subject": "operations",
+   "topic": "linear-programming",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What is one more hour worth?",
+    "zh-CN": "多一小时值多少？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "lp-whole",
+   "subject": "operations",
+   "topic": "linear-programming",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "No half buses",
+    "zh-CN": "没有半辆客车"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qu-busy",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why the queue explodes",
+    "zh-CN": "队伍为什么突然变长"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qu-pool",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One queue for all",
+    "zh-CN": "所有人排一个队"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "iv-order",
+   "subject": "operations",
+   "topic": "inventory",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How much to order at once?",
+    "zh-CN": "一次订多少？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "iv-news",
+   "subject": "operations",
+   "topic": "inventory",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How many loaves for tomorrow?",
+    "zh-CN": "明天准备多少面包？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qb-bloch",
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "An arrow in a ball",
+    "zh-CN": "球中的一支箭头"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qb-watch",
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A watched qubit never turns",
+    "zh-CN": "被盯着的量子比特不转动"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qt-bell",
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two coins that agree",
+    "zh-CN": "两枚总是一致的硬币"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qt-game",
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A game that proves something",
+    "zh-CN": "一个能证明问题的游戏"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qa-deutsch",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One question instead of five",
+    "zh-CN": "一次提问代替五次"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "qa-grover",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Searching by swinging",
+    "zh-CN": "摇摆着搜索"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "seismic-network",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Find the earthquake",
+    "zh-CN": "找到地震的位置"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cluster-age",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "How old is this star cluster?",
+    "zh-CN": "这个星团多大年龄？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ab-launch",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Launch the new page?",
+    "zh-CN": "要上线新页面吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "checkout-staff",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "How many tills to open?",
+    "zh-CN": "要开几个收银台？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "grover-circuit",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Build a quantum search",
+    "zh-CN": "搭建量子搜索"
    },
    "availability": "available",
    "origin": "curated",

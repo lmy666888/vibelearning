@@ -15,7 +15,12 @@
    "mechanical": ["mech eng", "machines", "机械", "机械设计"],
    "civil": ["structural engineering", "construction", "土木", "建筑结构"],
    "aerospace": ["aeronautics", "astronautics", "spaceflight", "航天", "航空", "太空"],
-   "robotics": ["robots", "robot", "autonomous", "自动驾驶", "机械臂"]
+   "robotics": ["robots", "robot", "autonomous", "自动驾驶", "机械臂"],
+   "earth": ["geoscience", "geology", "environment", "地理", "地质", "环境科学"],
+   "astronomy": ["astrophysics", "space", "天体物理", "宇宙"],
+   "data-science": ["statistics", "data analysis", "数据分析", "统计学"],
+   "operations": ["operations research", "industrial engineering", "or", "运筹学", "工业工程"],
+   "quantum-computing": ["quantum information", "quantum computer", "量子计算机", "量子信息"]
   },
   "topics": {
    "math/single-variable-calculus": ["calculus", "微积分", "高等数学", "calc 1", "导数", "derivatives", "积分", "integrals", "极限", "limits"],
@@ -102,7 +107,24 @@
    "aerospace/aerodynamics": ["airfoil", "翼型", "lift", "升力", "drag", "阻力", "stall", "失速"],
    "robotics/kinematics": ["inverse kinematics", "逆运动学", "forward kinematics", "正运动学", "jacobian", "雅可比", "robot arm", "机械臂"],
    "robotics/path-planning": ["a*", "a star", "rrt", "motion planning", "运动规划", "寻路"],
-   "robotics/path-tracking": ["pid", "pure pursuit", "纯追踪", "line follower", "循迹", "trajectory", "轨迹"]
+   "robotics/path-tracking": ["pid", "pure pursuit", "纯追踪", "line follower", "循迹", "trajectory", "轨迹"],
+   "earth/climate": ["greenhouse effect", "温室效应", "global warming", "全球变暖", "albedo", "反照率", "气候"],
+   "earth/carbon-cycle": ["co2", "二氧化碳", "emissions", "碳排放", "box model", "箱式模型"],
+   "earth/plate-tectonics": ["continental drift", "大陆漂移", "sea-floor spreading", "海底扩张", "板块"],
+   "earth/seismic-waves": ["earthquake", "地震", "epicentre", "epicenter", "震中", "地核"],
+   "astronomy/stars": ["hertzsprung-russell", "hr diagram", "赫罗图", "main sequence", "主序星", "white dwarf", "白矮星"],
+   "astronomy/dynamical-masses": ["kepler", "开普勒", "black hole", "黑洞", "dark matter", "暗物质"],
+   "astronomy/spectra-redshift": ["hubble", "哈勃", "expansion of the universe", "宇宙膨胀", "spectral lines", "谱线", "doppler", "多普勒"],
+   "data-science/regression": ["least squares", "最小二乘", "overfitting", "过拟合", "curve fitting", "曲线拟合"],
+   "data-science/model-validation": ["cross validation", "k-fold", "k 折", "data leakage", "数据泄漏"],
+   "data-science/bayesian-updating": ["bayes", "贝叶斯", "prior", "先验", "posterior", "后验"],
+   "data-science/ab-testing": ["ab test", "a/b test", "statistical power", "统计功效", "sample size", "样本量"],
+   "operations/linear-programming": ["lp", "shadow price", "影子价格", "integer programming", "整数规划", "simplex", "单纯形"],
+   "operations/queueing": ["queue", "m/m/1", "waiting line", "排队", "erlang"],
+   "operations/inventory": ["eoq", "经济订货量", "newsvendor", "报童模型", "stock", "库存"],
+   "quantum-computing/qubits-gates": ["qubit", "bloch", "布洛赫球", "quantum gate", "量子门", "量子比特"],
+   "quantum-computing/entanglement": ["bell", "贝尔", "chsh", "epr", "纠缠"],
+   "quantum-computing/algorithms": ["deutsch-jozsa", "grover", "quantum search", "量子搜索", "量子算法"]
   },
   "content": {
    "kepler-orbital-mechanics": ["orbit", "轨道", "planet", "行星", "gravity", "引力"],
@@ -259,7 +281,46 @@
    "truss-bridge": ["structural design", "结构设计", "桥梁设计"],
    "pipe-flow": ["viscosity", "粘度", "hagen-poiseuille"],
    "orbit-docking": ["rendezvous", "对接", "hohmann"],
-   "line-robot": ["pid tuning", "参数整定", "line follower"]
+   "line-robot": ["pid tuning", "参数整定", "line follower"],
+   "eb-blanket": ["greenhouse", "温室", "climate sensitivity", "气候敏感度"],
+   "eb-ice": ["snowball earth", "雪球地球", "hysteresis", "滞后", "tipping point", "临界点"],
+   "cc-pulse": ["co2 lifetime", "airborne fraction"],
+   "cc-bathtub": ["net zero", "净零排放", "碳中和"],
+   "pl-stripes": ["magnetic reversal", "地磁倒转", "sea-floor spreading"],
+   "pl-depth": ["ocean depth", "海洋深度", "isostasy", "均衡"],
+   "sq-locate": ["s-p time", "震中定位", "epicenter"],
+   "sq-shadow": ["shadow zone", "影区", "earth core", "地核"],
+   "hr-size": ["stefan-boltzmann", "斯特藩", "red giant", "红巨星"],
+   "hr-life": ["turn-off", "星团年龄", "stellar lifetime"],
+   "ks-weigh": ["sagittarius a", "s2", "银心黑洞", "kepler third law"],
+   "ks-halo": ["rotation curve", "旋转曲线", "暗物质"],
+   "rs-lines": ["balmer", "巴耳末", "doppler", "多普勒"],
+   "rs-hubble": ["big bang", "大爆炸", "hubble constant", "哈勃常数"],
+   "rg-outlier": ["outlier", "离群点", "robust regression", "稳健回归", "leverage"],
+   "rg-degree": ["polynomial regression", "多项式回归", "bias variance", "偏差方差"],
+   "cv-folds": ["k-fold", "k 折"],
+   "cv-leak": ["data leakage", "数据泄漏", "feature selection", "特征选择"],
+   "by-coin": ["beta distribution", "beta 分布", "prior", "先验"],
+   "by-rank": ["rating", "评分排序", "small samples", "小样本"],
+   "ab-power": ["sample size", "样本量", "功效"],
+   "ab-curse": ["winner's curse", "赢家诅咒", "effect size", "效应量"],
+   "lp-shadow": ["dual", "对偶", "影子价格"],
+   "lp-whole": ["branch and bound", "分支定界", "integer programming"],
+   "qu-busy": ["utilization", "利用率", "m/m/1", "m/d/1"],
+   "qu-pool": ["m/m/c", "erlang c", "pooling"],
+   "iv-order": ["eoq", "经济订货批量"],
+   "iv-news": ["newsvendor", "报童问题"],
+   "qb-bloch": ["hadamard", "bloch sphere", "相位"],
+   "qb-watch": ["quantum zeno", "芝诺效应", "measurement", "测量"],
+   "qt-bell": ["bell state", "贝尔态", "cnot"],
+   "qt-game": ["chsh", "bell inequality", "贝尔不等式", "tsirelson"],
+   "qa-deutsch": ["oracle", "黑箱"],
+   "qa-grover": ["amplitude amplification", "振幅放大", "quantum search"],
+   "seismic-network": ["earthquake location", "地震定位", "triangulation"],
+   "cluster-age": ["isochrone", "等龄线", "main sequence fitting"],
+   "ab-launch": ["experiment design", "试验设计", "peeking", "提前查看"],
+   "checkout-staff": ["staffing", "排班", "erlang c"],
+   "grover-circuit": ["quantum circuit", "量子线路", "bell pair"]
   }
  },
  "paths": [
@@ -311,6 +372,27 @@
    "description": {"en": "The mathematics of motion, then arms, finding a way and staying on it.", "zh-CN": "先学运动的数学，再学机械臂、寻路和跟踪路径。"},
    "stage": "undergrad",
    "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "cs/data-structures", "cs/algorithms", "electronics/signals-and-systems", "electronics/control-systems", "robotics/kinematics", "robotics/path-planning", "robotics/path-tracking"]
+  },
+  {
+   "id": "earth-sky-core",
+   "name": {"en": "Earth and sky", "zh-CN": "地球与星空"},
+   "description": {"en": "Planet, climate and stars, read from waves, light and orbits.", "zh-CN": "从波、光和轨道读懂行星、气候与恒星。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "math/differential-equations", "physics/classical-mechanics", "physics/thermodynamics", "physics/waves-optics", "earth/climate", "earth/carbon-cycle", "earth/plate-tectonics", "earth/seismic-waves", "astronomy/stars", "astronomy/dynamical-masses", "astronomy/spectra-redshift"]
+  },
+  {
+   "id": "data-decisions-core",
+   "name": {"en": "Data and decisions", "zh-CN": "数据与决策"},
+   "description": {"en": "Learn from data without fooling yourself, then plan with the result.", "zh-CN": "从数据中学习而不自欺，再用结果来规划。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/probability", "math/statistics", "data-science/bayesian-updating", "data-science/regression", "data-science/model-validation", "data-science/ab-testing", "ml/evaluation", "operations/linear-programming", "operations/queueing", "operations/inventory"]
+  },
+  {
+   "id": "quantum-computing-core",
+   "name": {"en": "Quantum computing core", "zh-CN": "量子计算入门"},
+   "description": {"en": "From one qubit to entangled pairs and quantum search.", "zh-CN": "从一个量子比特到纠缠对和量子搜索。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/probability", "quantum-computing/qubits-gates", "quantum-computing/entanglement", "quantum-computing/algorithms"]
   }
  ]
 }

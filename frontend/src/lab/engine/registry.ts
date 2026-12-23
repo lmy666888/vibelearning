@@ -23,9 +23,14 @@ import {trussBridge} from '../experiments/trussBridge/definition';
 import {pipeFlow} from '../experiments/pipeFlow/definition';
 import {orbitDocking} from '../experiments/orbitDocking/definition';
 import {lineRobot} from '../experiments/lineRobot/definition';
+import {seismicNetwork} from '../experiments/seismicNetwork/definition';
+import {clusterAge} from '../experiments/clusterAge/definition';
+import {abLaunch} from '../experiments/abLaunch/definition';
+import {checkoutStaff} from '../experiments/checkoutStaff/definition';
+import {groverCircuit} from '../experiments/groverCircuit/definition';
 import {physicsDefinitions} from './physicsAdapter';
 
 /** One registry for every experiment: new lab engines plus existing physics engines via the adapter. */
-export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,gasLaw,isingMagnet,doublePendulum,brewsterGlass,photoelectricLab,sternGerlach,simulationTrust,heatRodFit,michelsonLab,rcFilterLab,pendulumPid,fsmDesign,dyeColorimeter,enzymeInhibitor,tensileTest,distillationColumn,trussBridge,pipeFlow,orbitDocking,lineRobot,...physicsDefinitions]);
+export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,gasLaw,isingMagnet,doublePendulum,brewsterGlass,photoelectricLab,sternGerlach,simulationTrust,heatRodFit,michelsonLab,rcFilterLab,pendulumPid,fsmDesign,dyeColorimeter,enzymeInhibitor,tensileTest,distillationColumn,trussBridge,pipeFlow,orbitDocking,lineRobot,seismicNetwork,clusterAge,abLaunch,checkoutStaff,groverCircuit,...physicsDefinitions]);
 if(new Set(labExperiments.map(d=>d.id)).size!==labExperiments.length)throw Error('duplicate_experiment');
 export const labExperiment=(id:string)=>labExperiments.find(d=>d.id===id);
