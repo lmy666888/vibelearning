@@ -1,0 +1,31 @@
+import {useState} from 'react';
+import {bernoulli,speed} from '../../engines/flow';
+import {ParamSim} from '../primitives/ParamSim';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {segments} from './drawing';
+import {Note,Table,closest,isZh,no,span,values} from './parts';
+
+const D=.08,P0=2e5,Q0=.008,N0=.04,drop=(Q:number,d=N0)=>P0-bernoulli(P0,Q,D,d).p,factor=drop(2*Q0)/drop(Q0);
+/** Smooth waist in the middle of a pipe of 2 m. */
+const width=(x:number,d:number)=>{const s=Math.max(0,1-Math.abs(x-1)/.5);return D+(d-D)*s*s*(3-2*s);};
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[q,setQ]=useState(8),[d,setD]=useState(40),at=(x:number)=>bernoulli(P0,q/1000,D,width(x,d/1000)),t=at(1),xs=span(0,2,100);
+ return <><Visual><Plot2D lang={lang} inspect={false} label={zh?'管道':'The pipe'} spec={{x:{label:zh?'管道上的位置':'Along the pipe',unit:'m',min:0,max:2},y:{label:zh?'半径':'Radius',unit:'mm',min:-50,max:50},series:[{id:'w',label:zh?'管壁':'pipe wall',kind:'line',points:segments([1,-1].map(k=>xs.map((x):[number,number]=>[x,k*500*width(x,d/1000)])))}]}}/>
+   <ParamSim lang={lang} label={zh?'压强':'Pressure'} onChange={(id,v)=>id==='q'?setQ(v):setD(v)} spec={{params:[{id:'q',label:zh?'流量':'Flow',min:1,max:12,step:.5,value:q,unit:'L/s'},{id:'d',label:zh?'最窄处的直径':'Diameter of the waist',min:36,max:80,step:2,value:d,unit:'mm'}],readouts:[{label:zh?'宽处流速':'Speed in the wide part',value:speed(q/1000,D),unit:'m/s'},{label:zh?'窄处流速':'Speed in the waist',value:t.v,unit:'m/s'},{label:zh?'压强差':'Pressure difference',value:(P0-t.p)/1000,unit:'kPa'}],plot:{x:{label:zh?'管道上的位置':'Along the pipe',unit:'m',min:0,max:2},y:{label:zh?'压强':'Pressure',unit:'kPa',min:100,max:210},series:[{id:'p',label:zh?'水的压强':'pressure of the water',kind:'line',points:xs.map(x=>[x,at(x).p/1000])}],markers:[{x:1,y:t.p/1000,label:zh?'最窄处':'waist'}]}}}/></Visual>
+  <Controls label={zh?'结果':'Result'}><Note id="waist-note">{zh?`窄处水流快 ${(t.v/speed(q/1000,D)).toFixed(1)} 倍，压强低 ${((P0-t.p)/1000).toFixed(1)} kPa。`:`In the waist the water is ${(t.v/speed(q/1000,D)).toFixed(1)} times as fast and its pressure ${((P0-t.p)/1000).toFixed(1)} kPa lower.`}</Note></Controls></>;
+}
+function Rows({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'管径 80 mm，窄处 40 mm，宽处压强 200 kPa':'Pipe 80 mm, waist 40 mm, 200 kPa in the wide part'} head={[zh?'流量 (L/s)':'Flow (L/s)',zh?'窄处流速 (m/s)':'Speed in the waist (m/s)',zh?'窄处压强 (kPa)':'Pressure in the waist (kPa)',zh?'压强差 (kPa)':'Difference (kPa)']} rows={[2,4,8,12].map(q=>{const r=bernoulli(P0,q/1000,D,N0);return [q,r.v.toFixed(1),(r.p/1000).toFixed(1),((P0-r.p)/1000).toFixed(1)];})}/></Visual>;}
+const c1=[choice('higher','Higher: the water is squeezed','更高：水被挤压'),choice('same','The same','相同'),choice('lower','Lower','更低')],xs=[2,4,8],c2=values(xs,x=>`${x} times`,x=>`${x} 倍`);
+export const lesson:LessonDef={id:'fl-bernoulli',title:L('Fast water, low pressure','水流越快，压强越低'),lead:L('Where a pipe narrows, one expects the water to press harder. The opposite happens.','管道变窄处，人们以为水压得更紧，事实恰恰相反。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('Water flows through a level pipe with a narrow waist. Small gauges measure the pressure at the wall.','水流过一根有狭窄段的水平管道。小型压力表测量管壁处的压强。'),
+  question:{prompt:L('How is the pressure in the waist, compared with the wide part?','与宽处相比，窄处的压强怎样？'),choices:c1,answer:ensureChoice(drop(Q0)>1?'lower':drop(Q0)<-1?'higher':'same',c1),correct:L('Lower. The water must speed up on its way into the waist, so something pushes it: the higher pressure behind it.','更低。水进入窄处时必须加速，所以有什么在推它：后方更高的压强。'),hint:L('The same amount passes every place per second. What must the water do in the waist? What makes it do so?','每秒通过各处的水量相同。水在窄处必须怎样？是什么使它这样？'),
+   wrong:{higher:no(['Then the water would be slowed down on its way in.','那样水在进入时会被减速。'],['But it gets faster there.','但它在那里变快了。'],['Watch speed and pressure in the next step.','到下一步观察流速和压强。']),same:no(['With equal pressure nothing would speed the water up.','压强相同就没有什么使水加速。'],['It has to be faster in the waist.','它在窄处必须更快。'],['Watch speed and pressure in the next step.','到下一步观察流速和压强。'])}}},
+ {id:'explore',kind:'explore',title:L('Squeeze the pipe','收窄管道'),Stage:Explore,body:L('Make the waist narrower, then change the flow. Which change has the stronger effect?','把窄处收得更窄，然后改变流量。哪种改变的影响更大？')},
+ {id:'explain',kind:'explain',title:L('Two rules','两条规则'),Stage:Rows,body:L('1. What flows in flows out: area × speed is the same everywhere. Half the diameter means four times the speed.\n\n2. The work of pressure becomes kinetic energy: p + ½ρv² stays the same along the pipe (Bernoulli). Behind the waist the water slows down again and the pressure returns.','1. 流进多少就流出多少：面积 × 流速处处相同。直径减半，流速变为四倍。\n\n2. 压强做的功变成动能：沿管道 p + ½ρv² 保持不变（伯努利方程）。过了窄处，水又减速，压强随之恢复。')},
+ {id:'practice',kind:'practice',title:L('Variation: a flow meter','变式：流量计'),body:L('The pressure difference between the wide part and the waist can be used to measure the flow. The flow is doubled.','宽处与窄处的压强差可以用来测流量。现在流量加倍。'),
+  question:{prompt:L('How does the pressure difference change?','压强差怎样变化？'),choices:c2,answer:ensureChoice(closest(factor,xs),c2),correct:L('It becomes 4 times as large, because kinetic energy grows with the square of the speed.','变为 4 倍，因为动能随速度的平方增长。'),hint:L('Look at ½ρv².','看 ½ρv²。'),
+   wrong:{'2':no(['The speed doubles, but not its square.','速度加倍，但它的平方不是加倍。'],['The difference depends on v².','压强差取决于 v²。'],['Compare rows 4 and 8 in the table.','比较表中 4 和 8 两行。']),'8':no(['That would be the third power.','那是三次方。'],['The difference depends on v².','压强差取决于 v²。'],['Compare rows 4 and 8 in the table.','比较表中 4 和 8 两行。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Rows,body:L('A Venturi tube measures flow in this way; spray bottles and jet pumps use the low pressure to suck something in.\n\nThe calculation leaves out friction and holds for liquids and slow gases. If the pressure falls to that of boiling water, bubbles form (cavitation) and the rule ends.','文丘里管就是这样测流量的；喷雾瓶和射流泵利用低压吸入别的液体。\n\n计算忽略了摩擦，适用于液体和低速气体。如果压强降到水的沸腾压强，就会产生气泡（空化），规则不再适用。')},
+]};
