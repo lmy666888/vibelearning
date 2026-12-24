@@ -30,6 +30,9 @@ const get=(k:string)=>{try{return localStorage.getItem(k);}catch{return null;}};
 export const loadUnits=(scope:string)=>parseUnits(get(progressKey(scope)));
 export function saveUnit(scope:string,id:string,r:UnitRecord|null){try{const all=loadUnits(scope);if(r)all[id]={...r,changed:Date.now()};else delete all[id];localStorage.setItem(progressKey(scope),JSON.stringify({v:1,units:all}));return true;}catch{return false;}}
 
+const LESSON=['predict','explore','explain','practice'],PRACTICE_FIRST=['predict','explore','practice','explain'],EXPLAIN_FIRST=['predict','explain','explore','practice'];
+/** Older lessons whose steps came in another order. A test compares them with the lessons, which are too large to load here. */
+export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'cons-linearizability':PRACTICE_FIRST,'db-isolation':PRACTICE_FIRST,'sec-hash-mac':PRACTICE_FIRST,'syssec-stack-overflow':PRACTICE_FIRST,'net-dns':EXPLAIN_FIRST};
 /** Names of the steps finished in the page a unit had before. Those records are read, never changed. */
 export function oldSteps(id:string,read:(key:string)=>string|null=get):{done:string[];complete:boolean}{
  const none={done:[],complete:false},json=(k:string)=>{try{return JSON.parse(read(k)??'null') as unknown;}catch{return null;}};
@@ -37,7 +40,11 @@ export function oldSteps(id:string,read:(key:string)=>string|null=get):{done:str
  // The old course counted stages from 0. At stage n, stages 1 to n are behind the learner.
  if(obj(c)&&count(c.stage,6)&&((c.stage as number)>0||c.completed===true)){const all=c.completed===true;return {done:Array.from({length:all?7:c.stage as number},(_,i)=>`stage-${i+1}`),complete:all};}
  const lesson=parseProgress(read(LESSON_PROGRESS_KEY))[id];
- if(lesson&&(lesson.step>0||lesson.done))return {done:(lesson.done?['predict','explore','explain','practice','summary']:['predict','explore','explain','practice'].slice(0,lesson.step)),complete:lesson.done};
+ if(lesson&&(lesson.step>0||lesson.done)){
+  // Where the older lesson had another order, only what is finished without a gap in the new order counts.
+  const seen=(OLD_ORDER[id]??LESSON).slice(0,lesson.step),gap=LESSON.findIndex(k=>!seen.includes(k));
+  return {done:lesson.done?[...LESSON,'summary']:LESSON.slice(0,gap<0?LESSON.length:gap),complete:lesson.done};
+ }
  const runs=json(LAB_RUNS_KEY);
  // An experiment that was started reopens at the experiment itself; its measurements are still stored under their old name.
  if(obj(runs)&&Object.entries(runs).some(([k,r])=>(k===id||k.startsWith(id+':'))&&obj(r)&&Array.isArray(r.actions)&&r.actions.length>0))return {done:['explain'],complete:false};
