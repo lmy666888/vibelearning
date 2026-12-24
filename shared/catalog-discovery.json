@@ -11,7 +11,11 @@
    "ml": ["ml", "ai", "人工智能", "artificial intelligence"],
    "economics": ["econ", "经济学"],
    "materials": ["metallurgy", "材料", "冶金"],
-   "chemical-engineering": ["chem eng", "process engineering", "化工", "过程工程"]
+   "chemical-engineering": ["chem eng", "process engineering", "化工", "过程工程"],
+   "mechanical": ["mech eng", "machines", "机械", "机械设计"],
+   "civil": ["structural engineering", "construction", "土木", "建筑结构"],
+   "aerospace": ["aeronautics", "astronautics", "spaceflight", "航天", "航空", "太空"],
+   "robotics": ["robots", "robot", "autonomous", "自动驾驶", "机械臂"]
   },
   "topics": {
    "math/single-variable-calculus": ["calculus", "微积分", "高等数学", "calc 1", "导数", "derivatives", "积分", "integrals", "极限", "limits"],
@@ -84,7 +88,21 @@
    "materials/mechanical-properties": ["stress strain", "应力应变", "yield strength", "屈服", "tensile", "拉伸", "elastic modulus", "弹性模量"],
    "chemical-engineering/material-balances": ["mass balance", "质量守恒", "recycle", "循环", "purge"],
    "chemical-engineering/reactor-design": ["cstr", "pfr", "chemical reactor", "反应器", "reaction engineering", "反应工程"],
-   "chemical-engineering/separations": ["distillation", "蒸馏", "精馏", "reflux", "回流", "mccabe-thiele", "unit operations", "单元操作"]
+   "chemical-engineering/separations": ["distillation", "蒸馏", "精馏", "reflux", "回流", "mccabe-thiele", "unit operations", "单元操作"],
+   "mechanical/statics": ["equilibrium", "平衡", "torque", "力矩", "free body diagram", "受力分析", "friction", "摩擦"],
+   "mechanical/beams": ["strength of materials", "材料力学", "bending moment", "弯矩", "shear force", "剪力"],
+   "mechanical/fluid-mechanics": ["bernoulli", "伯努利", "reynolds number", "雷诺数", "turbulence", "湍流", "laminar", "层流", "pipe flow", "管流"],
+   "mechanical/heat-transfer": ["conduction", "导热", "convection", "对流", "insulation", "保温", "u-value"],
+   "mechanical/power-cycles": ["heat engine", "热机", "gas turbine", "燃气轮机", "rankine", "朗肯", "brayton", "布雷顿"],
+   "civil/trusses": ["truss", "stiffness method", "刚度法", "bridge", "桥梁", "structural analysis", "结构力学"],
+   "civil/deflection": ["sag", "beam deflection", "挠曲", "continuous beam", "连续梁"],
+   "civil/stability": ["buckling", "屈曲", "压杆稳定", "euler load", "欧拉载荷"],
+   "aerospace/orbital-mechanics": ["kepler", "开普勒", "satellite", "卫星", "orbit", "轨道", "astrodynamics", "航天动力学"],
+   "aerospace/orbital-transfer": ["hohmann", "霍曼", "delta-v", "launch window", "发射窗口", "mars", "火星"],
+   "aerospace/aerodynamics": ["airfoil", "翼型", "lift", "升力", "drag", "阻力", "stall", "失速"],
+   "robotics/kinematics": ["inverse kinematics", "逆运动学", "forward kinematics", "正运动学", "jacobian", "雅可比", "robot arm", "机械臂"],
+   "robotics/path-planning": ["a*", "a star", "rrt", "motion planning", "运动规划", "寻路"],
+   "robotics/path-tracking": ["pid", "pure pursuit", "纯追踪", "line follower", "循迹", "trajectory", "轨迹"]
   },
   "content": {
    "kepler-orbital-mechanics": ["orbit", "轨道", "planet", "行星", "gravity", "引力"],
@@ -209,7 +227,39 @@
    "dye-colorimeter": ["spectrophotometer", "分光光度计", "calibration", "校准"],
    "enzyme-inhibitor": ["hanes-woolf", "michaelis-menten"],
    "tensile-test": ["proof stress", "屈服强度", "young modulus"],
-   "distillation-column": ["reflux", "精馏", "process design"]
+   "distillation-column": ["reflux", "精馏", "process design"],
+   "sc-ladder": ["friction", "摩擦"],
+   "sc-tip": ["tipping", "倾覆", "centre of mass", "重心"],
+   "bm-diagrams": ["bending moment", "弯矩图", "shear diagram", "剪力图"],
+   "bm-section": ["second moment of area", "惯性矩", "i-beam", "工字钢"],
+   "fl-bernoulli": ["bernoulli", "伯努利", "venturi", "文丘里"],
+   "fl-pipe": ["reynolds", "雷诺数", "laminar", "turbulent", "moody"],
+   "ht-wall": ["u-value", "thermal resistance", "热阻"],
+   "ht-cover": ["critical radius", "临界半径"],
+   "cy-turbine": ["brayton", "布雷顿循环"],
+   "cy-steam": ["rankine", "朗肯循环", "condenser", "冷凝器"],
+   "tr-forces": ["method of joints", "节点法", "pratt"],
+   "tr-spare": ["statically indeterminate", "超静定", "stiffness method", "刚度法"],
+   "bd-span": ["deflection", "挠度"],
+   "bd-supports": ["continuous beam", "连续梁", "reinforcement", "配筋"],
+   "bk-column": ["euler", "欧拉", "buckling", "压杆"],
+   "bk-snap": ["snap-through", "跳跃失稳"],
+   "ob-burn": ["escape velocity", "逃逸速度", "vis-viva"],
+   "ob-catch": ["rendezvous", "交会", "docking"],
+   "hm-transfer": ["hohmann", "霍曼转移", "geostationary", "同步轨道"],
+   "hm-window": ["launch window", "发射窗口", "synodic"],
+   "wg-lift": ["angle of attack", "迎角", "stall", "失速"],
+   "wg-drag": ["glide ratio", "滑翔比", "induced drag", "诱导阻力"],
+   "kn-reach": ["inverse kinematics", "逆运动学"],
+   "kn-singular": ["jacobian", "雅可比", "singularity", "奇异"],
+   "pp-astar": ["a*", "a star", "dijkstra", "heuristic", "启发式"],
+   "pp-rrt": ["rapidly-exploring random tree", "快速扩展随机树", "rrt*"],
+   "tk-line": ["pid", "line follower", "循迹"],
+   "tk-ahead": ["pure pursuit", "纯追踪", "lookahead"],
+   "truss-bridge": ["structural design", "结构设计", "桥梁设计"],
+   "pipe-flow": ["viscosity", "粘度", "hagen-poiseuille"],
+   "orbit-docking": ["rendezvous", "对接", "hohmann"],
+   "line-robot": ["pid tuning", "参数整定", "line follower"]
   }
  },
  "paths": [
@@ -247,6 +297,20 @@
    "description": {"en": "From the chemistry of a reaction to balances, reactors and separation.", "zh-CN": "从反应的化学原理出发，到物料衡算、反应器和分离。"},
    "stage": "undergrad",
    "topics": ["math/single-variable-calculus", "physics/classical-mechanics", "physics/thermodynamics", "chemistry/stoichiometry", "chemistry/reaction-kinetics", "chemical-engineering/material-balances", "chemical-engineering/reactor-design", "chemical-engineering/separations"]
+  },
+  {
+   "id": "mechanical-core",
+   "name": {"en": "Mechanical and structural core", "zh-CN": "机械与结构本科核心"},
+   "description": {"en": "From forces on a ladder to beams, bridges, flowing fluids and heat engines.", "zh-CN": "从梯子上的力出发，到梁、桥、流体和热机。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "physics/classical-mechanics", "math/linear-algebra", "math/differential-equations", "physics/thermodynamics", "mechanical/statics", "mechanical/beams", "civil/trusses", "civil/deflection", "civil/stability", "mechanical/fluid-mechanics", "mechanical/heat-transfer", "mechanical/power-cycles"]
+  },
+  {
+   "id": "robotics-core",
+   "name": {"en": "Robotics core", "zh-CN": "机器人本科核心"},
+   "description": {"en": "The mathematics of motion, then arms, finding a way and staying on it.", "zh-CN": "先学运动的数学，再学机械臂、寻路和跟踪路径。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "cs/data-structures", "cs/algorithms", "electronics/signals-and-systems", "electronics/control-systems", "robotics/kinematics", "robotics/path-planning", "robotics/path-tracking"]
   }
  ]
 }

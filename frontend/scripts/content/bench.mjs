@@ -12,6 +12,8 @@ await withModules(async load=>{
  const [ds,st,di,nu,op,si,ct,dv,fs,dp]=await Promise.all(['dynsys','statistics','discrete','numerics','optimize','signals','control','devices','fsm','datapath'].map(n=>load(`/src/engines/${n}.ts`)));
  const tone=Array.from({length:4096},(_,i)=>Math.sin(i/7)),petersen={nodes:Array.from({length:10},(_,i)=>`${i}`),edges:Array.from({length:5},(_,i)=>[[`${i}`,`${(i+1)%5}`],[`${i}`,`${i+5}`],[`${i+5}`,`${(i+2)%5+5}`]]).flat()},nodes21=nu.nodes('crowded',20),loop=[{op:'addi',rd:1,ra:0,imm:40},{op:'addi',rd:1,ra:1,imm:-1},{op:'beq',ra:1,rb:0,imm:1},{op:'beq',ra:0,rb:0,imm:-3}];
  const [mo,ge,ec,nn,al,df,di2,ki,sf]=await Promise.all(['molecules','genetics','ecology','neuron','alloys','diffusion','distillation','kinetics','strength'].map(n=>load(`/src/engines/${n}.ts`)));
+ const [be,tr,ob,af,pl,tk,bu]=await Promise.all(['beams','trusses','orbits','airfoil','planning','tracking','buckling'].map(n=>load(`/src/engines/${n}.ts`)));
+ const truss={...tr.bridge(6,3,3,2e8),loads:[1,2,3,4,5].map(at=>({at,fy:-1e4}))},hall=pl.readMap(Array.from({length:30},(_,i)=>i%6===3?'.'.repeat(i%12===3?0:3)+'#'.repeat(37)+'.'.repeat(i%12===3?3:0):'.'.repeat(40))),boxes=[{x:3,y:0,w:1,h:7},{x:6,y:3,w:1,h:7}],zig=[[0,0],[4,0],[4,4],[8,4]];
  const g=r.createRng(1),square=n=>Array.from({length:n},()=>Array.from({length:n},()=>r.uniform(g)*2-1)),a8=square(8),a16=square(16),a64=square(64),b64=a64.map((_,i)=>i),sym=a16.map((x,i)=>x.map((v,j)=>v+a16[j][i]));
  const three=(_,y)=>{const out=[...y.slice(6),0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){const x=y[2*j]-y[2*i],z=y[2*j+1]-y[2*i+1],k=(x*x+z*z+.01)**-1.5;out[6+2*i]+=k*x;out[7+2*i]+=k*z;}return out;};
  const y3=[1,0,-.5,.8,-.5,-.8,0,.6,-.5,-.3,.5,-.3],kepler=q=>{const c=Math.hypot(q[0],q[1])**-3;return [-c*q[0],-c*q[1]];},chain=Array.from({length:20},(_,i)=>Array.from({length:20},(_,j)=>j===(i+1)%20?.6:j===(i+19)%20?.4:0));
@@ -72,6 +74,16 @@ await withModules(async load=>{
   ['distillation','Column with 40 stages solved',()=>di2.perform({alpha:2.5,xf:.5,top:.5,reflux:2,stages:40,feed:20})],
   ['kinetics','Approach to equilibrium, 120 points',()=>ki.approach(.006,10,.04,0,60)],
   ['strength','Stress–strain curve, 300 points, and proof stress',()=>{for(let i=0;i<300;i++)sf.engineering(sf.METALS.steel,i/1e4);sf.proof(sf.METALS.steel);}],
+  ['beams','Beam on three supports, 400 points',()=>be.bend({length:10,EI:5e7,supports:[{x:0,kind:'pin'},{x:5,kind:'pin'},{x:10,kind:'pin'}],loads:[],q:2e4},400)],
+  ['trusses','Bridge with 12 joints and 21 bars',()=>tr.analyse(truss)],
+  ['buckling','Arch, 300 load steps',()=>bu.loadPath({b:1,h:.1,EA:1e6},Array.from({length:300},(_,i)=>i))],
+  ['orbits','Position at 200 times',()=>{for(let i=0;i<200;i++)ob.coast({x:7000,y:0,vx:1,vy:8.8},50*i);}],
+  ['airfoil','Thin wing with 40 vortices',()=>af.plate(4,.04)],
+  ['planning','A* on 30 × 40 cells with walls',()=>pl.astar(hall,[0,0],[29,39],1)],
+  ['planning','Dijkstra on the same map',()=>pl.astar(hall,[0,0],[29,39],0)],
+  ['planning','RRT*, 1,500 samples',()=>pl.rrt([1,1],[9,9],boxes,{size:10,step:.6,samples:1500,seed:1,rewire:true})],
+  ['tracking','Line with PID, 20 s',()=>tk.followLine({kp:8,kd:6,ki:2,v:.4,off:.1,bias:.2},20)],
+  ['tracking','Pure pursuit, 12 m',()=>tk.pursue(zig,{v:1,ahead:.8})],
  ];
  console.log(`${cpus()[0].model}, Node ${process.version}\n| Engine | Work | Median ms | 95th percentile ms |\n|---|---|---|---|`);
  for(const [name,work,run] of cases){for(let i=0;i<20;i++)run();const t=Array.from({length:200},()=>{const s=performance.now();run();return performance.now()-s;}).sort((a,b)=>a-b);
