@@ -9,7 +9,9 @@
    "cs": ["cs", "computing", "计算机科学", "编程", "coding"],
    "electronics": ["ee", "electrical engineering", "电子工程", "电气"],
    "ml": ["ml", "ai", "人工智能", "artificial intelligence"],
-   "economics": ["econ", "经济学"]
+   "economics": ["econ", "经济学"],
+   "materials": ["metallurgy", "材料", "冶金"],
+   "chemical-engineering": ["chem eng", "process engineering", "化工", "过程工程"]
   },
   "topics": {
    "math/single-variable-calculus": ["calculus", "微积分", "高等数学", "calc 1", "导数", "derivatives", "积分", "integrals", "极限", "limits"],
@@ -65,7 +67,24 @@
    "cs/systems-security": ["buffer overflow", "stack overflow", "栈溢出", "access control", "访问控制"],
    "electronics/signals-and-systems": ["signal processing", "dsp", "信号处理", "fourier", "傅里叶", "filter", "滤波器"],
    "electronics/control-systems": ["control theory", "自动控制", "控制理论", "pid", "feedback", "反馈"],
-   "electronics/semiconductor-devices": ["transistor", "晶体管", "diode", "二极管", "mosfet", "pn junction", "pn 结", "半导体"]
+   "electronics/semiconductor-devices": ["transistor", "晶体管", "diode", "二极管", "mosfet", "pn junction", "pn 结", "半导体"],
+   "chemistry/stoichiometry": ["mole", "摩尔", "limiting reagent", "限量试剂", "balancing equations", "配平"],
+   "chemistry/reaction-kinetics": ["chemical equilibrium", "化学平衡", "le chatelier", "勒夏特列", "rate law", "速率方程", "reaction rate", "反应速率"],
+   "chemistry/electrochemistry": ["galvanic cell", "原电池", "battery", "电池", "redox", "氧化还原"],
+   "chemistry/molecular-geometry": ["vsepr", "价层电子对", "molecule shape", "分子形状", "polarity", "极性"],
+   "chemistry/spectroscopy": ["beer-lambert", "比尔定律", "朗伯比尔", "absorbance", "吸光度", "colorimetry", "比色"],
+   "biology/genetics": ["mendel", "孟德尔", "heredity", "遗传", "punnett", "gene", "基因"],
+   "biology/population-genetics": ["hardy-weinberg", "哈迪温伯格", "genetic drift", "遗传漂变", "evolution", "演化", "进化"],
+   "biology/ecology": ["ecosystem", "生态系统", "population dynamics", "competition", "竞争", "predator", "捕食"],
+   "biology/enzyme-kinetics": ["michaelis-menten", "米氏方程", "enzyme", "酶", "inhibitor", "抑制剂"],
+   "biology/neuroscience": ["action potential", "动作电位", "neuron", "神经元", "hodgkin-huxley", "brain", "神经科学"],
+   "materials/crystal-structure": ["crystallography", "晶体学", "unit cell", "晶胞", "lattice", "晶格", "x-ray diffraction", "衍射"],
+   "materials/phase-diagrams": ["alloy", "合金", "eutectic", "共晶", "lever rule", "杠杆定律"],
+   "materials/diffusion": ["fick", "菲克", "carburizing", "渗碳"],
+   "materials/mechanical-properties": ["stress strain", "应力应变", "yield strength", "屈服", "tensile", "拉伸", "elastic modulus", "弹性模量"],
+   "chemical-engineering/material-balances": ["mass balance", "质量守恒", "recycle", "循环", "purge"],
+   "chemical-engineering/reactor-design": ["cstr", "pfr", "chemical reactor", "反应器", "reaction engineering", "反应工程"],
+   "chemical-engineering/separations": ["distillation", "蒸馏", "精馏", "reflux", "回流", "mccabe-thiele", "unit operations", "单元操作"]
   },
   "content": {
    "kepler-orbital-mechanics": ["orbit", "轨道", "planet", "行星", "gravity", "引力"],
@@ -151,7 +170,46 @@
    "dl-datapath": ["cpu", "数据通路", "single-cycle"],
    "oscilloscope-rc-filter": ["oscilloscope", "示波器", "滤波器"],
    "cart-pole-pid": ["inverted pendulum", "倒立摆"],
-   "fsm-code-lock": ["fsm", "状态机", "sequence detector"]
+   "fsm-code-lock": ["fsm", "状态机", "sequence detector"],
+   "ch-limiting": ["limiting reagent", "限量试剂"],
+   "ch-balance": ["balancing equations", "配平"],
+   "ch-half-life": ["half-life", "半衰期", "first order"],
+   "ch-arrhenius": ["arrhenius", "阿伦尼乌斯", "catalyst", "催化剂"],
+   "ch-equilibrium": ["le chatelier", "勒夏特列"],
+   "ec-cell": ["daniell cell", "丹尼尔电池", "galvanic"],
+   "ec-nernst": ["nernst", "能斯特"],
+   "vs-shapes": ["vsepr", "lone pair", "孤对电子"],
+   "vs-polar": ["dipole", "偶极", "polarity"],
+   "sp-beer": ["beer-lambert", "比尔定律"],
+   "sp-mixture": ["unmixing", "spectra", "光谱"],
+   "ge-punnett": ["punnett", "庞氏方格", "mendel"],
+   "ge-linked": ["linkage", "连锁", "gene map", "crossing over"],
+   "pg-hardy": ["hardy-weinberg", "哈迪温伯格", "carrier"],
+   "pg-drift": ["genetic drift", "遗传漂变", "fixation"],
+   "pn-enrichment": ["paradox of enrichment", "富集悖论"],
+   "pn-competition": ["lotka-volterra", "competitive exclusion", "竞争排斥"],
+   "en-michaelis": ["michaelis-menten", "米氏方程"],
+   "en-inhibitors": ["competitive inhibition", "竞争性抑制"],
+   "ne-spike": ["action potential", "动作电位", "threshold", "阈值"],
+   "ne-rhythm": ["refractory period", "不应期", "firing rate"],
+   "cr-packing": ["fcc", "bcc", "hcp", "close packing", "密堆积"],
+   "cr-bragg": ["bragg", "布拉格", "x-ray"],
+   "ph-lever": ["lever rule", "杠杆定律"],
+   "ph-eutectic": ["eutectic", "共晶", "solder", "焊料"],
+   "df-spread": ["fick", "菲克", "random walk", "随机行走"],
+   "df-heat": ["activation energy", "激活能", "arrhenius"],
+   "me-unload": ["yield", "屈服", "springback", "work hardening"],
+   "me-neck": ["necking", "颈缩", "true stress"],
+   "mb-drying": ["dry matter", "干物质", "tie substance"],
+   "mb-recycle": ["recycle", "purge", "循环"],
+   "re-tank-tube": ["cstr", "pfr"],
+   "re-autocatalysis": ["levenspiel", "fermentation", "发酵"],
+   "di-stages": ["relative volatility", "相对挥发度", "fenske"],
+   "di-reflux": ["mccabe-thiele", "reflux ratio", "回流比"],
+   "dye-colorimeter": ["spectrophotometer", "分光光度计", "calibration", "校准"],
+   "enzyme-inhibitor": ["hanes-woolf", "michaelis-menten"],
+   "tensile-test": ["proof stress", "屈服强度", "young modulus"],
+   "distillation-column": ["reflux", "精馏", "process design"]
   }
  },
  "paths": [
@@ -182,6 +240,13 @@
    "description": {"en": "The mathematics first, then training networks, then language models.", "zh-CN": "先打数学基础，再学训练网络，最后学语言模型。"},
    "stage": "undergrad",
    "topics": ["math/single-variable-calculus", "math/linear-algebra", "math/multivariable-calculus", "math/probability", "ml/optimization", "ml/neural-networks", "ml/evaluation", "ml/deep-learning", "ml/language-representation", "ml/transformers", "ml/inference", "ml/retrieval"]
+  },
+  {
+   "id": "chemical-engineering-core",
+   "name": {"en": "Chemical engineering core", "zh-CN": "化工本科核心"},
+   "description": {"en": "From the chemistry of a reaction to balances, reactors and separation.", "zh-CN": "从反应的化学原理出发，到物料衡算、反应器和分离。"},
+   "stage": "undergrad",
+   "topics": ["math/single-variable-calculus", "physics/classical-mechanics", "physics/thermodynamics", "chemistry/stoichiometry", "chemistry/reaction-kinetics", "chemical-engineering/material-balances", "chemical-engineering/reactor-design", "chemical-engineering/separations"]
   }
  ]
 }

@@ -1,0 +1,31 @@
+import {useMemo,useState} from 'react';
+import {axon,peak,spikes} from '../../engines/neuron';
+import {ParamSim} from '../primitives/ParamSim';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Table,isZh,no} from './parts';
+
+export const pair=(gap:number)=>axon([{from:2,to:3,I:15},{from:2+gap,to:3+gap,I:15}],40),steady=(I:number)=>axon(I===0?[]:[{from:0,to:100,I}],100);
+/** Impulses per second once the rhythm is regular, from the last interval. */
+export const frequency=(I:number)=>{const s=spikes(steady(I));return s.length<3?0:1000/(s.at(-1)!-s.at(-2)!);};
+const CODE=[5,8,10,20,30].map(I=>({I,f:frequency(I),top:Math.max(...steady(I).V.slice(200))}));
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[mode,setMode]=useState<'pair'|'steady'>('pair'),[gap,setGap]=useState(8),[I,setI]=useState(10),r=useMemo(()=>mode==='pair'?pair(gap):steady(I),[mode,gap,I]),n=spikes(r).length,T=mode==='pair'?40:100;
+ return <><Visual><ParamSim lang={lang} label={zh?'膜电压':'Membrane voltage'} onChange={(_,v)=>mode==='pair'?setGap(v):setI(v)} spec={{params:mode==='pair'?[{id:'g',label:zh?'两个相同脉冲的间隔':'Time between two equal pulses',min:3,max:30,step:1,value:gap,unit:'ms'}]:[{id:'I',label:zh?'持续电流':'Steady current',min:0,max:30,step:2,value:I,unit:'µA/cm²'}],readouts:[{label:zh?'冲动个数':'Impulses',value:n},{label:zh?'最高电压':'Highest voltage',value:peak(r),unit:'mV'}],plot:{x:{label:zh?'时间':'Time',unit:'ms',min:0,max:T},y:{label:zh?'膜电压':'Voltage',unit:'mV',min:-90,max:60},series:[{id:'V',label:zh?'电压':'voltage',kind:'line',points:r.t.map((t,i)=>[t,r.V[i]])}],markers:mode==='pair'?[{x:2,y:-85,label:zh?'脉冲 1':'pulse 1'},{x:2+gap,y:-85,label:zh?'脉冲 2':'pulse 2'}]:[]}}}/>
+   {mode==='steady'&&<Plot2D lang={lang} label={zh?'刺激与频率':'Stimulus and frequency'} spec={{x:{label:zh?'持续电流':'Steady current',unit:'µA/cm²',min:0,max:30},y:{label:zh?'每秒冲动数':'Impulses per second',min:0,max:120},series:[{id:'f',label:zh?'频率':'frequency',kind:'points',points:CODE.map(c=>[c.I,c.f])}]}}/>}</Visual>
+  <Controls label={zh?'刺激':'Stimulus'}><Pick label={zh?'刺激方式':'Kind of stimulus'} value={mode} onChange={setMode} options={[['pair',zh?'两个脉冲':'two pulses'],['steady',zh?'持续电流':'steady current']]}/><Note id="rhythm-note">{mode==='pair'?(n===2?(zh?'两个脉冲都引起冲动。':'Both pulses cause an impulse.'):(zh?'第二个脉冲没有引起冲动：细胞还没有恢复。':'The second pulse causes none: the cell has not recovered.')):(zh?`100 毫秒内有 ${n} 个冲动。`:`${n} impulses in 100 ms.`)}</Note></Controls></>;
+}
+function Rows({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'持续电流：强度变成频率':'Steady current: strength becomes frequency'} head={['µA/cm²',zh?'每秒冲动数':'Impulses per second',zh?'冲动的最高电压 (mV)':'Top of the impulses (mV)']} rows={CODE.map(c=>[c.I,c.f===0?(zh?'没有持续的节律':'no lasting rhythm'):c.f.toFixed(0),c.f===0?'—':c.top.toFixed(0)])}/></Visual>;}
+const two=spikes(pair(6)).length,lo=CODE[2],hi=CODE[3],c1=[choice('2','A second, equal impulse','第二个同样的冲动'),choice('1','No second impulse','没有第二个冲动')],c2=[choice('higher','Higher impulses','更高的冲动'),choice('faster','More impulses per second','每秒更多的冲动')];
+export const lesson:LessonDef={id:'ne-rhythm',title:L('How a nerve says “stronger”','神经怎样表达“更强”'),lead:L('If every impulse is alike, how can a nerve tell a touch from a blow?','如果每个冲动都一样，神经怎样区分轻触和重击？'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('A pulse makes a nerve fibre fire. Exactly the same pulse follows 6 ms later, when the voltage has just fallen back.','一个脉冲使神经纤维发放。6 毫秒后，电压刚刚回落，又来了一个完全相同的脉冲。'),
+  question:{prompt:L('What follows the second pulse?','第二个脉冲之后会怎样？'),choices:c1,answer:ensureChoice(String(two),c1),correct:L('No second impulse. The sodium channels are not ready again, and open potassium channels still hold the voltage down.','没有第二个冲动。钠通道还没有准备好，打开的钾通道仍在压低电压。'),hint:L('What state are the channels in right after an impulse?','冲动刚结束时，通道处于什么状态？'),
+   wrong:{'2':no(['The voltage is back, but the channels are not.','电压恢复了，通道却没有。'],['They need several milliseconds to reset.','它们需要几毫秒才能复位。'],['Vary the time between the pulses in the next step.','到下一步改变两个脉冲的间隔。'])}}},
+ {id:'explore',kind:'explore',title:L('Pause and rhythm','间歇与节律'),Stage:Explore,body:L('Find the shortest pause after which the second pulse works. Then switch to a steady current and raise it. What changes: the height or the number of impulses?','找出第二个脉冲起作用的最短间隔。然后切换到持续电流并增大它：改变的是冲动的高度还是个数？')},
+ {id:'explain',kind:'explain',title:L('Strength becomes frequency','强度变成频率'),Stage:Rows,body:L('After each impulse the cell needs a pause, the refractory period. It limits the frequency, and it makes impulses run in one direction only, because the membrane behind them is still resting.\n\nA stronger steady stimulus brings the cell back to the threshold sooner. So strength is reported as impulses per second. Ears, skin and muscles all use this code.','每次冲动之后，细胞需要休息，这叫不应期。它限制了频率，也使冲动只朝一个方向传播，因为身后的膜还在休息。\n\n更强的持续刺激使细胞更快回到阈值，所以强度用每秒的冲动数来表达。耳朵、皮肤和肌肉都使用这种编码。')},
+ {id:'practice',kind:'practice',title:L('Variation: press harder','变式：用力按'),body:L('A steady current of 10 units makes the fibre fire regularly. The current is raised to 20 units.','10 单位的持续电流使纤维有规律地发放。电流提高到 20 单位。'),
+  question:{prompt:L('What changes most?','变化最大的是什么？'),choices:c2,answer:ensureChoice(hi.f/lo.f>1.1&&hi.top<=lo.top+2?'faster':'higher',c2),correct:L(`More impulses: ${hi.f.toFixed(0)} instead of ${lo.f.toFixed(0)} per second. They even become slightly lower.`,`冲动更多：每秒 ${hi.f.toFixed(0)} 个，原来是 ${lo.f.toFixed(0)} 个。它们甚至略微变低。`),hint:L('Remember the lesson “All or nothing”.','回想“全或无”那一课。'),
+   wrong:{higher:no(['The height is fixed by the cell.','高度由细胞自身决定。'],['It depends on the sodium gradient, not on the stimulus.','它取决于钠离子梯度，而不是刺激。'],['Compare 10 and 20 in the exploration.','在探索步骤中比较 10 和 20。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Rows,body:L('Equal impulses, different rhythm. The refractory period sets the upper limit.\n\nThe squid axon of the model starts abruptly at about 50 impulses per second. Many nerve cells in the brain can also fire slowly, because they have additional channels.','冲动相同，节律不同。不应期决定了上限。\n\n模型中的枪乌贼轴突一开始就以每秒约 50 次的频率突然发放。大脑中的许多神经细胞还能缓慢发放，因为它们有另外的通道。')},
+]};

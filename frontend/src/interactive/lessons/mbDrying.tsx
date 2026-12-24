@@ -1,0 +1,30 @@
+import {useState} from 'react';
+import {dry,mix} from '../../engines/flowsheets';
+import {ParamSim} from '../primitives/ParamSim';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,ensureChoice} from './common';
+import {Note,Table,closest,isZh,no,span,values} from './parts';
+
+const berries=dry(100,.99,.98).left,sludge=dry(100,.8,.5).left;
+/** The dried pile and the water that left, put together again: a check of the balance. */
+export const back=(w0:number,w1:number)=>{const d=dry(100,w0,w1);return mix([[d.left,w1],[d.removed,1]]);};
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[a,setA]=useState(90),[b,setB]=useState(60),w1=Math.min(a,b),d=dry(100,a/100,w1/100);
+ return <><Visual><ParamSim lang={lang} label={zh?'干燥 100 kg':'Drying 100 kg'} onChange={(id,v)=>id==='a'?setA(v):setB(v)} spec={{params:[{id:'a',label:zh?'干燥前的水分':'Water before',min:50,max:99,step:1,value:a,unit:'%'},{id:'b',label:zh?'干燥后的水分':'Water after',min:0,max:98,step:1,value:b,unit:'%'}],readouts:[{label:zh?'剩余质量':'Mass left',value:d.left,unit:'kg'},{label:zh?'除去的水':'Water removed',value:d.removed,unit:'kg'},{label:zh?'干物质':'Dry matter',value:d.solid,unit:'kg'}],plot:{x:{label:zh?'干燥后的水分':'Water after',unit:'%',min:0,max:100},y:{label:zh?'剩余质量':'Mass left',unit:'kg',min:0,max:105},series:[{id:'m',label:zh?'剩余质量':'mass left',kind:'line',points:span(0,a,150).map(w=>[w,dry(100,a/100,w/100).left])},{id:'s',label:zh?'干物质':'dry matter',kind:'line',points:[[0,d.solid],[100,d.solid]]}],markers:[{x:w1,y:d.left,label:zh?'现在':'now'}]}}}/>
+   <Plot2D lang={lang} label={zh?'水与干物质':'Water and dry matter'} spec={{x:{label:zh?'1 = 之前，2 = 之后':'1 = before, 2 = after',min:.4,max:2.6},y:{label:zh?'质量':'Mass',unit:'kg',min:0,max:105},series:[{id:'t',label:zh?'总质量':'total mass',kind:'bars',points:[[1,100],[2,d.left]]},{id:'s',label:zh?'其中的干物质':'dry matter in it',kind:'points',points:[[1,d.solid],[2,d.solid]]}]}}/></Visual>
+  <Controls label={zh?'平衡':'Balance'}><Note id="dry-note">{zh?`${d.solid.toFixed(1)} kg 干物质保持不变，之后占 ${(100-w1).toFixed(0)}%。`:`${d.solid.toFixed(1)} kg of dry matter stay the same; afterwards they are ${(100-w1).toFixed(0)} %.`}</Note></Controls></>;
+}
+function Rows({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'100 kg，开始时含水 99%':'100 kg that start with 99 % water'} head={[zh?'水分':'Water',zh?'干物质 (kg)':'Dry matter (kg)',zh?'剩余质量 (kg)':'Mass left (kg)',zh?'检验：加回水后':'Check: water added back']} rows={[.99,.98,.95,.9,.5].map(w=>{const d=dry(100,.99,w),m=back(.99,w);return [`${(100*w).toFixed(0)} %`,d.solid.toFixed(0),d.left.toFixed(1),`${m.mass.toFixed(0)} kg, ${(100*m.share).toFixed(0)} %`];})}/></Visual>;}
+const xs=[50,98,99],c1=values(xs,x=>`${x} kg`),ys=[40,62.5,70],c2=values(ys,x=>`${x} kg`);
+export const lesson:LessonDef={id:'mb-drying',title:L('One per cent less water','少了百分之一的水'),lead:L('Percentages mislead. A balance of what does not change never does.','百分数会误导人，而对不变的东西做衡算则不会。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('100 kg of fresh algae consist of 99 % water. They lie in the sun until they consist of 98 % water.','100 kg 新鲜藻类含水 99%。把它们放在阳光下，直到含水 98%。'),
+  question:{prompt:L('How much do they weigh then?','那时它们有多重？'),choices:c1,answer:ensureChoice(closest(berries,xs),c1),correct:L('50 kg. The 1 kg of dry matter is now 2 % of the whole, so the whole is 50 kg.','50 kg。1 kg 干物质现在占总量的 2%，所以总量为 50 kg。'),hint:L('How many kilograms are not water, before and after?','干燥前后，有多少千克不是水？'),
+   wrong:{'99':no(['One percentage point is not one kilogram.','一个百分点不等于一千克。'],['The percentage refers to a mass that itself shrinks.','百分数所对应的总质量本身在减小。'],['Follow the dry matter in the next step.','到下一步追踪干物质。']),'98':no(['That is a share, not a mass.','那是比例，不是质量。'],['The dry matter must be 2 % of the new mass.','干物质必须占新质量的 2%。'],['Follow the dry matter in the next step.','到下一步追踪干物质。'])}}},
+ {id:'explore',kind:'explore',title:L('Dry a pile','干燥一堆物料'),Stage:Explore,body:L('Dry the material from 90 % to 80, 70 and 60 % water. How does the removed water change from step to step? Where does most of the mass disappear?','把物料从含水 90% 干燥到 80%、70% 和 60%。每一步除去的水怎样变化？大部分质量在哪一段消失？')},
+ {id:'explain',kind:'explain',title:L('Follow what stays','追踪不变的东西'),Stage:Rows,body:L('In a process without reaction, whatever goes in comes out again. This holds for the total and for each substance on its own.\n\nSo look for a substance that takes only one path. Here it is the dry matter: 1 kg before, 1 kg after. Divide it by its new share, and the total follows. Engineers call it a tie substance.','在没有反应的过程中，进去多少就出来多少。这对总量成立，对每种物质也分别成立。\n\n所以要找一种只走一条路的物质。这里就是干物质：之前 1 kg，之后还是 1 kg。用它除以新的比例，就得到总量。工程师称它为联系组分。')},
+ {id:'practice',kind:'practice',title:L('Variation: sewage sludge','变式：污水污泥'),body:L('A press takes in 100 kg of sludge with 80 % water. The pressed cake has 50 % water.','压滤机送入 100 kg 含水 80% 的污泥，压出的泥饼含水 50%。'),
+  question:{prompt:L('How heavy is the cake?','泥饼有多重？'),choices:c2,answer:ensureChoice(closest(sludge,ys),c2),correct:L('40 kg: 20 kg of dry matter are half of it. 60 kg of water have been pressed out.','40 kg：其中 20 kg 干物质占一半。压出了 60 kg 水。'),hint:L('Start with the dry matter: 20 kg.','从干物质开始：20 kg。'),
+   wrong:{'70':no(['30 percentage points are not 30 kg.','30 个百分点不是 30 kg。'],['The cake would then still hold 50 kg of water, far more than half.','那样泥饼中仍有 50 kg 水，远超一半。'],['Divide 20 kg by 0.5.','用 20 kg 除以 0.5。']),'62.5':no(['This scales the mass with the share of water.','这是让质量随水的比例变化。'],['The dry matter is the fixed quantity.','固定不变的是干物质。'],['Divide 20 kg by 0.5.','用 20 kg 除以 0.5。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Rows,body:L('Do not subtract percentages. Find the substance that stays, write its balance, and calculate the rest.\n\nEvery chemical plant is designed with such balances first. If the measured ones do not close, there is a leak or a wrong meter.','不要直接相减百分数。找出不变的物质，写出它的衡算，再计算其余的量。\n\n每座化工厂的设计都从这样的衡算开始。如果实测的衡算对不上，就是有泄漏或仪表有误。')},
+]};

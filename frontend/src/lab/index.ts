@@ -18,5 +18,9 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'oscilloscope-rc-filter':()=>import('./experiments/rcFilter/RcFilterBench'),
  'cart-pole-pid':()=>import('./experiments/pendulumPid/PendulumPidBench'),
  'fsm-code-lock':()=>import('./experiments/fsmDesign/FsmDesignBench'),
+ 'dye-colorimeter':()=>import('./experiments/dyeColorimeter/DyeColorimeterBench'),
+ 'enzyme-inhibitor':()=>import('./experiments/enzymeInhibitor/EnzymeInhibitorBench'),
+ 'tensile-test':()=>import('./experiments/tensileTest/TensileTestBench'),
+ 'distillation-column':()=>import('./experiments/distillationColumn/DistillationColumnBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);

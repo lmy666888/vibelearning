@@ -17,6 +17,8 @@ import type {GridSpec} from './Grid';
 import type {SequenceSpec} from './Sequence';
 import type {LanesSpec} from './Lanes';
 import {ring,type NetworkSpec} from './Network';
+import type {Balls3DSpec} from './Balls3D';
+import {MOLECULES,build} from '../../engines/molecules';
 import {linkState,slidingWindow,type Link} from '../../engines/network';
 import {runSchedule} from '../../engines/scheduling';
 
@@ -95,3 +97,4 @@ export function lossyWindow(lang:Lang):SequenceSpec{const say=sayer(lang);return
 export function gantt(lang:Lang):LanesSpec{const say=sayer(lang),r=runSchedule([{id:'A',arrival:0,burst:5},{id:'B',arrival:1,burst:3},{id:'C',arrival:2,burst:1}],'rr',2);return {axis:{label:say('Time (ticks)','时间（刻）'),min:0,max:9},lanes:r.jobs.map(j=>({id:j.id,label:j.id})),spans:r.slices.flatMap(s=>s.id?[{lane:s.id,from:s.from,to:s.to,label:s.id,slot:'ABC'.indexOf(s.id)}]:[])};}
 const LINKS:Link[]=[{a:'A',b:'B',cost:2},{a:'A',b:'C',cost:5},{a:'B',b:'C',cost:1},{a:'C',b:'D',cost:2},{a:'B',b:'E',cost:7},{a:'D',b:'E',cost:1}];
 export function routes(lang:Lang):NetworkSpec{const say=sayer(lang),t=linkState(LINKS,'A'),p=ring(['A','B','C','D','E']);return {nodes:t.map(n=>({id:n.node,label:n.node,...p[n.node as 'A'],tone:n.node==='A'?'a':'plain',badge:say(`cost ${n.cost}`,`代价 ${n.cost}`)})),edges:LINKS.map(l=>({from:l.a,to:l.b,label:String(l.cost),state:t.some(n=>n.node===l.b&&n.via===l.a||n.node===l.a&&n.via===l.b)?'hot':'normal'}))};}
+export function water(lang:Lang):Balls3DSpec{const say=sayer(lang),m=build(MOLECULES.H2O);return {balls:[{at:[0,0,0],r:.45,tone:'d',label:'O'},...m.bonds.map(at=>({at,r:.3,tone:'plain' as const,label:'H'}))],sticks:[[0,1],[0,2]],key:[{tone:'d',label:say('oxygen','氧')},{tone:'plain',label:say('hydrogen','氢')}],text:say(`Water: the bonds enclose ${m.angles[0].toFixed(0)}°.`,`水分子：两条键的夹角为 ${m.angles[0].toFixed(0)}°。`)};}
