@@ -10,13 +10,13 @@ export const PER_PAGE=10,KINDS:JoinKind[]=['nested loop','block nested loop','ha
 const table=(pages:number,seed:number)=>{const g=createRng(seed);return Array.from({length:pages*PER_PAGE},()=>integer(g,400));};
 export const pages=(kind:JoinKind,l:number,r:number,buffer:number)=>join(kind,table(l,1),table(r,2),PER_PAGE,buffer).pages;
 const NAME:Record<JoinKind,[string,string]>={'nested loop':['Nested loop, page by page','逐页嵌套循环'],'block nested loop':['Block nested loop','块嵌套循环'],hash:['Hash join','哈希连接']};
-function Tables({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两张表':'Two tables'} head={[zh?'表':'Table',zh?'页数':'Pages',zh?'每页行数':'Rows per page']} rows={[[zh?'订单':'orders',40,PER_PAGE],[zh?'客户':'customers',20,PER_PAGE]]}/></Visual>;}
+export function Tables({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两张表':'Two tables'} head={[zh?'表':'Table',zh?'页数':'Pages',zh?'每页行数':'Rows per page']} rows={[[zh?'订单':'orders',40,PER_PAGE],[zh?'客户':'customers',20,PER_PAGE]]}/></Visual>;}
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[l,setL]=useState(40),[r,setR]=useState(20),[b,setB]=useState(12),runs=KINDS.map(k=>({k,...join(k,table(l,1),table(r,2),PER_PAGE,b)})),best=runs.reduce((a,x)=>x.pages<a.pages?x:a);
  return <><Visual><Table caption={zh?'读写的页数':'Pages read and written'} head={[zh?'算法':'Algorithm',zh?'页':'Pages',zh?'键比较次数':'Key comparisons',zh?'结果行数':'Rows found']} rows={runs.map(x=>[NAME[x.k][zh?1:0],x.pages,x.comparisons,x.pairs.length])} current={runs.indexOf(best)}/></Visual>
   <Controls label={zh?'表与内存':'Tables and memory'}><Range label={zh?'外层表（页）':'Outer table (pages)'} value={l} min={2} max={60} onChange={setL}/><Range label={zh?'内层表（页）':'Inner table (pages)'} value={r} min={2} max={60} onChange={setR}/><Range label={zh?'内存（页）':'Memory (pages)'} value={b} min={3} max={64} onChange={setB}/><Note id="join-note">{zh?`这里最省的是${NAME[best.k][1]}：${best.pages} 页。三种算法的结果相同。`:`Cheapest here: ${NAME[best.k][0].toLowerCase()}, ${best.pages} pages. All three find the same rows.`}</Note></Controls></>;
 }
-const SIZES=[5,10,20,30,40,50];
+const SIZES=[5,10,15,20,21,22,30,42,50];
 function Plot({lang}:StageProps){const zh=isZh(lang);return <Visual><Plot2D lang={lang} label={zh?'代价与内存':'Cost against memory'} spec={{x:{label:zh?'内存（页）':'Memory (pages)',min:0,max:52},y:{label:zh?'页':'Pages',min:10,max:1000,scale:'log'},series:KINDS.map(k=>({id:k,label:NAME[k][zh?1:0],kind:'line',points:SIZES.map(b=>[b,pages(k,40,20,b)])}))}}/></Visual>;}
 const c1=[choice('same','No, the same pairs are compared','没有，比较的对是一样的'),choice('less','Yes, far fewer pages','有，读的页少得多')],nl=pages('nested loop',40,20,12),bnl=pages('block nested loop',40,20,12);
 const small={bnl:pages('block nested loop',40,3,5),hash:pages('hash',40,3,5),swapped:pages('block nested loop',3,40,5)},c2=[choice('hash','Hash join','哈希连接'),choice('outer','Block nested loop, large table outside','块嵌套循环，大表在外层'),choice('small','Block nested loop, small table outside','块嵌套循环，小表在外层'),choice('tie','Hash join and block nested loop with the small table outside cost the same','哈希连接与小表在外层的块嵌套循环一样')];

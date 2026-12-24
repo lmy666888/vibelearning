@@ -11,7 +11,7 @@ const NODES=['A','B','C','D','E'] as const,pos=ring(NODES);
 export const fromA=linkState(LINKS,'A'),before=distanceVector(LINE).at(-1)!,after=(poison:boolean)=>distanceVector(LINE.slice(0,1),{from:before,poison});
 const inf=(n:number)=>n>=16?'∞':String(n);
 function Map1({lang,hot=()=>false,badge}:{lang:StageProps['lang'];hot?:(l:Link)=>boolean;badge?:(n:string)=>string|undefined}){const zh=isZh(lang),spec:NetworkSpec={nodes:NODES.map(n=>{const b=badge?.(n);return {id:n,label:n,...pos[n],tone:n==='A'?'a':'plain',...(b?{badge:b}:{})};}),edges:LINKS.map(l=>({from:l.a,to:l.b,label:String(l.cost),state:hot(l)?'hot':'normal'}))};return <Network lang={lang} label={zh?'五个路由器':'Five routers'} spec={spec}/>;}
-function Plain({lang}:StageProps){return <Visual><Map1 lang={lang}/></Visual>;}
+export function Plain({lang}:StageProps){return <Visual><Map1 lang={lang}/></Visual>;}
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[mode,setMode]=useState<'ls'|'dv'>('ls'),dv=distanceVector(LINKS),len=mode==='ls'?fromA.length:dv.length,[i,setI]=useStep(len),done=fromA.slice(0,i+1),t=dv[Math.min(i,dv.length-1)];
  const hot=(l:Link)=>mode==='ls'&&done.some(n=>n.node===l.b&&n.via===l.a||n.node===l.a&&n.via===l.b);
@@ -19,7 +19,7 @@ function Explore({lang}:StageProps){
   <Controls label={zh?'算法与步骤':'Algorithm and steps'}><Pick label={zh?'算法':'Algorithm'} value={mode} options={[['ls',zh?'链路状态':'Link state'],['dv',zh?'距离向量':'Distance vector']]} onChange={v=>{setMode(v);setI(0);}}/><Steps lang={lang} at={i} length={len} onChange={setI}/>
    <Note id="route-note">{mode==='ls'?(zh?`A 知道整张地图。这一步确定了 ${done.at(-1)!.node}，代价 ${done.at(-1)!.cost}。`:`A knows the whole map. This step settles ${done.at(-1)!.node} at cost ${done.at(-1)!.cost}.`):(zh?`第 ${i} 轮交换之后。路由器只听邻居说的距离，括号里是下一跳。`:`After ${i} exchange${i===1?'':'s'}. Routers only hear distances from neighbours; the next hop is in brackets.`)}</Note></Controls></>;
 }
-function Failure({lang}:StageProps){
+export function Failure({lang}:StageProps){
  const zh=isZh(lang),[poison,setPoison]=useState(false),runs=after(poison),[i,setI]=useStep(runs.length),row=(t:Tables,n:string)=>`${inf(t[n].C.cost)}${t[n].C.via?` (${t[n].C.via})`:''}`;
  return <><Visual><Network lang={lang} ratio={.3} label={zh?'B–C 断开':'B–C has failed'} spec={{nodes:[{id:'A',label:'A',x:5,y:50,tone:'plain',badge:row(runs[i],'A')},{id:'B',label:'B',x:50,y:50,tone:'plain',badge:row(runs[i],'B')},{id:'C',label:'C',x:95,y:50,tone:'off'}],edges:[{from:'A',to:'B',label:'1',state:'normal'},{from:'B',to:'C',state:'cut'}]}}/><Table caption={zh?'到 C 的代价':'Cost to C'} head={[zh?'交换轮次':'Exchange','A','B']} rows={runs.slice(0,i+1).map((t,k)=>[k,row(t,'A'),row(t,'B')])} current={i}/></Visual>
   <Controls label={zh?'故障之后':'After the failure'}><Pick label={zh?'毒性逆转':'Poison reverse'} value={poison?1:0} options={[[0,zh?'关':'off'],[1,zh?'开':'on']]} onChange={v=>{setPoison(v===1);setI(0);}}/><Steps lang={lang} at={i} length={runs.length} onChange={setI}/><Note>{zh?`需要 ${runs.length-1} 轮才稳定。这里把 16 当作“无法到达”。`:`It takes ${runs.length-1} exchanges to settle. A cost of 16 counts as “unreachable”.`}</Note></Controls></>;
