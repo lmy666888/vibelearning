@@ -1,0 +1,202 @@
+{
+ "$schema": "./path-templates.schema.json",
+ "version": 1,
+ "templates": {
+  "algorithm": {
+   "name": {
+    "en": "Algorithm",
+    "zh-CN": "算法"
+   },
+   "use": {
+    "en": "Data structures, algorithms, compilers, database internals",
+    "zh-CN": "数据结构、算法、编译、数据库内部机制"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "visualize",
+    "explore",
+    "explain",
+    "practice",
+    "code",
+    "posttest",
+    "recap"
+   ],
+   "optional": [
+    "code"
+   ]
+  },
+  "concept-visual": {
+   "name": {
+    "en": "Concept",
+    "zh-CN": "概念可视化"
+   },
+   "use": {
+    "en": "Ideas in programming languages, mathematics, machine learning and the sciences",
+    "zh-CN": "编程语言、数学、机器学习和理工科的概念"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "visualize",
+    "explain",
+    "practice",
+    "posttest",
+    "recap"
+   ],
+   "optional": []
+  },
+  "experiment": {
+   "name": {
+    "en": "Experiment",
+    "zh-CN": "实验"
+   },
+   "use": {
+    "en": "Physics, chemistry, biology, electronics and engineering experiments",
+    "zh-CN": "物理、化学、生物、电子和工程实验"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "explore",
+    "explain",
+    "lab",
+    "posttest",
+    "recap"
+   ],
+   "optional": []
+  },
+  "systems": {
+   "name": {
+    "en": "System",
+    "zh-CN": "系统"
+   },
+   "use": {
+    "en": "Computer organisation, operating systems, networks, distributed systems",
+    "zh-CN": "计算机组成、操作系统、网络、分布式系统"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "visualize",
+    "explore",
+    "explain",
+    "practice",
+    "posttest",
+    "recap"
+   ],
+   "optional": []
+  },
+  "derivation": {
+   "name": {
+    "en": "Derivation",
+    "zh-CN": "推导"
+   },
+   "use": {
+    "en": "Mathematics and physics built on a derivation",
+    "zh-CN": "以推导为主的数学和物理"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "explain",
+    "explore",
+    "practice",
+    "posttest",
+    "recap"
+   ],
+   "optional": []
+  },
+  "timeline": {
+   "name": {
+    "en": "Timeline",
+    "zh-CN": "时间线"
+   },
+   "use": {
+    "en": "History and the humanities",
+    "zh-CN": "历史和文科"
+   },
+   "steps": [
+    "intro",
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "recap"
+   ],
+   "optional": []
+  }
+ },
+ "rules": {
+  "fastTrack": {
+   "after": "predict",
+   "familiarity": 70,
+   "to": [
+    "practice",
+    "posttest"
+   ]
+  },
+  "remedy": {
+   "from": [
+    "predict",
+    "practice"
+   ],
+   "misses": 2,
+   "maxPerStep": 1,
+   "use": "visualize"
+  },
+  "ladder": {
+   "levels": 3,
+   "upAfter": 1,
+   "downAfter": 2
+  }
+ },
+ "assign": {
+  "default": "concept-visual",
+  "player": {
+   "lab": "experiment"
+  },
+  "subjects": {
+   "history": "timeline"
+  },
+  "topics": {
+   "cs/data-structures": "algorithm",
+   "cs/algorithms": "algorithm",
+   "cs/advanced-algorithms": "algorithm",
+   "cs/compilers": "algorithm",
+   "cs/compiler-optimization": "algorithm",
+   "cs/theory-of-computation": "algorithm",
+   "cs/database-systems": "algorithm",
+   "cs/computer-organization": "systems",
+   "cs/operating-systems": "systems",
+   "cs/advanced-os": "systems",
+   "cs/computer-networks": "systems",
+   "cs/distributed-systems": "systems",
+   "cs/consistency": "systems",
+   "cs/parallel-systems": "systems",
+   "cs/performance-engineering": "systems",
+   "cs/computer-security": "systems",
+   "cs/systems-security": "systems",
+   "electronics/digital-logic": "systems",
+   "robotics/path-planning": "algorithm",
+   "quantum-computing/algorithms": "algorithm",
+   "math/single-variable-calculus": "derivation",
+   "math/multivariable-calculus": "derivation",
+   "math/linear-algebra": "derivation",
+   "math/convex-optimization": "derivation",
+   "math/numerical-optimization": "derivation",
+   "math/differential-equations": "derivation",
+   "physics/analytical-mechanics": "derivation",
+   "physics/classical-mechanics": "experiment",
+   "physics/electromagnetism": "experiment",
+   "physics/waves-optics": "experiment"
+  },
+  "content": {
+   "cpp-call": "systems",
+   "cpp-allocation": "systems",
+   "java-method": "systems",
+   "java-allocation": "systems",
+   "garbage-collection": "systems"
+  }
+ }
+}

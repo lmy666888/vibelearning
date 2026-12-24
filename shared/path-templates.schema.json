@@ -1,0 +1,106 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "vibelearning/path-templates/v1",
+ "title": "Learning path templates",
+ "$defs": {
+  "text": {
+   "type": "object",
+   "required": [
+    "en",
+    "zh-CN"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "zh-CN": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "version",
+  "templates",
+  "rules",
+  "assign"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "version": {
+   "const": 1
+  },
+  "templates": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "use",
+     "steps",
+     "optional"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "$ref": "#/$defs/text"
+     },
+     "use": {
+      "$ref": "#/$defs/text"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "intro",
+        "predict",
+        "visualize",
+        "explore",
+        "explain",
+        "practice",
+        "code",
+        "lab",
+        "posttest",
+        "recap"
+       ]
+      },
+      "minItems": 4,
+      "maxItems": 12
+     },
+     "optional": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "intro",
+        "predict",
+        "visualize",
+        "explore",
+        "explain",
+        "practice",
+        "code",
+        "lab",
+        "posttest",
+        "recap"
+       ]
+      },
+      "minItems": 0,
+      "maxItems": 4
+     }
+    }
+   }
+  },
+  "rules": {
+   "type": "object"
+  },
+  "assign": {
+   "type": "object"
+  }
+ }
+}

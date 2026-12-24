@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "subjects": {
+  "math": {
+   "en": "Numbers, shapes and change, seen as pictures you can move",
+   "zh-CN": "用能动的图看懂数、形状和变化"
+  },
+  "physics": {
+   "en": "How things move, shine and heat up",
+   "zh-CN": "东西怎样运动、发光和变热"
+  },
+  "chemistry": {
+   "en": "What happens when substances meet",
+   "zh-CN": "物质碰到一起会发生什么"
+  },
+  "biology": {
+   "en": "How living things grow, compete and send signals",
+   "zh-CN": "生物怎样生长、竞争和传递信号"
+  },
+  "earth": {
+   "en": "Climate, earthquakes and the ground under us",
+   "zh-CN": "气候、地震和脚下的大地"
+  },
+  "astronomy": {
+   "en": "How we know what stars are and how far away they are",
+   "zh-CN": "怎样知道星星是什么、有多远"
+  },
+  "cs": {
+   "en": "How computers store, find, protect and send things",
+   "zh-CN": "计算机怎样存放、查找、保护和传送信息"
+  },
+  "electronics": {
+   "en": "Build circuits, from one resistor to a counter",
+   "zh-CN": "从一个电阻搭到计数器"
+  },
+  "materials": {
+   "en": "Why metals bend, crack or stay strong",
+   "zh-CN": "金属为什么会弯、会裂，或者很结实"
+  },
+  "chemical-engineering": {
+   "en": "Turning a recipe into a working plant",
+   "zh-CN": "把配方变成能运转的工厂"
+  },
+  "mechanical": {
+   "en": "Forces, flow and engines",
+   "zh-CN": "受力、流动和发动机"
+  },
+  "civil": {
+   "en": "Why bridges and columns stand, and how they fail",
+   "zh-CN": "桥和柱子为什么站得住，又怎样倒下"
+  },
+  "aerospace": {
+   "en": "Flying, and moving between orbits",
+   "zh-CN": "怎样飞行，怎样换轨道"
+  },
+  "robotics": {
+   "en": "How a robot reaches, plans and follows a line",
+   "zh-CN": "机器人怎样伸手、找路和走直线"
+  },
+  "data-science": {
+   "en": "Drawing honest conclusions from data",
+   "zh-CN": "怎样从数据里得出靠得住的结论"
+  },
+  "operations": {
+   "en": "Queues, stock and doing more with less",
+   "zh-CN": "排队、备货，用更少做更多"
+  },
+  "quantum-computing": {
+   "en": "What a quantum computer can do, and what it cannot",
+   "zh-CN": "量子计算机能做什么、不能做什么"
+  },
+  "ml": {
+   "en": "How machines learn from examples",
+   "zh-CN": "机器怎样从例子里学习"
+  },
+  "history": {
+   "en": "What changed, when, and why",
+   "zh-CN": "什么时候发生了什么变化，为什么"
+  }
+ },
+ "topics": {
+  "cs/data-structures": {
+   "en": "Ways to arrange data so that finding and changing it is quick",
+   "zh-CN": "怎样摆放数据，让查找和修改更快"
+  },
+  "cs/algorithms": {
+   "en": "Step-by-step methods for sorting and finding",
+   "zh-CN": "一步一步排序和查找的办法"
+  },
+  "cs/operating-systems": {
+   "en": "How one computer runs many programs at once",
+   "zh-CN": "一台电脑怎样同时运行很多程序"
+  }
+ }
+}

@@ -27,6 +27,7 @@ const Me=lazy(pageLoaders.me);
 const Settings=lazy(pageLoaders.settings);
 const NotFound=lazy(()=>import('../pages/NotFound'));
 const ArchitectureShowcase=import.meta.env.DEV?lazy(()=>import('../developer/architecture/Showcase')):null;
+const ComponentPreview=import.meta.env.DEV?lazy(()=>import('../developer/components/Preview')):null;
 const DeveloperMLLab=import.meta.env.DEV?lazy(()=>import('../developer/MLLab')):null;
 
 /** Holds a screenful of space so the footer does not jump when the page arrives. */
@@ -66,6 +67,7 @@ function Index(){
 }
 export const routes:RouteObject[]=[
  ...(ArchitectureShowcase?[{path:'/lab/architecture',element:wait(<ArchitectureShowcase/>)}]:[]),
+ ...(ComponentPreview?[{path:'/dev/components',element:wait(<ComponentPreview/>)}]:[]),
  {element:<Layout/>,errorElement:<RouteError/>,children:[{errorElement:<RouteError/>,children:[
   {index:true,element:<Index/>},
   {path:'catalog',element:wait(<Catalog/>)},

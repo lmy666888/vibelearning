@@ -1,0 +1,481 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "vibelearning/unit/v1",
+ "title": "VibeLearning learning unit",
+ "description": "Every unit on the site, hand-made or generated. Cross-field rules (path, answers, FAQ steps) are checked by unitProblems() in frontend/src/unit/contract.ts.",
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+  },
+  "text": {
+   "type": "object",
+   "required": [
+    "en",
+    "zh-CN"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "zh-CN": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "scalar": {
+   "type": [
+    "string",
+    "number",
+    "boolean"
+   ]
+  },
+  "widget": {
+   "type": "object",
+   "required": [
+    "widget"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "widget": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "source": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "props": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/scalar"
+     }
+    },
+    "title": {
+     "$ref": "#/$defs/text"
+    }
+   }
+  },
+  "reply": {
+   "type": "object",
+   "required": [
+    "why",
+    "next"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "why": {
+     "$ref": "#/$defs/text"
+    },
+    "next": {
+     "$ref": "#/$defs/text"
+    }
+   }
+  },
+  "question": {
+   "type": "object",
+   "required": [
+    "id",
+    "prompt",
+    "choices",
+    "answer",
+    "correct",
+    "wrong"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "level": {
+     "enum": [
+      1,
+      2,
+      3
+     ]
+    },
+    "prompt": {
+     "$ref": "#/$defs/text"
+    },
+    "choices": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+       },
+       "label": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     },
+     "minItems": 2,
+     "maxItems": 6
+    },
+    "answer": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "correct": {
+     "$ref": "#/$defs/text"
+    },
+    "wrong": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/reply"
+     }
+    },
+    "hints": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/text"
+     },
+     "minItems": 0,
+     "maxItems": 4
+    },
+    "solution": {
+     "$ref": "#/$defs/text"
+    }
+   }
+  },
+  "gate": {
+   "type": "object",
+   "required": [
+    "needs"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "needs": {
+     "enum": [
+      "none",
+      "answer",
+      "interaction",
+      "record"
+     ]
+    },
+    "fastTrack": {
+     "type": "boolean"
+    },
+    "remedy": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    }
+   }
+  },
+  "aiContext": {
+   "type": "object",
+   "required": [
+    "facts",
+    "suggestions"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+     },
+     "minItems": 0,
+     "maxItems": 20
+    },
+    "suggestions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "faq": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+       },
+       "state": {
+        "type": "boolean"
+       }
+      }
+     },
+     "minItems": 0,
+     "maxItems": 3
+    }
+   }
+  },
+  "step": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "title",
+    "widgets",
+    "aiContext"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "kind": {
+     "enum": [
+      "intro",
+      "predict",
+      "visualize",
+      "explore",
+      "explain",
+      "practice",
+      "code",
+      "lab",
+      "posttest",
+      "recap"
+     ]
+    },
+    "title": {
+     "$ref": "#/$defs/text"
+    },
+    "body": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/text"
+     },
+     "minItems": 0,
+     "maxItems": 8
+    },
+    "widgets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/widget"
+     },
+     "minItems": 0,
+     "maxItems": 4
+    },
+    "questions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/question"
+     },
+     "minItems": 0,
+     "maxItems": 12
+    },
+    "gate": {
+     "$ref": "#/$defs/gate"
+    },
+    "aiContext": {
+     "$ref": "#/$defs/aiContext"
+    }
+   }
+  },
+  "faq": {
+   "type": "object",
+   "required": [
+    "id",
+    "step",
+    "question",
+    "variants",
+    "answer"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "step": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "question": {
+     "$ref": "#/$defs/text"
+    },
+    "variants": {
+     "type": "object",
+     "required": [
+      "en",
+      "zh-CN"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "en": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minItems": 0,
+       "maxItems": 5
+      },
+      "zh-CN": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minItems": 0,
+       "maxItems": 5
+      }
+     }
+    },
+    "answer": {
+     "$ref": "#/$defs/text"
+    },
+    "misconception": {
+     "type": "boolean"
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "version",
+  "id",
+  "subject",
+  "topic",
+  "title",
+  "oneLiner",
+  "goals",
+  "level",
+  "minutes",
+  "path",
+  "steps",
+  "faq",
+  "limits",
+  "origin",
+  "verified",
+  "contentReview"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+  },
+  "subject": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+  },
+  "topic": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+  },
+  "title": {
+   "$ref": "#/$defs/text"
+  },
+  "oneLiner": {
+   "$ref": "#/$defs/text"
+  },
+  "goals": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/text"
+   },
+   "minItems": 1,
+   "maxItems": 3
+  },
+  "level": {
+   "enum": [
+    "intro",
+    "core",
+    "advanced"
+   ]
+  },
+  "minutes": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 90
+  },
+  "path": {
+   "enum": [
+    "algorithm",
+    "concept-visual",
+    "experiment",
+    "systems",
+    "derivation",
+    "timeline"
+   ]
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/step"
+   },
+   "minItems": 4,
+   "maxItems": 12
+  },
+  "faq": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/faq"
+   },
+   "minItems": 0,
+   "maxItems": 15
+  },
+  "limits": {
+   "$ref": "#/$defs/text"
+  },
+  "resources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "href",
+     "kind"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "$ref": "#/$defs/text"
+     },
+     "href": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "enum": [
+       "video",
+       "reading"
+      ]
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 8
+  },
+  "origin": {
+   "enum": [
+    "curated",
+    "generated"
+   ]
+  },
+  "verified": {
+   "type": "boolean"
+  },
+  "contentReview": {
+   "enum": [
+    "pending",
+    "reviewed"
+   ]
+  }
+ }
+}

@@ -38,6 +38,8 @@ jobs:
         run: npm run build
       - name: Validate lessons, experiments and the catalog
         run: npm run validate:content
+      - name: Check interface wording and that no feature is left out
+        run: node scripts/ux/copy.mjs && node scripts/ux/features.mjs --check
 
   e2e:
     name: Browser tests (${{ matrix.browser }} ${{ matrix.shard }}/3)
