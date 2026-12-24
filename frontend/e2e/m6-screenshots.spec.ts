@@ -62,14 +62,10 @@ test.describe('M6.2 learning time',()=>{
 test('M6.3 lesson player',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  const lp=async(id:string,steps:number)=>{await page.goto(`/interactive/${id}`);await expect(page.locator('main.lp')).toBeVisible();for(let i=0;i<steps;i++)await page.keyboard.press('ArrowRight');await page.waitForTimeout(300);};
- await lp('pl-evaluation-strategy',0);await page.locator('fieldset.lp-question').getByRole('button',{name:'1',exact:true}).click();await page.waitForTimeout(400);await page.screenshot({path:out+'m63-eval-predict-feedback.png'});
- await page.keyboard.press('ArrowRight');for(let i=0;i<4;i++)await page.getByRole('button',{name:'Next frame'}).click();await page.waitForTimeout(200);await page.screenshot({path:out+'m63-eval-explore.png'});
- await lp('pl-stack-heap',1);const r=page.getByRole('slider',{name:'Frame'});await r.fill('14');await page.waitForTimeout(300);await page.screenshot({path:out+'m63-stack-heap.png'});
- await lp('pl-garbage-collection',1);await page.getByRole('button',{name:'a leaves scope'}).click();await page.getByRole('button',{name:'b leaves scope'}).click();await page.getByRole('button',{name:'Reference counting'}).click();await page.waitForTimeout(200);await page.screenshot({path:out+'m63-gc-refcount-leak.png'});
- await lp('pl-dynamic-dispatch',1);await page.screenshot({path:out+'m63-dispatch.png'});
+ // The programming-language lessons have moved to the unit page; their pictures are made for docs/ux.
  await lp('industrial-revolution-timeline',1);await page.getByRole('button',{name:'1779: Spinning mule'}).click();await page.waitForTimeout(200);await page.screenshot({path:out+'m63-timeline.png'});
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));
- await lp('pl-evaluation-strategy',4);await page.screenshot({path:out+'m63-summary-zh-mobile.png',fullPage:true});
+ await lp('industrial-revolution-timeline',4);await page.screenshot({path:out+'m63-summary-zh-mobile.png',fullPage:true});
 });
 
 test('M6.4 lab bench',async({page})=>{

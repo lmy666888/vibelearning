@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import {answerUntilRight} from './support/lesson';
 const E=(a:number,b:number)=>`[data-edge="${a}-${b}"]`; // dots are numbered row by row, 6 per row
 const checks=(page:Page)=>page.getByTestId('lab-checks').locator('[data-passed=true]');
 const tool=(page:Page,name:string)=>page.getByRole('group',{name:'Tool'}).getByRole('button',{name,exact:true}).click();
@@ -38,8 +39,7 @@ test('the board works with the keyboard alone, and tasks stay reachable on a pho
 test('after a review question, the next due item is one click away',async({page})=>{
  await page.goto('/review');await page.evaluate(()=>{const ev=(contentId:string)=>({id:crypto.randomUUID(),eventVersion:3,eventType:'answer_submitted',occurredAt:Date.now()-6*864e5,payload:{contentId,correct:true,attempts:1,hintUsed:false}});
   localStorage.setItem('vibelearning.learning-evidence.v1:anonymous',JSON.stringify([ev('pl-stack-heap'),ev('pl-garbage-collection')]));});
- await page.goto('/interactive/pl-stack-heap?review=1');const q=page.locator('fieldset.lp-question');await expect(q).toBeVisible();
- for(let i=0;i<await q.getByRole('button').count();i++){await q.getByRole('button').nth(i).click();if(await page.locator('.lp-feedback').getAttribute('data-result')==='correct')break;}
+ await page.goto('/interactive/pl-stack-heap?review=1');await answerUntilRight(page);
  await page.getByTestId('next-review').getByRole('link',{name:/Garbage collection/}).click();await expect(page).toHaveURL(/pl-garbage-collection\?review=1/);
  await expect(page.getByRole('heading',{level:1})).toContainText('arbage');
 });
