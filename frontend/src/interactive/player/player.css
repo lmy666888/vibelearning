@@ -53,5 +53,5 @@
 .lp-feedback[data-result=correct]{animation:lp-in var(--dur-base) var(--ease-out),lp-right var(--dur-slow) var(--ease-out)}
 @keyframes lp-right{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--success) 60%,transparent)}to{box-shadow:0 0 0 14px transparent}}
 .lp-head progress{appearance:none;border:0;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}.lp-head progress::-webkit-progress-bar{background:var(--surface-2)}.lp-head progress::-webkit-progress-value{background:var(--accent);border-radius:var(--r-pill);transition:width var(--dur-slow) var(--ease-out)}.lp-head progress::-moz-progress-bar{background:var(--accent)}
-.lp-next-review{padding:var(--sp-3);border:1px solid var(--accent);border-radius:var(--r-md);font-size:var(--fs-sm);display:grid;gap:var(--sp-1)}.lp-next-review a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
 @media(max-width:760px){.lp-steps{display:flex;overflow-x:auto;gap:var(--sp-1)}.lp-steps li{flex:none}.lp-steps button{width:auto;white-space:nowrap}.lp-steps .lp-kind{display:none}}

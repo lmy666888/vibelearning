@@ -1,6 +1,8 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
 import {checkSpec,type OBJECT_STATES,type EDGE_STATES,type PrimitiveName} from './schema';
 import {Invalid} from './Invalid';
+import {word} from './words';
+import type {Lang} from '../player/types';
 import './primitives.css';
 
 /** Pure, data-driven visual primitives. Each validates its spec and renders nothing it was not given. */
@@ -14,18 +16,19 @@ export interface TimelineSpec {range:[number,number];lanes:{id:string;label:stri
 function useChecked<T>(name:PrimitiveName,spec:T){return useMemo(()=>{try{return {spec:checkSpec(name,spec),error:null};}catch(error){return {spec:null,error};}},[name,spec]);}
 
 /** Source with the expression being evaluated highlighted, plus the recent evaluation steps. */
-export function EvalTrace({spec:raw,label}:{spec:EvalTraceSpec;label:string}){
+export function EvalTrace({spec:raw,label,lang='en'}:{spec:EvalTraceSpec;label:string;lang?:Lang}){
  const {spec,error}=useChecked('eval-trace',raw);if(!spec)return <Invalid error={error}/>;
  const cur=spec.steps[Math.min(spec.current,spec.steps.length-1)],[a,b]=cur.span,recent=spec.steps.slice(Math.max(0,spec.current-5),spec.current+1);
  return <figure className="ip-eval" aria-label={label}>
   <pre className="ip-source"><code>{spec.source.slice(0,a)}<mark data-kind={cur.kind}>{spec.source.slice(a,b)}</mark>{spec.source.slice(b)}</code></pre>
-  <ol className="ip-steps" start={Math.max(0,spec.current-5)+1} aria-live="polite">{recent.map((s,i)=><li key={i} data-kind={s.kind} aria-current={s===cur?'step':undefined}><span className="ip-kind">{s.kind}</span>{s.label}</li>)}</ol>
-  <figcaption>{`Step ${spec.current+1} of ${spec.steps.length}: ${cur.label}`}</figcaption>
+  <ol className="ip-steps" start={Math.max(0,spec.current-5)+1} aria-live="polite">{recent.map((s,i)=><li key={i} data-kind={s.kind} aria-current={s===cur?'step':undefined}><span className="ip-kind">{word(lang,s.kind)}</span> {word(lang,s.label)}</li>)}</ol>
+  <figcaption>{lang==='zh-CN'?`第 ${spec.current+1} 步，共 ${spec.steps.length} 步：${word(lang,cur.label)}`:`Step ${spec.current+1} of ${spec.steps.length}: ${word(lang,cur.label)}`}</figcaption>
  </figure>;
 }
 
 /** Stack frames (newest on top) beside heap objects, with pointer arrows from references to objects. */
-export function CallStackHeap({spec:raw,label}:{spec:CallStackHeapSpec;label:string}){
+export function CallStackHeap({spec:raw,label,lang='en'}:{spec:CallStackHeapSpec;label:string;lang?:Lang}){
+ const zh=lang==='zh-CN';
  const {spec,error}=useChecked('call-stack-heap',raw),box=useRef<HTMLDivElement>(null),[arrows,setArrows]=useState<{d:string;key:string;hot:boolean}[]>([]);
  useLayoutEffect(()=>{
   const el=box.current;if(!el||!spec)return;
@@ -40,48 +43,55 @@ export function CallStackHeap({spec:raw,label}:{spec:CallStackHeapSpec;label:str
  if(!spec)return <Invalid error={error}/>;
  const cell=(v:ValueRef)=>v.ref===null?<code>{v.text}</code>:<code className="ip-ref" data-ref={v.ref}>{v.text}</code>;
  return <figure className="ip-stackheap" aria-label={label} ref={box}>
-  <section aria-label="Stack"><h4>Stack</h4>{[...spec.frames].reverse().map((f,i)=><div key={f.id} className="ip-frame" data-top={i===0}><div className="ip-frame-name">{f.name}{i===0&&<small> ← top</small>}</div>
-   {f.vars.length?<dl>{f.vars.map((v,j)=><div key={j}><dt>{v.name}</dt><dd>{cell(v.value)}</dd></div>)}</dl>:<p className="ip-empty">no locals</p>}</div>)}</section>
-  <section aria-label="Heap"><h4>Heap</h4><div className="ip-heap">{spec.objects.length?spec.objects.map(o=><div key={o.id} className="ip-object" data-object={o.id} data-kind={o.kind} data-state={o.state} data-hot={o.id===spec.highlight}>
-   <div className="ip-object-head"><b>#{o.id}</b> {o.label}<span className="ip-state">{o.state}</span></div>
-   {o.fields.length>0&&<dl>{o.fields.map((f,j)=><div key={j}><dt>{f.name}</dt><dd>{cell(f.value)}</dd></div>)}</dl>}</div>):<p className="ip-empty">empty</p>}</div></section>
+  <section aria-label={zh?'栈':'Stack'}><h4>{zh?'栈':'Stack'}</h4>{[...spec.frames].reverse().map((f,i)=><div key={f.id} className="ip-frame" data-top={i===0}><div className="ip-frame-name">{f.name}{i===0&&<small> {zh?'← 栈顶':'← top'}</small>}</div>
+   {f.vars.length?<dl>{f.vars.map((v,j)=><div key={j}><dt>{v.name}</dt><dd>{cell(v.value)}</dd></div>)}</dl>:<p className="ip-empty">{zh?'没有局部变量':'no local variables'}</p>}</div>)}</section>
+  <section aria-label={zh?'堆':'Heap'}><h4>{zh?'堆':'Heap'}</h4><div className="ip-heap">{spec.objects.length?spec.objects.map(o=><div key={o.id} className="ip-object" data-object={o.id} data-kind={o.kind} data-state={o.state} data-hot={o.id===spec.highlight}>
+   <div className="ip-object-head"><b>#{o.id}</b> {o.label}<span className="ip-state">{word(lang,o.state)}</span></div>
+   {o.fields.length>0&&<dl>{o.fields.map((f,j)=><div key={j}><dt>{word(lang,f.name)}</dt><dd>{cell(f.value)}</dd></div>)}</dl>}</div>):<p className="ip-empty">{zh?'空的':'empty'}</p>}</div></section>
   <svg className="ip-arrows" aria-hidden="true"><defs><marker id="ip-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z"/></marker></defs>
    {arrows.map(a=><path key={a.key} d={a.d} data-hot={a.hot} markerEnd="url(#ip-arrow)"/>)}</svg>
  </figure>;
 }
 
-const NODE_W=132,NODE_H=40;
+const NODE_H=48;
+/** Rendered width of a 12.5px label; Chinese characters are about twice as wide. */
+const labelWidth=(t:string)=>[...t].reduce((w,c)=>w+(c.charCodeAt(0)>0x2e80?13:7),0);
+export const nodeWidth=(spec:GraphSpec)=>Math.max(96,...spec.nodes.flatMap(n=>[labelWidth(n.label)+24,labelWidth(n.badge??'')+24]));
 /** Layered node-link diagram for heaps and class hierarchies. Layout is a pure function of the spec. */
 /** Layered layout. Uses every edge, cut ones included, so positions stay put while the learner cuts references. */
 export function layoutGraph(spec:GraphSpec){
+ const NODE_W=nodeWidth(spec);
  const incoming=new Map(spec.nodes.map(n=>[n.id,0]));for(const e of spec.edges)incoming.set(e.to,(incoming.get(e.to)??0)+1);
  const depth=new Map<string,number>();
  const bfs=(seeds:string[],d:number)=>{const queue=[...seeds];seeds.forEach(id=>depth.set(id,d));while(queue.length){const id=queue.shift()!;for(const e of spec.edges)if(e.from===id&&!depth.has(e.to)){depth.set(e.to,depth.get(id)!+1);queue.push(e.to);}}};
  bfs(spec.nodes.filter(n=>!incoming.get(n.id)).map(n=>n.id),0);
  for(const n of spec.nodes)if(!depth.has(n.id))bfs([n.id],1); // a cycle nobody points into
  const layers=new Map<number,string[]>();for(const n of spec.nodes){const d=depth.get(n.id)!;layers.set(d,[...(layers.get(d)??[]),n.id]);}
- const pos=new Map<string,{x:number;y:number}>(),gapMain=spec.direction==='right'?200:90,gapCross=spec.direction==='right'?92:170;
- for(const [d,ids] of layers)ids.forEach((id,i)=>pos.set(id,spec.direction==='right'?{x:10+d*gapMain,y:18+i*gapCross}:{x:10+i*gapCross,y:18+d*gapMain}));
- const width=Math.max(...[...pos.values()].map(p=>p.x))+NODE_W+20,height=Math.max(...[...pos.values()].map(p=>p.y))+NODE_H+20;
+ const pos=new Map<string,{x:number;y:number}>(),gapMain=spec.direction==='right'?NODE_W+56:100,gapCross=spec.direction==='right'?92:NODE_W+28;
+ for(const [d,ids] of layers)ids.forEach((id,i)=>pos.set(id,spec.direction==='right'?{x:4+d*gapMain,y:4+i*gapCross}:{x:4+i*gapCross,y:4+d*gapMain}));
+ const width=Math.max(...[...pos.values()].map(p=>p.x))+NODE_W+(spec.edges.some(e=>e.from===e.to)?36:4),height=Math.max(...[...pos.values()].map(p=>p.y))+NODE_H+20;
  return {pos,width,height};
 }
-export function Graph({spec:raw,label,summary}:{spec:GraphSpec;label:string;summary:string}){
- const {spec,error}=useChecked('graph',raw);
+export function Graph({spec:raw,label,summary,lang='en'}:{spec:GraphSpec;label:string;summary:string;lang?:Lang}){
+ const {spec:checked,error}=useChecked('graph',raw);
+ const spec=useMemo(()=>checked?{...checked,nodes:checked.nodes.map(n=>({...n,label:word(lang,n.label),...(n.badge?{badge:word(lang,n.badge)}:{})})),edges:checked.edges.map(e=>({...e,...(e.label?{label:word(lang,e.label)}:{})}))}:null,[checked,lang]);
  const layout=useMemo(()=>spec?layoutGraph(spec):null,[spec]);
  if(!spec||!layout)return <Invalid error={error}/>;
- const {pos,width,height}=layout;
+ const {pos,width,height}=layout,NODE_W=nodeWidth(spec);
  return <figure className="ip-graph" aria-label={label}><div className="ip-scroll" tabIndex={0} role="region" aria-label={label}><svg width={width} height={height} role="img" aria-label={summary}>
-  <defs><marker id="ip-garrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z"/></marker></defs>
+  <defs><marker id="ip-garrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z"/></marker></defs>
   {spec.edges.map((e,i)=>{const a=pos.get(e.from),b=pos.get(e.to);if(!a||!b)return null;
    const self=e.from===e.to,ax=a.x+NODE_W/2,ay=a.y+NODE_H/2,bx=b.x+NODE_W/2,by=b.y+NODE_H/2,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
    const shrink=(t:number)=>Math.min(Math.abs((NODE_W/2+4)/(dx/len||1e-9)),Math.abs((NODE_H/2+4)/(dy/len||1e-9)))*t;
    const s=shrink(1),x1=ax+dx/len*s,y1=ay+dy/len*s,x2=bx-dx/len*s,y2=by-dy/len*s,bend=spec.edges.some(o=>o.from===e.to&&o.to===e.from)?28:0;
    const mx=(x1+x2)/2-dy/len*bend,my=(y1+y2)/2+dx/len*bend;
+   // The label sits beside the line, on the outer side of a bend, else to the right or above.
+   const side=bend||-dy/len>.3||Math.abs(dy/len)<=.3&&dx<0?1:-1,nx=-dy/len*side,ny=dx/len*side,lx=(x1+x2)/2+nx*(bend/2+7),ly=(y1+y2)/2+ny*(bend/2+7)+(Math.abs(nx)>.5?4:ny>0?10:0),anchor=nx>.5?'start':nx<-.5?'end':'middle';
    return <g key={i} className="ip-edge" data-state={e.state}>{self?<path d={`M${ax+NODE_W/2},${ay} c40,-40 40,30 0,8`} markerEnd="url(#ip-garrow)"/>:<path d={`M${x1},${y1} Q${mx},${my} ${x2},${y2}`} markerEnd="url(#ip-garrow)"/>}
-    {e.label&&<text x={mx} y={my-4} textAnchor="middle">{e.state==='cut'?`✂ ${e.label}`:e.label}</text>}</g>;})}
+    {e.label&&<text x={lx} y={ly} textAnchor={anchor}>{e.state==='cut'?`✂ ${e.label}`:e.label}</text>}</g>;})}
   {spec.nodes.map(n=>{const p=pos.get(n.id)!;return <g key={n.id} className="ip-node" data-state={n.state} transform={`translate(${p.x},${p.y})`}>
-   <rect width={NODE_W} height={NODE_H} rx="8"/><text x={NODE_W/2} y={NODE_H/2+4} textAnchor="middle">{n.label}</text>
-   {n.badge&&<text className="ip-badge" x={NODE_W-6} y={-4} textAnchor="end">{n.badge}</text>}</g>;})}
+   <rect width={NODE_W} height={NODE_H} rx="8"/><text x={NODE_W/2} y={n.badge?20:NODE_H/2+4} textAnchor="middle">{n.label}</text>
+   {n.badge&&<text className="ip-badge" x={NODE_W/2} y={38} textAnchor="middle">{n.badge}</text>}</g>;})}
  </svg></div><figcaption>{summary}</figcaption></figure>;
 }
 

@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {run,type RunResult,type Strategy} from '../engines/interp';
 import {evalSpec,stackHeapSpec} from '../adapters';
 import {CallStackHeap,EvalTrace} from '../primitives';
+import {word} from '../primitives/words';
 import type {LessonDef,StageProps} from '../player/types';
 import {Controls,L,Source,Visual,choice,ensureChoice,fb,t} from './common';
 
@@ -21,15 +22,15 @@ function Compare({runs,param,current,lang,caption}:{runs:Record<Strategy,RunResu
 function PredictStage({lang}:StageProps){return <Visual><Source code={SQUARE} label={lang==='zh-CN'?'程序':'Program'}/></Visual>;}
 function ExploreStage({frame,lang}:StageProps){
  const [s,setS]=useState<Strategy>('name'),r=squareRuns[s],zh=lang==='zh-CN';
- return <><Visual><EvalTrace spec={evalSpec(r,frame)} label={zh?'逐步求值':'Step-by-step evaluation'}/><Compare runs={squareRuns} param="square.x" current={s} lang={lang} caption={zh?'square(1 + 2)：参数 x':'square(1 + 2): parameter x'}/></Visual>
+ return <><Visual><EvalTrace lang={lang} spec={evalSpec(r,frame)} label={zh?'逐步求值':'Step-by-step evaluation'}/><Compare runs={squareRuns} param="square.x" current={s} lang={lang} caption={zh?'square(1 + 2)：参数 x':'square(1 + 2): parameter x'}/></Visual>
   <Controls label={zh?'求值策略':'Evaluation strategy'}><div className="lp-segmented">{STRATEGIES.map(x=><button key={x} aria-pressed={x===s} onClick={()=>setS(x)}>{NAMES[x][zh?1:0]}</button>)}</div>
    <p className="lp-detail">{s==='value'?(zh?'调用前先把实参算成值，再传入。':'The argument is evaluated to a value before the call.'):s==='name'?(zh?'传入未求值的表达式（thunk），每次使用参数都重新计算。':'An unevaluated expression (a thunk) is passed and re-evaluated at every use.'):(zh?'同样传 thunk，但第一次计算后缓存结果，之后直接复用。':'A thunk is passed too, but its value is cached after the first use and reused.')}</p></Controls></>;
 }
 const hitStep=squareRuns.need.steps.findIndex(s=>s.kind==='hit');
 function ExplainStage({frame,lang}:StageProps){
  const steps=squareRuns.need.steps,i=Math.min(frame,steps.length-1),zh=lang==='zh-CN';
- return <><Visual><CallStackHeap spec={stackHeapSpec(steps[i].snapshot)} label={zh?'传需求调用时的栈与堆':'Stack and heap under call-by-need'}/></Visual>
-  <Controls label={zh?'当前步骤':'Current step'}><p className="lp-detail"><code>{steps[i].label}</code></p></Controls></>;
+ return <><Visual><CallStackHeap lang={lang} spec={stackHeapSpec(steps[i].snapshot)} label={zh?'传需求调用时的栈与堆':'Stack and heap under call-by-need'}/></Visual>
+  <Controls label={zh?'当前步骤':'Current step'}><p className="lp-detail">{word(lang,steps[i].label)}</p></Controls></>;
 }
 function PracticeStage({lang}:StageProps){return <Visual><Source code={UNUSED} label={lang==='zh-CN'?'程序':'Program'}/></Visual>;}
 function SummaryStage({lang}:StageProps){const zh=lang==='zh-CN';return <Visual><Compare runs={squareRuns} param="square.x" lang={lang} caption={zh?'square(1 + 2)：参数 x 用了两次':'square(1 + 2): parameter x used twice'}/><Compare runs={unusedRuns} param="first.b" lang={lang} caption={zh?'first(1, 2 * 3 * 4)：参数 b 从未使用':'first(1, 2 * 3 * 4): parameter b never used'}/></Visual>;}
@@ -53,9 +54,9 @@ export const lesson:LessonDef={
      n1:fb(L('Once is what call-by-value (and call-by-need) do.','1 次是传值调用（和传需求调用）的行为。'),L('Call-by-name keeps no cached value: every use evaluates the expression again.','传名调用不缓存值：每次使用都重新计算。'),L('Predict per use of `x`, not per call.','按 `x` 的使用次数来预测，而不是按调用次数。')),
      n3:fb(L('Three is one too many.','3 次多了一次。'),L('Only uses of `x` trigger evaluation; the call itself does not.','只有使用 `x` 才会触发计算，调用本身不会。'),L('Count the occurrences of `x` in `x * x`.','数一数 `x * x` 里 `x` 出现了几次。'))}}},
   {id:'explore',kind:'explore',title:L('Run all three','三种策略都跑一遍'),Stage:ExploreStage,frames:longest,
-   body:L('Press Play (or Space) to step through the evaluation. The highlighted code is what is being evaluated right now.\n\nSwitch strategy in the controls and compare the table: same answer, different amounts of work.','按播放（或空格）逐步执行，高亮的代码就是当前正在计算的部分。\n\n在控件区切换策略，对比表格：答案相同，工作量不同。')},
+   body:L('The highlighted code is what is being computed right now.\n\nSwitch between the three ways and compare the table: same answer, different amounts of work.','高亮的代码就是当前正在计算的部分。\n\n切换三种做法，对比表格：答案相同，工作量不同。')},
   {id:'explain',kind:'explain',title:L('Thunks and caching','thunk 与缓存'),Stage:ExplainStage,frames:squareRuns.need.steps.length,
-   body:L(`A thunk is a suspended computation: the expression plus the variables it needs. It lives on the heap.\n\nCall-by-need is call-by-name plus memoisation: step ${hitStep+1} reuses the cached value instead of recomputing (see "cache hits" on the thunk). Lazy languages such as Haskell use call-by-need.`,`thunk 是“暂缓的计算”：表达式加上它需要的变量，存放在堆上。\n\n传需求调用 = 传名调用 + 记忆化：第 ${hitStep+1} 步直接复用缓存值，不再重新计算（看 thunk 上的 cache hits）。Haskell 这类惰性语言用的就是传需求调用。`)},
+   body:L(`A thunk is a suspended computation: the expression plus the variables it needs. It lives on the heap.\n\nCall-by-need is call-by-name plus memoisation: step ${hitStep+1} reuses the cached value instead of recomputing (see "cache hits" on the thunk). Lazy languages such as Haskell use call-by-need.`,`thunk 是“暂缓的计算”：表达式加上它需要的变量，存放在堆上。\n\n传需求调用 = 传名调用 + 记忆化：第 ${hitStep+1} 步直接复用缓存值，不再重新计算（看 thunk 上的“缓存命中”）。Haskell 这类惰性语言用的就是传需求调用。`)},
   {id:'practice-unused',kind:'practice',title:L('Variation: an unused argument','变式：没用到的参数'),Stage:PracticeStage,
    body:L('`first` ignores its second parameter `b`.','`first` 完全不使用第二个参数 `b`。'),
    question:{prompt:L('Which strategies evaluate `2 * 3 * 4` at all?','哪些策略会去计算 `2 * 3 * 4`？'),choices:practiceChoices,answer:ensureChoice(unusedSet||'none',practiceChoices),
@@ -63,7 +64,7 @@ export const lesson:LessonDef={
     hint:L('Which strategy evaluates arguments before knowing whether the body uses them?','哪种策略在不知道函数体是否使用参数之前就先求值？'),
     wrong:{'name+need':fb(L('These two are exactly the ones that skip it.','恰恰是这两种会跳过它。'),L('They pass a thunk and only force it when the body uses `b`.','它们传的是 thunk，只有函数体用到 `b` 时才求值。'),L('Think about the eager strategy.','想想“急切”的那种策略。')),
      'value+name+need':fb(L('Not all three.','不是三种都会。'),L('A thunk that is never forced is never evaluated.','从未被求值的 thunk 就不会被计算。'),L('Ask: which strategies are lazy?','问问自己：哪些策略是惰性的？')),
-     none:fb(L('One strategy does evaluate it.','有一种策略会计算它。'),L('Call-by-value evaluates every argument before entering the function.','传值调用在进入函数前计算所有实参。'),L('Check the "argument evaluations" table in the explore step.','回到探索步骤看看“参数求值次数”表格。'))}}},
+     none:fb(L('One strategy does evaluate it.','有一种策略会计算它。'),L('Call-by-value evaluates every argument before entering the function.','传值调用在进入函数前计算所有实参。'),L('Look at “Argument evaluations” in the table where you compared all three.','回到比较三种做法的那一步，看看表里的“参数求值次数”。'))}}},
   {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:SummaryStage,
    body:L('Value: evaluate once, before the call, even if unused.\n\nName: evaluate at every use, never if unused.\n\nNeed: evaluate at the first use and cache, never if unused.','传值：调用前计算一次，即使用不到也算。\n\n传名：每次使用都计算，用不到就不算。\n\n传需求：第一次使用时计算并缓存，用不到就不算。')},
  ],
