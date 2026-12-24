@@ -6,7 +6,7 @@ import {course,courseHref} from '../learning/courses/catalog';
 
 const clone=()=>structuredClone(raw) as unknown as Taxonomy;
 /** Everything planned so far is built, so the coming-soon rules are tested on a synthetic entry. */
-const withPlanned=()=>{const t=clone(),base=t.content.find(c=>c.player==='lab')!,{player:_,...rest}=base;t.content.push({...rest,id:'planned-example',availability:'coming-soon'});return t;};
+const withPlanned=()=>{const t=clone(),base=t.content.find(c=>c.player==='lab')!,{player:_,...rest}=base;t.content.push({...rest,id:'planned-example',availability:'coming-soon',contentReview:'pending'});return t;};
 describe('catalog taxonomy',()=>{
  it('maps all 47 activity placements and 50 academic courses without renaming',()=>{
   const placed=Object.keys(pro.activityPlacement);

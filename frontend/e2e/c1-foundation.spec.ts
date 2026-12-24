@@ -28,10 +28,10 @@ test('learning paths say plainly what has content today',async({page})=>{
  await expect(cs.getByText(/\d+ of \d+ topics have content now/)).toBeVisible();await expect(cs.locator('[data-availability="coming-soon"]')).toHaveCount(0);await expect(physics.locator('[data-availability="coming-soon"]')).toHaveCount(0);
  await cs.locator('[data-availability="available"] a').first().click();await expect(page).toHaveURL(/\/catalog\//);
 });
-test('unreviewed explanations are labelled on cards, lessons and experiments',async({page})=>{
- await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=pending]')).toBeVisible();
- for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=pending]')).toContainText('have not been reviewed by a person');}
- for(const p of ['/interactive/eb-ice','/experiment/grover-circuit']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
+// Everything published is reviewed today; the pending label is covered by src/pages/ReviewStatus.test.tsx.
+test('the review state of explanations is shown on cards, lessons and experiments',async({page})=>{
+ await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=reviewed]')).toBeVisible();
+ for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
 });
 
 const gallery=async(page:Page,query='')=>{await page.goto(`/gallery.html${query}`);await expect(page.getByTestId('ConceptMap')).toBeVisible();};

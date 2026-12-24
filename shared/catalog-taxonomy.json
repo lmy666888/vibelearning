@@ -1932,7 +1932,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-derivatives",
@@ -1944,7 +1944,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-integrals",
@@ -1956,7 +1956,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "unit-circle",
@@ -1968,7 +1968,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-surfaces",
@@ -1980,7 +1980,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-curvature",
@@ -1992,7 +1992,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-vectors",
@@ -2004,7 +2004,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-eigensystem",
@@ -2016,7 +2016,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-probability",
@@ -2028,7 +2028,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-bayes",
@@ -2040,7 +2040,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-constrained-optimization",
@@ -2052,7 +2052,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kepler-orbital-mechanics",
@@ -2064,7 +2064,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "momentum-collisions",
@@ -2076,7 +2076,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "harmonic-motion",
@@ -2088,7 +2088,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "uniform-electric-field",
@@ -2100,7 +2100,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "lorentz-force-2d",
@@ -2112,7 +2112,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "multi-zone-em",
@@ -2124,7 +2124,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "double-slit-interference",
@@ -2136,7 +2136,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "reverse-linked-list",
@@ -2148,7 +2148,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "binary-tree-traversal",
@@ -2160,7 +2160,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "min-heap",
@@ -2172,7 +2172,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bst",
@@ -2184,7 +2184,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hash-table",
@@ -2196,7 +2196,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "quick-sort",
@@ -2208,7 +2208,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "heap-sort",
@@ -2220,7 +2220,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "binary-search",
@@ -2232,7 +2232,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "computer-hardware",
@@ -2244,7 +2244,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpu-gpu-transfer",
@@ -2256,7 +2256,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "system-call",
@@ -2268,7 +2268,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "virtual-memory",
@@ -2280,7 +2280,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "process-threads",
@@ -2292,7 +2292,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "boot-sequence",
@@ -2304,7 +2304,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpp-call",
@@ -2316,7 +2316,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpp-allocation",
@@ -2328,7 +2328,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "java-method",
@@ -2340,7 +2340,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "java-allocation",
@@ -2352,7 +2352,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "garbage-collection",
@@ -2364,7 +2364,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-gradient-descent",
@@ -2376,7 +2376,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-neural-network",
@@ -2388,7 +2388,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-cnn",
@@ -2400,7 +2400,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-tokenization",
@@ -2412,7 +2412,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-embeddings",
@@ -2424,7 +2424,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-attention",
@@ -2436,7 +2436,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-transformers",
@@ -2448,7 +2448,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-rag",
@@ -2460,7 +2460,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-inference",
@@ -2472,7 +2472,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-evaluation",
@@ -2484,7 +2484,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "acid-base-titration",
@@ -2500,7 +2500,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "digital-logic-adder",
@@ -2516,7 +2516,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "industrial-revolution-timeline",
@@ -2532,7 +2532,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-evaluation-strategy",
@@ -2548,7 +2548,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-stack-heap",
@@ -2564,7 +2564,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-garbage-collection",
@@ -2580,7 +2580,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-dynamic-dispatch",
@@ -2596,7 +2596,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rc-circuit-basics",
@@ -2612,7 +2612,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "compilers-lexer",
