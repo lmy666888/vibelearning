@@ -224,7 +224,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "math/single-variable-calculus",
     "math/linear-algebra"
@@ -257,7 +257,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "math/probability"
    ]
@@ -273,7 +273,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": []
   },
   {
@@ -287,7 +287,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "math/single-variable-calculus",
     "math/linear-algebra"
@@ -321,7 +321,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "math/convex-optimization",
     "math/numerical-methods"
@@ -1022,6 +1022,7 @@
     "zh-CN": "数字逻辑设计"
    },
    "stages": [
+    "undergrad",
     "self"
    ],
    "availability": "available",
@@ -1053,6 +1054,53 @@
    ],
    "availability": "available",
    "prerequisites": []
+  },
+  {
+   "id": "signals-and-systems",
+   "subject": "electronics",
+   "name": {
+    "en": "Signals and systems",
+    "zh-CN": "信号与系统"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/differential-equations",
+    "electronics/analog-circuits"
+   ]
+  },
+  {
+   "id": "control-systems",
+   "subject": "electronics",
+   "name": {
+    "en": "Control systems",
+    "zh-CN": "控制原理"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "electronics/signals-and-systems"
+   ]
+  },
+  {
+   "id": "semiconductor-devices",
+   "subject": "electronics",
+   "name": {
+    "en": "Semiconductor devices",
+    "zh-CN": "半导体器件"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/electromagnetism",
+    "electronics/analog-circuits"
+   ]
   }
  ],
  "content": [
@@ -2781,6 +2829,534 @@
    "name": {
     "en": "Michelson interferometer",
     "zh-CN": "迈克尔逊干涉仪"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "la-order",
+   "subject": "math",
+   "topic": "linear-algebra",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Turn first or stretch first?",
+    "zh-CN": "先转还是先拉？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "la-repeated",
+   "subject": "math",
+   "topic": "linear-algebra",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Do it again and again",
+    "zh-CN": "一遍又一遍"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "la-svd",
+   "subject": "math",
+   "topic": "linear-algebra",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A picture made of layers",
+    "zh-CN": "一层层叠出的图片"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "st-averages",
+   "subject": "math",
+   "topic": "statistics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why averages are bell-shaped",
+    "zh-CN": "平均值为什么呈钟形"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "st-p-values",
+   "subject": "math",
+   "topic": "statistics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Twenty tests, one “discovery”",
+    "zh-CN": "二十次检验，一个“发现”"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "st-intervals",
+   "subject": "math",
+   "topic": "statistics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What is 95 % sure?",
+    "zh-CN": "95% 的把握是对什么？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "de-tipping",
+   "subject": "math",
+   "topic": "differential-equations",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One fish too many",
+    "zh-CN": "多捕了一点点"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "de-phase-plane",
+   "subject": "math",
+   "topic": "differential-equations",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A map of all motions",
+    "zh-CN": "所有运动的地图"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "de-predator-prey",
+   "subject": "math",
+   "topic": "differential-equations",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The spray that feeds the pest",
+    "zh-CN": "越喷越多的虫"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dm-counting",
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Counting without listing",
+    "zh-CN": "不逐个列举的计数"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dm-hats",
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Nobody gets their own hat",
+    "zh-CN": "没人拿到自己的帽子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dm-bridges",
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The bridges of Königsberg",
+    "zh-CN": "柯尼斯堡的桥"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dm-colouring",
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Exams without clashes",
+    "zh-CN": "不冲突的考试安排"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "nm-rounding",
+   "subject": "math",
+   "topic": "numerical-methods",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The vanishing half",
+    "zh-CN": "消失的一半"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "nm-roots",
+   "subject": "math",
+   "topic": "numerical-methods",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Fast or safe?",
+    "zh-CN": "快还是稳？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "nm-interpolation",
+   "subject": "math",
+   "topic": "numerical-methods",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "More points, worse curve",
+    "zh-CN": "点越多，曲线越糟"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "no-valley",
+   "subject": "math",
+   "topic": "numerical-optimization",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Lost in a narrow valley",
+    "zh-CN": "困在狭长的山谷里"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "no-corners",
+   "subject": "math",
+   "topic": "numerical-optimization",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "The best plan sits in a corner",
+    "zh-CN": "最好的计划在角上"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ss-convolution",
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One click tells everything",
+    "zh-CN": "一声咔嗒就够了"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ss-harmonics",
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Corners made of curves",
+    "zh-CN": "用曲线拼出直角"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ss-sampling",
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Tones in disguise",
+    "zh-CN": "伪装的音"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ss-filters",
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A filter is not a wall",
+    "zh-CN": "滤波器不是一堵墙"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "oscilloscope-rc-filter",
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Measure and design a filter",
+    "zh-CN": "测量并设计滤波器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ct-damping",
+   "subject": "electronics",
+   "topic": "control-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The door that closes best",
+    "zh-CN": "关得最好的门"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ct-pid",
+   "subject": "electronics",
+   "topic": "control-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Present, past and trend",
+    "zh-CN": "现在、过去和趋势"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "ct-root-locus",
+   "subject": "electronics",
+   "topic": "control-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Too eager to be stable",
+    "zh-CN": "太急就会失稳"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cart-pole-pid",
+   "subject": "electronics",
+   "topic": "control-systems",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Balance a rod with PID",
+    "zh-CN": "用 PID 平衡倒立摆"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sd-diode",
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A valve for electrons",
+    "zh-CN": "电子的单向阀"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sd-mosfet",
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The gate is in charge",
+    "zh-CN": "栅极说了算"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sd-inverter",
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why chips get hot",
+    "zh-CN": "芯片为什么发热"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dl-state-machines",
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Circuits that remember",
+    "zh-CN": "会记忆的电路"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dl-datapath",
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A processor in one picture",
+    "zh-CN": "一幅图看懂处理器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "fsm-code-lock",
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Design a code detector",
+    "zh-CN": "设计密码检测器"
    },
    "availability": "available",
    "origin": "curated",

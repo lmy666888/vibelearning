@@ -1,0 +1,36 @@
+import {useMemo,useState} from 'react';
+import {mean,sampleMeans,sd,skewness} from '../../engines/statistics';
+import {exponential,histogram,normalPdf} from '../../engines/probability';
+import {createRng,uniform,type Rng} from '../../engines/random';
+import {ParamSim} from '../primitives/ParamSim';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Table,closest,isZh,no,span,values} from './parts';
+
+/** Waiting times (mean 10 min, many short, few very long), a fair die, and a yes/no question answered yes by one in ten. Mean and spread are exact. */
+export const SOURCES={wait:{draw:(g:Rng)=>exponential(g,.1),mean:10,sd:10,top:50},die:{draw:(g:Rng)=>1+Math.floor(6*uniform(g)),mean:3.5,sd:Math.sqrt(35/12),top:7},rare:{draw:(g:Rng)=>+(uniform(g)<.1),mean:.1,sd:.3,top:1.1}};
+export type Source=keyof typeof SOURCES;
+export const means=(s:Source,n:number,groups=5000,seed=11)=>sampleMeans(createRng(seed),SOURCES[s].draw,n,groups);
+export const rawSkew=skewness(means('wait',1,50000)),groupSkew=skewness(means('wait',30));
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[s,setS]=useState<Source>('wait'),[n,setN]=useState(1),q=SOURCES[s],x=useMemo(()=>means(s,n),[s,n]),wide=n===1?q.top:Math.min(q.top,q.mean+5*q.sd/Math.sqrt(n)),low=n===1?0:Math.max(0,q.mean-5*q.sd/Math.sqrt(n)),bins=s==='wait'||n>30?40:Math.min(40,Math.max(6,Math.round((wide-low)*n))),h=histogram(x,low,wide,bins),w=(wide-low)/bins,dens=h.counts.map((c,i):[number,number]=>[low+(i+.5)*w,c/x.length/w]),top=Math.max(...dens.map(p=>p[1]),n>1?normalPdf(q.mean,q.mean,q.sd/Math.sqrt(n)):0);
+ return <><Visual><ParamSim lang={lang} label={zh?'5000 组的平均值':'Averages of 5000 groups'} onChange={(_,v)=>setN(v)} spec={{params:[{id:'n',label:zh?'每组的个数':'Values per group',min:1,max:100,step:1,value:n}],readouts:[{label:zh?'平均值的平均':'Mean of the averages',value:mean(x)},{label:zh?'平均值的标准差':'Spread of the averages',value:sd(x)},{label:zh?'σ/√n':'σ/√n',value:q.sd/Math.sqrt(n)},{label:zh?'偏度（对称为 0）':'Skewness (0 if symmetric)',value:skewness(x)}],
+   plot:{x:{label:zh?'一组的平均值':'Average of a group',min:low,max:wide},y:{label:zh?'密度':'Density',min:0,max:top*1.1},series:[{id:'h',label:zh?'模拟':'Simulated',kind:'bars',points:dens},...(n>1?[{id:'g',label:zh?'正态曲线':'Normal curve',kind:'line' as const,points:span(low,wide,120).map(v=>[v,normalPdf(v,q.mean,q.sd/Math.sqrt(n))] as [number,number])}]:[])]}}}/></Visual>
+  <Controls label={zh?'数据来源':'Source'}><Pick label={zh?'数据来源':'Source'} value={s} options={[['wait',zh?'等待时间':'waiting times'],['die',zh?'骰子':'a die'],['rare',zh?'十分之一的“是”':'one “yes” in ten']]} onChange={setS}/><Note id="mean-note">{n===1?(zh?'每组只有一个值：看到的就是原始数据。':'One value per group: this is the raw data.'):(zh?`每个柱子来自 ${n} 个值的平均。`:`Every bar comes from averages of ${n} values.`)}</Note></Controls></>;
+}
+const sizes=[1,4,16,64];
+function Root({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'等待时间：平均值的分布':'Waiting times: distribution of the averages'} head={[zh?'每组个数 n':'Values per group n',zh?'标准差（模拟）':'Spread (simulated)','10/√n',zh?'偏度（模拟）':'Skewness (simulated)']} rows={sizes.map(n=>{const x=means('wait',n);return [n,sd(x).toFixed(2),(10/Math.sqrt(n)).toFixed(2),skewness(x).toFixed(2)];})}/></Visual>;}
+const c1=[choice('normal','It becomes a symmetric bell','变成对称的钟形'),choice('skewed','It keeps its lopsided shape','保持原来不对称的形状'),choice('narrow','It becomes narrower','变得更窄')],fs=[2,4,8],c2=values(fs,x=>`${x} times as many`,x=>`${x} 倍`);
+/** Factor in the group size at which the spread of the averages has halved. */
+export const need=fs.reduce((a,b)=>{const at=(f:number)=>Math.abs(sd(means('wait',25*f))/sd(means('wait',25))-.5);return at(b)<at(a)?b:a;});
+export const lesson:LessonDef={id:'st-averages',title:L('Why averages are bell-shaped','平均值为什么呈钟形'),lead:L('The data can have any shape. Their averages do not.','数据可以是任何形状，它们的平均值却不是。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('Waiting times at a counter are lopsided: many are short, a few are very long. A histogram of 100 waiting times shows this roughly.\n\nNow 50,000 waiting times are collected and drawn as one histogram.','柜台的等待时间分布不对称：很多很短，少数很长。100 个等待时间的直方图大致能看出这一点。\n\n现在收集 50,000 个等待时间，画成一幅直方图。'),
+  question:{prompt:L('What happens to the shape?','形状会怎样？'),choices:c1,answer:ensureChoice(rawSkew>1.5?'skewed':'normal',c1),correct:L('It stays lopsided. More data show the true shape more clearly; they do not change it. The bell appears only when you average groups.','仍然不对称。更多数据只会把真实的形状显示得更清楚，不会改变它。只有对每组求平均时才出现钟形。'),hint:L('Do people wait differently because you write down more of their times?','多记录一些等待时间，人们的等待方式会改变吗？'),
+   wrong:{normal:no(['This mixes up data and averages.','这混淆了数据和平均值。'],['The central limit theorem speaks about averages or sums of many values.','中心极限定理说的是许多值的平均或总和。'],['Compare 1 and 30 values per group in the next step.','到下一步比较每组 1 个值和 30 个值。']),narrow:no(['The spread of the waiting times stays 10 minutes.','等待时间的离散程度仍是 10 分钟。'],['Only averages become narrower.','只有平均值才会变窄。'],['Compare 1 and 30 values per group in the next step.','到下一步比较每组 1 个值和 30 个值。'])}}},
+ {id:'explore',kind:'explore',title:L('Average in groups','分组求平均'),Stage:Explore,body:L('Raise the number of values per group from 1. When does the normal curve fit? Repeat with the die and with the rare “yes”: which one needs the largest groups?','从 1 开始增加每组的个数。什么时候与正态曲线吻合？再试骰子和少见的“是”：哪一个需要最大的组？')},
+ {id:'explain',kind:'explain',title:L('The central limit theorem','中心极限定理'),Stage:Root,body:L('In an average, high and low values partly cancel. The more values are averaged, the less the original shape matters, and the more it looks normal, with the spread σ/√n.\n\nLopsided data need larger groups. The skewness of the average shrinks like 1/√n.','求平均时，高的值和低的值部分抵消。平均的个数越多，原来的形状越不重要，结果越接近正态分布，标准差为 σ/√n。\n\n不对称的数据需要更大的组。平均值的偏度按 1/√n 减小。')},
+ {id:'practice',kind:'practice',title:L('Variation: twice as precise','变式：精确一倍'),body:L('A survey reports an average with some uncertainty. The client wants the uncertainty to be half as large.','一项调查报告了一个平均值及其不确定度。客户希望不确定度减半。'),
+  question:{prompt:L('How many people must be asked, compared with before?','需要调查的人数是原来的几倍？'),choices:c2,answer:ensureChoice(String(need),c2),correct:L('Four times as many. The spread falls with the square root of the number: √4 = 2.','4 倍。标准差按人数的平方根减小：√4 = 2。'),hint:L('The spread of the average is σ/√n.','平均值的标准差是 σ/√n。'),
+   wrong:{'2':no(['That reduces it only by the factor 1.41.','那只能减小到 1/1.41。'],['Errors partly cancel, they do not simply divide.','误差只是部分抵消，并不是简单地相除。'],['Solve √f = 2.','解 √f = 2。']),'8':no(['That is more than necessary.','那超过了需要。'],['√8 is about 2.8.','√8 约为 2.8。'],['Solve √f = 2.','解 √f = 2。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Root,body:L('Averages of many independent values are nearly normal with spread σ/√n, whatever the shape of the data.\n\nThe theorem needs independent values with a finite spread. If a few giant values dominate, as with wealth or damages, it can fail or need enormous groups.','许多独立值的平均近似正态分布，标准差为 σ/√n，与数据的形状无关。\n\n定理要求各值相互独立，且离散程度有限。如果少数极大的值占主导，例如财富或灾害损失，它可能不成立，或者需要极大的组。')},
+]};

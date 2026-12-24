@@ -15,5 +15,8 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'orbit-simulation-trust':()=>import('./experiments/simulationTrust/SimulationTrustBench'),
  'heat-rod-fit':()=>import('./experiments/heatRod/HeatRodBench'),
  'michelson-interferometer':()=>import('./experiments/michelson/MichelsonBench'),
+ 'oscilloscope-rc-filter':()=>import('./experiments/rcFilter/RcFilterBench'),
+ 'cart-pole-pid':()=>import('./experiments/pendulumPid/PendulumPidBench'),
+ 'fsm-code-lock':()=>import('./experiments/fsmDesign/FsmDesignBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);

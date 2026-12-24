@@ -9,6 +9,8 @@ await withModules(async load=>{
  const cluster=ra.run(ra.createCluster(5,1),100),pair=(a,b,cost)=>({a,b,cost}),wheel=Array.from({length:12},(_,i)=>pair(`R${i}`,`R${(i+1)%12}`,1+i%3)),keys=Array.from({length:60},(_,i)=>i*37%101),pipes=[...'abcdefgh'].flatMap((x,i,a)=>[{from:'s',to:x,capacity:3+i},{from:x,to:'t',capacity:9-i},...a.filter(y=>y>x).map(y=>({from:x,to:y,capacity:2}))]),block=new Uint8Array(1024);
  const [ga,sm,me,em,qu,qb,pd]=await Promise.all(['gas','statmech','mechanics','emwaves','quantum','qubits','pde'].map(n=>load(`/src/engines/${n}.ts`)));
  const gas=ga.createGas({n:100,w:20,h:20,radius:.15,temperature:2,seed:3}),magnet=sm.createIsing(32,1),yee=em.createYee(Array.from({length:600},(_,i)=>i<300?1:1.5)),wave=qu.packet(700,.08,17,2.2,.6),wall=Array.from({length:700},(_,i)=>i>=350&&i<355?1:0),rod=Array.from({length:41},(_,i)=>i%40?100:0);
+ const [ds,st,di,nu,op,si,ct,dv,fs,dp]=await Promise.all(['dynsys','statistics','discrete','numerics','optimize','signals','control','devices','fsm','datapath'].map(n=>load(`/src/engines/${n}.ts`)));
+ const tone=Array.from({length:4096},(_,i)=>Math.sin(i/7)),petersen={nodes:Array.from({length:10},(_,i)=>`${i}`),edges:Array.from({length:5},(_,i)=>[[`${i}`,`${(i+1)%5}`],[`${i}`,`${i+5}`],[`${i+5}`,`${(i+2)%5+5}`]]).flat()},nodes21=nu.nodes('crowded',20),loop=[{op:'addi',rd:1,ra:0,imm:40},{op:'addi',rd:1,ra:1,imm:-1},{op:'beq',ra:1,rb:0,imm:1},{op:'beq',ra:0,rb:0,imm:-3}];
  const g=r.createRng(1),square=n=>Array.from({length:n},()=>Array.from({length:n},()=>r.uniform(g)*2-1)),a8=square(8),a16=square(16),a64=square(64),b64=a64.map((_,i)=>i),sym=a16.map((x,i)=>x.map((v,j)=>v+a16[j][i]));
  const three=(_,y)=>{const out=[...y.slice(6),0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){const x=y[2*j]-y[2*i],z=y[2*j+1]-y[2*i+1],k=(x*x+z*z+.01)**-1.5;out[6+2*i]+=k*x;out[7+2*i]+=k*z;}return out;};
  const y3=[1,0,-.5,.8,-.5,-.8,0,.6,-.5,-.3,.5,-.3],kepler=q=>{const c=Math.hypot(q[0],q[1])**-3;return [-c*q[0],-c*q[1]];},chain=Array.from({length:20},(_,i)=>Array.from({length:20},(_,j)=>j===(i+1)%20?.6:j===(i+19)%20?.4:0));
@@ -48,6 +50,18 @@ await withModules(async load=>{
   ['quantum','Six bound states on 500 points',()=>qu.boundStates(Array(500).fill(0),.012,6)],
   ['qubits','10 qubits, 20 gates',()=>{let q=qb.zeros(10);for(let i=0;i<20;i++)q=qb.applyGate(q,qb.GATES.H,i%10);}],
   ['pde','Heat, Crank–Nicolson, 41 points, 200 steps',()=>pd.stepHeat(rod,.4,'crank-nicolson',200)],
+  ['dynsys','Predators and prey to t = 80',()=>ds.hunt({a:1,b:.1,c:.5,d:.02,e:0},30,5,80)],
+  ['statistics','Permutation test, two groups of 10',()=>st.permutationTest([5,6,7,8,9,5,6,7,8,9],[3,4,5,6,7,3,4,5,6,7],g)],
+  ['discrete','Smallest colouring of the Petersen graph',()=>di.chromatic(petersen)],
+  ['numerics','Polynomial through 21 points at 400 places',()=>{const f=nu.interpolant(nodes21,nodes21.map(Math.sin));for(let i=0;i<400;i++)f(i/200-1);}],
+  ['optimize','Gradient descent, κ = 1,000, until a millionth',()=>op.descend({a:1,b:1000},[1000,1],op.bestStep(1,1000),0,1e-6,1e5)],
+  ['signals','Fourier transform of 4,096 samples',()=>si.fft(tone)],
+  ['signals','Filtered square wave, 99 harmonics, 360 points',()=>{for(let i=0;i<360;i++)si.filtered('square',100,'low',250,i/18000,1,99);}],
+  ['control','Rod on a cart, 15 s',()=>ct.balance({kp:60,ki:60,kd:8,tilt:5,push:1,centre:true},15)],
+  ['control','Oven, 900 s',()=>ct.oven({kp:4,ki:.1,kd:0},100,900)],
+  ['devices','Inverter curve, 121 points',()=>{for(let i=0;i<=120;i++)dv.inverter({k:4e-4,vt:.4,lambda:.05},1.8,1.8*i/120);}],
+  ['fsm','Compare two 8-bit detectors',()=>fs.difference(fs.detector('11011011'),fs.detector('11011011'))],
+  ['datapath','Loop of 120 instructions',()=>dp.trace(loop)],
  ];
  console.log(`${cpus()[0].model}, Node ${process.version}\n| Engine | Work | Median ms | 95th percentile ms |\n|---|---|---|---|`);
  for(const [name,work,run] of cases){for(let i=0;i<20;i++)run();const t=Array.from({length:200},()=>{const s=performance.now();run();return performance.now()-s;}).sort((a,b)=>a-b);
