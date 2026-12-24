@@ -29,3 +29,4 @@ backend/.evaluation-budget.json
 
 # Reproducible local Pyodide core; generated from the pinned npm dependency.
 frontend/public/practice-runtime/v0.29.3/
+ux-report/
