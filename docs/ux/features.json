@@ -1,0 +1,2109 @@
+{
+ "features": [
+  {
+   "id": "cs-problem",
+   "generation": "图 2 · CS 实验室",
+   "name": "题目说明（要做什么、输入和输出）",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "intro",
+    "code"
+   ],
+   "component": "StepCard、PythonEditor",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx",
+    "src/cs/judge/CodingPanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-input",
+   "generation": "图 2 · CS 实验室",
+   "name": "数组和树的输入框、“应用输入”、样例输入",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "ControlPanel（算法输入适配器）",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-reference-tab",
+   "generation": "图 2 · CS 实验室",
+   "name": "“参考算法可视化”",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "算法播放器适配器",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-array-view",
+   "generation": "图 2 · CS 实验室",
+   "name": "数组视图：下标、元素、当前与已访问高亮",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "算法播放器适配器：图",
+   "sources": [
+    "src/cs/renderers/Visualization.tsx"
+   ]
+  },
+  {
+   "id": "cs-tree-view",
+   "generation": "图 2 · CS 实验室",
+   "name": "树和链表视图，与数组联动",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "算法播放器适配器：图",
+   "sources": [
+    "src/cs/renderers/Visualization.tsx"
+   ]
+  },
+  {
+   "id": "cs-code-line",
+   "generation": "图 2 · CS 实验室",
+   "name": "源码或伪代码，高亮当前行",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：代码",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx",
+    "src/cs/components/Inspectors.tsx"
+   ]
+  },
+  {
+   "id": "cs-variables",
+   "generation": "图 2 · CS 实验室",
+   "name": "变量和内存",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：变量",
+   "sources": [
+    "src/cs/components/Inspectors.tsx"
+   ]
+  },
+  {
+   "id": "cs-call-stack",
+   "generation": "图 2 · CS 实验室",
+   "name": "调用栈",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：变量",
+   "sources": [
+    "src/cs/components/Inspectors.tsx"
+   ]
+  },
+  {
+   "id": "cs-map",
+   "generation": "图 2 · CS 实验室",
+   "name": "数组与树的对应表（含元素编号）",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：位置",
+   "sources": [
+    "src/cs/components/Inspectors.tsx"
+   ]
+  },
+  {
+   "id": "cs-playback",
+   "generation": "图 2 · CS 实验室",
+   "name": "播放、上一个、下一个、回到开头、速度、时间轴（1 / 48）",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Timeline",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-output",
+   "generation": "图 2 · CS 实验室",
+   "name": "当前输出",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：变量",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-explain-step",
+   "generation": "图 2 · CS 实验室",
+   "name": "当前动作的文字说明",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Timeline 的说明；问一问",
+   "sources": [
+    "src/cs/components/DeterministicTutor.tsx",
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-checkpoint",
+   "generation": "图 2 · CS 实验室",
+   "name": "播放中的“先猜下一步”",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "PredictQuestion（放在关键一帧）",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "cs-my-solution",
+   "generation": "图 2 · CS 实验室",
+   "name": "“我的解答”：Python 编辑器（Monaco，手机上为普通文本框）",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor",
+   "sources": [
+    "src/cs/judge/CSCodeEditor.tsx",
+    "src/cs/judge/MonacoPython.tsx",
+    "src/cs/practice/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-run-python",
+   "generation": "图 2 · CS 实验室",
+   "name": "在浏览器里运行 Python，可停止",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor",
+   "sources": [
+    "src/cs/practice/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-compare",
+   "generation": "图 2 · CS 实验室",
+   "name": "与公开样例比对",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor",
+   "sources": [
+    "src/cs/practice/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-custom-input",
+   "generation": "图 2 · CS 实验室",
+   "name": "自定义测试输入",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor：我的测试",
+   "sources": [
+    "src/cs/practice/PracticePanel.tsx",
+    "src/cs/judge/CodingPanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-drafts",
+   "generation": "图 2 · CS 实验室",
+   "name": "代码草稿自动保存",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor",
+   "sources": [
+    "src/cs/judge/CodingPanel.tsx",
+    "src/cs/practice/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-judge",
+   "generation": "图 2 · CS 实验室",
+   "name": "正式判题：运行、提交、提交记录（仅全栈版，按现有开关）",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "PythonEditor：提交",
+   "sources": [
+    "src/cs/judge/CodingPanel.tsx"
+   ]
+  },
+  {
+   "id": "cs-original-entry",
+   "generation": "图 2 · CS 实验室",
+   "name": "入口“原算法与 Python 练习”",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "code"
+   ],
+   "component": "步骤列表直接到“写代码”",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "cs-twin-entry",
+   "generation": "图 2 · CS 实验室",
+   "name": "入口“3D 计算机数字孪生”",
+   "units": [
+    "component:CSWorkspace"
+   ],
+   "place": [
+    "menu",
+    "recap"
+   ],
+   "component": "“⋯”菜单、NextUp",
+   "sources": [
+    "src/cs/components/CSWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "twin-3d",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "3D 计算机内部，数据在部件之间流动",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "3D 场景适配器（懒加载，无 WebGL 时换成平面图）",
+   "sources": [
+    "src/computerTwin/Scene.tsx",
+    "src/computerTwin/physical/PhysicalAssembly.tsx"
+   ]
+  },
+  {
+   "id": "twin-structure",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "当前数组、树、哈希表的平面视图",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "算法播放器适配器：图",
+   "sources": [
+    "src/computerTwin/StructureView.tsx"
+   ]
+  },
+  {
+   "id": "twin-timeline",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "播放、单步、速度、重置",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Timeline",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-camera",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "镜头：旋转、缩放、复位、全屏",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "3D 场景适配器的按钮",
+   "sources": [
+    "src/visualization/CameraControls.tsx",
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-inspector",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "点部件看它在做什么",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Panels：部件",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-ask-part",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "“问问这个部件”",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "tutor"
+   ],
+   "component": "问一问的建议问题",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-predict",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "先猜下一个操作",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "PredictQuestion（放在关键一帧）",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-input",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "改输入数据、目标值和规模",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "ControlPanel",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "twin-complexity",
+   "generation": "M4.6–M5.1 · 3D 计算机",
+   "name": "复杂度与规模增长的比较",
+   "units": [
+    "component:ComputerTwin"
+   ],
+   "place": [
+    "explain"
+   ],
+   "component": "图表适配器",
+   "sources": [
+    "src/computerTwin/ComputerTwin.tsx"
+   ]
+  },
+  {
+   "id": "sys-flow",
+   "generation": "M4.9 · 系统",
+   "name": "系统流程逐步播放（启动、系统调用、内存、线程、GC 等）",
+   "units": [
+    "component:SystemsWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "流程播放器适配器 + Timeline",
+   "sources": [
+    "src/computerTwin/systems/SystemsWorkspace.tsx",
+    "src/computerTwin/systems/flow.tsx"
+   ]
+  },
+  {
+   "id": "sys-logical-physical",
+   "generation": "M4.9 · 系统",
+   "name": "逻辑视图和实物视图切换",
+   "units": [
+    "component:SystemsWorkspace"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Segmented + 3D 场景适配器",
+   "sources": [
+    "src/computerTwin/systems/SystemsWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "sys-parameters",
+   "generation": "M4.9 · 系统",
+   "name": "改控制信号和参数",
+   "units": [
+    "component:SystemsWorkspace"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "ControlPanel",
+   "sources": [
+    "src/computerTwin/systems/SystemsWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "sys-glossary",
+   "generation": "M4.9 · 系统",
+   "name": "名词解释",
+   "units": [
+    "component:SystemsWorkspace"
+   ],
+   "place": [
+    "explain",
+    "tutor"
+   ],
+   "component": "StepCard；本课常见问题",
+   "sources": [
+    "src/computerTwin/systems/SystemsWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "sys-language-compare",
+   "generation": "M4.9 · 系统",
+   "name": "C++ 与 Java 对照（谁负责释放内存）",
+   "units": [
+    "component:SystemsWorkspace"
+   ],
+   "place": [
+    "explain"
+   ],
+   "component": "Panels：C++ / Java",
+   "sources": [
+    "src/computerTwin/systems/SystemsWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "ph-simulation",
+   "generation": "M1–M2 · 物理",
+   "name": "2D 模拟画布（六种物理现象）",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "visualize",
+    "explore",
+    "lab"
+   ],
+   "component": "模拟适配器",
+   "sources": [
+    "src/experiments/components/PhysicsLab.tsx",
+    "src/workspace/WorkspaceCanvas.tsx",
+    "src/workspace/CollisionCanvas.tsx",
+    "src/workspace/KeplerCanvas.tsx",
+    "src/workspace/OpticsCanvas.tsx",
+    "src/components/simulation/SimulationCanvas.tsx",
+    "src/workspace/ScientificCanvas.tsx"
+   ]
+  },
+  {
+   "id": "ph-3d",
+   "generation": "M1–M2 · 物理",
+   "name": "3D 场景（匀强电场等）",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "3D 场景适配器",
+   "sources": [
+    "src/visualModules/VisualModule.tsx",
+    "src/workspace/presentations.tsx"
+   ]
+  },
+  {
+   "id": "ph-parameters",
+   "generation": "M1–M2 · 物理",
+   "name": "参数滑块和数字输入，带单位",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explore",
+    "lab"
+   ],
+   "component": "ControlPanel、Slider",
+   "sources": [
+    "src/experiments/components/Controls.tsx",
+    "src/components/simulation/ControlPanel.tsx"
+   ]
+  },
+  {
+   "id": "ph-presets",
+   "generation": "M1–M2 · 物理",
+   "name": "预设情景",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "Segmented：试试这些",
+   "sources": [
+    "src/components/simulation/ExperimentPresets.tsx"
+   ]
+  },
+  {
+   "id": "ph-observables",
+   "generation": "M1–M2 · 物理",
+   "name": "实时读数",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explore",
+    "lab"
+   ],
+   "component": "Readout",
+   "sources": [
+    "src/experiments/components/Observables.tsx",
+    "src/components/simulation/SimulationInfo.tsx"
+   ]
+  },
+  {
+   "id": "ph-compare",
+   "generation": "M1–M2 · 物理",
+   "name": "两次实验对比、设为基准",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench：你的记录",
+   "sources": [
+    "src/components/simulation/ExperimentComparison.tsx"
+   ]
+  },
+  {
+   "id": "ph-playback",
+   "generation": "M1–M2 · 物理",
+   "name": "播放、暂停、重置、速度",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "Timeline",
+   "sources": [
+    "src/experiments/components/PhysicsLab.tsx"
+   ]
+  },
+  {
+   "id": "ph-trails",
+   "generation": "M1–M2 · 物理",
+   "name": "轨迹显示开关",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "ControlPanel：显示",
+   "sources": [
+    "src/experiments/components/PhysicsLab.tsx"
+   ]
+  },
+  {
+   "id": "ph-view",
+   "generation": "M1–M2 · 物理",
+   "name": "画布缩放、平移、适应窗口、高度调整",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "模拟适配器的按钮",
+   "sources": [
+    "src/workspace/CanvasHeightHandle.tsx",
+    "src/workspace/WorkspaceCanvas.tsx"
+   ]
+  },
+  {
+   "id": "ph-focus",
+   "generation": "M1–M2 · 物理",
+   "name": "专注模式、双栏",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "menu"
+   ],
+   "component": "自由模式",
+   "sources": [
+    "src/visualization/SynchronizedWorkspace.tsx",
+    "src/experiments/components/PhysicsLab.tsx"
+   ]
+  },
+  {
+   "id": "ph-region-editor",
+   "generation": "M1–M2 · 物理",
+   "name": "场区编辑器：添加、复制、删除、对齐、吸附、撤销、重做",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench + 场区编辑适配器",
+   "sources": [
+    "src/workspace/RegionEditor.tsx"
+   ]
+  },
+  {
+   "id": "ph-guide",
+   "generation": "M1–M2 · 物理",
+   "name": "物理讲解和公式",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "explain"
+   ],
+   "component": "StepCard",
+   "sources": [
+    "src/workspace/Education.tsx",
+    "src/components/learning/GuidedLesson.tsx"
+   ]
+  },
+  {
+   "id": "ph-ai",
+   "generation": "M1–M2 · 物理",
+   "name": "AI 提问、用文字改参数（先预览再确认）、引导学习、用量",
+   "units": [
+    "component:PhysicsLab"
+   ],
+   "place": [
+    "tutor"
+   ],
+   "component": "AiTutorPanel 第三层（仅全栈版）",
+   "sources": [
+    "src/experiments/components/PlatformAI.tsx",
+    "src/components/ai/AITutorPanel.tsx",
+    "src/components/ai/AIUsageFeedback.tsx",
+    "src/components/ai/ExperimentActionForm.tsx",
+    "src/components/ai/PhysicsPreviewTable.tsx",
+    "src/components/learning/AIGuidedLearning.tsx"
+   ]
+  },
+  {
+   "id": "ma-graph",
+   "generation": "M3 · 数学",
+   "name": "函数图像，可缩放、平移、适应窗口",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器",
+   "sources": [
+    "src/math/visualization/CartesianGraph.tsx",
+    "src/math/components/MathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-parameters",
+   "generation": "M3 · 数学",
+   "name": "函数族和参数滑块",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "explore"
+   ],
+   "component": "ControlPanel、Slider",
+   "sources": [
+    "src/math/visualization/ParameterControl.tsx",
+    "src/math/components/MathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-limits",
+   "generation": "M3 · 数学",
+   "name": "左右极限、割线变切线、导函数图",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器",
+   "sources": [
+    "src/math/components/MathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-integration",
+   "generation": "M3 · 数学",
+   "name": "几种数值积分方法和误差变化",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "explore",
+    "explain"
+   ],
+   "component": "图像适配器、Readout",
+   "sources": [
+    "src/math/components/MathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-animation",
+   "generation": "M3 · 数学",
+   "name": "动点动画",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Timeline",
+   "sources": [
+    "src/math/components/MathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-numeric",
+   "generation": "M3 · 数学",
+   "name": "数值题",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "practice",
+    "posttest"
+   ],
+   "component": "PracticeLadder（数值题）",
+   "sources": [
+    "src/math/components/NumericPractice.tsx"
+   ]
+  },
+  {
+   "id": "ma-surface",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "三维曲面、等高线、切平面",
+   "units": [
+    "component:SurfaceWorkspace"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "3D 场景适配器",
+   "sources": [
+    "src/math/multivariable/SurfaceWorkspace.tsx",
+    "src/math/multivariable/Surface3D.tsx",
+    "src/math/multivariable/Contours.tsx"
+   ]
+  },
+  {
+   "id": "ma-foundations",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "向量和概率的可调图形",
+   "units": [
+    "component:Foundations"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器",
+   "sources": [
+    "src/math/multivariable/Foundations.tsx"
+   ]
+  },
+  {
+   "id": "ma-advanced",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "曲率、特征向量、贝叶斯、约束优化的可调图形",
+   "units": [
+    "component:AdvancedMathLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器、Slider、Readout",
+   "sources": [
+    "src/math/advanced/AdvancedMathLab.tsx"
+   ]
+  },
+  {
+   "id": "ma-modules",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "单位圆、简谐运动的联动图",
+   "units": [
+    "component:VisualModule"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器",
+   "sources": [
+    "src/visualModules/VisualModule.tsx"
+   ]
+  },
+  {
+   "id": "ml-training",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "梯度下降和神经网络：训练、单步、重置、损失曲线",
+   "units": [
+    "component:MLLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器、Timeline",
+   "sources": [
+    "src/machineLearning/MLLab.tsx",
+    "src/machineLearning/NetworkView.tsx"
+   ]
+  },
+  {
+   "id": "ml-advanced",
+   "generation": "M4.6–M5.0 · 数学与机器学习",
+   "name": "CNN、分词、向量、注意力、Transformer、RAG、推理、评测的可调演示",
+   "units": [
+    "component:AdvancedLab"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "图像适配器、ControlPanel",
+   "sources": [
+    "src/machineLearning/advanced/AdvancedLab.tsx"
+   ]
+  },
+  {
+   "id": "jo-seven",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "七个阶段（目标、概念、预测、探索、练习、总结、完成）和进度",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "shell"
+   ],
+   "component": "StepList，旧进度自动对应到新步骤",
+   "sources": [
+    "src/learning/courses/UnifiedJourney.tsx",
+    "src/learning/courses/CourseWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "jo-concept",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "概念解释",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "intro",
+    "explain"
+   ],
+   "component": "StepCard",
+   "sources": [
+    "src/teaching/LessonInstruction.tsx",
+    "src/learning/courses/UnifiedJourney.tsx"
+   ]
+  },
+  {
+   "id": "jo-worked",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "分步例题",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "explain",
+    "visualize"
+   ],
+   "component": "StepCard；补救步骤",
+   "sources": [
+    "src/teaching/LessonInstruction.tsx"
+   ]
+  },
+  {
+   "id": "jo-pretest",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "开始前的小测",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "predict"
+   ],
+   "component": "PredictQuestion",
+   "sources": [
+    "src/teaching/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "jo-transfer",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "换个题再练习",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "practice",
+    "posttest"
+   ],
+   "component": "PracticeLadder、PredictQuestion",
+   "sources": [
+    "src/teaching/PracticePanel.tsx"
+   ]
+  },
+  {
+   "id": "jo-snapshots",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "作答时记下当时的参数和画面",
+   "units": [
+    "ui:seven-stage-journey"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "单元状态（不显示编号）",
+   "sources": [
+    "src/learning/courses/CSSnapshot.tsx",
+    "src/learning/courses/PhysicsSnapshot.tsx",
+    "src/learning/courses/bridge.tsx"
+   ]
+  },
+  {
+   "id": "jo-original",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "最早的三段式引导课程",
+   "units": [
+    "component:MathLab"
+   ],
+   "place": [
+    "predict",
+    "explore",
+    "practice"
+   ],
+   "component": "对应到同样的步骤",
+   "sources": [
+    "src/learning/Journey.tsx",
+    "src/learning/LearningLink.tsx",
+    "src/math/components/ExpandedMath.tsx"
+   ]
+  },
+  {
+   "id": "jo-hints",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "分层提示和完整解答",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "practice"
+   ],
+   "component": "HintLadder",
+   "sources": [
+    "src/teaching/HintPanel.tsx"
+   ]
+  },
+  {
+   "id": "jo-explain-state",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "“解释当前状态”",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "tutor"
+   ],
+   "component": "问一问：“刚才发生了什么？”",
+   "sources": [
+    "src/assistant/Assistant.tsx",
+    "src/assistant/Access.tsx",
+    "src/learningContext/ContextTutor.tsx"
+   ]
+  },
+  {
+   "id": "jo-concept-links",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "相关概念和跨学科链接",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap"
+   ],
+   "component": "NextUp、延伸资源",
+   "sources": [
+    "src/learningContext/ConceptLinks.tsx"
+   ]
+  },
+  {
+   "id": "jo-outline",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "上一课、下一课、课程目录",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "catalog",
+    "recap"
+   ],
+   "component": "目录、NextUp",
+   "sources": [
+    "src/learning/courses/CourseOutline.tsx",
+    "src/learning/courses/CourseCatalog.tsx"
+   ]
+  },
+  {
+   "id": "jo-free",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "自由探索（不做题）",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "menu"
+   ],
+   "component": "“⋯”菜单：自由模式",
+   "sources": [
+    "src/learning/courses/CourseWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "jo-reset",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "重置本课程进度",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "menu"
+   ],
+   "component": "“⋯”菜单：重置进度",
+   "sources": [
+    "src/learning/courses/CourseWorkspace.tsx"
+   ]
+  },
+  {
+   "id": "jo-loop",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "“接下来做什么”的提示",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap"
+   ],
+   "component": "NextUp",
+   "sources": [
+    "src/learningLoop/LearningLoop.tsx",
+    "src/learningContext/ActivityLoop.tsx"
+   ]
+  },
+  {
+   "id": "jo-session",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "本次学习过程回顾：预测、观察、练习、改正过的错误",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap",
+    "me"
+   ],
+   "component": "Recap；我的 → 本单元",
+   "sources": [
+    "src/learning/SessionReview.tsx",
+    "src/learningContext/ProcessReview.tsx"
+   ]
+  },
+  {
+   "id": "jo-analysis",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "学习分析：最近的对错、建议再看的主题",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap",
+    "me"
+   ],
+   "component": "Recap；我的 → 本单元",
+   "sources": [
+    "src/learningContext/AnalysisAccess.tsx",
+    "src/intelligence/Access.tsx",
+    "src/intelligence/Panel.tsx"
+   ]
+  },
+  {
+   "id": "jo-videos",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "相关视频（点击后才加载，按语言筛选）",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap"
+   ],
+   "component": "延伸资源",
+   "sources": [
+    "src/intelligence/VideoArea.tsx",
+    "src/learningContext/ReviewResources.tsx"
+   ]
+  },
+  {
+   "id": "jo-readings",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "阅读资料",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "recap"
+   ],
+   "component": "延伸资源",
+   "sources": [
+    "src/learningContext/ReviewResources.tsx"
+   ]
+  },
+  {
+   "id": "jo-reassess",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "再测（针对答错过的内容）",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "posttest",
+    "review"
+   ],
+   "component": "PredictQuestion；复习",
+   "sources": [
+    "src/intelligence/ReassessmentArea.tsx"
+   ]
+  },
+  {
+   "id": "jo-exercises",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "找更多练习，选难度",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "practice",
+    "recap"
+   ],
+   "component": "PracticeLadder；延伸资源",
+   "sources": [
+    "src/exercises/ExerciseDiscovery.tsx"
+   ]
+  },
+  {
+   "id": "jo-exercise-difficulty",
+   "generation": "M2.5–M5.1 · 课程和练习",
+   "name": "练习难度分级",
+   "units": [
+    "ui:seven-stage-journey",
+    "ui:original-journey"
+   ],
+   "place": [
+    "practice"
+   ],
+   "component": "PracticeLadder",
+   "sources": [
+    "src/exercises/ExerciseDiscovery.tsx"
+   ]
+  },
+  {
+   "id": "ac-login",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "登录、退出（仅全栈版）",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 账号",
+   "sources": [
+    "src/account/AccountPanel.tsx",
+    "src/account/ScopeBoundary.tsx"
+   ]
+  },
+  {
+   "id": "ac-sync",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "学习进度同步和重试",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 账号",
+   "sources": [
+    "src/account/AccountJourney.tsx",
+    "src/account/Dashboard.tsx"
+   ]
+  },
+  {
+   "id": "ac-history",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "账号学习记录",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 学习记录",
+   "sources": [
+    "src/account/Dashboard.tsx"
+   ]
+  },
+  {
+   "id": "ac-import",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "把本浏览器的记录导入账号",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 我的数据",
+   "sources": [
+    "src/review/ImportPanel.tsx"
+   ]
+  },
+  {
+   "id": "ac-export",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "导出我的数据",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 我的数据",
+   "sources": [
+    "src/account/Dashboard.tsx",
+    "src/pages/MyLearning.tsx"
+   ]
+  },
+  {
+   "id": "ac-delete",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "删除我的数据",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 我的数据",
+   "sources": [
+    "src/account/Dashboard.tsx",
+    "src/pages/MyLearning.tsx"
+   ]
+  },
+  {
+   "id": "ac-privacy",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "隐私选择（统计默认关闭）",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "settings"
+   ],
+   "component": "设置",
+   "sources": [
+    "src/analytics/PrivacyChoices.tsx"
+   ]
+  },
+  {
+   "id": "ac-feedback",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "产品反馈（只存在本机）",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "settings",
+    "menu"
+   ],
+   "component": "设置；“⋯”菜单：报告内容错误",
+   "sources": [
+    "src/demo/Feedback.tsx"
+   ]
+  },
+  {
+   "id": "ho-landing",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "首页介绍和推荐起点",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "home"
+   ],
+   "component": "首页：先学这两个",
+   "sources": [
+    "src/demo/Landing.tsx",
+    "src/demo/DerivativePath.tsx"
+   ]
+  },
+  {
+   "id": "ho-language",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "中英文切换",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "settings"
+   ],
+   "component": "设置",
+   "sources": [
+    "src/app/SiteNavigation.tsx",
+    "src/components/layout/Header.tsx",
+    "src/pages/Settings.tsx"
+   ]
+  },
+  {
+   "id": "ho-theme",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "深浅色主题",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "settings"
+   ],
+   "component": "设置",
+   "sources": [
+    "src/components/layout/Header.tsx",
+    "src/pages/Settings.tsx"
+   ]
+  },
+  {
+   "id": "ho-notices",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "内容说明（模型范围、审核状态、机器翻译提示、静态版说明）",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "about"
+   ],
+   "component": "关于这些内容",
+   "sources": [
+    "src/intelligence/ContentReviewNotice.tsx",
+    "src/intelligence/PublicationNotice.tsx",
+    "src/i18n/GeneratedLanguageNotice.tsx",
+    "src/static/StaticNotice.tsx",
+    "src/pages/ReviewStatus.tsx"
+   ]
+  },
+  {
+   "id": "ho-subject-tabs",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "四个实验室标签",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog"
+   ],
+   "component": "目录（由分类数据生成），旧链接转到科目页",
+   "sources": [
+    "src/app/SubjectNavigation.tsx"
+   ]
+  },
+  {
+   "id": "ho-tier",
+   "generation": "M4.5–M5.2 · 账号、数据和首页",
+   "name": "“Pro / 基础教育”层级",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog"
+   ],
+   "component": "改为每个单元的难度：入门、进阶、挑战",
+   "sources": [
+    "src/curriculum/TierNavigation.tsx"
+   ]
+  },
+  {
+   "id": "pl-learning-time",
+   "generation": "M6 · 平台",
+   "name": "学习时长、连续天数、目标、导出、删除",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 学习时长",
+   "sources": [
+    "src/learningTime/components.tsx"
+   ]
+  },
+  {
+   "id": "pl-live",
+   "generation": "M6 · 平台",
+   "name": "正在计时的小标志",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的 → 学习时长（单元页不再显示）",
+   "sources": [
+    "src/learningTime/LiveIndicator.tsx"
+   ]
+  },
+  {
+   "id": "pl-review",
+   "generation": "M6 · 平台",
+   "name": "复习队列，每项写明原因",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "review"
+   ],
+   "component": "复习",
+   "sources": [
+    "src/pages/Review.tsx",
+    "src/review/NextReview.tsx"
+   ]
+  },
+  {
+   "id": "pl-return",
+   "generation": "M6 · 平台",
+   "name": "离开几天后的“从这里继续”",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "home"
+   ],
+   "component": "首页：接着学",
+   "sources": [
+    "src/review/ReturnPanel.tsx"
+   ]
+  },
+  {
+   "id": "pl-today",
+   "generation": "M6 · 平台",
+   "name": "今日内容：接着学、待复习、目标",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "home"
+   ],
+   "component": "首页",
+   "sources": [
+    "src/pages/TodayDashboard.tsx"
+   ]
+  },
+  {
+   "id": "pl-my-learning",
+   "generation": "M6 · 平台",
+   "name": "我的学习：已完成、进行中",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "me"
+   ],
+   "component": "我的",
+   "sources": [
+    "src/pages/MyLearning.tsx"
+   ]
+  },
+  {
+   "id": "pl-catalog",
+   "generation": "M6 · 平台",
+   "name": "目录：搜索、筛选、科目和主题",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog"
+   ],
+   "component": "目录",
+   "sources": [
+    "src/pages/Catalog.tsx",
+    "src/pages/ContentCard.tsx",
+    "src/pages/TopicList.tsx"
+   ]
+  },
+  {
+   "id": "pl-topic",
+   "generation": "M6 · 平台",
+   "name": "主题页：说明、先学什么、资源",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog"
+   ],
+   "component": "目录 → 主题",
+   "sources": [
+    "src/pages/Topic.tsx",
+    "src/pages/Hubs.tsx"
+   ]
+  },
+  {
+   "id": "pl-map",
+   "generation": "M6 · 平台",
+   "name": "知识地图",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog"
+   ],
+   "component": "目录：地图视图",
+   "sources": [
+    "src/pages/CatalogMap.tsx"
+   ]
+  },
+  {
+   "id": "pl-paths",
+   "generation": "M6 · 平台",
+   "name": "推荐学习路线",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "catalog",
+    "home"
+   ],
+   "component": "目录：路线；首页",
+   "sources": [
+    "src/pages/LearningPaths.tsx"
+   ]
+  },
+  {
+   "id": "pl-onboarding",
+   "generation": "M6 · 平台",
+   "name": "第一次使用的引导（兴趣、目标）",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "home"
+   ],
+   "component": "首页：先学这两个；小提示",
+   "sources": [
+    "src/pages/Onboarding.tsx"
+   ]
+  },
+  {
+   "id": "pl-settings",
+   "generation": "M6 · 平台",
+   "name": "设置：动效、目标、数据",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "settings"
+   ],
+   "component": "设置",
+   "sources": [
+    "src/pages/Settings.tsx"
+   ]
+  },
+  {
+   "id": "pl-not-found",
+   "generation": "M6 · 平台",
+   "name": "找不到页面时的去处",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "shell"
+   ],
+   "component": "外壳",
+   "sources": [
+    "src/pages/NotFound.tsx"
+   ]
+  },
+  {
+   "id": "le-steps",
+   "generation": "M6、C1 · 交互课",
+   "name": "分步播放，可前进、后退、跳回",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "shell"
+   ],
+   "component": "UnitShell、StepList",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-predict",
+   "generation": "M6、C1 · 交互课",
+   "name": "先预测再看",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "predict"
+   ],
+   "component": "PredictQuestion",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-animation",
+   "generation": "M6、C1 · 交互课",
+   "name": "逐帧动画：播放、单步、键盘左右键",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "visualize"
+   ],
+   "component": "Timeline",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx",
+    "src/interactive/primitives/kit.tsx"
+   ]
+  },
+  {
+   "id": "le-widgets",
+   "generation": "M6、C1 · 交互课",
+   "name": "可操作的图：曲线、网格、矩阵、网络、状态机、时序、场、3D 小球、概念图",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "visualize",
+    "explore"
+   ],
+   "component": "primitives 适配器",
+   "sources": [
+    "src/interactive/primitives/index.tsx",
+    "src/interactive/primitives/Plot2D.tsx",
+    "src/interactive/primitives/Grid.tsx",
+    "src/interactive/primitives/MatrixView.tsx",
+    "src/interactive/primitives/Network.tsx",
+    "src/interactive/primitives/StateMachine.tsx",
+    "src/interactive/primitives/Sequence.tsx",
+    "src/interactive/primitives/Field2D.tsx",
+    "src/interactive/primitives/Balls3D.tsx",
+    "src/interactive/primitives/Balls3DScene.tsx",
+    "src/interactive/primitives/ConceptMap.tsx",
+    "src/interactive/primitives/Lanes.tsx",
+    "src/interactive/primitives/ParamSim.tsx"
+   ]
+  },
+  {
+   "id": "le-content",
+   "generation": "M6、C1 · 交互课",
+   "name": "187 节课各自的图和讲解",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "visualize",
+    "explore",
+    "explain"
+   ],
+   "component": "每课一个适配器",
+   "sources": [
+    "src/interactive/lessons/common.tsx",
+    "src/interactive/lessons/parts.tsx"
+   ]
+  },
+  {
+   "id": "le-feedback",
+   "generation": "M6、C1 · 交互课",
+   "name": "按选项给出的反馈",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "practice"
+   ],
+   "component": "Feedback",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-hint",
+   "generation": "M6、C1 · 交互课",
+   "name": "提示",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "practice"
+   ],
+   "component": "HintLadder",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-reset-step",
+   "generation": "M6、C1 · 交互课",
+   "name": "重做这一步",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "menu"
+   ],
+   "component": "“⋯”菜单",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-summary",
+   "generation": "M6、C1 · 交互课",
+   "name": "小结和相关内容",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "recap"
+   ],
+   "component": "Recap、NextUp",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "la-predict",
+   "generation": "M6、C1 · 实验台",
+   "name": "实验前先猜想",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "predict"
+   ],
+   "component": "PredictQuestion",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-bench",
+   "generation": "M6、C1 · 实验台",
+   "name": "29 个实验的装置和操作",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench + 实验适配器",
+   "sources": [
+    "src/lab/bench/LabBench.tsx",
+    "src/lab/experiments/parts.tsx"
+   ]
+  },
+  {
+   "id": "la-instruments",
+   "generation": "M6、C1 · 实验台",
+   "name": "仪器读数、波形、真值表",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "Readout、Panels",
+   "sources": [
+    "src/lab/experiments/parts.tsx",
+    "src/lab/experiments/logic/Waveform.tsx"
+   ]
+  },
+  {
+   "id": "la-notebook",
+   "generation": "M6、C1 · 实验台",
+   "name": "实验记录和结论",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench：你的记录、你发现了什么",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-undo",
+   "generation": "M6、C1 · 实验台",
+   "name": "撤销、重做",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-levels",
+   "generation": "M6、C1 · 实验台",
+   "name": "关卡",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "目标列表",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-checks",
+   "generation": "M6、C1 · 实验台",
+   "name": "自动检查目标是否达成",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab"
+   ],
+   "component": "LabWorkbench：目标",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-safety",
+   "generation": "M6、C1 · 实验台",
+   "name": "安全提示",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab",
+    "intro"
+   ],
+   "component": "Feedback（提示）",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "la-report",
+   "generation": "M6、C1 · 实验台",
+   "name": "导出实验报告",
+   "units": [
+    "ui:lab-bench"
+   ],
+   "place": [
+    "lab",
+    "menu"
+   ],
+   "component": "LabWorkbench；“⋯”菜单",
+   "sources": [
+    "src/lab/bench/LabBench.tsx"
+   ]
+  },
+  {
+   "id": "dv-evidence",
+   "generation": "开发者内容",
+   "name": "学习证据、内部编号、版本、哈希、事件记录",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "dev"
+   ],
+   "component": "/dev/unit/:id",
+   "sources": [
+    "src/learning/SessionReview.tsx",
+    "src/learningContext/AnalysisAccess.tsx"
+   ]
+  },
+  {
+   "id": "dv-shadow",
+   "generation": "开发者内容",
+   "name": "复习模型和影子模型对比",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "dev"
+   ],
+   "component": "/dev/…",
+   "sources": [
+    "src/review/ShadowView.tsx"
+   ]
+  },
+  {
+   "id": "dv-gateway",
+   "generation": "开发者内容",
+   "name": "AI 网关的本地演示和逐次同意",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "dev"
+   ],
+   "component": "/dev/…",
+   "sources": [
+    "src/assistant/MockGateway.tsx",
+    "src/assistant/MockGatewayAccess.tsx",
+    "src/assistant/ExternalPreview.tsx",
+    "src/assistant/ExternalPreviewAccess.tsx"
+   ]
+  },
+  {
+   "id": "dv-showcase",
+   "generation": "开发者内容",
+   "name": "架构展示页、ML 实验页",
+   "units": [
+    "site"
+   ],
+   "place": [
+    "dev"
+   ],
+   "component": "/dev/…",
+   "sources": [
+    "src/developer/architecture/Showcase.tsx",
+    "src/developer/MLLab.tsx"
+   ]
+  }
+ ],
+ "helpers": {
+  "src/app/App.tsx": "启动",
+  "src/app/LegacyApp.tsx": "旧外壳，U1.3 后删除",
+  "src/app/ProductApp.tsx": "启动",
+  "src/app/Workspace.tsx": "旧外壳，U1.3 后删除",
+  "src/app/router.tsx": "路由",
+  "src/main.tsx": "启动",
+  "src/components/RuntimeBoundary.tsx": "出错时的保护",
+  "src/platform/LabWorkspace.tsx": "旧外壳，U1.3 后删除",
+  "src/local/LocalMvp.tsx": "本地启动方式",
+  "src/visualModules/Access.tsx": "按需加载",
+  "src/interactive/LessonRoute.tsx": "路由",
+  "src/lab/LabRoute.tsx": "路由",
+  "src/pages/ui.tsx": "通用小工具",
+  "src/interactive/primitives/Invalid.tsx": "数据不对时的提示",
+  "src/experiments/components/LorentzCanvas.tsx": "现在已没有页面使用（由 WorkspaceCanvas 代替）",
+  "src/interactive/primitives/CodeStepper.tsx": "现在没有页面使用；代码面板会复用",
+  "src/interactive/primitives/Waveform.tsx": "现在没有页面使用",
+  "src/interactive/primitives/gallery.tsx": "组件演示，没有页面使用"
+ }
+}

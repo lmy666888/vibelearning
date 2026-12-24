@@ -4,16 +4,19 @@
     {"id": "deterministic", "pattern": "确定性|\\bdeterministic\\b", "allow": ["toc-subset-construction", "toc-turing-machine", "toc-halting", "compilers-lexer", "alg-random-min-cut", "alg-sat-reduction", "sm-*", "dist-*", "cons-*"]},
     {"id": "formative", "pattern": "形成性|\\bformative\\b"},
     {"id": "snapshot", "pattern": "快照|\\bsnapshots?\\b", "allow": ["db-*", "dist-*", "cons-*", "raft-*"]},
-    {"id": "evidence", "pattern": "学习证据|所需证据|证据存储|learning evidence|required evidence|evidence storage"},
-    {"id": "pretest", "pattern": "前测|\\bpre-?test\\b|\\breassessment\\b"},
-    {"id": "transfer", "pattern": "迁移练习|迁移再练习|迁移题|\\btransfer (?:practice|question|exercise)\\b"},
-    {"id": "tier", "pattern": "Pro ?专业学习|Pro ?表示课程深度|基础教育 ?· ?预留|Pro is curriculum depth|Foundations · reserved"},
+    {"id": "evidence", "pattern": "证据|\\bevidence\\b", "allow": ["by-*"]},
+    {"id": "pretest", "pattern": "前测|再评估|\\bpre-?test\\b|\\breassessment\\b"},
+    {"id": "transfer", "pattern": "迁移(?:再)?(?:练习|题|检查|问题)|\\btransfer (?:practice|question|exercise|check)\\b"},
+    {"id": "tier", "pattern": "(?<![\\w-])Pro(?![\\w-])|基础教育|Foundations · reserved"},
     {"id": "fingerprint", "pattern": "fnv1a|\\b(?:math|ml|cs|physics)-[a-z-]+:[0-9a-z-]+"},
     {"id": "gemini", "pattern": "Gemini", "allow": ["ob-catch"]},
     {"id": "json", "pattern": "\\bJSON\\b", "allow": ["reverse-linked-list", "binary-tree-traversal", "min-heap"]},
     {"id": "payload", "pattern": "\\bpayload\\b", "allow": ["net-*", "sec-*", "syssec-*"]},
     {"id": "activity-id", "pattern": "activity ?ID|课程 ID"},
-    {"id": "model-disclaimer", "pattern": "教学模型|非真实硬件遥测|不(?:代表|构成|授予)掌握|不会授予掌握|teaching model|not (?:a )?mastery|No mastery certification|hardware telemetry"},
-    {"id": "local-mode", "pattern": "本地确定|本地形成|MVP\\b|registered model|已注册模型"}
+    {"id": "model-disclaimer", "pattern": "教学模型|非真实硬件遥测|不(?:代表|构成|授予)掌握|不会授予掌握|teaching model|not (?:a )?mastery|No mastery certification|hardware telemetry|未经校准|\\buncalibrated\\b"},
+    {"id": "local-mode", "pattern": "本地确定|本地形成|MVP\\b|registered model|已注册模型"},
+    {"id": "invariant", "pattern": "不变量|\\binvariants?\\b", "allow": ["ss-*"]},
+    {"id": "activity-word", "pattern": "\\bactivity\\b", "allow": ["cv-leak"]},
+    {"id": "checkpoint", "pattern": "\\bcheckpoint\\b|检查点", "allow": ["db-recovery"]}
   ]
 }

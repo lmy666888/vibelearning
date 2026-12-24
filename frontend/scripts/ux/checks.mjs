@@ -3,7 +3,7 @@
  * Self-contained on purpose (Playwright serialises it), so there are no imports.
  */
 export function inspect({touch,phone,terms,contrast}){
- const vw=document.documentElement.clientWidth,sx=scrollX,sy=scrollY,out=[],SKIP='.monaco-editor,script,style,noscript,option,title,desc,#ux-boxes';
+ const vw=document.documentElement.clientWidth,sx=scrollX,sy=scrollY,out=[],SKIP='[inert],.monaco-editor,script,style,noscript,option,title,desc,#ux-boxes';
  const SHELL='.app-shell,.subject-navigation,.site-navigation,.workspace-bar,.demo-skip,.demo-privacy,.demo-feedback,footer';
  const cls=e=>{const c=(e.getAttribute?.('class')??'').trim().split(/\s+/).filter(x=>x&&!/\d{3,}|[[\]:]/.test(x)).slice(0,2);return e.tagName.toLowerCase()+c.map(x=>'.'+x).join('');};
  const path=e=>{const p=[];for(let n=e,i=0;n&&n.nodeType===1&&n!==document.body&&i<4;n=n.parentElement,i++)p.unshift(cls(n));return p.join('>');};

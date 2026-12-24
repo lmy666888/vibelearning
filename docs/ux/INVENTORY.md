@@ -2,6 +2,8 @@
 
 由 `node scripts/ux/report.mjs --inventory` 从实际打开的页面生成，共 263 项。机器可读版本：[inventory.json](inventory.json)。
 
+全部功能的清单（图 2、M1–M5、M6、C1）和每项功能的新位置：[FEATURE_MAP.md](FEATURE_MAP.md)。
+
 ## 按界面类型
 
 | 界面 | 项数 | 外壳 | 有哪些功能 |

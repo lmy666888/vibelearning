@@ -1,0 +1,18 @@
+{
+ "activity-id": 2,
+ "activity-word": 37,
+ "checkpoint": 18,
+ "deterministic": 66,
+ "evidence": 162,
+ "formative": 20,
+ "gemini": 39,
+ "invariant": 23,
+ "json": 41,
+ "local-mode": 20,
+ "model-disclaimer": 50,
+ "payload": 2,
+ "pretest": 54,
+ "snapshot": 140,
+ "tier": 9,
+ "transfer": 11
+}
