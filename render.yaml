@@ -1,0 +1,57 @@
+# Render Blueprint for the invited beta. Setup steps: docs/m7/02_RUNBOOK.md. Prices: docs/m7/01_HOSTING_DECISION.md.
+# Nothing deploys by itself: autoDeployTrigger is off, and deploys start from the manual GitHub workflow.
+# No secret values belong in this file. `sync: false` asks the owner in the dashboard; `generateValue` is made by Render.
+databases:
+  - name: vibelearning-db
+    plan: 0.1c-256mb          # $6/month
+    diskSizeGB: 1             # $0.30/month. Without this line Render allocates 15 GB. It can grow but never shrink.
+    storageAutoscalingEnabled: false
+    postgresMajorVersion: "17"
+    databaseName: vibelearning
+    user: vl_owner
+    region: oregon            # Cannot be changed later. Keep all three regions the same.
+    ipAllowList: []           # No access from the internet; opened briefly for a backup (runbook).
+services:
+  - type: web
+    name: vibelearning
+    runtime: docker
+    plan: 0.5c-512mb          # $7/month
+    region: oregon
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    branch: main
+    autoDeployTrigger: "off"
+    numInstances: 1
+    healthCheckPath: /api/live
+    envVars:
+      - {key: PORT, value: "8080"}
+      - {key: AI_ENV, value: production}
+      - {key: AI_ENABLED, value: "false"}
+      - {key: M52_ENABLED, value: "true"}
+      - {key: M52_PROFILE, value: hosted}
+      - {key: M52_BETA_TENANT_ID, value: "bbf4bfa6-b681-4f6d-8430-7547d50cb2b2"}
+      - {key: M52_DB_HOST, fromDatabase: {name: vibelearning-db, property: host}}
+      - {key: M52_DB_PORT, fromDatabase: {name: vibelearning-db, property: port}}
+      - {key: M52_DB_NAME, fromDatabase: {name: vibelearning-db, property: database}}
+      - {key: VL_APP_PASSWORD, generateValue: true}
+      - {key: M52_SESSION_ENCRYPTION_KEY, generateValue: true}
+      - {key: OPS_METRICS_TOKEN, generateValue: true}
+      - {key: M52_GOOGLE_CLIENT_ID, sync: false}
+      - {key: M52_GOOGLE_CLIENT_SECRET, sync: false}
+  - type: cron
+    name: vibelearning-job
+    runtime: docker
+    plan: 0.5c-512mb          # billed per second, at least $1/month
+    region: oregon
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    dockerCommand: python -m app.hosted_job
+    branch: main
+    autoDeployTrigger: "off"
+    schedule: "*/15 * * * *"
+    envVars:
+      - {key: M52_DB_HOST, fromDatabase: {name: vibelearning-db, property: host}}
+      - {key: M52_DB_PORT, fromDatabase: {name: vibelearning-db, property: port}}
+      - {key: M52_DB_NAME, fromDatabase: {name: vibelearning-db, property: database}}
+      - {key: VL_ETL_PASSWORD, generateValue: true}
+      - {key: WEB_HOSTPORT, fromService: {type: web, name: vibelearning, property: hostport}}

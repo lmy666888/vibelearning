@@ -72,3 +72,27 @@ test('persona 2: a signed-in student preparing for an exam works through todayâ€
  await expect.poll(async()=>page.evaluate(async()=>((await(await fetch('/api/v1/learning/export')).json()).data.event_outbox as {event_type:string}[]).filter(e=>e.event_type==='time_segment').length),{timeout:20_000}).toBeGreaterThan(0);
  await etl(page);
 });
+
+test('records made before signing in reach the account only after preview and consent',async({context,page})=>{
+ const local=(k:string)=>page.evaluate(k=>localStorage.getItem(k),k),KEY='vibelearning.learning-evidence.v1:anonymous';
+ // Signed out: practise one lesson; seed a second one, as if a sibling had used this browser.
+ await page.goto(base+'/interactive/pl-stack-heap?review=1');await answerUntilRight(page);
+ await expect.poll(async()=>(await local(KEY))?.includes('pl-stack-heap')??false).toBe(true);
+ await page.evaluate(k=>{const a=JSON.parse(localStorage.getItem(k)!);a.push({id:crypto.randomUUID(),eventVersion:3,eventType:'answer_submitted',occurredAt:Date.now()-86400000,payload:{contentId:'bst',correct:true,attempts:1,hintUsed:false}});localStorage.setItem(k,JSON.stringify(a));},KEY);
+ const uploads:string[]=[];page.on('request',r=>{if(r.url().endsWith('/v3/events'))uploads.push(r.postData()??'');});
+ await login(context,page);const attempts=async(id:string)=>((await serverReview(page)).concepts.find((c:{concept:string})=>c.concept===id)?.attempts??0) as number;
+ const before=await attempts('pl-stack-heap'),copy=await local(KEY);expect(await attempts('bst')).toBe(0);
+
+ await page.goto(base+'/me');const box=page.getByTestId('import-local');await box.locator('summary').click();
+ const go=box.getByRole('button',{name:'Import',exact:true});await expect(go).toBeDisabled();
+ await box.getByRole('checkbox',{name:/^BST/}).uncheck();
+ expect(uploads.filter(b=>b.includes('pl-stack-heap'))).toEqual([]);
+ await box.getByLabel(/These records are mine/).check();if(env.M65_SCREENSHOTS)await box.screenshot({path:env.M65_SCREENSHOTS+'/m70-import.png'});await go.click();
+ await expect(page.getByTestId('import-result')).toHaveAttribute('data-status','done');
+ const after=await attempts('pl-stack-heap');expect(after).toBeGreaterThan(before);expect(await attempts('bst')).toBe(0);expect(await local(KEY)).toBe(copy);
+
+ // The browser forgets it already imported: sending the same records again changes nothing.
+ await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('vibelearning.local-import')).forEach(k=>localStorage.removeItem(k)));
+ await page.reload();await box.locator('summary').click();await box.getByRole('checkbox',{name:/^BST/}).uncheck();await box.getByLabel(/These records are mine/).check();await go.click();
+ await expect(page.getByTestId('import-result')).toHaveAttribute('data-status','done');expect(await attempts('pl-stack-heap')).toBe(after);
+});

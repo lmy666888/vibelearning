@@ -11,8 +11,15 @@ if not log.handlers:
 log.setLevel(logging.INFO)
 log.propagate=False
 
+def runtime_event(state,error=None):
+    """Account start-up record. Only our own fixed error codes are logged, never driver or library messages."""
+    from app.learning_sync.local_gate import GateError
+    from app.learning_sync.service import SyncError
+    code=error.code if isinstance(error,SyncError) else str(error) if isinstance(error,GateError) else type(error).__name__ if error else None
+    log.info(json.dumps(dict(version=1,event='account_runtime',state=state,code=code),separators=(',',':')))
+
 def route_group(path):
-    for prefix,name in (('/api/v1/learning/','learning'),('/api/assistant/','assistant'),('/api/v2/cs/','cs'),('/api/ai/','legacy_ai')):
+    for prefix,name in (('/api/v1/learning/','learning'),('/api/auth/','auth'),('/api/assistant/','assistant'),('/api/v2/cs/','cs'),('/api/ai/','legacy_ai')):
         if path.startswith(prefix):return name
     return 'other'
 

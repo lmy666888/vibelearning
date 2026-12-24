@@ -1,3 +1,4 @@
+import {STATIC} from '../../deployment';
 import {t,l,useLocale,errorText} from '../../i18n/index';
 import {useEffect,useState} from 'react';
 import type {AlgorithmTrace,TraceStep} from '../core/contracts';
@@ -7,7 +8,7 @@ export function DeterministicTutor({trace,step,seek}:{trace:AlgorithmTrace;step:
  const [choice,setChoice]=useState(''),[feedback,setFeedback]=useState(''),[hint,setHint]=useState(false),[topic,setTopic]=useState('step');const c=checkpoint(trace);
  useEffect(()=>{setChoice('');setFeedback('');setHint(false);setTopic('step');},[trace.traceId]);
  const facts=executionContext(trace,step.index,c.question);
- return <section className="lab-section cs-tutor" aria-label={t("cs:cs_learning_tutor")}><span className="lab-badge">{t("cs:deterministic_learning_guide")}</span><h2>{t("cs:trace_tutor")}</h2><p className="cs-ai-status" role="note">{t("cs:live_ai_is_disabled_for_cs_lab_no_model_request_is_sent_explanations_and_prediction_assessment_")}</p><button disabled aria-disabled="true">{t("cs:ask_live_ai_unavailable")}</button>
+ return <section className="lab-section cs-tutor" aria-label={t("cs:cs_learning_tutor")}><span className="lab-badge">{t("cs:deterministic_learning_guide")}</span><h2>{t("cs:trace_tutor")}</h2><p className="cs-ai-status" role="note">{t("cs:live_ai_is_disabled_for_cs_lab_no_model_request_is_sent_explanations_and_prediction_assessment_")}</p>{!STATIC&&<button disabled aria-disabled="true">{t("cs:ask_live_ai_unavailable")}</button>}
  <label htmlFor="cs-guide-topic">{t("cs:explore_this_snapshot")}</label><select id="cs-guide-topic" value={topic} onChange={e=>setTopic(e.target.value)}><option value="step">{t("cs:explain_current_step")}</option><option value="variables">{t("cs:explain_variables_pointers")}</option><option value="invariants">{t("cs:explain_invariants")}</option><option value="hint">{t("cs:give_a_hint")}</option></select>
  {topic==='step'&&<p>{l(step.explanation)}</p>}
  {topic==='variables'&&<ul>{Object.entries(facts.variables).map(([k,v])=><li key={k}><code>{k}</code> = {v===null?t("cs:null_no_reference"):String(v)}{['head','prev','curr','nextNode'].includes(k)?` · ${{head:t("cs:original_entry_reference"),prev:t("cs:head_of_the_reversed_prefix"),curr:t("cs:next_node_to_process"),nextNode:t("cs:saved_original_successor")}[k]}`:''}</li>)}</ul>}

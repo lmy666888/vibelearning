@@ -9,6 +9,8 @@ import {applyDocumentPreferences,usePreferences} from '../settings/preferences';
 import {PublicationNotice} from '../intelligence/PublicationNotice';
 import {accountStore} from '../account/state';
 import {useLocale} from '../i18n/core';
+import {STATIC} from '../deployment';
+import {StaticFooter} from '../static/StaticNotice';
 import '../design/tokens.css';
 import '../pages/pages.css';
 
@@ -33,16 +35,13 @@ const wait=(node:ReactNode)=> <Suspense fallback={<PageLoading/>}>{node}</Suspen
 
 /** Lab workspaces must fit one screen: they show the site links inline in their own toolbar row. */
 export const isWorkspace=(search:string,pathname:string)=>pathname==='/'&&['lab','demo','context','experiment'].some(k=>new URLSearchParams(search).has(k));
-export const darkOnly=(pathname:string,search:string,signedIn:boolean)=>pathname==='/'&&(!signedIn||!!search)||pathname.startsWith('/lab/');
 function SkipLink(){const zh=useLocale()==='zh-CN';return <a className="demo-skip" href="#demo-main">{zh?'跳至学习内容':'Skip to learning'}</a>;}
 function Layout(){
- const navigate=useNavigate(),location=useLocation(),{theme:chosen,motion}=usePreferences(),signedIn=useStore(accountStore,s=>!!s.account);
- // The original workspaces and the demo landing are drawn for a dark page only.
- const theme=darkOnly(location.pathname,location.search,signedIn)?'dark':chosen;
+ const navigate=useNavigate(),location=useLocation(),{theme,motion}=usePreferences();
  useLayoutEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
  // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
  useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
- useEffect(()=>{void import('../review/upload').then(m=>m.installUploader());},[]);
+ useEffect(()=>{if(import.meta.env.VITE_DEPLOYMENT!=='static')void import('../review/upload').then(m=>m.installUploader());},[]);
  const go=(to:string)=>{navigate(to);};
  return <>
   <SkipLink/>
@@ -50,6 +49,7 @@ function Layout(){
   {!isWorkspace(location.search,location.pathname)&&<SiteNavigation/>}
   <Outlet/>
   <PublicationNotice/>
+  {STATIC&&!isWorkspace(location.search,location.pathname)&&<StaticFooter/>}
  </>;
 }
 /** Chunk-load and render failures stay inside the page chrome with a recovery action. */

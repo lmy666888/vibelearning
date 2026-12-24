@@ -1,3 +1,5 @@
+import {STATIC} from '../../deployment';
+import {comparePublicSample} from './compare';
 import {learningStorage} from '../../sync/scope';
 import {evidence} from '../../intelligence/evidence';
 import {journey} from '../../learning/progress';
@@ -21,11 +23,18 @@ export function PracticePanel({id,onVariantChange}:{id:ProblemId;onVariantChange
    if(controller.signal.aborted)return;setResult(r);if(!storage.namespace&&id==='reverse-linked-list'&&r.status!=='completed'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);
    if(r.status==='completed'){
     setPhase('comparing');
+    const record=(outcome:'matches'|'different'|'format')=>{
+     if(controller.signal.aborted)return;setComparison(outcome);
+     if(storage.namespace||id!=='reverse-linked-list'||startedRevision!==revision.current)return;
+     evidence.record('cs','practice',outcome==='format'?'incomplete':outcome==='matches'?'correct':'incorrect',sample as 0|1,evidenceTicket);
+     if(sample===0&&outcome==='matches')journey.practice('cs',ticket);
+    };
     try{
+     if(STATIC){const c=comparePublicSample(id,sample,r.stdout);record(c);return;}
      const response=await fetch('/api/v2/cs/practice/compare',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(5000)]),body:JSON.stringify({mode:r.mode,problemId:id,sampleIndex:sample,stdout:r.stdout})});
      const text=await response.text();if(text.length>4096)throw Error();const c=JSON.parse(text);
      if(!response.ok||c.mode!==r.mode||c.official!==false||typeof c.matchesPublicSample!=='boolean'||typeof c.validOutputFormat!=='boolean')throw Error();
-     if(!controller.signal.aborted){setComparison(c.validOutputFormat?(c.matchesPublicSample?'matches':'different'):'format');if(!storage.namespace&&id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice',c.validOutputFormat?(c.matchesPublicSample?'correct':'incorrect'):'incomplete',sample as 0|1,evidenceTicket);if(!storage.namespace&&id==='reverse-linked-list'&&sample===0&&startedRevision===revision.current&&c.validOutputFormat&&c.matchesPublicSample)journey.practice('cs',ticket);}
+     record(c.validOutputFormat?(c.matchesPublicSample?'matches':'different'):'format');
     }catch{if(!controller.signal.aborted){setComparison('unavailable');if(!storage.namespace&&id==='reverse-linked-list'&&startedRevision===revision.current)evidence.record('cs','practice','incomplete',sample as 0|1,evidenceTicket);}}
    }
   }catch{if(!controller.signal.aborted)setResult({mode:'browser_practice_v1',status:'load_error',stdout:'',stderr:'',wallMs:0,python:''});}
@@ -36,7 +45,7 @@ export function PracticePanel({id,onVariantChange}:{id:ProblemId;onVariantChange
  {id.startsWith('tree-')&&<label>{t('judge:traversal_coding_variant')}<select disabled={busy} aria-label={t('judge:traversal_coding_variant')} value={id.slice(5)} onChange={e=>onVariantChange(e.target.value as 'preorder'|'inorder'|'postorder')}>{['preorder','inorder','postorder'].map(o=><option key={o} value={o}>{l(o)}</option>)}</select></label>}
  <CSCodeEditor practice problemId={`practice-${id}`} value={source} onChange={edit} onRun={()=>void run()} onSubmit={()=>{}}/>
  <p role="status">{t(saved?'judge:practice_saved':'judge:practice_unsaved')}</p><label>{t('judge:practice_sample')}<select aria-label={t('judge:practice_sample')} disabled={busy} value={sample} onChange={e=>{revision.current++;setSample(Number(e.target.value));setChanged(true);}}>{p.examples.map((_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label>
- <div className="lab-button-row"><button className="primary" disabled={busy||!source.trim()} onClick={()=>void run()}>{t('judge:practice_run')}</button><button disabled={!busy} onClick={stop}>{t('judge:practice_stop')}</button><button disabled aria-disabled="true">{t('judge:official_submit_unavailable')}</button><button disabled={busy} onClick={()=>setReplace(true)}>{t('judge:practice_load_starter')}</button></div>
+ <div className="lab-button-row"><button className="primary" disabled={busy||!source.trim()} onClick={()=>void run()}>{t('judge:practice_run')}</button><button disabled={!busy} onClick={stop}>{t('judge:practice_stop')}</button>{!STATIC&&<button disabled aria-disabled="true">{t('judge:official_submit_unavailable')}</button>}<button disabled={busy} onClick={()=>setReplace(true)}>{t('judge:practice_load_starter')}</button></div>
  {replace&&<div role="group" aria-label={t('judge:replace_local_draft')}><p>{t('judge:practice_replace_note')}</p><button onClick={()=>{edit(practiceStarter(id));setReplace(false);}}>{t('judge:confirm_replace_with_starter')}</button><button onClick={()=>setReplace(false)}>{t('judge:keep_my_draft')}</button></div>}
  {busy&&<p role="status">{t(`judge:practice_${phase}`)}</p>}
  <h3>{t('judge:visible_tests')}</h3>{p.examples.map((e,i)=><p key={i}>{i+1}: <code>{JSON.stringify(e.input)}</code> → <code>{JSON.stringify(e.expected)}</code></p>)}

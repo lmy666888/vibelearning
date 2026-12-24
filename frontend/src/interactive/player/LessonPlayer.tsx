@@ -1,5 +1,6 @@
 import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react';
 import {useStore} from 'zustand';
+import {STATIC} from '../../deployment';
 import {accountStore} from '../../account/state';
 import {contentById,contentHref,contentName,taxonomy} from '../../catalog/taxonomy';
 import {AppLink,useSay} from '../../pages/ui';
@@ -94,7 +95,7 @@ export function LessonPlayer({lesson}:{lesson:LessonDef}){
     {step.kind==='summary'&&<section className="lp-summary" data-testid="lesson-summary">
      <p className="lp-complete">{say('Lesson complete','本课已完成')}</p>
      <p>{say(`${answered} of ${questions.length} questions answered correctly, ${firstTry} on the first try. Retrying is part of learning; nothing here is a grade.`,`共 ${questions.length} 题，答对 ${answered} 题，其中 ${firstTry} 题一次答对。重试是学习的一部分，这里不是考试成绩。`)}</p>
-     {account?<p>{say('Your answers here are saved to your account and feed your review queue. The step you are on is kept in this browser.','你在这里的作答会保存到账号并用于复习队列；当前所在步骤保存在本浏览器。')}</p>
+     {STATIC?<p>{say('Your answers and review queue are saved in this browser.','你的作答和复习队列保存在本浏览器。')}</p>:account?<p>{say('Your answers here are saved to your account and feed your review queue. The step you are on is kept in this browser.','你在这里的作答会保存到账号并用于复习队列；当前所在步骤保存在本浏览器。')}</p>
       :<div className="lp-signin"><button className="m6-primary" onClick={openAccount}>{say('Sign in to save progress','登录以保存进度')}</button><small>{say('Right now your progress stays in this browser only. Signed in, your answers are saved to your account and your review queue follows you.','目前进度只保存在本浏览器。登录后，作答会保存到账号，复习队列也会跟着你。')}</small></div>}
      {related.length>0&&<><h3>{say('Keep going','继续学习')}</h3><ul>{related.map(c=><li key={c.id}><AppLink to={contentHref(c)!}>{loc(contentName(c))}</AppLink></li>)}</ul></>}
     </section>}

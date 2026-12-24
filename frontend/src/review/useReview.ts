@@ -1,6 +1,7 @@
 /** Review queue for the current learner: the server's (signed in) or the same model run locally. */
 import {useEffect,useState} from 'react';
 import {useStore} from 'zustand';
+import {STATIC} from '../deployment';
 import {accountRequest,accountStore} from '../account/state';
 import {contentById,contentHref,contentName,type ContentEntry} from '../catalog/taxonomy';
 import type {Preferences} from '../settings/preferences';
@@ -37,7 +38,7 @@ export function useReview(examAt:number|null):ReviewView|null{
  useEffect(()=>onEvidence(()=>setTick(t=>t+1)),[]);
  useEffect(()=>{
   let live=true;const scope=currentScope(),local=localReview(scope,Date.now(),examAt);
-  if(!account){setView(local);return;}
+  if(STATIC||!account){setView(local);return;}
   setView(v=>v??local);
   (async()=>{
    await flush(scope).catch(()=>'retry_later');

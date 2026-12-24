@@ -1,4 +1,5 @@
-import {practicePolicy} from './policy';
+import {practicePolicy,staticPracticePolicy} from './policy';
+import {STATIC} from '../../deployment';
 export const PRACTICE_MODE='browser_practice_v1';
 export const practiceStates=['completed','syntax_error','runtime_error','output_limit','timeout','cancelled','load_error'] as const;
 export type PracticeStatus=typeof practiceStates[number];
@@ -13,7 +14,8 @@ let active=false;
 export function runPractice(source:string,stdin:string,onPhase:(s:'loading'|'running')=>void,signal:AbortSignal):Promise<PracticeResult>{
  if(active)return Promise.reject(new Error('One practice run at a time.'));
  if(bytes(source)>20000||!source.trim()||source.includes('\0')||bytes(stdin)>2048)return Promise.reject(new Error('Practice input exceeds its limit.'));
- if(location.protocol!=='http:'||!['localhost','127.0.0.1','[::1]'].includes(location.hostname))return Promise.reject(new Error('Practice is available only on local HTTP with the reviewed headers.'));
+ // The static site has no accounts, sessions or API to protect; it still needs the exact CSP checked below.
+ if(!(STATIC&&location.protocol==='https:')&&(location.protocol!=='http:'||!['localhost','127.0.0.1','[::1]'].includes(location.hostname)))return Promise.reject(new Error('Practice is available only on local HTTP with the reviewed headers.'));
  active=true;
  return new Promise(resolve=>{
   const start=performance.now(),frame=document.createElement('iframe'),channel=new MessageChannel(),controller=new AbortController();let done=false,python='';
@@ -37,7 +39,7 @@ export function runPractice(source:string,stdin:string,onPhase:(s:'loading'|'run
   void fetch(url,{method:'HEAD',signal:controller.signal,credentials:'omit',cache:'no-store'}).then(async response=>{
    const policy=response.headers.get('Content-Security-Policy');await response.body?.cancel();
    if(done)return;
-   if(!response.ok||policy!==practicePolicy(location.origin))throw new Error('Required practice CSP is unavailable.');
+   if(!response.ok||policy!==(STATIC?staticPracticePolicy:practicePolicy)(location.origin))throw new Error('Required practice CSP is unavailable.');
    frame.sandbox.add('allow-scripts');frame.referrerPolicy='no-referrer';frame.hidden=true;frame.title='Isolated Python practice';
    frame.onload=()=>{if(!done)frame.contentWindow?.postMessage({kind:'connect'},'*',[channel.port2]);};frame.src=url.href;document.body.append(frame);
   }).catch(()=>{if(!done)finish('load_error','','Required local runtime assets or isolation headers are unavailable.');});

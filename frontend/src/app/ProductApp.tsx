@@ -12,7 +12,8 @@ import {Onboarding,ForYou} from '../pages/Onboarding';
 import {ReturnPanel} from '../review/ReturnPanel';
 /** Separate chunk: only the workspaces need every lab's translations. */
 const Workspace=lazy(workspaceLoader);
-const TodayDashboard=lazy(()=>import('../pages/TodayDashboard'));
+// Written out, not `STATIC`: the bundler drops a chunk only when the condition is constant in this file.
+const TodayDashboard=import.meta.env.VITE_DEPLOYMENT==='static'?null:lazy(()=>import('../pages/TodayDashboard'));
 /** Historical `/?…` entry: landing for bare root, original lab workspaces for every legacy deep link. */
 export default function ProductApp(){
  const zh=useLocale()==='zh-CN',navigateTo=useNavigate();
@@ -23,7 +24,7 @@ export default function ProductApp(){
  const navigate=(next:string)=>{if(next===url)return;navigateTo(next);};
  const home=account?'/':'/?view=welcome'; // signed in: today's dashboard
  // Signed in at the bare root: today's dashboard. `/?view=welcome` still opens the demo landing.
- if(landing&&account&&!location.search)return <><Onboarding/><Suspense fallback={<div className="m6-loading"><p role="status">{zh?'正在读取…':'Loading…'}</p></div>}><TodayDashboard/></Suspense></>;
+ if(TodayDashboard&&landing&&account&&!location.search)return <><Onboarding/><Suspense fallback={<div className="m6-loading"><p role="status">{zh?'正在读取…':'Loading…'}</p></div>}><TodayDashboard/></Suspense></>;
  if(landing)return <><Onboarding/><ReturnPanel/><ForYou/><Landing navigate={navigate}/></>;
  return <Suspense fallback={<div className="m6-loading"><p role="status">{t('common:loading_learning_workspace')}</p></div>}><Workspace subject={subject} owner={owner} activity={activity} epoch={epoch} home={home} signedIn={!!account} legacy={params.get('context')==='v1'} navigate={navigate}/></Suspense>;
 }

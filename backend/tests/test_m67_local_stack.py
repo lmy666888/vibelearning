@@ -53,7 +53,7 @@ def test_local_stack(tmp_path):
                 def start(args, cwd, **env): p = subprocess.Popen(args, cwd=cwd, env=clean_env(**env), stdout=log, stderr=log); running.append(p); return p
                 api = start([sys.executable, str(ROOT / 'deploy/local/server.py')], ROOT, LOCAL_APP_DSN=f'host={sock} user=vl_app dbname=postgres', LOCAL_ORIGIN=origin, LOCAL_PORT=str(backend))
                 wait(f'http://127.0.0.1:{backend}/api/v1/learning/readiness', api)
-                start(['sh', '-c', f'while true; do "{sys.executable}" -m app.learning_loop.etl; sleep 3; done'], ROOT / 'backend', LEARNING_ETL_DSN=owner)
+                start(['sh', '-c', f'while true; do "{sys.executable}" -m app.learning_loop.etl; sleep 3; done'], ROOT / 'backend', LEARNING_ETL_DSN=f'host={sock} user=vl_etl dbname=postgres')
                 vite = start(['./node_modules/.bin/vite', '--host', 'localhost', '--port', str(web)], ROOT / 'frontend', LOCAL_MVP_BACKEND_URL=f'http://127.0.0.1:{backend}')
                 wait(origin, vite)
                 r = subprocess.run(['./node_modules/.bin/playwright', 'test', '-c', 'playwright.local.config.ts'], cwd=ROOT / 'frontend', env=clean_env(LOCAL_STACK_URL=origin), capture_output=True, text=True, timeout=240)
