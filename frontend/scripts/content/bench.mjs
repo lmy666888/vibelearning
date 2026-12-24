@@ -7,6 +7,8 @@ await withModules(async load=>{
  const [au,co,cp,sc,ne,ra,db,se,gr]=await Promise.all(['automata','compiler','cpu','scheduling','network','raft','database','security','graphs'].map(n=>load(`/src/engines/${n}.ts`)));
  const kth=au.regex('(a|b)*a(a|b)(a|b)(a|b)'),source=Array.from({length:20},(_,i)=>`${'abcd'[i%4]} = p * ${i} + ${i?'abcd'[(i-1)%4]:'q'}`).join('; '),walk=cp.matrixWalk(64,'column').map(x=>x.address),jobs=Array.from({length:10},(_,i)=>({id:`J${i}`,arrival:i,burst:3+i*7%11}));
  const cluster=ra.run(ra.createCluster(5,1),100),pair=(a,b,cost)=>({a,b,cost}),wheel=Array.from({length:12},(_,i)=>pair(`R${i}`,`R${(i+1)%12}`,1+i%3)),keys=Array.from({length:60},(_,i)=>i*37%101),pipes=[...'abcdefgh'].flatMap((x,i,a)=>[{from:'s',to:x,capacity:3+i},{from:x,to:'t',capacity:9-i},...a.filter(y=>y>x).map(y=>({from:x,to:y,capacity:2}))]),block=new Uint8Array(1024);
+ const [ga,sm,me,em,qu,qb,pd]=await Promise.all(['gas','statmech','mechanics','emwaves','quantum','qubits','pde'].map(n=>load(`/src/engines/${n}.ts`)));
+ const gas=ga.createGas({n:100,w:20,h:20,radius:.15,temperature:2,seed:3}),magnet=sm.createIsing(32,1),yee=em.createYee(Array.from({length:600},(_,i)=>i<300?1:1.5)),wave=qu.packet(700,.08,17,2.2,.6),wall=Array.from({length:700},(_,i)=>i>=350&&i<355?1:0),rod=Array.from({length:41},(_,i)=>i%40?100:0);
  const g=r.createRng(1),square=n=>Array.from({length:n},()=>Array.from({length:n},()=>r.uniform(g)*2-1)),a8=square(8),a16=square(16),a64=square(64),b64=a64.map((_,i)=>i),sym=a16.map((x,i)=>x.map((v,j)=>v+a16[j][i]));
  const three=(_,y)=>{const out=[...y.slice(6),0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){const x=y[2*j]-y[2*i],z=y[2*j+1]-y[2*i+1],k=(x*x+z*z+.01)**-1.5;out[6+2*i]+=k*x;out[7+2*i]+=k*z;}return out;};
  const y3=[1,0,-.5,.8,-.5,-.8,0,.6,-.5,-.3,.5,-.3],kepler=q=>{const c=Math.hypot(q[0],q[1])**-3;return [-c*q[0],-c*q[1]];},chain=Array.from({length:20},(_,i)=>Array.from({length:20},(_,j)=>j===(i+1)%20?.6:j===(i+19)%20?.4:0));
@@ -37,6 +39,15 @@ await withModules(async load=>{
   ['security','SHA-256 of 1 KiB',()=>se.sha256(block)],
   ['graphs','Maximum flow, 10 nodes and 44 pipes',()=>gr.maxFlow(pipes,'s','t')],
   ['graphs','Edit distance, 60 × 60',()=>gr.editDistance('abcab'.repeat(12),'bcacb'.repeat(12))],
+  ['gas','100 discs, 10 steps',()=>ga.stepGas(gas,.01,10)],
+  ['statmech','Ising 32 × 32, 10 sweeps',()=>sm.sweepIsing(magnet,2.3,0,10)],
+  ['mechanics','Double pendulum, RK4, 1 s in 200 steps',()=>me.runDouble('rk4',[2,2,0,0],.005,200,10)],
+  ['emwaves','Yee solver, 600 cells, 20 steps',()=>em.stepYee(yee,20,t=>Math.sin(t/8))],
+  ['emwaves','Ring pattern, 96 × 96',()=>{for(let i=0;i<9216;i++)em.michelson(1e5*Math.cos(i*3e-5),632.8);}],
+  ['quantum','Wave packet, 700 points, 40 steps',()=>qu.evolve(wave,wall,.08,.1,40)],
+  ['quantum','Six bound states on 500 points',()=>qu.boundStates(Array(500).fill(0),.012,6)],
+  ['qubits','10 qubits, 20 gates',()=>{let q=qb.zeros(10);for(let i=0;i<20;i++)q=qb.applyGate(q,qb.GATES.H,i%10);}],
+  ['pde','Heat, Crank–Nicolson, 41 points, 200 steps',()=>pd.stepHeat(rod,.4,'crank-nicolson',200)],
  ];
  console.log(`${cpus()[0].model}, Node ${process.version}\n| Engine | Work | Median ms | 95th percentile ms |\n|---|---|---|---|`);
  for(const [name,work,run] of cases){for(let i=0;i<20;i++)run();const t=Array.from({length:200},()=>{const s=performance.now();run();return performance.now()-s;}).sort((a,b)=>a-b);

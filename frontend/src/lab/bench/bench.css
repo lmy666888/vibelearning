@@ -14,14 +14,15 @@
 .lab-grid>section,.lab-notebook{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4);min-width:0}
 .lab-grid h2,.lab-notebook h2{font-size:var(--fs-md);margin:0 0 var(--sp-3)}
 .lab-apparatus,.lab-instruments{display:grid;gap:var(--sp-3);align-content:start;font-size:var(--fs-sm)}
-.lab p{color:var(--text-muted)}.lab .lab-pass{color:var(--success)}.lab th,.lab td{color:var(--text)}
-.lab-field{display:grid;gap:var(--sp-1)}.lab-field>span{color:var(--text-muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em}
+.lab p{color:var(--text-muted)}.lab .lab-pass{color:color-mix(in srgb,var(--success) 80%,var(--text))}.lab th,.lab td{color:var(--text)}
+.lab-field{display:grid;gap:var(--sp-1)}.lab-field>span{color:var(--text-muted);font-size:var(--fs-xs)}.lab input[type=range]{accent-color:var(--accent)}
 .lab-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .lab-safety summary{cursor:pointer;color:var(--text-muted)}.lab-safety ul{padding-left:var(--sp-5);margin:var(--sp-2) 0 0}
 .lab-error{margin:0 0 var(--sp-4);padding:var(--sp-3) var(--sp-4);border:1px solid var(--warning);border-left-width:4px;border-radius:var(--r-md);background:var(--surface);display:grid;gap:var(--sp-2);font-size:var(--fs-sm)}
 .lab-error dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-3)}.lab-error dt{color:var(--text-muted)}.lab-error dd{margin:0}.lab-error button{justify-self:start}
 .lab-readout{display:grid;gap:2px;padding:var(--sp-3);border-radius:var(--r-md);background:var(--bg);border:1px solid var(--border)}
-.lab-readout span{font-size:var(--fs-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+/* No capitals here: they would turn mW into MW. */
+.lab-readout span{font-size:var(--fs-xs);color:var(--text-muted)}
 .lab-readout output{font-family:var(--font-mono,ui-monospace,monospace);font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
 .lab-banner{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--warning);font-size:var(--fs-sm);display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
 .lab-nb{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-4)}

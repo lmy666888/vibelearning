@@ -3,9 +3,18 @@ import {titration} from '../experiments/titration/definition';
 import {logic} from '../experiments/logic/definition';
 import {circuit} from '../experiments/circuit/definition';
 import {raftFaultInjection} from '../experiments/raftFaultInjection/definition';
+import {gasLaw} from '../experiments/gasLaw/definition';
+import {isingMagnet} from '../experiments/isingMagnet/definition';
+import {doublePendulum} from '../experiments/doublePendulum/definition';
+import {brewsterGlass} from '../experiments/brewsterGlass/definition';
+import {photoelectricLab} from '../experiments/photoelectric/definition';
+import {sternGerlach} from '../experiments/sternGerlach/definition';
+import {simulationTrust} from '../experiments/simulationTrust/definition';
+import {heatRodFit} from '../experiments/heatRod/definition';
+import {michelsonLab} from '../experiments/michelson/definition';
 import {physicsDefinitions} from './physicsAdapter';
 
 /** One registry for every experiment: new lab engines plus existing physics engines via the adapter. */
-export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,...physicsDefinitions]);
+export const labExperiments:readonly AnyExperiment[]=Object.freeze([titration,logic,circuit,raftFaultInjection,gasLaw,isingMagnet,doublePendulum,brewsterGlass,photoelectricLab,sternGerlach,simulationTrust,heatRodFit,michelsonLab,...physicsDefinitions]);
 if(new Set(labExperiments.map(d=>d.id)).size!==labExperiments.length)throw Error('duplicate_experiment');
 export const labExperiment=(id:string)=>labExperiments.find(d=>d.id===id);

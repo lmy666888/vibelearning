@@ -1,0 +1,36 @@
+import {useMemo,useState} from 'react';
+import {createWave,gridSpeed,stepWave} from '../../engines/pde';
+import {ParamSim} from '../primitives/ParamSim';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {L,Visual,choice,ensureChoice} from './common';
+import {Note,closest,isZh,no,span,values} from './parts';
+
+/** String of length 1 with a bump in the middle, `width` wide; both halves run outwards at speed 1. */
+export const bump=(x:number,width:number)=>Math.exp(-(((x-.5)/width)**2));
+export const start=(cells:number,width:number)=>Array.from({length:cells+1},(_,i)=>i===0||i===cells?0:bump(i/cells,width));
+export const at=(cells:number,C:number,width:number,t:number)=>stepWave(createWave(start(cells,width),C),Math.round(t*cells/C)).u;
+export const truth=(x:number,t:number,w:number)=>(bump(x-t,w)+bump(x+t,w))/2;
+/** Deepest dip below zero: the exact solution never goes below it. */
+export const ripple=(cells:number,C:number)=>Math.max(0,-Math.min(...at(cells,C,.02,.3)));
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[C,setC]=useState(.5),[cells,setCells]=useState(100),[t,setT]=useState(.3),u=useMemo(()=>at(cells,C,.02,t),[cells,C,t]),time=Math.round(t*cells/C)*C/cells,big=Math.max(...u.map(Math.abs));
+ return <Visual><ParamSim lang={lang} label={zh?'弦上的脉冲':'A pulse on a string'} onChange={(id,v)=>id==='c'?setC(v):id==='n'?setCells(v):setT(v)} spec={{params:[{id:'c',label:zh?'库朗数 C = cΔt/Δx':'Courant number C = cΔt/Δx',min:.1,max:1.1,step:.05,value:C},{id:'n',label:zh?'格数':'Cells',min:50,max:600,step:50,value:cells},{id:'t',label:zh?'时间':'Time',min:0,max:.4,step:.02,value:t}],readouts:[{label:zh?'每个脉冲宽度内的格数':'Cells across the pulse',value:cells*.04},{label:zh?'最大位移':'Largest height',value:Math.min(big,1e12)}],
+   plot:{x:{label:zh?'位置':'Position',min:0,max:1},y:{label:zh?'高度':'Height',min:-.5,max:1.1},series:[{id:'u',label:zh?'模拟':'Simulation',kind:'line',points:u.map((v,i)=>[i/cells,Math.max(-1e3,Math.min(1e3,v))])},{id:'x',label:zh?'精确解':'Exact',kind:'line',points:span(0,1,400).map(x=>[x,truth(x,time,.02)])}]}}}/>
+  <Note id="wave-note">{big>1.5?(zh?'不稳定：C 大于 1 时，波在一步内跑得比网格能传递的更远。':'Unstable: with C above 1 the wave would have to move farther in one step than the grid can pass on.'):(zh?`负的波纹最深 ${Math.max(0,-Math.min(...u)).toFixed(3)}；精确解从不低于零。`:`Deepest ripple below zero: ${Math.max(0,-Math.min(...u)).toFixed(3)}. The exact solution never goes below zero.`)}</Note></Visual>;
+}
+function Speeds({lang}:StageProps){const zh=isZh(lang),series=[.3,.7,.95].map(C=>({id:`c${C}`,label:`C = ${C}`,kind:'line' as const,points:span(3,40,111).map((n):[number,number|null]=>[n,gridSpeed(C,n)])}));return <Visual><Plot2D lang={lang} label={zh?'网格上的波速':'Speed of waves on the grid'} spec={{x:{label:zh?'每个波长的格数':'Cells per wavelength',min:3,max:40},y:{label:zh?'波速 / 真实波速':'Speed / true speed',min:.8,max:1.01},series}}/></Visual>;}
+const isArtefact=ripple(100,.5)>.02&&ripple(100,1)<1e-9&&ripple(200,.5)<ripple(100,.5)/2,c1=[choice('physics','Real short waves on the string','弦上真实存在的短波'),choice('grid','A product of the grid','网格造成的假象'),choice('round','Rounding errors of the computer','计算机的舍入误差')],lag=100*(1-gridSpeed(.5,10)!),ls=[.01,1.2,12],c2=values(ls,x=>`${x} wavelengths`,x=>`${x} 个波长`);
+export {lag};
+export const lesson:LessonDef={id:'ns-wave-grid',title:L('Ripples that are not there','并不存在的波纹'),lead:L('A stable simulation can still invent things. Learn to tell them from physics.','稳定的模拟仍可能无中生有。学会把它们与物理区分开。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),Stage:function Picture({lang}:StageProps){const zh=isZh(lang),u=at(100,.5,.02,.3);return <Visual><Plot2D lang={lang} label={zh?'模拟结果':'Result of the simulation'} spec={{x:{label:zh?'位置':'Position',min:0,max:1},y:{label:zh?'高度':'Height',min:-.4,max:.7},series:[{id:'u',label:zh?'模拟':'Simulation',kind:'line',points:u.map((v,i)=>[i/100,v])}]}}/></Visual>;},
+  body:L('A narrow bump on a stretched string splits into two pulses that run apart. The program uses the plain wave equation, 100 cells and a time step of half the stable limit. Behind each pulse it shows a trail of ripples.','拉紧的弦上，一个窄的凸起分成两个相背而行的脉冲。程序使用普通的波动方程、100 格，时间步是稳定上限的一半。每个脉冲后面都拖着一串波纹。'),
+  question:{prompt:L('What are the ripples?','这些波纹是什么？'),choices:c1,answer:ensureChoice(isArtefact?'grid':'physics',c1),correct:L(`The same calculation with twice as many cells shrinks them from ${ripple(100,.5).toFixed(2)} to ${ripple(200,.5).toFixed(3)}. Physics would not depend on the grid.`,`同样的计算，把格数加倍，波纹就从 ${ripple(100,.5).toFixed(2)} 缩小到 ${ripple(200,.5).toFixed(3)}。真实的物理不会取决于网格。`),hint:L('What would change if you used a different grid?','如果换一个网格，什么会改变？'),
+   wrong:{physics:no(['The plain wave equation moves every shape without changing it.','普通的波动方程会让任何形状原样前进。'],['The exact solution has no ripples.','精确解没有波纹。'],['Change the number of cells in the next step.','到下一步改变格数。']),round:no(['Rounding errors are about 10⁻¹⁶ here.','这里的舍入误差约为 10⁻¹⁶。'],['These ripples are a million million times larger.','这些波纹要大一万亿倍以上。'],['Change the number of cells in the next step.','到下一步改变格数。'])}}},
+ {id:'explore',kind:'explore',title:L('Change grid and step','改变网格和步长'),Stage:Explore,body:L('Use more cells at the same C. Then go back to 100 cells and raise C towards 1. Finally try 1.05.','保持 C 不变，增加格数。然后回到 100 格，把 C 提高到接近 1。最后试试 1.05。')},
+ {id:'explain',kind:'explain',title:L('Short waves are too slow','短波走得太慢'),Stage:Speeds,body:L('A narrow pulse is a sum of waves of many lengths. On the grid, waves with only a few cells per wavelength travel too slowly. They fall behind and become visible as ripples. This is numerical dispersion.\n\nAt C = 1 this simple equation is solved exactly, a lucky accident of one dimension. Above C = 1 the scheme explodes.','窄脉冲是许多不同波长的波的叠加。在网格上，每个波长只有几格的波走得太慢，落在后面，就成了看得见的波纹。这叫数值色散。\n\n在 C = 1 时，这个简单方程恰好被精确求解，这是一维情形的幸运巧合。C 超过 1 时，格式会爆炸。')},
+ {id:'practice',kind:'practice',title:L('Variation: a long way','变式：长途传播'),body:L('A wave is resolved with 10 cells per wavelength and C = 0.5. That looks smooth. It travels 100 wavelengths.','用每波长 10 格、C = 0.5 来计算一列波，看起来很平滑。它传播了 100 个波长。'),
+  question:{prompt:L('How far is it behind the true wave by then?','到那时，它比真实的波落后多少？'),choices:c2,answer:ensureChoice(closest(lag,ls),c2),correct:L(`About ${lag.toFixed(1)} wavelengths: the speed is wrong by only ${lag.toFixed(1)} %, but the error adds up over the distance.`,`约 ${lag.toFixed(1)} 个波长：速度只差 ${lag.toFixed(1)}%，但误差随距离累积。`),hint:L('Read the speed at 10 cells per wavelength; C = 0.5 lies between the curves for 0.3 and 0.7.','读出每波长 10 格时的速度；C = 0.5 位于 0.3 和 0.7 两条曲线之间。'),
+   wrong:{'0.01':no(['That is about the error in one wavelength.','那大约是走一个波长产生的误差。'],['It adds up a hundred times.','它会累积一百次。'],['Multiply the speed error by 100.','把速度误差乘以 100。']),'12':no(['The speed is wrong by about 1 %, not 12 %.','速度误差约为 1%，不是 12%。'],['10 cells per wavelength is not that coarse.','每波长 10 格并没有那么粗。'],['Read the curve again.','再读一次曲线。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Speeds,body:L('Stable does not mean correct. If a feature changes with the grid, it is not physics.\n\nCheck three things: a finer grid, a case with a known solution, and a conserved quantity.','稳定不等于正确。如果某个特征随网格而变，它就不是物理。\n\n检查三件事：更细的网格、一个已知解的情形，以及一个守恒量。')},
+]};

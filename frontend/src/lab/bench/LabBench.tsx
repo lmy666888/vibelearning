@@ -58,7 +58,7 @@ export function LabBench<S,A>({def,api,apparatus,bench,instruments,notebook,step
     <li ref={hyp} className="lab-nb-hyp" data-pending={!notebook.hypothesisDone||undefined}><h3><label htmlFor={hid}>{say('1 · Hypothesis','1 · 假设')}</label></h3><p>{loc(notebook.hypothesisPrompt)}</p>
      {notebook.hypothesisControl}
      <textarea id={hid} rows={2} maxLength={4000} value={api.hypothesis} onChange={x=>api.setHypothesis(x.target.value)} placeholder={say('Your reasoning (stays in this browser)','你的推理（只保存在本浏览器）')}/></li>
-    <li><h3>{say('2 · Steps','2 · 步骤')}</h3>{steps.length?<ol className="lab-steps">{steps.map((s,i)=><li key={i}>{loc(s)}</li>)}</ol>:<p className="m6-note">{say('Steps are logged automatically as you work.','操作步骤会自动记录。')}</p>}</li>
+    <li><h3>{say('2 · Steps','2 · 步骤')}</h3>{steps.length?<ol className="lab-steps" tabIndex={0} aria-label={say('Steps so far','已做的步骤')}>{steps.map((s,i)=><li key={i}>{loc(s)}</li>)}</ol>:<p className="m6-note">{say('Steps are logged automatically as you work.','操作步骤会自动记录。')}</p>}</li>
     <li><h3>{say('3 · Data','3 · 数据')}</h3><div className="lab-table-wrap" tabIndex={0} role="region" aria-label={say('Data table','数据表')}><table className="lab-table" data-testid="lab-data"><caption>{notebook.table.caption}</caption>
      <thead><tr>{notebook.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
      <tbody>{notebook.table.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>
