@@ -1,0 +1,12 @@
+/* Catalog discovery (C1.0) — tokens only. */
+.m6-page .m6-review,.lp .m6-review,.lab .m6-review,.m6-foryou .m6-review{font-size:var(--fs-xs);line-height:1.5;color:var(--text-muted);margin:var(--sp-2) 0 0}
+.m6-review[data-review=reviewed]>span{color:var(--success)}
+.cat-views{margin-bottom:var(--sp-4)}
+.cat-topics{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.cat-topics li{padding:var(--sp-1) var(--sp-3);border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);font-size:var(--fs-sm);line-height:1.7}
+.cat-topics li[data-availability=coming-soon]{border-style:dashed}.cat-topics small{color:var(--text-muted);font-size:var(--fs-xs)}
+.m6-page .cat-topics a{text-decoration:none}.m6-page .cat-topics a:hover{text-decoration:underline}
+.cat-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--sp-4);margin-top:var(--sp-4)}
+.cat-path{padding:var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}.m6-page .cat-path h2{margin-top:0}
+.cat-path ol.cat-topics{display:grid;counter-reset:step}.cat-path ol.cat-topics li{counter-increment:step;border-radius:var(--r-sm);background:var(--bg);display:flex;gap:var(--sp-2);align-items:baseline}.cat-path ol.cat-topics li::before{content:counter(step);min-width:1.4em;color:var(--text-muted);font-variant-numeric:tabular-nums}.cat-path ol.cat-topics small{margin-left:auto;white-space:nowrap}
+.cat-selected h3{font-size:var(--fs-md);margin:0 0 var(--sp-2)}

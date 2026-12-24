@@ -20,7 +20,7 @@
   "stages": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/stage"}, "name": {"$ref": "#/$defs/localized"}}}},
   "kinds": {"type": "array", "items": {"$ref": "#/$defs/kind"}},
   "subjects": {"type": "array", "items": {"type": "object", "required": ["id", "domain", "name"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "domain": {"$ref": "#/$defs/domain"}, "name": {"$ref": "#/$defs/localized"}, "legacyLab": {"enum": ["math", "physics", "cs", "ml"]}}}},
-  "topics": {"type": "array", "items": {"type": "object", "required": ["id", "subject", "name", "stages", "availability"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "subject": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/localized"}, "academicCourseId": {"type": "string"}, "stages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stage"}}, "availability": {"$ref": "#/$defs/availability"}}}},
+  "topics": {"type": "array", "items": {"type": "object", "required": ["id", "subject", "name", "stages", "availability"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "subject": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/localized"}, "academicCourseId": {"type": "string"}, "stages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stage"}}, "availability": {"$ref": "#/$defs/availability"}, "prerequisites": {"description": "Topics worth learning first, as subject/topic. Teaching suggestions, never a gate. No cycles and no link that another link already implies.", "type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"}}}}},
   "content": {"type": "array", "items": {"type": "object", "required": ["id", "subject", "topic", "stage", "kind", "availability", "origin", "verified"], "additionalProperties": false, "properties": {
    "id": {"$ref": "#/$defs/id"},
    "activityId": {"description": "Alias to an existing activity id; its URL and progress are unchanged.", "type": "string"},
@@ -30,7 +30,8 @@
    "availability": {"$ref": "#/$defs/availability"},
    "plannedMilestone": {"type": "string"},
    "origin": {"description": "Reserved for M7 generated courses.", "enum": ["curated", "generated"]},
-   "verified": {"type": "boolean"}
+   "verified": {"description": "Every answer and reading is computed by a tested engine. Says nothing about the wording of explanations: see contentReview.", "type": "boolean"},
+   "contentReview": {"description": "Whether the site owner has reviewed the explanations. A missing value means pending. Only the owner changes it to reviewed.", "enum": ["pending", "reviewed"], "default": "pending"}
   }}}
  }
 }

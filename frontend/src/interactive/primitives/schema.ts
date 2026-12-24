@@ -25,10 +25,13 @@ export function validate(schema:JsonSchema,value:unknown,path='$',errors:string[
  return errors;
 }
 
-const str=(maxLength=200):JsonSchema=>({type:'string',maxLength});
-const int=(minimum=0,maximum=1e9):JsonSchema=>({type:'integer',minimum,maximum});
-const obj=(properties:Record<string,JsonSchema>,required=Object.keys(properties)):JsonSchema=>({type:'object',properties,required,additionalProperties:false});
-const arr=(items:JsonSchema,maxItems=500,minItems=0):JsonSchema=>({type:'array',items,maxItems,minItems});
+export const str=(maxLength=200):JsonSchema=>({type:'string',maxLength});
+export const int=(minimum=0,maximum=1e9):JsonSchema=>({type:'integer',minimum,maximum});
+export const obj=(properties:Record<string,JsonSchema>,required=Object.keys(properties)):JsonSchema=>({type:'object',properties,required,additionalProperties:false});
+export const arr=(items:JsonSchema,maxItems=500,minItems=0):JsonSchema=>({type:'array',items,maxItems,minItems});
+export const num=(minimum?:number,maximum?:number):JsonSchema=>({type:'number',minimum,maximum});
+export const bool:JsonSchema={type:'boolean'};
+export const oneOf=(...values:readonly unknown[]):JsonSchema=>({enum:values});
 const valueRef=obj({text:str(80),ref:{type:['integer','null']}});
 export const OBJECT_STATES=['live','escaped','unreachable','marked','freed','leaked','promoted','old'] as const;
 export const EDGE_STATES=['normal','highlight','cut','remembered'] as const;
@@ -54,4 +57,6 @@ export const schemas={
 } as const satisfies Record<string,JsonSchema>;
 export type PrimitiveName=keyof typeof schemas;
 export class SpecError extends Error {constructor(readonly primitive:string,readonly errors:string[]){super(`${primitive}: ${errors.slice(0,3).join('; ')}`);}}
-export function checkSpec<T>(name:PrimitiveName,spec:T):T{const e=validate(schemas[name],spec);if(e.length)throw new SpecError(name,e);return spec;}
+/** Shape first; then `rules`, which may assume the shape holds (references exist, lengths agree). */
+export function checkShape<T>(name:string,schema:JsonSchema,spec:T,rules?:(spec:T)=>string[]):T{const e=validate(schema,spec);if(!e.length&&rules)e.push(...rules(spec));if(e.length)throw new SpecError(name,e);return spec;}
+export function checkSpec<T>(name:PrimitiveName,spec:T):T{return checkShape(name,schemas[name],spec);}

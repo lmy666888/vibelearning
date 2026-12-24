@@ -1,5 +1,6 @@
 import {contentHref,contentName,subjectById,topicOf,topicHref,taxonomy,type ContentEntry} from '../catalog/taxonomy';
 import {AppLink,useSay} from './ui';
+import {ReviewStatus} from './ReviewStatus';
 
 const kindIcon={interactive:'◇',experiment:'⚗',practice:'✎',review:'↻'} as const;
 export function ContentCard({c}:{c:ContentEntry}){
@@ -9,6 +10,7 @@ export function ContentCard({c}:{c:ContentEntry}){
   <p className="m6-meta"><span className="m6-subject-dot" style={{background:`var(--subject-${c.subject},var(--accent))`}} aria-hidden="true"/>{loc(s.name)} · {loc(stage.name)} · <span aria-hidden="true">{kindIcon[c.kind]}</span> {kind}</p>
   <h3>{href?<AppLink to={href}>{loc(contentName(c))}</AppLink>:loc(contentName(c))}</h3>
   <p className="m6-topic"><AppLink to={topicHref(t)}>{loc(t.name)}</AppLink></p>
+  {c.availability==='available'&&<ReviewStatus c={c}/>}
   {c.availability==='coming-soon'&&<p className="m6-badge">{say('Coming soon','即将推出')}{c.plannedMilestone?` · ${c.plannedMilestone}`:''}</p>}
  </article>;
 }

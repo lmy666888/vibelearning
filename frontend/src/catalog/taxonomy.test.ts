@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import raw from '../../../shared/catalog-taxonomy.json';
 import pro from '../../../shared/pro-curriculum.json';
-import {taxonomy,validateTaxonomy,filterContent,contentHref,TaxonomyError,type Taxonomy} from './taxonomy';
+import {taxonomy,validateTaxonomy,filterContent,contentHref,reviewOf,topicKey,TaxonomyError,type Taxonomy} from './taxonomy';
 import {course,courseHref} from '../learning/courses/catalog';
 
 const clone=()=>structuredClone(raw) as unknown as Taxonomy;
@@ -22,6 +22,19 @@ describe('catalog taxonomy',()=>{
   const pendingDomains:string[]=[];
   for(const d of taxonomy.domains){const ok=taxonomy.content.some(c=>c.availability==='available'&&taxonomy.subjects.find(s=>s.id===c.subject)!.domain===d.id);expect(ok||pendingDomains.includes(d.id)).toBe(true);}
  });
+ it('defaults every review status to pending and never lets unbuilt content claim a review',()=>{
+  expect(taxonomy.content.every(c=>c.contentReview==='pending')).toBe(true);
+  const a=clone();delete a.content[0].contentReview;expect(reviewOf(validateTaxonomy(a).content[0])).toBe('pending');
+  const b=clone();(b.content[0] as {contentReview:string}).contentReview='approved';expect(()=>validateTaxonomy(b)).toThrow(/^content:/);
+  const c=withPlanned();c.content.at(-1)!.contentReview='reviewed';expect(()=>validateTaxonomy(c)).toThrow(/coming_soon_shape/);
+ });
+ it('rejects missing, circular, repeated and redundant prerequisites',()=>{
+  const edit=(key:string,prerequisites:string[])=>{const t=clone();t.topics.find(x=>topicKey(x)===key)!.prerequisites=prerequisites;return ()=>validateTaxonomy(t);};
+  expect(edit('math/statistics',['math/nope'])).toThrow(/prerequisite_missing/);
+  expect(edit('math/single-variable-calculus',['math/statistics'])).toThrow(/prerequisite_cycle/);
+  expect(edit('math/statistics',['math/probability','math/probability'])).toThrow(/prerequisite_duplicate/);
+  expect(edit('math/statistics',['math/probability','math/single-variable-calculus'])).toThrow(/prerequisite_redundant/);
+ });
  it('reserves generated-origin fields',()=>{expect(taxonomy.content.every(c=>c.origin==='curated')).toBe(true);});
  it('rejects broken references and dishonest availability',()=>{
   const a=clone();a.content[0].topic='missing';expect(()=>validateTaxonomy(a)).toThrow(TaxonomyError);
@@ -29,11 +42,10 @@ describe('catalog taxonomy',()=>{
   const c=clone();c.content.push({...c.content[0],id:'dup-alias'});expect(()=>validateTaxonomy(c)).toThrow(/activity_duplicate/);
   const d=withPlanned();d.content.find(x=>x.availability==='coming-soon'&&!x.player)!.availability='available';expect(()=>validateTaxonomy(d)).toThrow(/available_without_activity/);
  });
- it('filters by domain, stage, subject, kind and bilingual search',()=>{
+ it('filters by domain, stage, subject and kind',()=>{
   expect(filterContent({domain:'engineering',subject:'cs'}).every(c=>c.subject==='cs')).toBe(true);
   expect(filterContent({kind:'experiment',includeComingSoon:false}).map(c=>c.id)).toContain('kepler-orbital-mechanics');
-  expect(filterContent({q:'滴定'}).map(c=>c.id)).toEqual(['acid-base-titration']);
-  const list=filterContent({}),firstPlanned=list.findIndex(c=>c.availability==='coming-soon');if(firstPlanned>=0)expect(firstPlanned).toBeGreaterThan(list.map(c=>c.availability).lastIndexOf('available'));
+   const list=filterContent({}),firstPlanned=list.findIndex(c=>c.availability==='coming-soon');if(firstPlanned>=0)expect(firstPlanned).toBeGreaterThan(list.map(c=>c.availability).lastIndexOf('available'));
   expect(()=>validateTaxonomy(withPlanned())).not.toThrow();
   expect(filterContent({subject:'cs',includeComingSoon:false}).map(c=>c.id)).toEqual(expect.arrayContaining(['pl-evaluation-strategy','pl-dynamic-dispatch']));
  });

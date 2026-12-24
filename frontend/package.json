@@ -15,6 +15,11 @@
     "test:static": "playwright test -c playwright.static.config.ts",
     "test:e2e:ui": "playwright test --ui",
     "typecheck": "tsc --noEmit",
+    "new:lesson": "node scripts/content/new.mjs lesson",
+    "new:experiment": "node scripts/content/new.mjs experiment",
+    "publish:content": "node scripts/content/publish.mjs",
+    "validate:content": "node scripts/content/validate.mjs",
+    "bench:engines": "node scripts/content/bench.mjs",
     "practice:assets": "node scripts/sync-practice-assets.mjs",
     "predev": "npm run practice:assets",
     "prebuild": "npm run practice:assets"

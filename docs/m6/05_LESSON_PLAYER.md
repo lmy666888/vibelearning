@@ -2,7 +2,7 @@
 
 ## 结构
 - `frontend/src/interactive/engines/`：确定性引擎。`lang.ts`（解析器）、`interp.ts`（支持 let/lambda/调用/对象/class，三种求值策略，逐步轨迹与栈/堆快照）、`gc.ts`（标记–清除、引用计数、分代 minor GC、逃逸分析）、`chains.ts`（时间线依赖链与时序校验）。
-- `frontend/src/interactive/primitives/`：纯渲染原语，渲染前按 JSON Schema 子集校验 spec。已实现 EvalTrace、CallStackHeap、Graph（GraphTree）、Timeline；StateMachine、ParamSim、CodeStepper、ConceptMap 尚未实现（M6.4 视需要补）。
+- `frontend/src/interactive/primitives/`：纯渲染原语，渲染前按 JSON Schema 子集校验 spec。已实现 EvalTrace、CallStackHeap、Graph（GraphTree）、Timeline；StateMachine、ParamSim、CodeStepper、ConceptMap 等九个在 C1.0 加入，见 [内容工厂](../curriculum/CONTENT_FACTORY.md)。
 - `frontend/src/interactive/adapters.ts`：引擎输出 → 原语 spec。组件不自造数据。
 - `frontend/src/interactive/player/`：统一 Lesson Player。步骤类型 predict / explore / explain / practice / summary；反馈回答“哪里错 / 为什么 / 下一步试什么”，可无惩罚重试；快捷键 ←/→、空格、R、H。
 - `frontend/src/interactive/lessons/`：5 门课。题目答案在模块加载时由引擎计算，并用 `ensureChoice` 断言答案在选项里。
