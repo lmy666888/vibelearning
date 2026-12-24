@@ -4,7 +4,8 @@ import {render,screen,fireEvent,cleanup,act} from '@testing-library/react';
 import {resources,i18n,l,t,languageMismatch,errorText} from './index';
 import sources from './sources.json';
 import {initialLanguage,LANGUAGE_KEY,useLanguageStore} from '../stores/languageStore';
-import {SubjectNavigation} from '../app/SubjectNavigation';
+import {createMemoryRouter,RouterProvider} from 'react-router';
+import {SiteHeader} from '../unit/site/SiteHeader';
 import {Workspace} from '../cs/components/CSWorkspace';
 import {createPlayback} from '../cs/playback/store';
 import {algorithms} from '../cs/algorithms/registry';
@@ -42,7 +43,7 @@ it('all algorithm metadata, trace explanations and input-specific prediction que
 });
 it('interpolates values correctly without changing reference identifiers',()=>{act(()=>useLanguageStore.getState().setLanguage('zh-CN'));expect(l('Reverse n2.next: n3 → n1. The remaining list stays reachable through nextNode.')).toBe('反转 n2.next：n3 → n1。剩余链表仍可通过 nextNode 访问。');expect(l('Start inorder; recursive calls inspect both real and null child references.')).toContain('中序');expect(l('WRONG_ANSWER')).toBe('答案错误');expect(l('TIME_LIMIT_EXCEEDED')).toBe('超出时间限制');expect(t('tutor:observations',{count:2})).toBe('已完成 2 次观察');act(()=>useLanguageStore.getState().setLanguage('en'));expect(t('tutor:observations',{count:1})).toBe('1 observation completed');expect(t('tutor:observations',{count:2})).toBe('2 observations completed');});
 it('global selector updates navigation and current snapshot without resetting input or source',()=>{
- const store=createPlayback();store.getState().seek(7);const trace=store.getState().trace;render(<><SubjectNavigation subject="cs" navigate={()=>{}}/><Workspace store={store}/></>);expect(screen.getByRole('link',{name:'Physics Lab'})).toBeTruthy();fireEvent.change(screen.getByRole('combobox',{name:'Language'}),{target:{value:'zh-CN'}});expect(screen.getByRole('link',{name:'物理实验室'})).toBeTruthy();expect(screen.getByRole('button',{name:'下一步'})).toBeTruthy();expect(store.getState().trace).toBe(trace);expect(store.getState().stepIndex).toBe(7);expect(document.querySelector('[aria-current="step"]')?.getAttribute('data-source-line')).toBe(String(trace.steps[7].sourceLine));
+ const store=createPlayback();store.getState().seek(7);const trace=store.getState().trace;render(<RouterProvider router={createMemoryRouter([{path:'*',element:<><SiteHeader/><Workspace store={store}/></>}])}/>);expect(screen.getByRole('link',{name:'Catalog'})).toBeTruthy();fireEvent.change(screen.getByRole('combobox',{name:'Language'}),{target:{value:'zh-CN'}});expect(screen.getByRole('link',{name:'目录'})).toBeTruthy();expect(screen.getByRole('button',{name:'下一步'})).toBeTruthy();expect(store.getState().trace).toBe(trace);expect(store.getState().stepIndex).toBe(7);expect(document.querySelector('[aria-current="step"]')?.getAttribute('data-source-line')).toBe(String(trace.steps[7].sourceLine));
 });
 it('language mismatch is explicit and original generated text stays intact',()=>{
  act(()=>useLanguageStore.getState().setLanguage('zh-CN'));const text='The electric force follows the field for a positive charge.';render(<><GeneratedLanguageNotice text={text}/><p>{text}</p></>);expect(screen.getByRole('status').textContent).toContain('启发式');expect(screen.getByText(text)).toBeTruthy();expect(languageMismatch('F = qE', 'zh-CN')).toBe(false);expect(errorText('Unknown private error')).toContain('操作未完成');

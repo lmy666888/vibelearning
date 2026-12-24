@@ -4,6 +4,7 @@ import {conceptEdges} from '../curriculum/catalog';
 import type {Localized} from '../platform/domain/contracts';
 import {hasLesson} from '../interactive/lessons';
 import {hasLab} from '../lab';
+import {hasUnit} from '../unit/units/ids';
 
 export type DomainId='science'|'engineering'|'humanities';
 export type StageId='primary'|'middle'|'high'|'undergrad'|'advanced'|'self';
@@ -68,8 +69,8 @@ export const subjectById=(id:string)=>taxonomy.subjects.find(s=>s.id===id);
 export const reviewOf=(c:ContentEntry):ContentReview=>c.contentReview??'pending';
 export const topicOf=(subject:string,id:string)=>taxonomy.topics.find(t=>t.subject===subject&&t.id===id);
 export function contentName(c:ContentEntry):Localized{return c.name??course(c.activityId)!.name;}
-/** Existing activities keep their original URL: the catalog only links, never renames. */
-export function contentHref(c:ContentEntry):string|null{if(c.availability!=='available')return null;if(c.player==='lesson')return `/interactive/${c.id}`;if(c.player==='lab')return `/experiment/${c.id}`;if(!c.activityId)return null;return courseHref(course(c.activityId)!);}
+/** Units have one address. Activities not yet moved keep their original one. */
+export function contentHref(c:ContentEntry):string|null{if(c.availability!=='available')return null;if(hasUnit(c.id))return `/${c.kind}/${c.id}`;if(c.player==='lesson')return `/interactive/${c.id}`;if(c.player==='lab')return `/experiment/${c.id}`;if(!c.activityId)return null;return courseHref(course(c.activityId)!);}
 export function contentById(id:string){return taxonomy.content.find(c=>c.id===id);}
 export function topicHref(t:Pick<Topic,'subject'|'id'>){return `/catalog/${t.subject}/${t.id}`;}
 

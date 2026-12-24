@@ -1,13 +1,12 @@
 import {Suspense,lazy,useEffect,useLayoutEffect,type ReactNode} from 'react';
-import {useStore} from 'zustand';
-import {createBrowserRouter,Navigate,Outlet,useLocation,useNavigate,useRouteError,type RouteObject} from 'react-router';
-import {SubjectNavigation,subjectFromURL} from './SubjectNavigation';
-import {SiteNavigation} from './SiteNavigation';
+import {createBrowserRouter,Navigate,Outlet,useLocation,useRouteError,type RouteObject} from 'react-router';
+import {SiteHeader} from '../unit/site/SiteHeader';
 import {pageLoaders} from './pages';
 import {legacyRedirect} from './routes/legacy';
+import {hasUnit} from '../unit/units/ids';
 import {applyDocumentPreferences,usePreferences} from '../settings/preferences';
 import {PublicationNotice} from '../intelligence/PublicationNotice';
-import {accountStore} from '../account/state';
+import {installAccountSession} from '../account/session';
 import {useLocale} from '../i18n/core';
 import {STATIC} from '../deployment';
 import {StaticFooter} from '../static/StaticNotice';
@@ -16,6 +15,7 @@ import '../pages/pages.css';
 
 const ProductApp=lazy(pageLoaders.home);
 const Catalog=lazy(pageLoaders.catalog);
+const SubjectPage=lazy(pageLoaders.subject);
 const Topic=lazy(pageLoaders.topic);
 const Hubs=pageLoaders.hubs;
 const InteractiveHub=lazy(()=>Hubs().then(m=>({default:m.InteractiveHub})));
@@ -25,9 +25,11 @@ const ExperimentContent=lazy(()=>Hubs().then(m=>({default:()=> <m.ContentRoute k
 const Review=lazy(pageLoaders.review);
 const Me=lazy(pageLoaders.me);
 const Settings=lazy(pageLoaders.settings);
+const UnitProgress=lazy(pageLoaders.unitProgress);
 const NotFound=lazy(()=>import('../pages/NotFound'));
 const ArchitectureShowcase=import.meta.env.DEV?lazy(()=>import('../developer/architecture/Showcase')):null;
 const ComponentPreview=import.meta.env.DEV?lazy(()=>import('../developer/components/Preview')):null;
+const DeveloperUnit=import.meta.env.DEV?lazy(()=>import('../developer/UnitDetails')):null;
 const DeveloperMLLab=import.meta.env.DEV?lazy(()=>import('../developer/MLLab')):null;
 
 /** Holds a screenful of space so the footer does not jump when the page arrives. */
@@ -36,18 +38,20 @@ const wait=(node:ReactNode)=> <Suspense fallback={<PageLoading/>}>{node}</Suspen
 
 /** Lab workspaces must fit one screen: they show the site links inline in their own toolbar row. */
 export const isWorkspace=(search:string,pathname:string)=>pathname==='/'&&['lab','demo','context','experiment'].some(k=>new URLSearchParams(search).has(k));
+/** A unit fills the screen; it brings its own way out. */
+export const isUnitPage=(pathname:string)=>{const m=/^\/(interactive|experiment)\/([a-z0-9-]+)\/?$/.exec(pathname);return !!m&&hasUnit(m[2]);};
 function SkipLink(){const zh=useLocale()==='zh-CN';return <a className="demo-skip" href="#demo-main">{zh?'跳至学习内容':'Skip to learning'}</a>;}
 function Layout(){
- const navigate=useNavigate(),location=useLocation(),{theme,motion}=usePreferences();
+ const location=useLocation(),{theme,motion}=usePreferences();
  useLayoutEffect(()=>applyDocumentPreferences({theme,motion}),[theme,motion]);
  // Learning-time tracker (own chunk). Router navigations fire no DOM event, so re-read the route here.
- useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh());},[location.pathname,location.search]);
- useEffect(()=>{if(import.meta.env.VITE_DEPLOYMENT!=='static')void import('../review/upload').then(m=>m.installUploader());},[]);
- const go=(to:string)=>{navigate(to);};
+ useEffect(()=>{void import('../learningTime/runtime').then(m=>m.startLearningTime()?.refresh()).catch(()=>{/* leaving the page stops the download; the next page tries again */});},[location.pathname,location.search]);
+ useEffect(()=>{if(import.meta.env.VITE_DEPLOYMENT!=='static')void import('../review/upload').then(m=>m.installUploader()).catch(()=>{/* the next visit tries again */});},[]);
+ useEffect(()=>import.meta.env.VITE_DEPLOYMENT!=='static'?installAccountSession():undefined,[]);
+ if(isUnitPage(location.pathname))return <><SkipLink/><Outlet/></>;
  return <>
   <SkipLink/>
-  <SubjectNavigation subject={subjectFromURL()} navigate={go}/>
-  {!isWorkspace(location.search,location.pathname)&&<SiteNavigation/>}
+  <SiteHeader bare={isWorkspace(location.search,location.pathname)}/>
   <Outlet/>
   <PublicationNotice/>
   {STATIC&&!isWorkspace(location.search,location.pathname)&&<StaticFooter/>}
@@ -68,9 +72,11 @@ function Index(){
 export const routes:RouteObject[]=[
  ...(ArchitectureShowcase?[{path:'/lab/architecture',element:wait(<ArchitectureShowcase/>)}]:[]),
  ...(ComponentPreview?[{path:'/dev/components',element:wait(<ComponentPreview/>)}]:[]),
+ ...(DeveloperUnit?[{path:'/dev/unit/:id',element:wait(<DeveloperUnit/>)}]:[]),
  {element:<Layout/>,errorElement:<RouteError/>,children:[{errorElement:<RouteError/>,children:[
   {index:true,element:<Index/>},
   {path:'catalog',element:wait(<Catalog/>)},
+  {path:'catalog/:subject',element:wait(<SubjectPage/>)},
   {path:'catalog/:subject/:topic',element:wait(<Topic/>)},
   {path:'interactive',element:wait(<InteractiveHub/>)},
   {path:'interactive/:id',element:wait(<InteractiveContent/>)},
@@ -78,6 +84,7 @@ export const routes:RouteObject[]=[
   {path:'experiment/:id',element:wait(<ExperimentContent/>)},
   {path:'review',element:wait(<Review/>)},
   {path:'me',element:wait(<Me/>)},
+  {path:'me/unit/:id',element:wait(<UnitProgress/>)},
   {path:'settings',element:wait(<Settings/>)},
   {path:'*',element:wait(<NotFound/>)},
  ]}]},

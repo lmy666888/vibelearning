@@ -22,6 +22,7 @@ export default function Settings(){
    <label>{say('Language','语言')}<select value={language} onChange={e=>setLanguage(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>
    <label>{say('Theme','主题')}<select value={p.theme} onChange={e=>p.update({theme:e.target.value as ThemePref})}><option value="dark">{say('Dark','深色')}</option><option value="light">{say('Light','浅色')}</option></select><small>{say('Code editors, 3D scenes and graph canvases stay dark in both themes.','代码编辑器、3D 场景和函数图画布在两种主题下都保持深色。')}</small></label>
    <label>{say('Motion','动效')}<select value={p.motion} onChange={e=>p.update({motion:e.target.value as MotionPref})}><option value="system">{say('Follow system setting','跟随系统')}</option><option value="reduce">{say('Reduce motion','减少动效')}</option><option value="full">{say('Full motion','完整动效')}</option></select></label>
+   <label className="m6-check"><input type="checkbox" checked={p.tips} onChange={e=>p.update({tips:e.target.checked,tipsSeen:[]})}/>{say('Show short tips in the two starter units','在两个入门单元里显示小提示')}</label>
    <button type="button" onClick={()=>p.update({onboarded:false})}>{say('Show the welcome guide again','重新显示新手引导')}</button>
   </form>
   {STATIC&&<section aria-labelledby="static-privacy-h"><h2 id="static-privacy-h">{say('Privacy','隐私说明')}</h2><StaticNotice/><StaticPrivacy/></section>}

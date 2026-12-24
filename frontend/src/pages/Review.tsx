@@ -46,6 +46,7 @@ export default function Review(){
  const days=examAt&&p.examDate?daysUntil(p.examDate):null;
  const fmtDate=(ms:number)=>new Date(ms).toLocaleDateString(lang,{month:'short',day:'numeric'});
  return <Page title={say('Review','复习')} lead={say('Built from your own answers and experiment checks with an explainable model (knowledge tracing plus forgetting). It decides what to practise; it is not a grade.','根据你自己的答题和实验检查，用可解释的模型（知识追踪 + 遗忘曲线）生成。它只决定先练什么，不是成绩。')}>
+  {new URLSearchParams(location.search).get('from')==='first'&&<p className="m6-first" role="status" data-testid="review-first">{say('This is where what you learned comes back, just before you would forget it. Below you see your two units and when to look at them again.','学过的内容会在快要忘记时回到这里。下面是你刚学的两个单元，以及什么时候再看一次。')}</p>}
   {!view?<div className="m6-loading"><p role="status">{say('Loading your review…','正在读取复习队列…')}</p></div>:<>
    <p className="m6-note" data-testid="review-source" data-source={view.source}>{view.source==='server'?say('From your account, so it follows you across devices.','来自你的账号，换设备也一样。')
     :view.note==='server_unavailable'?say('The server is unreachable right now, so this is computed on this device.','暂时连不上服务器，这是在本设备上算出的结果。')

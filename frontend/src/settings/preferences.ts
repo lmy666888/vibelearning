@@ -5,9 +5,9 @@ export const PREFERENCES_KEY='vibelearning.preferences.v1';
 export type Goal='daily'|'exam';
 export type MotionPref='system'|'reduce'|'full';
 export type ThemePref='dark'|'light';
-export interface Preferences {version:1;onboarded:boolean;stage:StageId|null;interests:string[];goal:Goal|null;examDate:string|null;motion:MotionPref;theme:ThemePref;dailyGoalMinutes:number}
+export interface Preferences {version:1;onboarded:boolean;stage:StageId|null;interests:string[];goal:Goal|null;examDate:string|null;motion:MotionPref;theme:ThemePref;dailyGoalMinutes:number;/** Short notes in the two starter units. */tips:boolean;tipsSeen:string[]}
 export const GOAL_MINUTES=[5,10,15,20,30,45,60,90,120] as const;
-export const defaults:Preferences={version:1,onboarded:false,stage:null,interests:[],goal:null,examDate:null,motion:'system',theme:'dark',dailyGoalMinutes:15};
+export const defaults:Preferences={version:1,onboarded:false,stage:null,interests:[],goal:null,examDate:null,motion:'system',theme:'dark',dailyGoalMinutes:15,tips:true,tipsSeen:[]};
 const STAGES:readonly string[]=['primary','middle','high','undergrad','advanced','self'];
 
 /** Untrusted storage → bounded preferences; anything invalid falls back field by field. */
@@ -19,7 +19,8 @@ export function parsePreferences(raw:string|null):Preferences{
  return {version:1,onboarded:v.onboarded===true,stage:STAGES.includes(v.stage as string)?v.stage as StageId:null,interests:[...new Set(interests)],
   goal:v.goal==='daily'||v.goal==='exam'?v.goal:null,examDate:v.goal==='exam'?examDate:null,
   motion:v.motion==='reduce'||v.motion==='full'?v.motion:'system',theme:v.theme==='light'?'light':'dark',
-  dailyGoalMinutes:(GOAL_MINUTES as readonly unknown[]).includes(v.dailyGoalMinutes)?v.dailyGoalMinutes as number:15};
+  dailyGoalMinutes:(GOAL_MINUTES as readonly unknown[]).includes(v.dailyGoalMinutes)?v.dailyGoalMinutes as number:15,
+  tips:v.tips!==false,tipsSeen:Array.isArray(v.tipsSeen)?[...new Set(v.tipsSeen.filter((x):x is string=>typeof x==='string'&&/^[a-z-]{1,20}$/.test(x)))].slice(0,20):[]};
 }
 function load(){try{return parsePreferences(localStorage.getItem(PREFERENCES_KEY));}catch{return {...defaults};}}
 export const usePreferences=create<Preferences&{update:(patch:Partial<Preferences>)=>void}>(set=>({...load(),update:patch=>set(old=>{

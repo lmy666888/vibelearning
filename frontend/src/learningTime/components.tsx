@@ -19,7 +19,7 @@ export function GoalRing({todayMs,goalMs,lang,size=112}:{todayMs:number;goalMs:n
    <circle cx="50" cy="50" r={r} className="lt-ring-track"/>
    <circle cx="50" cy="50" r={r} className="lt-ring-value" strokeDasharray={c} strokeDashoffset={c*(1-ratio)} transform="rotate(-90 50 50)"/>
    <text x="50" y={done?46:50} textAnchor="middle" dominantBaseline="middle" className="lt-ring-main">{done?'✓':`${mins}/${goal}`}</text>
-   <text x="50" y={done?64:66} textAnchor="middle" className="lt-ring-sub">{done?say(lang,'goal met','目标达成'):say(lang,'min','分钟')}</text>
+   <text x="50" y={done?65:69} textAnchor="middle" className="lt-ring-sub">{done?say(lang,'goal met','目标达成'):say(lang,'min','分钟')}</text>
   </svg>
  </figure>;
 }
@@ -42,7 +42,7 @@ export function SubjectBars({rows,lang,empty}:{rows:[string,number][];lang:Lang;
   <span className="lt-bar-value">{formatDuration(ms,lang)} · {Math.round(ms/total*100)}%</span></li>)}</ul>;
 }
 
-const CELL=11,GAP=3,STEP=CELL+GAP,TOP=16,LEFT=26;
+const CELL=11,GAP=3,STEP=CELL+GAP,TOP=18,LEFT=28;
 const inner=[0,5,7,9,11];
 /** GitHub-style year view. Intensity is encoded twice: fill opacity and square size. */
 export function Heatmap({weeks,lang,summary}:{weeks:HeatCell[][];lang:Lang;summary:string}){
@@ -54,7 +54,7 @@ export function Heatmap({weeks,lang,summary}:{weeks:HeatCell[][];lang:Lang;summa
  return <figure className="lt-heatmap">
   <div className="lt-heatmap-scroll" ref={scroller} tabIndex={0} role="group" aria-label={say(lang,'Learning activity, last 12 months','过去 12 个月的学习热力图')}>
    <svg width={width} height={height} role="img" aria-label={summary}>
-    {monthLabels.map(m=><text key={m.i} x={LEFT+m.i*STEP} y={10} className="lt-axis">{m.label}</text>)}
+    {monthLabels.map(m=><text key={m.i} x={LEFT+m.i*STEP} y={11} className="lt-axis">{m.label}</text>)}
     {dayNames.map((d,i)=>d&&<text key={i} x={0} y={TOP+i*STEP+9} className="lt-axis">{d}</text>)}
     {weeks.map((w,i)=>w.map((c,d)=>c.future?null:<g key={c.day} transform={`translate(${LEFT+i*STEP},${TOP+d*STEP})`} data-day={c.day} data-level={c.level}>
      <rect width={CELL} height={CELL} rx="2" className="lt-cell"/>

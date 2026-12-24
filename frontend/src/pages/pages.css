@@ -56,3 +56,7 @@
 .m6-page~.demo-privacy,.lp~.demo-privacy,.lab~.demo-privacy{max-width:1200px;margin:0 auto;padding:var(--sp-4) var(--sp-5)}
 /* Short pages keep the height of their loading state, so the footer never jumps up. */
 main.m6-page,.lp,.lab{min-height:100vh}
+.m6-page .m6-first{padding:var(--sp-4);border:1px solid var(--accent);border-radius:var(--r-md);background:var(--accent-soft);color:var(--text)}
+.m6-chips button,.m6-actions button,.m6-form button,.m6-onboarding button,.m6-form select,.m6-form input[type=date],.m6-inline input,.m6-filter-row select,.m6-filter-row input{min-height:44px!important}.m6-form .m6-check{min-height:44px}.m6-form input:is([type=checkbox],[type=radio]){width:24px;height:24px;flex:none}
+.u-flow .m6-onboarding,.u-flow .m6-foryou,.u-flow .rv-return{margin:0;max-width:none}
+.m6-note>a:only-child{display:inline-flex;align-items:center;min-height:44px}label>small{font-size:12px}.local-review>summary{min-height:44px;display:list-item;line-height:44px;cursor:pointer}

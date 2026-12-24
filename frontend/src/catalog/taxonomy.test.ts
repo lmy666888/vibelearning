@@ -3,6 +3,7 @@ import raw from '../../../shared/catalog-taxonomy.json';
 import pro from '../../../shared/pro-curriculum.json';
 import {taxonomy,validateTaxonomy,filterContent,contentHref,reviewOf,topicKey,TaxonomyError,type Taxonomy} from './taxonomy';
 import {course,courseHref} from '../learning/courses/catalog';
+import {hasUnit} from '../unit/units/ids';
 
 const clone=()=>structuredClone(raw) as unknown as Taxonomy;
 /** Everything planned so far is built, so the coming-soon rules are tested on a synthetic entry. */
@@ -11,7 +12,7 @@ describe('catalog taxonomy',()=>{
  it('maps all 47 activity placements and 50 academic courses without renaming',()=>{
   const placed=Object.keys(pro.activityPlacement);
   expect(placed).toHaveLength(47);
-  for(const id of placed){const c=taxonomy.content.find(x=>x.activityId===id)!;expect(c.id).toBe(id);expect(contentHref(c)).toBe(courseHref(course(id)!));}
+  for(const id of placed){const c=taxonomy.content.find(x=>x.activityId===id)!;expect(c.id).toBe(id);expect(contentHref(c)).toBe(hasUnit(id)?`/${c.kind}/${id}`:courseHref(course(id)!));}
   expect(new Set(taxonomy.topics.filter(t=>t.academicCourseId).map(t=>t.academicCourseId))).toEqual(new Set(pro.academicCourses.map(c=>c.id)));
  });
  it('labels unbuilt content as coming-soon, never verified',()=>{

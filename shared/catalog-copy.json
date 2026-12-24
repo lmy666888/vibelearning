@@ -79,6 +79,106 @@
   }
  },
  "topics": {
+  "math/single-variable-calculus": {
+   "en": "How fast something changes, and how much adds up",
+   "zh-CN": "变化有多快，累积起来有多少"
+  },
+  "math/multivariable-calculus": {
+   "en": "Slopes and areas when several things change at once",
+   "zh-CN": "几样东西同时变化时的坡度和面积"
+  },
+  "math/linear-algebra": {
+   "en": "Arrows, tables of numbers, and how they stretch space",
+   "zh-CN": "箭头、数表，以及它们怎样拉伸空间"
+  },
+  "math/differential-equations": {
+   "en": "Predicting the future from how things change now",
+   "zh-CN": "从现在的变化推算以后"
+  },
+  "math/probability": {
+   "en": "How likely something is, and how news changes that",
+   "zh-CN": "一件事有多可能，新消息又会怎样改变它"
+  },
+  "math/statistics": {
+   "en": "What a sample can tell you, and what it cannot",
+   "zh-CN": "从一小部分能看出什么，看不出什么"
+  },
+  "math/discrete-mathematics": {
+   "en": "Counting, logic and networks of dots and lines",
+   "zh-CN": "计数、推理，以及点和线组成的网"
+  },
+  "math/numerical-methods": {
+   "en": "Getting good answers from a computer that rounds",
+   "zh-CN": "计算机会四舍五入，怎样还能算准"
+  },
+  "math/convex-optimization": {
+   "en": "Problems with only one lowest point",
+   "zh-CN": "只有一个最低点的问题"
+  },
+  "math/numerical-optimization": {
+   "en": "Finding the best value step by step",
+   "zh-CN": "一步一步找到最好的值"
+  },
+  "math/stochastic-processes": {
+   "en": "Things that change by chance over time",
+   "zh-CN": "随时间随机变化的事"
+  },
+  "math/numerical-linear-algebra": {
+   "en": "Solving very large tables of equations",
+   "zh-CN": "求解非常大的方程组"
+  },
+  "math/advanced-probability": {
+   "en": "Chance, made exact",
+   "zh-CN": "把“可能性”说得更严格"
+  },
+  "math/ml-mathematics": {
+   "en": "The mathematics behind learning machines",
+   "zh-CN": "会学习的机器背后的数学"
+  },
+  "physics/classical-mechanics": {
+   "en": "Balls, planets and collisions",
+   "zh-CN": "小球、行星和碰撞"
+  },
+  "physics/electromagnetism": {
+   "en": "How charges and magnets push each other",
+   "zh-CN": "电荷和磁铁怎样互相推动"
+  },
+  "physics/waves-optics": {
+   "en": "Light and waves that bend, add up and cancel",
+   "zh-CN": "会弯折、叠加和抵消的光与波"
+  },
+  "physics/thermodynamics": {
+   "en": "Heat, engines and why time has a direction",
+   "zh-CN": "热、发动机，以及时间为什么只往前走"
+  },
+  "physics/modern-physics": {
+   "en": "Near the speed of light, and inside the atom",
+   "zh-CN": "接近光速时，以及原子内部"
+  },
+  "physics/computational-physics": {
+   "en": "Letting a computer work out a motion",
+   "zh-CN": "让计算机算出运动"
+  },
+  "physics/analytical-mechanics": {
+   "en": "Describing motion by energy instead of force",
+   "zh-CN": "不用力，用能量来描述运动"
+  },
+  "physics/electrodynamics": {
+   "en": "How changing fields become light and radio",
+   "zh-CN": "变化的场怎样变成光和电波"
+  },
+  "physics/quantum-mechanics": {
+   "en": "Particles that behave like waves",
+   "zh-CN": "像波一样的粒子"
+  },
+  "physics/statistical-mechanics": {
+   "en": "How billions of atoms make one temperature",
+   "zh-CN": "亿万个原子怎样形成一个温度"
+  },
+  "physics/numerical-simulation": {
+   "en": "How far a simulation can be trusted",
+   "zh-CN": "模拟的结果有多可信"
+  },
   "cs/data-structures": {
    "en": "Ways to arrange data so that finding and changing it is quick",
    "zh-CN": "怎样摆放数据，让查找和修改更快"
@@ -87,9 +187,385 @@
    "en": "Step-by-step methods for sorting and finding",
    "zh-CN": "一步一步排序和查找的办法"
   },
+  "cs/computer-organization": {
+   "en": "What happens inside a processor",
+   "zh-CN": "处理器里面发生了什么"
+  },
   "cs/operating-systems": {
    "en": "How one computer runs many programs at once",
    "zh-CN": "一台电脑怎样同时运行很多程序"
+  },
+  "cs/programming-languages": {
+   "en": "What your code does in memory when it runs",
+   "zh-CN": "代码运行时在内存里做了什么"
+  },
+  "cs/compilers": {
+   "en": "How a program text becomes instructions",
+   "zh-CN": "程序文字怎样变成指令"
+  },
+  "cs/database-systems": {
+   "en": "Finding one row among millions, safely",
+   "zh-CN": "在上百万行里又快又稳地找到一行"
+  },
+  "cs/computer-networks": {
+   "en": "How messages find their way through the internet",
+   "zh-CN": "消息怎样穿过互联网"
+  },
+  "cs/distributed-systems": {
+   "en": "Many computers that act as one",
+   "zh-CN": "很多台电脑像一台那样工作"
+  },
+  "cs/computer-security": {
+   "en": "How secrets are kept, and how they leak",
+   "zh-CN": "秘密怎样保住，又怎样泄露"
+  },
+  "cs/theory-of-computation": {
+   "en": "What a computer can never do",
+   "zh-CN": "有哪些事计算机永远做不到"
+  },
+  "cs/advanced-algorithms": {
+   "en": "Clever methods for hard problems",
+   "zh-CN": "难题的巧妙解法"
+  },
+  "cs/consistency": {
+   "en": "Keeping copies of data in agreement",
+   "zh-CN": "让多份数据保持一致"
+  },
+  "cs/advanced-os": {
+   "en": "How programs are kept apart and restored",
+   "zh-CN": "怎样把程序隔开，出错后怎样恢复"
+  },
+  "cs/parallel-systems": {
+   "en": "Many cores working on one task",
+   "zh-CN": "很多核心一起做一件事"
+  },
+  "cs/compiler-optimization": {
+   "en": "How a program is made faster without changing it",
+   "zh-CN": "不改变结果，让程序跑得更快"
+  },
+  "cs/performance-engineering": {
+   "en": "Finding out why a program is slow",
+   "zh-CN": "找出程序为什么慢"
+  },
+  "cs/systems-security": {
+   "en": "How attacks on memory work and are stopped",
+   "zh-CN": "针对内存的攻击是怎样发生、怎样被挡住的"
+  },
+  "ml/optimization": {
+   "en": "How a machine learns by going downhill",
+   "zh-CN": "机器怎样靠“下坡”来学习"
+  },
+  "ml/neural-networks": {
+   "en": "Many simple parts that learn together",
+   "zh-CN": "很多简单的小零件一起学习"
+  },
+  "ml/deep-learning": {
+   "en": "Networks with many layers",
+   "zh-CN": "有很多层的网络"
+  },
+  "ml/language-representation": {
+   "en": "Turning words into numbers",
+   "zh-CN": "把词语变成数字"
+  },
+  "ml/transformers": {
+   "en": "How a language model decides what to look at",
+   "zh-CN": "语言模型怎样决定该看哪里"
+  },
+  "ml/retrieval": {
+   "en": "Looking things up before answering",
+   "zh-CN": "先查资料，再回答"
+  },
+  "ml/inference": {
+   "en": "How a model picks the next word",
+   "zh-CN": "模型怎样挑选下一个词"
+  },
+  "ml/evaluation": {
+   "en": "Finding out whether a model is any good",
+   "zh-CN": "怎样知道一个模型好不好"
+  },
+  "chemistry/acid-base": {
+   "en": "Sour, bitter and everything in between",
+   "zh-CN": "酸、碱，以及它们之间的一切"
+  },
+  "electronics/digital-logic": {
+   "en": "From tiny switches to a machine that calculates",
+   "zh-CN": "从小小的开关到会计算的机器"
+  },
+  "history/industrial-revolution": {
+   "en": "How machines changed work and cities",
+   "zh-CN": "机器怎样改变了工作和城市"
+  },
+  "electronics/analog-circuits": {
+   "en": "Circuits whose voltage changes smoothly",
+   "zh-CN": "电压平滑变化的电路"
+  },
+  "electronics/signals-and-systems": {
+   "en": "Taking a sound or a signal apart",
+   "zh-CN": "把声音和信号拆开来看"
+  },
+  "electronics/control-systems": {
+   "en": "Keeping something steady by itself",
+   "zh-CN": "让一样东西自动保持稳定"
+  },
+  "electronics/semiconductor-devices": {
+   "en": "What a transistor is and how it switches",
+   "zh-CN": "晶体管是什么，怎样开关"
+  },
+  "chemistry/stoichiometry": {
+   "en": "How much of each substance you need",
+   "zh-CN": "每种物质各需要多少"
+  },
+  "chemistry/reaction-kinetics": {
+   "en": "Why some reactions are fast and some stop halfway",
+   "zh-CN": "为什么有的反应很快，有的停在半路"
+  },
+  "chemistry/electrochemistry": {
+   "en": "Getting electricity from a reaction, and back",
+   "zh-CN": "让反应产生电，再用电推动反应"
+  },
+  "chemistry/molecular-geometry": {
+   "en": "Why molecules have the shape they have",
+   "zh-CN": "分子为什么是这个形状"
+  },
+  "chemistry/spectroscopy": {
+   "en": "Recognising a substance by its light",
+   "zh-CN": "从光认出是什么物质"
+  },
+  "biology/genetics": {
+   "en": "How features are passed on",
+   "zh-CN": "特征怎样传给下一代"
+  },
+  "biology/population-genetics": {
+   "en": "How a group changes over generations",
+   "zh-CN": "一个群体怎样一代代变化"
+  },
+  "biology/ecology": {
+   "en": "How animals and plants grow and compete",
+   "zh-CN": "动物和植物怎样增长和竞争"
+  },
+  "biology/enzyme-kinetics": {
+   "en": "The helpers that make life’s reactions fast",
+   "zh-CN": "让生命反应变快的小帮手"
+  },
+  "biology/neuroscience": {
+   "en": "How a nerve sends a signal",
+   "zh-CN": "神经怎样发出信号"
+  },
+  "materials/crystal-structure": {
+   "en": "How atoms are stacked in a solid",
+   "zh-CN": "固体里的原子怎样排列"
+  },
+  "materials/phase-diagrams": {
+   "en": "What a metal is made of at each temperature",
+   "zh-CN": "不同温度下，金属由什么组成"
+  },
+  "materials/diffusion": {
+   "en": "How atoms wander through a solid",
+   "zh-CN": "原子怎样在固体里慢慢移动"
+  },
+  "materials/mechanical-properties": {
+   "en": "Why metals bend, tire and break",
+   "zh-CN": "金属为什么会弯、会疲劳、会断"
+  },
+  "chemical-engineering/material-balances": {
+   "en": "What goes in must come out",
+   "zh-CN": "进去多少，就要出来多少"
+  },
+  "chemical-engineering/reactor-design": {
+   "en": "Choosing the right vessel for a reaction",
+   "zh-CN": "为反应选对容器"
+  },
+  "chemical-engineering/separations": {
+   "en": "Getting mixed substances apart again",
+   "zh-CN": "把混在一起的东西再分开"
+  },
+  "mechanical/statics": {
+   "en": "Forces that keep something at rest",
+   "zh-CN": "让东西保持不动的力"
+  },
+  "mechanical/beams": {
+   "en": "How far a beam bends and where it breaks",
+   "zh-CN": "横梁会弯多少，会在哪里断"
+  },
+  "mechanical/fluid-mechanics": {
+   "en": "How water and air flow",
+   "zh-CN": "水和空气怎样流动"
+  },
+  "mechanical/heat-transfer": {
+   "en": "How heat gets through a wall",
+   "zh-CN": "热怎样穿过一面墙"
+  },
+  "mechanical/power-cycles": {
+   "en": "How an engine turns heat into work",
+   "zh-CN": "发动机怎样把热变成动力"
+  },
+  "civil/trusses": {
+   "en": "Bridges made of triangles",
+   "zh-CN": "用三角形搭成的桥"
+  },
+  "civil/deflection": {
+   "en": "How much a bridge sags",
+   "zh-CN": "桥会下垂多少"
+  },
+  "civil/stability": {
+   "en": "Why slender columns suddenly give way",
+   "zh-CN": "细长的柱子为什么会突然弯倒"
+  },
+  "aerospace/orbital-mechanics": {
+   "en": "How to stay in orbit",
+   "zh-CN": "怎样留在轨道上"
+  },
+  "aerospace/orbital-transfer": {
+   "en": "Travelling from one orbit to another",
+   "zh-CN": "从一条轨道到另一条轨道"
+  },
+  "aerospace/aerodynamics": {
+   "en": "What holds a wing up",
+   "zh-CN": "是什么托起了机翼"
+  },
+  "robotics/kinematics": {
+   "en": "How a robot arm reaches a point",
+   "zh-CN": "机械臂怎样够到一个点"
+  },
+  "robotics/path-planning": {
+   "en": "Finding a way around obstacles",
+   "zh-CN": "绕开障碍找到路"
+  },
+  "robotics/path-tracking": {
+   "en": "Staying on the way while driving",
+   "zh-CN": "行驶时不偏离路线"
+  },
+  "earth/climate": {
+   "en": "Why the Earth is as warm as it is",
+   "zh-CN": "地球为什么是现在这个温度"
+  },
+  "earth/carbon-cycle": {
+   "en": "Where carbon goes after we burn it",
+   "zh-CN": "碳燃烧之后去了哪里"
+  },
+  "earth/plate-tectonics": {
+   "en": "How continents move",
+   "zh-CN": "大陆怎样移动"
+  },
+  "earth/seismic-waves": {
+   "en": "What earthquakes tell about the inside of the Earth",
+   "zh-CN": "地震让我们知道地球里面是什么样"
+  },
+  "astronomy/stars": {
+   "en": "How stars live and die",
+   "zh-CN": "恒星怎样诞生和死去"
+  },
+  "astronomy/dynamical-masses": {
+   "en": "Weighing what you cannot touch",
+   "zh-CN": "称出摸不到的东西有多重"
+  },
+  "astronomy/spectra-redshift": {
+   "en": "What starlight tells about motion and distance",
+   "zh-CN": "星光怎样说出运动和距离"
+  },
+  "data-science/regression": {
+   "en": "Drawing the right line through scattered points",
+   "zh-CN": "在散开的点里画出合适的线"
+  },
+  "data-science/model-validation": {
+   "en": "Testing a model on data it has not seen",
+   "zh-CN": "用没见过的数据检验模型"
+  },
+  "data-science/bayesian-updating": {
+   "en": "Changing your mind by the right amount",
+   "zh-CN": "得到新消息后，该改变多少看法"
+  },
+  "data-science/ab-testing": {
+   "en": "Finding out which version really works better",
+   "zh-CN": "弄清哪个版本真的更好"
+  },
+  "operations/linear-programming": {
+   "en": "Making the most of limited supplies",
+   "zh-CN": "用有限的材料做到最好"
+  },
+  "operations/queueing": {
+   "en": "Why queues grow so suddenly",
+   "zh-CN": "排队为什么会突然变长"
+  },
+  "operations/inventory": {
+   "en": "How much to order, and when",
+   "zh-CN": "该订多少货，什么时候订"
+  },
+  "quantum-computing/qubits-gates": {
+   "en": "A bit that can be 0 and 1 at once",
+   "zh-CN": "能同时是 0 和 1 的“位”"
+  },
+  "quantum-computing/entanglement": {
+   "en": "Two particles that share one state",
+   "zh-CN": "共用一个状态的两个粒子"
+  },
+  "quantum-computing/algorithms": {
+   "en": "What a quantum computer is faster at",
+   "zh-CN": "量子计算机在哪些事上更快"
+  }
+ },
+ "units": {
+  "min-heap": {
+   "line": {
+    "en": "Arrange numbers so that the smallest is always ready to take.",
+    "zh-CN": "学会摆放一组数，随时能拿到最小的那个。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": [
+    "code"
+   ]
+  },
+  "dl-datapath": {
+   "line": {
+    "en": "Follow one small program through the parts of a processor.",
+    "zh-CN": "跟着一段小程序，走一遍处理器的各个部分。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "math-bayes": {
+   "line": {
+    "en": "Work out how much to believe a warning when what it warns of is rare.",
+    "zh-CN": "事情本来很少见时，算出警报响了该信几分。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "uniform-electric-field": {
+   "line": {
+    "en": "Steer a charged particle with an electric field and hit a target.",
+    "zh-CN": "用电场引导带电粒子，让它打中目标。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": [
+    "experiment"
+   ]
+  },
+  "digital-logic-adder": {
+   "line": {
+    "en": "Wire up tiny gates until they can add and count.",
+    "zh-CN": "把小小的门电路接起来，让它会加法、会计数。"
+   },
+   "level": "core",
+   "minutes": 25,
+   "tags": [
+    "experiment"
+   ]
+  },
+  "line-robot": {
+   "line": {
+    "en": "Teach a robot to follow a line without swinging about.",
+    "zh-CN": "教机器人沿着线走，不左右乱晃。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": [
+    "experiment"
+   ]
   }
  }
 }

@@ -192,6 +192,7 @@
    "physics/waves-optics": "experiment"
   },
   "content": {
+   "math-bayes": "derivation",
    "cpp-call": "systems",
    "cpp-allocation": "systems",
    "java-method": "systems",

@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {taxonomy} from '../catalog/taxonomy';
-import {build,explainMoment,faq,heapUnit,START} from '../developer/components/heapUnit';
+import {build,explainMoment,faq,heapUnit,START} from './units/minHeapData';
 import copy from '../../../shared/catalog-copy.json';
 import {unitProblems,type Unit} from './contract';
 import {advance,answered,back,current,jump,pathFor,restore,rules,showSkipped,startPath,templates,type PathId} from './path';

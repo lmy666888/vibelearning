@@ -1,4 +1,5 @@
 /** Review queue for the current learner: the server's (signed in) or the same model run locally. */
+import {hasUnit} from '../unit/units/ids';
 import {useEffect,useState} from 'react';
 import {useStore} from 'zustand';
 import {STATIC} from '../deployment';
@@ -50,6 +51,6 @@ export function useReview(examAt:number|null):ReviewView|null{
  return view;
 }
 /** Where a review item opens: lessons jump straight to their practice question. */
-export function reviewHref(c:ContentEntry){const href=contentHref(c);return href&&c.player==='lesson'?href+'?review=1':href;}
+export function reviewHref(c:ContentEntry){const href=contentHref(c);return href&&(c.player==='lesson'||hasUnit(c.id))?href+'?review=1':href;}
 export const conceptEntry=(id:string)=>contentById(id);
 export {contentName};
