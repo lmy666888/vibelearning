@@ -670,7 +670,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/programming-languages",
     "cs/algorithms"
@@ -687,7 +687,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/operating-systems"
    ]
@@ -703,7 +703,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/operating-systems"
    ]
@@ -719,7 +719,7 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/computer-networks"
    ]
@@ -735,9 +735,24 @@
    "stages": [
     "undergrad"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/computer-networks"
+   ]
+  },
+  {
+   "id": "theory-of-computation",
+   "subject": "cs",
+   "name": {
+    "en": "Theory of computation",
+    "zh-CN": "计算理论"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "cs/algorithms"
    ]
   },
   {
@@ -751,7 +766,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/algorithms",
     "math/probability"
@@ -768,7 +783,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/distributed-systems"
    ]
@@ -784,7 +799,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/operating-systems"
    ]
@@ -800,7 +815,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/operating-systems"
    ]
@@ -816,7 +831,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/compilers",
     "cs/computer-organization"
@@ -833,7 +848,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/operating-systems",
     "cs/algorithms"
@@ -850,7 +865,7 @@
    "stages": [
     "advanced"
    ],
-   "availability": "coming-soon",
+   "availability": "available",
    "prerequisites": [
     "cs/computer-security"
    ]
@@ -1730,6 +1745,566 @@
    "availability": "available",
    "origin": "curated",
    "verified": false,
+   "player": "lab",
+   "contentReview": "pending"
+  },
+  {
+   "id": "compilers-lexer",
+   "subject": "cs",
+   "topic": "compilers",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Lexing: the longest match wins",
+    "zh-CN": "词法分析：最长匹配优先"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "compilers-parser",
+   "subject": "cs",
+   "topic": "compilers",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Recursive-descent parsing",
+    "zh-CN": "递归下降语法分析"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "compilers-ir",
+   "subject": "cs",
+   "topic": "compilers",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "From tree to three-address code",
+    "zh-CN": "从语法树到三地址码"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "opt-fold-dead-code",
+   "subject": "cs",
+   "topic": "compiler-optimization",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Constant folding and dead code",
+    "zh-CN": "常量折叠与死代码消除"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "opt-register-allocation",
+   "subject": "cs",
+   "topic": "compiler-optimization",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Register allocation by colouring",
+    "zh-CN": "用图着色分配寄存器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "toc-subset-construction",
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "From NFA to DFA",
+    "zh-CN": "从 NFA 到 DFA"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "toc-turing-machine",
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Turing machines",
+    "zh-CN": "图灵机"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "toc-halting",
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The halting problem",
+    "zh-CN": "停机问题"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "net-sliding-window",
+   "subject": "cs",
+   "topic": "computer-networks",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Handshake and sliding window",
+    "zh-CN": "三次握手与滑动窗口"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "net-congestion",
+   "subject": "cs",
+   "topic": "computer-networks",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Congestion control",
+    "zh-CN": "拥塞控制"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "net-routing",
+   "subject": "cs",
+   "topic": "computer-networks",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two ways to find a route",
+    "zh-CN": "两种路由算法"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "net-dns",
+   "subject": "cs",
+   "topic": "computer-networks",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How a name becomes an address",
+    "zh-CN": "域名如何变成地址"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dist-two-phase-commit",
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two-phase commit",
+    "zh-CN": "两阶段提交"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "dist-vector-clocks",
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Vector clocks",
+    "zh-CN": "向量时钟"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cons-linearizability",
+   "subject": "cs",
+   "topic": "consistency",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Linearizable or eventual?",
+    "zh-CN": "线性一致还是最终一致？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "cons-quorums",
+   "subject": "cs",
+   "topic": "consistency",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Read and write quorums",
+    "zh-CN": "读写法定人数"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "db-bplus-tree",
+   "subject": "cs",
+   "topic": "database-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "B+ tree: insert and split",
+    "zh-CN": "B+ 树：插入与分裂"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "db-joins",
+   "subject": "cs",
+   "topic": "database-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Choosing a join algorithm",
+    "zh-CN": "选择连接算法"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "db-isolation",
+   "subject": "cs",
+   "topic": "database-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Isolation levels and anomalies",
+    "zh-CN": "隔离级别与异常"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "db-recovery",
+   "subject": "cs",
+   "topic": "database-systems",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Write-ahead log and recovery",
+    "zh-CN": "预写日志与崩溃恢复"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sec-encryption",
+   "subject": "cs",
+   "topic": "computer-security",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Shared keys and public keys",
+    "zh-CN": "对称加密与公钥加密"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "sec-hash-mac",
+   "subject": "cs",
+   "topic": "computer-security",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Hashes and message authentication",
+    "zh-CN": "哈希与消息认证码"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "syssec-stack-overflow",
+   "subject": "cs",
+   "topic": "systems-security",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Why a missing length check is dangerous",
+    "zh-CN": "为什么缺少长度检查很危险"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "syssec-access-control",
+   "subject": "cs",
+   "topic": "systems-security",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Access control and the confused deputy",
+    "zh-CN": "访问控制与“糊涂代理”"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "alg-max-flow",
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Maximum flow",
+    "zh-CN": "最大流"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "alg-edit-distance",
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Dynamic programming: edit distance",
+    "zh-CN": "动态规划：编辑距离"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "alg-sat-reduction",
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "NP-completeness by reduction",
+    "zh-CN": "NP 完全与归约"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "alg-random-min-cut",
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Randomized algorithms",
+    "zh-CN": "随机化算法"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "os-scheduling",
+   "subject": "cs",
+   "topic": "advanced-os",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Comparing CPU schedulers",
+    "zh-CN": "比较 CPU 调度器"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "os-tlb",
+   "subject": "cs",
+   "topic": "advanced-os",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Virtual memory and the TLB",
+    "zh-CN": "虚拟内存与 TLB"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "par-race",
+   "subject": "cs",
+   "topic": "parallel-systems",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Races, locks and compare-and-swap",
+    "zh-CN": "数据竞争、锁与比较并交换"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "par-amdahl",
+   "subject": "cs",
+   "topic": "parallel-systems",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Amdahl’s law",
+    "zh-CN": "Amdahl 定律"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "perf-cache",
+   "subject": "cs",
+   "topic": "performance-engineering",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Writing cache-friendly loops",
+    "zh-CN": "写出缓存友好的循环"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "perf-pipeline",
+   "subject": "cs",
+   "topic": "performance-engineering",
+   "stage": "advanced",
+   "kind": "interactive",
+   "name": {
+    "en": "Pipelines and branch prediction",
+    "zh-CN": "流水线与分支预测"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "pending"
+  },
+  {
+   "id": "raft-fault-injection",
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Raft under faults",
+    "zh-CN": "故障中的 Raft"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
    "player": "lab",
    "contentReview": "pending"
   }

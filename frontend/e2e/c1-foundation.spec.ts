@@ -8,7 +8,8 @@ smokeExperiment('rc-circuit-basics');
 test('catalog search understands both languages, abbreviations and synonyms',async({page})=>{
  await page.goto('/catalog');const box=page.getByRole('searchbox',{name:'Search'}),topics=page.getByRole('region',{name:'Topics'});
  for(const [q,topic] of [['导数','math/single-variable-calculus'],['eigenvalue','math/linear-algebra'],['OS','cs/operating-systems'],['编译','cs/compilers']]){await box.fill(q);await expect(topics.locator(`[data-topic="${topic}"]`),q).toBeVisible();}
- await expect(page).toHaveURL(/q=/);await expect(topics.locator('[data-topic="cs/compilers"]')).toContainText('Coming soon');
+ await expect(page).toHaveURL(/q=/);await expect(topics.locator('[data-topic="cs/compilers"]')).not.toContainText('Coming soon');
+ await box.fill('quantum');await expect(topics.locator('[data-topic="physics/quantum-mechanics"]')).toContainText('Coming soon');
  await page.getByLabel('Available only').click();await expect(page.getByLabel('Available only')).toBeChecked();await expect(topics).toHaveCount(0);
  await box.fill('zzzzqqq');await expect(page.getByRole('status').filter({hasText:'0 items'})).toBeVisible();
 });
@@ -23,8 +24,8 @@ test('topic map: choosing a topic shows what comes before and after, and the lin
  await detail.getByRole('link',{name:'Open this topic'}).click();await expect(page).toHaveURL(/\/catalog\/cs\/compilers$/);await expect(page.getByRole('heading',{level:1})).toHaveText('Compilers');
 });
 test('learning paths say plainly what has content today',async({page})=>{
- await page.goto('/catalog?view=paths');const cs=page.locator('[data-path="cs-core"]');await expect(cs).toBeVisible();
- await expect(cs.getByText(/\d+ of \d+ topics have content now/)).toBeVisible();await expect(cs.locator('[data-availability="coming-soon"]').first()).toContainText('Coming soon');
+ await page.goto('/catalog?view=paths');const cs=page.locator('[data-path="cs-core"]'),physics=page.locator('[data-path="physics-core"]');await expect(cs).toBeVisible();
+ await expect(cs.getByText(/\d+ of \d+ topics have content now/)).toBeVisible();await expect(cs.locator('[data-availability="coming-soon"]')).toHaveCount(1);await expect(physics.locator('[data-availability="coming-soon"]').first()).toContainText('Coming soon');
  await cs.locator('[data-availability="available"] a').first().click();await expect(page).toHaveURL(/\/catalog\//);
 });
 test('unreviewed explanations are labelled on cards, lessons and experiments',async({page})=>{
@@ -52,6 +53,6 @@ async function audit(page:Page,name:string){
 for(const theme of ['dark','light'])for(const width of [1280,390])test(`no axe violations in the new views: ${theme}, ${width}px`,async({page})=>{
  test.setTimeout(120_000);await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});
  await page.addInitScript(t=>localStorage.setItem('vibelearning.preferences.v1',JSON.stringify({version:1,onboarded:false,theme:t})),theme);const found:string[]=[];
- for(const p of ['/catalog?q=heap','/catalog?view=map&topic=cs/compilers','/catalog?view=paths','/catalog/cs/compilers']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();await expect(page.getByText('Loading…')).toHaveCount(0);found.push(...await audit(page,p));}
+ for(const p of ['/catalog?q=heap','/catalog?view=map&topic=cs/compilers','/catalog?view=paths','/catalog/cs/compilers','/interactive/os-scheduling','/interactive/opt-register-allocation','/interactive/dist-two-phase-commit','/experiment/raft-fault-injection']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();await expect(page.getByText('Loading…')).toHaveCount(0);found.push(...await audit(page,p));}
  await gallery(page,`?theme=${theme}`);found.push(...await audit(page,'gallery'));expect(found).toEqual([]);
 });

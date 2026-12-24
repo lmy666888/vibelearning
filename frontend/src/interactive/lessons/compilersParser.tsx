@@ -1,0 +1,34 @@
+import {useState} from 'react';
+import {evaluate,parseExpr,show,type Ast} from '../../engines/compiler';
+import {Graph,type GraphSpec} from '../primitives';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Source,Visual,ensureChoice} from './common';
+import {Note,Pick,Steps,isZh,no,useStep,values} from './parts';
+
+export const EXPRESSIONS=['8 - 3 - 2','2 + 3 * 4','(2 + 3) * 4'];
+const GRAMMAR='expr   → term { (+ | −) term }\nterm   → factor { * factor }\nfactor → number | ( expr )';
+export function treeSpec(ast:Ast):GraphSpec{const nodes:GraphSpec['nodes']=[],edges:GraphSpec['edges']=[];const go=(e:Ast,id:string)=>{nodes.push({id,label:e.k==='bin'?e.op:show(e),state:e.k==='bin'?'class':'live',badge:`= ${evaluate(e)}`});if(e.k==='bin')for(const [s,x] of [['l',e.l],['r',e.r]] as const){edges.push({from:id,to:id+s,state:'normal'});go(x,id+s);}};go(ast,'n');return {direction:'down',nodes,edges};}
+function Tree({ast,lang}:{ast:Ast;lang:StageProps['lang']}){const zh=isZh(lang);return <Graph spec={treeSpec(ast)} label={zh?'语法树':'Syntax tree'} summary={zh?`语法树 ${show(ast)}，值为 ${evaluate(ast)}。`:`Tree ${show(ast)}, value ${evaluate(ast)}.`}/>;}
+function GrammarStage({lang}:StageProps){return <Visual><Source code={GRAMMAR} label={isZh(lang)?'文法':'Grammar'}/></Visual>;}
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[src,setSrc]=useState(EXPRESSIONS[0]),{ast,steps,tokens}=parseExpr(src),[i,setI]=useStep(steps.length),s=steps[i],open:string[]=[];for(const x of steps.slice(0,i+1)){if(x.event==='enter')open.push(x.rule);if(x.event==='leave'&&x!==s)open.pop();}
+ const next=tokens[s.at]?.text,done=i===steps.length-1;
+ return <><Visual><Source code={GRAMMAR} label={zh?'文法':'Grammar'}/><p className="lp-detail">{zh?'输入：':'Input: '}{tokens.map((t,k)=><code key={k} style={{marginRight:4,outline:k===s.at?'2px solid var(--accent)':undefined,opacity:k<s.at?.55:1}}>{t.text}</code>)}</p>
+  <ol className="ip-steps" aria-label={zh?'正在执行的函数':'Active functions'}>{open.map((r,k)=><li key={k} aria-current={k===open.length-1?'step':undefined} style={{marginLeft:k*14}}>{r}()</li>)}</ol>{done&&<Tree ast={ast} lang={lang}/>}</Visual>
+  <Controls label={zh?'表达式与步骤':'Expression and steps'}><Pick label={zh?'表达式':'Expression'} value={src} options={EXPRESSIONS.map(x=>[x,x])} onChange={v=>{setSrc(v);setI(0);}}/><Steps lang={lang} at={i} length={steps.length} onChange={setI}/>
+   <Note id="parser-note">{done?(zh?'解析完成，得到右边这棵树。':'Done; this is the tree it built.'):s.event==='enter'?(zh?`进入 ${s.rule}()，下一个记号是 ${next??'结尾'}。`:`Enter ${s.rule}(); the next token is ${next??'the end'}.`):s.event==='consume'?(zh?`${s.rule}() 读入 ${s.text}。`:`${s.rule}() reads ${s.text}.`):(zh?`${s.rule}() 返回；${next?`${next} 不属于它，留给调用者处理`:'输入已读完'}。`:`${s.rule}() returns; ${next?`${next} is not its concern and is left to the caller`:'the input is finished'}.`)}</Note></Controls></>;
+}
+function Assoc({lang}:StageProps){const zh=isZh(lang),[a,setA]=useState<'left'|'right'>('left'),ast=parseExpr('8 - 3 - 2',a).ast;return <><Visual><Tree ast={ast} lang={lang}/></Visual><Controls label={zh?'文法写法':'Grammar'}><Pick label={zh?'expr 的写法':'How expr is written'} value={a} options={[['left','term { − term }'],['right','term [ − expr ]']]} onChange={setA}/><Note>{zh?`结果是 ${evaluate(ast)}。`:`The result is ${evaluate(ast)}.`}{a==='right'&&(zh?' 右边先算，减法就错了。':' The right side is computed first, so subtraction goes wrong.')}</Note></Controls></>;}
+
+const results=values([3,7,9]),ops=values(['+','*','2']),mixed=parseExpr('2 + 3 * 4').ast;
+export const lesson:LessonDef={id:'compilers-parser',title:L('Recursive-descent parsing','递归下降语法分析'),lead:L('One function per grammar rule turns a flat list of tokens into a tree.','每条文法规则写成一个函数，就能把一串记号变成一棵树。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),Stage:GrammarStage,body:L('This grammar has one function per rule. `{ … }` means “repeat”.\n\nThe parser builds a tree for `8 - 3 - 2`, and the tree is then evaluated.','这份文法的每条规则对应一个函数，`{ … }` 表示“重复”。\n\n语法分析器为 `8 - 3 - 2` 建树，然后对这棵树求值。'),
+  question:{prompt:L('What value does the tree have?','这棵树的值是多少？'),choices:results,answer:ensureChoice(String(evaluate(parseExpr('8 - 3 - 2').ast)),results),correct:L('The loop in `expr` puts what it has so far on the left of each new minus: (8 − 3) − 2.','`expr` 里的循环把已有的结果放在每个新减号的左边：(8 − 3) − 2。'),hint:L('Which subtraction ends up deeper in the tree?','哪个减法在树中更深？'),
+   wrong:{'7':no(['That is 8 − (3 − 2).','那是 8 − (3 − 2)。'],['It is the value of a tree that leans to the right. The loop builds one that leans left.','这是向右倾斜的树的值，而循环建出的树向左倾斜。'],['Compare the two trees in the “Explain” step.','到“解释”一步比较两棵树。']),'9':no(['One of the minus signs was read as plus.','有一个减号被当成了加号。'],['9 is 8 + 3 − 2, which is not what is written.','9 是 8 + 3 − 2，而写的并不是它。'],['Group the first two numbers first.','先把前两个数组合起来。'])}}},
+ {id:'explore',kind:'explore',title:L('Follow the calls','跟着调用走'),Stage:Explore,body:L('The indented list shows which functions are running. Each looks only at the next token to decide what to do.\n\nCompare `2 + 3 * 4` with `(2 + 3) * 4`.','缩进的列表是正在执行的函数。每个函数只看下一个记号来决定怎么做。\n\n比较 `2 + 3 * 4` 和 `(2 + 3) * 4`。')},
+ {id:'explain',kind:'explain',title:L('Precedence and associativity','优先级与结合性'),Stage:Assoc,body:L('Precedence comes from the layers: `term` handles `*` before `expr` ever sees the result.\n\nAssociativity comes from the loop. The recursive form `term [ − expr ]` looks shorter, but it groups to the right.','优先级来自分层：`expr` 拿到结果之前，`term` 已经处理完 `*`。\n\n结合性来自循环。递归写法 `term [ − expr ]` 看起来更短，却会向右组合。')},
+ {id:'practice',kind:'practice',title:L('Variation: mixed operators','变式：混合运算符'),Stage:GrammarStage,body:L('Now parse `2 + 3 * 4`.','现在解析 `2 + 3 * 4`。'),
+  question:{prompt:L('What is at the root of the tree?','树根是什么？'),choices:ops,answer:ensureChoice(mixed.k==='bin'?mixed.op:'',ops),correct:L('The root is evaluated last. `3 * 4` is built inside `term` and becomes the right child of `+`.','树根最后求值。`3 * 4` 在 `term` 里建好，成为 `+` 的右孩子。'),hint:L('Which operation is carried out last?','哪个运算最后执行？'),
+   wrong:{'*':no(['Higher precedence means deeper, not higher up.','优先级高意味着更深，而不是更靠上。'],['Children are evaluated before their parent, so `*` must be below `+`.','孩子先于父节点求值，所以 `*` 必须在 `+` 下面。'],['Think of the order of evaluation, from the leaves up.','从叶子向上想求值的顺序。']),'2':no(['A number is always a leaf.','数字总是叶子。'],['Inner nodes are operators.','内部节点是运算符。'],['Pick between the two operators.','在两个运算符中选择。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:GrammarStage,body:L('Each rule becomes a function that looks one token ahead.\n\nLayers of rules give precedence; a loop gives left association.\n\nThis works when one token is enough to choose; a rule that starts by calling itself would never return.','每条规则变成一个向前看一个记号的函数。\n\n规则分层决定优先级，循环决定左结合。\n\n前提是一个记号足以做出选择；一上来就调用自己的规则则永远不会返回。')},
+]};

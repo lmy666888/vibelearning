@@ -1,0 +1,34 @@
+import {useState} from 'react';
+import {join,type JoinKind} from '../../engines/database';
+import {createRng,integer} from '../../engines/random';
+import {Plot2D} from '../primitives/Plot2D';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Range,Table,isZh,no} from './parts';
+
+export const PER_PAGE=10,KINDS:JoinKind[]=['nested loop','block nested loop','hash'];
+const table=(pages:number,seed:number)=>{const g=createRng(seed);return Array.from({length:pages*PER_PAGE},()=>integer(g,400));};
+export const pages=(kind:JoinKind,l:number,r:number,buffer:number)=>join(kind,table(l,1),table(r,2),PER_PAGE,buffer).pages;
+const NAME:Record<JoinKind,[string,string]>={'nested loop':['Nested loop, page by page','逐页嵌套循环'],'block nested loop':['Block nested loop','块嵌套循环'],hash:['Hash join','哈希连接']};
+function Tables({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两张表':'Two tables'} head={[zh?'表':'Table',zh?'页数':'Pages',zh?'每页行数':'Rows per page']} rows={[[zh?'订单':'orders',40,PER_PAGE],[zh?'客户':'customers',20,PER_PAGE]]}/></Visual>;}
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[l,setL]=useState(40),[r,setR]=useState(20),[b,setB]=useState(12),runs=KINDS.map(k=>({k,...join(k,table(l,1),table(r,2),PER_PAGE,b)})),best=runs.reduce((a,x)=>x.pages<a.pages?x:a);
+ return <><Visual><Table caption={zh?'读写的页数':'Pages read and written'} head={[zh?'算法':'Algorithm',zh?'页':'Pages',zh?'键比较次数':'Key comparisons',zh?'结果行数':'Rows found']} rows={runs.map(x=>[NAME[x.k][zh?1:0],x.pages,x.comparisons,x.pairs.length])} current={runs.indexOf(best)}/></Visual>
+  <Controls label={zh?'表与内存':'Tables and memory'}><Range label={zh?'外层表（页）':'Outer table (pages)'} value={l} min={2} max={60} onChange={setL}/><Range label={zh?'内层表（页）':'Inner table (pages)'} value={r} min={2} max={60} onChange={setR}/><Range label={zh?'内存（页）':'Memory (pages)'} value={b} min={3} max={64} onChange={setB}/><Note id="join-note">{zh?`这里最省的是${NAME[best.k][1]}：${best.pages} 页。三种算法的结果相同。`:`Cheapest here: ${NAME[best.k][0].toLowerCase()}, ${best.pages} pages. All three find the same rows.`}</Note></Controls></>;
+}
+const SIZES=[5,10,20,30,40,50];
+function Plot({lang}:StageProps){const zh=isZh(lang);return <Visual><Plot2D lang={lang} label={zh?'代价与内存':'Cost against memory'} spec={{x:{label:zh?'内存（页）':'Memory (pages)',min:0,max:52},y:{label:zh?'页':'Pages',min:10,max:1000,scale:'log'},series:KINDS.map(k=>({id:k,label:NAME[k][zh?1:0],kind:'line',points:SIZES.map(b=>[b,pages(k,40,20,b)])}))}}/></Visual>;}
+const c1=[choice('same','No, the same pairs are compared','没有，比较的对是一样的'),choice('less','Yes, far fewer pages','有，读的页少得多')],nl=pages('nested loop',40,20,12),bnl=pages('block nested loop',40,20,12);
+const small={bnl:pages('block nested loop',40,3,5),hash:pages('hash',40,3,5),swapped:pages('block nested loop',3,40,5)},c2=[choice('hash','Hash join','哈希连接'),choice('outer','Block nested loop, large table outside','块嵌套循环，大表在外层'),choice('small','Block nested loop, small table outside','块嵌套循环，小表在外层'),choice('tie','Hash join and block nested loop with the small table outside cost the same','哈希连接与小表在外层的块嵌套循环一样')];
+const winner=(()=>{const m=Math.min(small.bnl,small.hash,small.swapped);return small.hash===m&&small.swapped===m?'tie':small.hash===m?'hash':small.swapped===m?'small':'outer';})();
+export const lesson:LessonDef={id:'db-joins',title:L('Choosing a join algorithm','选择连接算法'),lead:L('Same result, very different number of disk pages.','结果相同，读取的磁盘页数却相差很大。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),Stage:Tables,body:L(`Joining page by page: for each page of orders, read all of customers again: ${nl} pages in total.\n\nNow the database reads orders in blocks of 10 pages and scans customers once per block.`,`逐页连接：每读一页订单，就把客户表重新读一遍，一共 ${nl} 页。\n\n现在改为每次读 10 页订单，每一块只扫描一遍客户表。`),
+  question:{prompt:L('Does this make a difference?','这样有区别吗？'),choices:c1,answer:ensureChoice(bnl<nl?'less':'same',c1),correct:L(`${bnl} pages instead of ${nl}. The number of comparisons is the same, but comparing in memory is cheap and reading pages is not.`,`${bnl} 页，而不是 ${nl} 页。比较次数相同，但内存中的比较很便宜，读页却很贵。`),hint:L('How many times is the customers table read?','客户表被读了几遍？'),
+   wrong:{same:no(['The comparisons are the same, the reading is not.','比较次数相同，读取却不同。'],['Customers is scanned 4 times instead of 40.','客户表只扫描 4 遍，而不是 40 遍。'],['Count pages, not comparisons.','要数页数，不是比较次数。'])}}},
+ {id:'explore',kind:'explore',title:L('Compare three algorithms','比较三种算法'),Stage:Explore,body:L('The rows are generated from a fixed seed, and each algorithm really runs. Find a memory size at which the hash join suddenly becomes three times cheaper.','表中的行由固定的种子生成，每种算法都真实运行。找出让哈希连接突然便宜三倍的内存大小。')},
+ {id:'explain',kind:'explain',title:L('What the planner compares','查询优化器比较什么'),Stage:Plot,body:L('Block nested loop with M memory pages: read the outer table once, and the inner table once per block of M − 2 pages.\n\nHash join: build a table from the smaller side and look up the other. If the smaller side does not fit, both tables are first split into partitions on disk, so every page is read, written and read again: 3 passes.\n\nA query planner estimates such costs and picks the lowest.','块嵌套循环（内存 M 页）：外层表读一遍，每 M − 2 页一块，每块把内层表读一遍。\n\n哈希连接：用较小的一边建哈希表，再用另一边去查。如果较小的一边放不下，就先把两张表分区写到磁盘，每页要读、写、再读，共 3 遍。\n\n查询优化器估算这些代价，选最低的。')},
+ {id:'practice',kind:'practice',title:L('Variation: a tiny table','变式：很小的表'),body:L('Join a table of 40 pages with one of 3 pages. There are 5 pages of memory.','把 40 页的表与 3 页的表连接，内存有 5 页。'),
+  question:{prompt:L('Which plan reads the fewest pages?','哪种方案读的页最少？'),choices:c2,answer:ensureChoice(winner,c2),correct:L(`${small.hash} pages each: the small table fits in memory, so both tables are read exactly once. With the large table outside it would be ${small.bnl}.`,`都是 ${small.hash} 页：小表放得进内存，两张表各读一遍。如果大表在外层，则要 ${small.bnl} 页。`),hint:L('Three pages fit into the 5 − 2 pages available for a block.','一块可用 5 − 2 页，刚好放得下 3 页。'),
+   wrong:{hash:no(['Good, but not better than the best nested loop.','不错，但并不比最好的嵌套循环更好。'],['A nested loop whose outer table fits in one block also reads each table once.','外层表能装进一块时，嵌套循环也只把每张表读一遍。'],['Work out both numbers.','把两个数都算出来。']),outer:no(['Then the small table is read once per block.','那样每一块都要读一遍小表。'],['The outer table decides the number of blocks.','外层表决定了块的数量。'],['Swap the two tables.','把两张表交换。']),small:no(['Good, but the hash join does as well.','不错，但哈希连接也一样好。'],['Its smaller side fits in memory too, so there is no partitioning.','它较小的一边也放得进内存，不需要分区。'],['Work out both numbers.','把两个数都算出来。'])}}},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Plot,body:L('Count pages, not comparisons. Put the smaller table on the outside, or build the hash table from it.\n\nMemory decides which algorithm wins.','要数页数，而不是比较次数。小表放外层，或用小表建哈希表。\n\n哪种算法更好取决于内存。')},
+]};

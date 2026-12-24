@@ -13,6 +13,9 @@ import {checkPlot2D,Plot2D,summarizePlot} from './Plot2D';
 import {checkField2D,Field2D,summarizeField} from './Field2D';
 import {checkMatrixView,MatrixView,operationText,summarizeMatrix} from './MatrixView';
 import {checkWaveform,summarizeWaveform,Waveform} from './Waveform';
+import {checkSequence,Sequence,summarizeSequence} from './Sequence';
+import {checkLanes,Lanes,summarizeLanes} from './Lanes';
+import {checkNetwork,Network,ring,summarizeNetwork} from './Network';
 import {cellPath,checkGrid,Grid,summarizeGrid,TONES} from './Grid';
 
 beforeEach(()=>{vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(null);});
@@ -28,6 +31,9 @@ const cases=[
  {name:'MatrixView',spec:D.elimination(3).spec,check:checkMatrixView,Comp:MatrixView,sum:summarizeMatrix,bad:[{matrix:[[1,2],[3]]},{augment:9},{operation:{kind:'swap',a:1,b:1}},{operation:{kind:'scale',row:0,by:0}},{cells:[{row:9,col:0,role:'pivot'}]}]},
  {name:'Waveform',spec:D.rcResponse('en'),check:checkWaveform,Comp:Waveform,sum:summarizeWaveform,bad:[{domain:'frequency'},{axis:{label:'t',start:0,step:0}},{signals:[]}]},
  {name:'Grid',spec:D.maze('en'),check:checkGrid,Comp:Grid,sum:summarizeGrid,bad:[{cols:9},{states:[{label:'a',tone:'empty'}]},{path:[[99,0]]}]},
+ {name:'Sequence',spec:D.lossyWindow('en'),check:checkSequence,Comp:Sequence,sum:summarizeSequence,bad:[{actors:[{id:'sender',label:'S'}]},{messages:[{from:'sender',to:'x',sent:0,received:1,label:''}]},{messages:[{from:'sender',to:'receiver',sent:2,received:1,label:''}]}]},
+ {name:'Lanes',spec:D.gantt('en'),check:checkLanes,Comp:Lanes,sum:summarizeLanes,bad:[{axis:{label:'t',min:1,max:1}},{spans:[{lane:'x',from:0,to:1,label:'',slot:0}]},{spans:[{lane:'A',from:3,to:3,label:'',slot:0}]},{spans:[{lane:'A',from:0,to:1,label:'',slot:7}]}]},
+ {name:'Network',spec:D.routes('en'),check:checkNetwork,Comp:Network,sum:summarizeNetwork,bad:[{nodes:[]},{edges:[{from:'A',to:'x',state:'hot'}]},{edges:[{from:'A',to:'A',state:'hot'}]}]},
 ] as unknown as {name:string;spec:object;check:(s:object)=>object;Comp:(p:{spec:object;lang:'en'|'zh-CN';label:string})=>ReactElement;sum:(s:object,l:'en'|'zh-CN')=>string;bad:object[]}[];
 
 describe.each(cases)('$name',({spec,check,Comp,sum,bad})=>{
@@ -46,6 +52,9 @@ describe('what the drawings say',()=>{
   expect(D.divisibleBy3('110',3,'en').current).toEqual(['r0']);expect(summarizeMachine(D.divisibleBy3('110',3,'en'),'en')).toContain('Now in r0 (accepting). Last move: r0 to r0 on 0. Input finished.');
   const spec={...D.divisibleBy3('1',0,'en'),states:Array.from({length:16},(_,i)=>({id:`r${i}`,label:`${i}`,accepting:false}))},p=[...layoutMachine(spec).pos.values()];for(const a of p)for(const b of p)if(a!==b)expect(Math.hypot(a.x-b.x,a.y-b.y)).toBeGreaterThan(56);
  });
+ it('Sequence: counts losses and draws only what was sent by `until`',()=>{const s=D.lossyWindow('en');expect(summarizeSequence(s,'en')).toContain('1 lost');const {container}=render(<Sequence spec={{...s,until:0}} lang="en" label="x"/>);expect(container.querySelectorAll('.ip-seq-msg')).toHaveLength(1);});
+ it('Lanes: the round-robin chart covers all nine ticks once',()=>{const s=D.gantt('en');expect(s.spans.reduce((n,x)=>n+x.to-x.from,0)).toBe(9);expect(summarizeLanes(s,'en')).toContain('A: A 0–2');});
+ it('Network: highlighted links are the shortest-path tree; ring positions stay in range',()=>{expect(summarizeNetwork(D.routes('en'),'en')).toContain('Highlighted: A–B, B–C, C–D, D–E.');for(const p of Object.values(ring([...'ABCDEFG'])))expect(p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100).toBe(true);});
  it('ParamSim: sliders report changes and the readout is the exact damped period',()=>{
   const change=vi.fn(),spec=D.oscillator(1,.2,'en');render(<ParamSim spec={spec} lang="en" label="x" onChange={change}/>);fireEvent.change(screen.getByRole('slider',{name:/Damping/}),{target:{value:'0.5'}});expect(change).toHaveBeenCalledWith('c',.5);
   expect(spec.readouts[0].value).toBeCloseTo(2*Math.PI/Math.sqrt(.99),12);expect(summarizeSim(D.oscillator(1,.2,'zh-CN'),'zh-CN')).toContain('阻尼 c = 0.2 kg/s');

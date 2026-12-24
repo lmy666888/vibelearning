@@ -39,11 +39,11 @@
    "cs/operating-systems": ["os", "kernel", "内核", "linux"],
    "cs/programming-languages": ["pl", "semantics", "编程语言", "语义"],
    "cs/compilers": ["compiler", "编译器", "parsing", "语法分析", "lexer", "词法分析"],
-   "cs/database-systems": ["database", "db", "sql", "数据库"],
-   "cs/computer-networks": ["networking", "tcp", "计网", "网络", "internet"],
+   "cs/database-systems": ["database", "db", "sql", "数据库", "transaction", "事务", "index", "索引"],
+   "cs/computer-networks": ["networking", "tcp", "计网", "网络", "internet", "dns", "routing", "路由"],
    "cs/distributed-systems": ["raft", "paxos", "分布式"],
    "cs/computer-security": ["cryptography", "密码学", "crypto", "信息安全"],
-   "cs/advanced-algorithms": ["network flow", "网络流", "randomized algorithms"],
+   "cs/advanced-algorithms": ["network flow", "网络流", "randomized algorithms", "dynamic programming", "动态规划", "np-complete", "np 完全"],
    "cs/consistency": ["linearizability", "线性一致性", "cap"],
    "cs/parallel-systems": ["concurrency", "并发", "multithreading", "多线程"],
    "cs/performance-engineering": ["performance", "性能优化", "profiling"],
@@ -56,7 +56,11 @@
    "ml/evaluation": ["metrics", "指标"],
    "chemistry/acid-base": ["ph", "酸碱", "neutralization", "中和"],
    "electronics/digital-logic": ["logic gates", "逻辑门", "数电", "boolean", "布尔"],
-   "electronics/analog-circuits": ["circuit", "电路", "模电", "resistor", "电阻", "capacitor", "电容", "ohm", "欧姆"]
+   "electronics/analog-circuits": ["circuit", "电路", "模电", "resistor", "电阻", "capacitor", "电容", "ohm", "欧姆"],
+   "cs/theory-of-computation": ["automata", "自动机", "regular expression", "正则表达式", "turing machine", "图灵机", "computability", "可计算性", "halting problem", "停机问题", "decidability", "可判定性"],
+   "cs/compiler-optimization": ["register allocation", "寄存器分配", "constant folding", "常量折叠", "dead code", "死代码"],
+   "cs/advanced-os": ["scheduler", "调度器", "tlb", "快表"],
+   "cs/systems-security": ["buffer overflow", "stack overflow", "栈溢出", "access control", "访问控制"]
   },
   "content": {
    "kepler-orbital-mechanics": ["orbit", "轨道", "planet", "行星", "gravity", "引力"],
@@ -76,7 +80,20 @@
    "pl-evaluation-strategy": ["lazy evaluation", "惰性求值", "thunk"],
    "pl-dynamic-dispatch": ["polymorphism", "多态", "vtable", "虚函数"],
    "rc-circuit-basics": ["kirchhoff", "基尔霍夫", "时间常数", "time constant"],
-   "digital-logic-adder": ["adder", "加法器", "full adder"]
+   "digital-logic-adder": ["adder", "加法器", "full adder"],
+   "db-bplus-tree": ["b-tree", "b 树", "index", "索引"],
+   "db-isolation": ["isolation level", "隔离级别", "acid"],
+   "db-recovery": ["wal", "write-ahead log", "预写日志"],
+   "net-congestion": ["aimd", "congestion control"],
+   "net-sliding-window": ["three-way handshake", "三次握手"],
+   "sec-encryption": ["rsa", "公钥", "public key"],
+   "sec-hash-mac": ["sha-256", "hmac", "摘要"],
+   "alg-edit-distance": ["levenshtein", "莱文斯坦"],
+   "alg-max-flow": ["min cut", "最小割"],
+   "par-race": ["mutex", "互斥", "data race", "竞态", "cas"],
+   "perf-pipeline": ["branch prediction", "cpu pipeline"],
+   "raft-fault-injection": ["consensus", "共识", "leader election", "选主"],
+   "dist-two-phase-commit": ["2pc"]
   }
  },
  "paths": [
@@ -85,7 +102,7 @@
    "name": {"en": "Computer science core", "zh-CN": "计算机本科核心"},
    "description": {"en": "From data structures and digital logic to systems, languages and distributed computing.", "zh-CN": "从数据结构和数字逻辑出发，到系统、语言和分布式计算。"},
    "stage": "undergrad",
-   "topics": ["math/discrete-mathematics", "cs/data-structures", "cs/algorithms", "electronics/digital-logic", "cs/computer-organization", "cs/operating-systems", "cs/programming-languages", "cs/compilers", "cs/database-systems", "cs/computer-networks", "cs/distributed-systems", "cs/computer-security"]
+   "topics": ["math/discrete-mathematics", "cs/data-structures", "cs/algorithms", "cs/theory-of-computation", "electronics/digital-logic", "cs/computer-organization", "cs/operating-systems", "cs/programming-languages", "cs/compilers", "cs/database-systems", "cs/computer-networks", "cs/distributed-systems", "cs/computer-security"]
   },
   {
    "id": "ee-core",

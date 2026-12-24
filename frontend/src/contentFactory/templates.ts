@@ -28,7 +28,7 @@ export function scaffold(r:Request,t:Taxonomy):{files:NewFile[];taxonomy:Taxonom
  const engine=(r.engine??'linalg') as EngineName;if(!Object.hasOwn(ENGINES,engine))fail(`--engine must be one of: ${Object.keys(ENGINES).join(', ')}`);
  const en=r.title??r.id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),zh=r.titleZh??en,v={...r,en,zh,stage,engine,domain:t.subjects.find(s=>s.id===r.subject)!.domain};
  const entry:ContentEntry={id:r.id,subject:r.subject,topic:r.topic,stage,kind:r.kind==='lesson'?'interactive':'experiment',name:{en,'zh-CN':zh},availability:'coming-soon',origin:'curated',verified:false,contentReview:'pending'};
- return {files:[...(r.kind==='lesson'?lessonFiles(v):experimentFiles(v)),{path:`docs/curriculum/${r.subject}/${r.topic}.md`,content:designDoc(v,topic.name.en),keep:true}],taxonomy:{...t,content:[...t.content,entry]}};
+ return {files:[...(r.kind==='lesson'?lessonFiles(v):experimentFiles(v)),{path:`docs/curriculum/${r.subject}/${r.topic}.md`,content:designDoc(v,topic.name['zh-CN'],topic.prerequisites??[]),keep:true}],taxonomy:{...t,content:[...t.content,entry]}};
 }
 /** The catalog after a draft goes live. Review status stays `pending`: only a person changes that. */
 export function publishEntry(id:string,t:Taxonomy):Taxonomy{
@@ -185,29 +185,40 @@ const e2eFile=(v:Values):NewFile=>({path:`frontend/e2e/content/${v.id}.spec.ts`,
 smoke${v.kind==='lesson'?'Lesson':'Experiment'}(${q(v.id)});
 `});
 
-const designDoc=(v:Values,topic:string)=>`# ${topic}
+const STAGE:Record<string,string>={primary:'小学',middle:'初中',high:'高中',undergrad:'本科',advanced:'进阶'};
+const designDoc=(v:Values,topic:string,prerequisites:readonly string[])=>`# 主题：${topic}（${v.subject} / ${STAGE[v.stage]??v.stage} / 前置主题：${prerequisites.join('、')||'无'}）
 
-> Design notes for \`${v.subject}/${v.topic}\`. Fill this in before writing lessons.
+> \`${v.subject}/${v.topic}\` 的设计文档。先写完这份文档，再写课程。
 
-## Learning goals
+## 学习目标
 
-${TODO}
+${TODO}：3–6 条，用可检验的行为动词
 
-## Common misconceptions
-
-${TODO}
-
-## Lessons and experiments
-
-| ID | Kind | Engine | Key interaction |
-|---|---|---|---|
-| \`${v.id}\` | ${v.kind} | \`src/engines/${ENGINES[v.engine].from}.ts\` | ${TODO} |
-
-## Sources for facts and constants
+## 概念图
 
 ${TODO}
 
-## Review
+## 常见误解
 
-Content review: pending. A person has not checked the explanations yet.
+| 误解 | 用哪个预测题暴露 | 用哪个交互纠正 |
+|---|---|---|
+| ${TODO} | | |
+
+## 课程列表
+
+| ID | 类型 | 引擎和原语 | 步骤流程 | 校验方式 | 时长（估计） |
+|---|---|---|---|---|---|
+| \`${v.id}\` | ${v.kind==='lesson'?'课程':'实验'} | \`src/engines/${ENGINES[v.engine].from}.ts\` | ${TODO} | ${TODO} | 5–15 分钟 |
+
+## 实验
+
+${TODO}：器材、可操作项、仪表、目标检查、错误情景、安全规则；没有实验时写明原因
+
+## 正确性来源
+
+${TODO}：引擎测试和参考教材；只引用和对照，不复制
+
+## 不做什么
+
+${TODO}
 `;

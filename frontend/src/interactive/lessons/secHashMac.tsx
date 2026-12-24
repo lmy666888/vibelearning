@@ -1,0 +1,31 @@
+import {useState} from 'react';
+import {differingBits,hex,hmac,sha256,utf8} from '../../engines/security';
+import type {LessonDef,StageProps} from '../player/types';
+import {Controls,L,Visual,choice,ensureChoice} from './common';
+import {Note,Pick,Range,Table,isZh,no} from './parts';
+
+export const MESSAGE='Pay Bo 10',CHANGED='Pay Bo 90';
+export const flipped=differingBits(sha256(utf8(MESSAGE)),sha256(utf8(CHANGED)));
+/** The attacker does not know the key, so tries one of their own. */
+export const forge=(mode:'none'|'hash'|'mac')=>{const tag=(m:string,by:'sender'|'attacker')=>mode==='none'?'':mode==='hash'?hex(sha256(utf8(m))):hex(hmac(utf8(by==='sender'?'our secret':'a guess'),utf8(m)));const sent=tag(CHANGED,'attacker');return {sent,expected:tag(CHANGED,'sender'),accepted:sent===tag(CHANGED,'sender')};};
+const short=(h:string)=>h?`${h.slice(0,16)}…`:'—';
+function Explore({lang}:StageProps){
+ const zh=isZh(lang),[amount,setAmount]=useState(11),a=hex(sha256(utf8(MESSAGE))),b=hex(sha256(utf8(`Pay Bo ${amount}`))),n=differingBits(sha256(utf8(MESSAGE)),sha256(utf8(`Pay Bo ${amount}`)));
+ return <><Visual><p className="lp-detail"><code>{MESSAGE}</code></p><p className="ip-source" style={{overflowWrap:'anywhere'}}><code>{a}</code></p><p className="lp-detail"><code>{`Pay Bo ${amount}`}</code></p><p className="ip-source" style={{overflowWrap:'anywhere'}} data-testid="hash-diff"><code>{[...b].map((c,i)=>c===a[i]?<b key={i} style={{textDecoration:'underline'}}>{c}</b>:c)}</code></p><p className="lp-detail">{zh?'下划线标出恰好相同的十六进制位。':'Underlined: hexadecimal digits that happen to agree.'}</p></Visual><Controls label={zh?'消息':'Message'}><Range label={zh?'金额':'Amount'} value={amount} min={10} max={99} onChange={setAmount}/><Note id="hash-note">{zh?`256 位中有 ${n} 位不同。`:`${n} of 256 bits differ.`}</Note></Controls></>;
+}
+function Attack({lang}:StageProps){
+ const zh=isZh(lang),[mode,setMode]=useState<'none'|'hash'|'mac'>('hash'),f=forge(mode);
+ return <><Visual><Table caption={zh?'攻击者把消息改成“Pay Bo 90”':'An attacker changes the message to “Pay Bo 90”'} head={['',zh?'标签':'Tag']} rows={[[zh?'攻击者附上的标签':'Tag the attacker attaches',<code>{short(f.sent)}</code>],[zh?'接收方算出的标签':'Tag the receiver computes',<code>{short(f.expected)}</code>]]}/></Visual><Controls label={zh?'保护方式':'Protection'}><Pick label={zh?'随消息发送':'Sent with the message'} value={mode} options={[['none',zh?'什么都不加':'nothing'],['hash','SHA-256'],['mac','HMAC-SHA-256']]} onChange={setMode}/><Note id="mac-note">{f.accepted?(zh?'接收方没有发现修改。':'The receiver does not notice the change.'):(zh?'标签不一致：接收方拒绝这条消息。':'The tags differ: the receiver rejects the message.')}</Note></Controls></>;
+}
+const size=[choice('few','A few bits','只有几位'),choice('half','About half of them','大约一半'),choice('all','All 256','全部 256 位')],bucket=flipped<40?'few':flipped>216?'all':'half',safe=[choice('yes','Yes: the hash would no longer match','能：哈希值会对不上'),choice('no','No: the attacker computes a new hash too','不能：攻击者会重新计算哈希')];
+export const lesson:LessonDef={id:'sec-hash-mac',title:L('Hashes and message authentication','哈希与消息认证码'),lead:L('A fingerprint detects accidents; only a keyed one detects attackers.','指纹能发现意外改动，带密钥的指纹才能发现攻击者。'),note:L('For learning only. In real programs use the crypto functions of your platform and its constant-time comparison.','仅供学习。真实程序请使用平台提供的加密函数和常量时间比较。'),steps:[
+ {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L(`SHA-256 turns any text into 256 bits. The texts \`${MESSAGE}\` and \`${CHANGED}\` differ in one character.`,`SHA-256 把任意文本变成 256 位。\`${MESSAGE}\` 和 \`${CHANGED}\` 只差一个字符。`),
+  question:{prompt:L('How many of the 256 output bits differ?','256 位输出中有多少位不同？'),choices:size,answer:ensureChoice(bucket,size),correct:L(`${flipped} bits. The output looks random, so each bit changes with a chance of about one half, however small the change of the input.`,`${flipped} 位。输出看起来是随机的：无论输入改动多小，每一位都有大约一半的机会改变。`),hint:L('If similar texts had similar hashes, what could someone learn from a hash?','如果相似的文本有相似的哈希，别人能从中推断出什么？'),
+   wrong:{few:no(['That would reveal which inputs are close to each other.','那会暴露哪些输入彼此接近。'],['Each round of SHA-256 mixes every bit into the others.','SHA-256 的每一轮都把各个位互相混合。'],['Change the amount in the next step.','到下一步改变金额看看。']),all:no(['If every bit flipped, the output would be predictable again.','如果每一位都翻转，输出又变得可以预测了。'],['Two unrelated bits agree half of the time.','两个无关的位有一半的机会相同。'],['Think of tossing 256 coins.','想象抛 256 枚硬币。'])}}},
+ {id:'explore',kind:'explore',title:L('Change one character','改变一个字符'),Stage:Explore,body:L('These are real SHA-256 values. Look for any relation between the amount and the hash.','这里是真实的 SHA-256 值。试着找找金额和哈希之间有没有关系。')},
+ {id:'practice',kind:'practice',title:L('Variation: an attacker','变式：有攻击者'),body:L('Ann sends a message together with its SHA-256 hash. An attacker on the line can change anything that passes.','Ann 把消息和它的 SHA-256 哈希一起发送。线路上的攻击者可以修改经过的任何内容。'),
+  question:{prompt:L('Does the hash protect the message?','哈希能保护这条消息吗？'),choices:safe,answer:ensureChoice(forge('hash').accepted?'no':'yes',safe),correct:L('Everyone can compute SHA-256. The attacker replaces the message and the hash, and everything matches.','谁都能计算 SHA-256。攻击者把消息和哈希一起换掉，一切都对得上。'),hint:L('What does one need to know to compute a hash?','计算哈希需要知道什么？'),
+   wrong:{yes:no(['Only if the attacker leaves the hash alone.','除非攻击者不动哈希。'],['Computing a hash needs no secret.','计算哈希不需要任何秘密。'],['Try it in the next step.','到下一步试试。'])}}},
+ {id:'explain',kind:'explain',title:L('Mix in a secret','混入一个秘密'),Stage:Attack,body:L('A message authentication code (MAC) is computed from the message and a key that only sender and receiver know. HMAC builds one from a hash function.\n\nA MAC does not hide the message, and it does not prove to a third person who wrote it, because both sides know the key. Digital signatures do that.','消息认证码（MAC）由消息和只有收发双方知道的密钥共同算出。HMAC 用哈希函数来构造它。\n\nMAC 不隐藏消息，也不能向第三方证明是谁写的，因为双方都知道密钥。能做到这一点的是数字签名。')},
+ {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:Attack,body:L('Hash: fixed size, no key, detects accidental changes.\n\nMAC: hash plus key, detects deliberate changes.\n\nPasswords need yet another kind: slow, salted functions made for that purpose.','哈希：长度固定，不用密钥，能发现意外改动。\n\nMAC：哈希加密钥，能发现蓄意改动。\n\n保存密码则需要另一类函数：专门设计的、加盐的慢速函数。')},
+]};

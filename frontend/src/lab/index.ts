@@ -5,5 +5,6 @@ export const labLoaders:Record<string,()=>Promise<{default:ComponentType}>>={
  'acid-base-titration':()=>import('./experiments/titration/TitrationBench'),
  'digital-logic-adder':()=>import('./experiments/logic/LogicBench'),
  'rc-circuit-basics':()=>import('./experiments/circuit/CircuitBench'),
+ 'raft-fault-injection':()=>import('./experiments/raftFaultInjection/RaftFaultInjectionBench'),
 };
 export const hasLab=(id:string)=>Object.hasOwn(labLoaders,id);
