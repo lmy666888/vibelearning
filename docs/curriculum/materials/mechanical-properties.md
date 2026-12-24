@@ -35,7 +35,7 @@
 
 - 测试：曲线在屈服点连续；数值找到的最大力与 Considère 条件一致（10⁻⁴）；卸载沿弹性模量的斜率返回。
 - 引擎的全部用例见 [引擎验证](../ENGINE_VALIDATION.md)。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。没有复制教材的文字、图或习题。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.4.md)）。没有复制教材的文字、图或习题。
 
 ## 不做什么
 

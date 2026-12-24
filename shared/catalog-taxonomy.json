@@ -4196,7 +4196,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-balance",
@@ -4212,7 +4212,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-half-life",
@@ -4228,7 +4228,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-arrhenius",
@@ -4244,7 +4244,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-equilibrium",
@@ -4260,7 +4260,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ec-cell",
@@ -4276,7 +4276,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ec-nernst",
@@ -4292,7 +4292,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "vs-shapes",
@@ -4308,7 +4308,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "vs-polar",
@@ -4324,7 +4324,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sp-beer",
@@ -4340,7 +4340,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sp-mixture",
@@ -4356,7 +4356,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ge-punnett",
@@ -4372,7 +4372,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ge-linked",
@@ -4388,7 +4388,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pg-hardy",
@@ -4404,7 +4404,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pg-drift",
@@ -4420,7 +4420,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pn-enrichment",
@@ -4436,7 +4436,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pn-competition",
@@ -4452,7 +4452,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "en-michaelis",
@@ -4468,7 +4468,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "en-inhibitors",
@@ -4484,7 +4484,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ne-spike",
@@ -4500,7 +4500,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ne-rhythm",
@@ -4516,7 +4516,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cr-packing",
@@ -4532,7 +4532,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cr-bragg",
@@ -4548,7 +4548,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ph-lever",
@@ -4564,7 +4564,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ph-eutectic",
@@ -4580,7 +4580,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "df-spread",
@@ -4596,7 +4596,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "df-heat",
@@ -4612,7 +4612,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "me-unload",
@@ -4628,7 +4628,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "me-neck",
@@ -4644,7 +4644,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mb-drying",
@@ -4660,7 +4660,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mb-recycle",
@@ -4676,7 +4676,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "re-tank-tube",
@@ -4692,7 +4692,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "re-autocatalysis",
@@ -4708,7 +4708,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "di-stages",
@@ -4724,7 +4724,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "di-reflux",
@@ -4740,7 +4740,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dye-colorimeter",
@@ -4756,7 +4756,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "enzyme-inhibitor",
@@ -4772,7 +4772,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tensile-test",
@@ -4788,7 +4788,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "distillation-column",
@@ -4804,7 +4804,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sc-ladder",
