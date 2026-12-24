@@ -1,12 +1,12 @@
-import {DELAYS,clockPeriod,control,delay,path,reset,text,trace,type Instr,type Op} from '../../engines/datapath';
+import {DELAYS,clockPeriod,control,delay,path,reset,text,trace,type Op} from '../../engines/datapath';
+import {DATA,PROGRAM} from './datapathProgram';
 import {Network} from '../primitives/Network';
 import type {LessonDef,StageProps} from '../player/types';
 import {Controls,L,Visual,choice,ensureChoice} from './common';
 import {Note,Steps,Table,isZh,no,useStep,values} from './parts';
 
-/** Adds the first three memory words and stores the sum in word 8. */
-export const PROGRAM:Instr[]=[{op:'addi',rd:1,ra:0,imm:3},{op:'load',rd:2,ra:1,imm:-1},{op:'add',rd:3,ra:3,rb:2},{op:'addi',rd:1,ra:1,imm:-1},{op:'beq',ra:1,rb:0,imm:1},{op:'beq',ra:0,rb:0,imm:-5},{op:'store',rb:3,ra:0,imm:8}];
-export const DATA=[5,7,9],RUN=trace(PROGRAM,DATA);
+export {DATA,PROGRAM};
+export const RUN=trace(PROGRAM,DATA);
 const onoff=(zh:boolean,v:boolean)=>v?(zh?'1（开）':'1 (on)'):(zh?'0（关）':'0 (off)');
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[i,setI]=useStep(RUN.length),c=RUN[i],k=c.control,before=i?RUN[i-1].after:reset(DATA),hot=(v:boolean)=>v?'hot' as const:'normal' as const;

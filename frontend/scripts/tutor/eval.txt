@@ -1,0 +1,65 @@
+# Test questions. Never used for training or for choosing a setting. Once its misses have been studied, move it to seen.txt and write a new one. id | English ×2 || Chinese ×2.
+min-heap/what-is-heap | can someone tell me what heap means here | is a heap some kind of list || 堆是什么意思呀 | 我还是不明白什么是堆
+min-heap/why-useful | give me an example where a heap helps | what can I do with a heap || 堆在哪些地方派得上用场 | 我学这个以后能用在哪
+min-heap/heap-vs-sort | why are the numbers still mixed up | so the heap is not a sorted list || 堆整理完为什么没有从小到大 | 堆算不算已经排好的
+min-heap/why-smaller-child | why always the smaller child | what goes wrong if I pick the larger one || 为什么每次都选更小的孩子 | 如果选了大的会出什么问题
+min-heap/why-backwards | why do we move from the back | why not begin at the first position || 为什么要倒过来做 | 从第一个开始不行吗
+min-heap/list-and-tree | how do I find the parent of a number | what is the link between the tree and the list || 列表里的数怎么放到树上 | 怎么算出下面两个数的位置
+min-heap/how-many-swaps | how many swaps did it take | what is the number of swaps for my list || 我的数一共换了多少次 | 总的交换次数
+min-heap/equal-numbers | can two numbers be the same | what if both children are equal || 输入两个 5 行吗 | 两个孩子一样大换哪个
+min-heap/how-fast | how much time does building take | does it get slow with many numbers || 建一个堆要多长时间 | 数很多时速度怎么样
+min-heap/what-to-return | what should come out of solve | do I have to return the heap || solve 函数该返回什么 | 代码最后要给出什么
+dl-datapath/what-is-register | what are the registers | what is the r1 thing || 寄存器到底是什么 | r1 是什么东西
+dl-datapath/what-is-alu | what is the job of the ALU | what does ALU stand for || ALU 负责什么 | ALU 是什么意思
+dl-datapath/what-is-tick | what do you mean by tick | how does the clock work || 周期指的是什么 | 时钟是怎么工作的
+dl-datapath/what-is-ps | how short is a ps | what is 200 ps || 200 ps 是多久 | 皮秒到底多短
+dl-datapath/read-instruction | how do I read load r2, −1(r1) | what does the number before the bracket do || 怎么读懂 load r2, −1(r1) | 括号外面的数有什么用
+dl-datapath/why-jump | why is it going back to line 2 | how does beq make a loop || 程序怎么又回去了 | beq 怎么形成循环
+dl-datapath/slowest-now | which instruction is holding the clock back | what is the slowest instruction in my set || 现在是哪条指令最慢 | 我选的这些里哪条最拖时间
+dl-datapath/different-ticks | could add use a shorter tick than load | why is the tick the same for all || add 能用比 load 短的周期吗 | 为什么所有指令都用一样长的周期
+dl-datapath/why-load-slow | why does load take the longest | how come load is slower than store || 为什么 load 花的时间最长 | load 为什么比 store 慢
+dl-datapath/what-is-pipeline | explain pipelining | do real processors work on many instructions at once || 解释一下流水线 | 真正的处理器会同时做很多指令吗
+dl-datapath/what-is-store | what is store for | where does store put the value || store 有什么用 | store 会把值放到哪
+math-bayes/where-used | where can I use this | is there a real example of this || 这个能用在什么地方 | 有没有真实的例子
+math-bayes/why-false | why do some good parts make it ring | what is meant by a false alarm || 合格的零件为什么也会响 | 误报是怎么来的
+math-bayes/not-ninety | how can it not be 90% | I guessed 90%, what did I do wrong || 怎么会不是 90% 呢 | 我选了 90%，哪里不对
+math-bayes/how-count | what do I count first | how should I start this problem || 先数什么 | 这个问题从哪开始
+math-bayes/formula | can I see the equation | write Bayes rule as a formula || 能看看式子吗 | 贝叶斯的公式长什么样
+math-bayes/this-many | why do 89 good parts ring | why is most of the ringing wrong || 为什么有 89 个合格品响了 | 为什么响的大部分是误报
+math-bayes/which-slider | which slider changes the result most | what do I change to get past 50% || 哪个滑块对结果影响大 | 要改什么才能超过 50%
+math-bayes/quiet | what if there is no alarm | the alarm stayed silent, is the part ok || 如果警报没有响 | 警报没响，零件就没问题吗
+math-bayes/prior | what do prior and posterior stand for | explain posterior || 先验和后验有什么区别 | 解释一下后验
+math-bayes/twice | what happens after a second ring | should I test the part again || 第二次又响了说明什么 | 要不要再测一次
+uniform-electric-field/what-is-field | explain what an electric field is | what does it mean that the field is uniform || 解释一下什么是电场 | 电场均匀是什么意思
+uniform-electric-field/where-used | where do we use electric fields | is this used in real machines || 电场在生活中有什么用 | 真的有机器用这个吗
+uniform-electric-field/arrows | what do these arrows stand for | which arrow is the speed || 这些箭头代表什么 | 黄箭头是什么意思
+uniform-electric-field/negative | why does the negative one bend the other way | what does a negative charge do || 负的粒子为什么弯向另一边 | 负电荷会往哪走
+uniform-electric-field/heavier | what if the particle has more mass | does a heavy particle bend less || 粒子质量更大会怎么样 | 重的粒子是不是弯得少
+uniform-electric-field/gravity | why is there no gravity here | does gravity pull it down || 这里为什么没有重力 | 重力会把它拉下来吗
+uniform-electric-field/formulas | what is the formula for the force | how is acceleration calculated || 力的计算公式是什么 | 加速度要怎么计算
+uniform-electric-field/speed-force | is the force bigger when it goes faster | why does the force stay the same || 它越快受力越大吗 | 为什么力保持不变
+uniform-electric-field/get-higher | how do I hit the target | the particle lands too low || 怎样打到目标 | 粒子落得太低了
+uniform-electric-field/one-change | why should I only change one thing | may I change two things at the same time || 为什么只能改一个 | 我可以同时调两个滑块吗
+uniform-electric-field/units | what does nN stand for | what kind of unit is N/C || nN 代表什么 | nC 是什么
+digital-logic-adder/what-is-gate | what is a logic gate made from | what are transistors || 逻辑门是由什么组成的 | 什么是晶体管
+digital-logic-adder/why-binary | why are there only zeros and ones | why do computers count in binary || 为什么计算机只用 0 和 1 | 二进制有什么好处
+digital-logic-adder/nand | what does a NAND gate do | why is the light off when both are 1 || 与非门有什么作用 | 两个都是 1 为什么灯不亮
+digital-logic-adder/gate-names | what is an XOR gate | what does the NOR gate do || 异或门是干什么的 | 或非门有什么用
+digital-logic-adder/carry | explain the carry | what is the C light for || 解释一下进位 | C 这个灯是什么
+digital-logic-adder/faster | how could the adder be faster | does every bit have to wait || 加法器怎么变快 | 每一位都必须等吗
+digital-logic-adder/wiring | how do I join two gates | how do I take a wire away || 怎么把两个门连起来 | 接错了线怎么去掉
+digital-logic-adder/tests | what does the test check | why did my test fail || 测试会检查哪些 | 为什么测试说不对
+digital-logic-adder/loop | why does my circuit never settle | what does it mean that the circuit oscillates || 电路为什么一直停不下来 | 电路振荡是怎么回事
+digital-logic-adder/flip-flop | what does a flip-flop do | how does the counter keep its number || 触发器是做什么的 | 计数器怎么保存数字
+line-robot/where-used | where is PID used | do cars use this || PID 都用在哪里 | 汽车会用到这个吗
+line-robot/camera | how can the robot see the line | what does the robot measure || 机器人靠什么看到线 | 机器人测的是什么
+line-robot/why-swing | why does the robot go left and right | why does it swing more with a big P || 机器人为什么左右晃 | P 大了为什么晃得更厉害
+line-robot/what-p | what is the P part for | what if P is too small || P 是干什么的 | P 太小了会怎么样
+line-robot/what-d | what is the D part for | does D stop the swinging || D 是干什么的 | D 能让它不晃吗
+line-robot/what-i | what is the I part for | how does I close the gap || I 是干什么的 | I 为什么能消除偏差
+line-robot/offset | why does it end up next to the line | why is there still some distance left || 它为什么停在线旁边 | 为什么还剩一点距离
+line-robot/find-pull | how can I find the wheel pull | what value should I enter for the pull || 怎么算出轮子的偏转 | 轮子偏转该填什么
+line-robot/order | what order should I set P, I and D in | how do I tune it well || P、I、D 按什么顺序调 | 怎么调才好
+line-robot/two-speeds | why test it at two speeds | why does it fail when it is faster || 为什么要测两种速度 | 为什么更快的时候就失败了
+*/what-happened | what am I seeing right now | explain what happened in this step || 我现在看到的是什么 | 解释一下这一步发生的事
+none | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡

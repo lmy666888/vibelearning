@@ -1,19 +1,20 @@
+import {PythonCode} from '../../unit/units/code/PythonCode';
 import {useCallback,useMemo,useState,type ReactNode} from 'react';
 import {useSay} from '../../pages/ui';
 import {contentById,contentName,taxonomy} from '../../catalog/taxonomy';
 import {searchContent} from '../../catalog/discovery';
 import copyData from '../../../../shared/catalog-copy.json';
 import {now as solveCircuit,voltmeter,type Part} from '../../lab/experiments/circuit/definition';
-import {AiTutorPanel,AppNav,CoachMark,ControlPanel,ExploreStage,Feedback,Goals,HintLadder,LabWorkbench,NextUp,PracticeLadder,PredictQuestion,Readout,Recap,Segmented,StepCard,UnitShell,type LabRow,type MenuItem,type StageSize,type Tab,type TutorTurn} from '../../unit/ui';
+import {AiTutorPanel,AppNav,CoachMark,ControlPanel,ExploreStage,Feedback,Goals,HintLadder,LabWorkbench,NextUp,PracticeLadder,PredictQuestion,Readout,Recap,Segmented,StepCard,UnitShell,type LabRow,type MenuItem,type SheetId,type StageSize,type Tab,type TutorTurn} from '../../unit/ui';
 import {advance,answered,back,current,jump,showSkipped,startPath,templates,type PathState} from '../../unit/path';
 import {answerDirect,localTutor,overlapMatcher,STATE_ID,type AiContext} from '../../unit/tutor';
 import {climb,startLadder} from '../../unit/ladder';
 import {formatValue} from '../../unit/format';
 import {placeLabels,type Box} from '../../unit/labels';
 import type {Localized} from '../../platform/domain/contracts';
-import {build,explainMoment,facts,heapUnit as unit,START} from './heapUnit';
-import {HeapInput,HeapPicture,HeapPlayer,NumberRow,PythonEditor} from './heapWidgets';
-import {chance,FactoryControls,FactoryReadout,RingingParts,START as FACTORY} from './bayes';
+import {build,explainMoment,facts,heapUnit as unit,START} from '../../unit/units/minHeapData';
+import {HeapInput,HeapPicture,HeapPlayer,NumberRow}  from '../../unit/units/minHeapWidgets';
+import {chance,FactoryControls,FactoryReadout,RingingParts,START as FACTORY} from '../../unit/units/bayesWidgets';
 
 export const VIEWS=['unit','intro','predict','visualize','explore','explain','practice','hint','right','wrong','code','posttest','recap','remedy','fast','lab','sliders','ask','steps','menu','about','coach','home','catalog','subject','review','me','progress'] as const;
 export type View=typeof VIEWS[number];
@@ -31,7 +32,7 @@ function opening(view:View):PathState{
 }
 /** The sample unit with real state, so the preview can be walked through like a learner would. */
 export function UnitDemo({view}:{view:View}){
- const {say,loc,lang}=useSay(),[path,setPath]=useState(()=>opening(view)),[sheet,setSheet]=useState<'menu'|'about'|'steps'|null>(view==='menu'||view==='about'||view==='steps'?view:null),[coach,setCoach]=useState(view==='coach');
+ const {say,loc,lang}=useSay(),[path,setPath]=useState(()=>opening(view)),[sheet,setSheet]=useState<SheetId|null>(view==='menu'||view==='about'||view==='steps'?view:null),[coach,setCoach]=useState(view==='coach');
  const [trace,setTrace]=useState(()=>build(START)),[frame,setFrame]=useState(view==='visualize'||view==='ask'?22:0),[touched,setTouched]=useState<string[]>([]),step=current(path),def=unit.steps.find(s=>s.id===(step.remedyFor?'visualize':step.id))!;
  const [easy]=useState(()=>build([3,1,2])),[easyFrame,setEasyFrame]=useState(0);
  const [guesses,setGuesses]=useState<Record<string,string>>({}),[ladder,setLadder]=useState(()=>startLadder(['hint','right','wrong'].includes(view)?1:0)),[level,setLevel]=useState(ladder.level);
@@ -69,7 +70,7 @@ export function UnitDemo({view}:{view:View}){
   explore:()=><>{text}<HeapInput trace={trace} onTrace={t=>{setTrace(t);touch('explore');}}/></>,
   explain:()=><>{guess&&<p>{guess==='no'?say('You guessed that only the top is certain, and that is right.','你猜的是“只能确定最上面的数最小”，猜对了。'):say('You guessed that the whole list would be in order. It is not, and that is fine.','你猜的是“全部排好了”，其实没有，这也没关系。')}</p>}{text}<HeapPicture s={build(START).steps.at(-1)!} row/></>,
   practice:()=><><PracticeLadder ladder={checked?{...ladder,level,moved:null,done:false}:{...ladder,level}} levels={ladderNames}>{question}</PracticeLadder></>,
-  code:()=><>{text}<PythonEditor/></>,posttest:()=>question,
+  code:()=><>{text}<PythonCode id="min-heap"/></>,posttest:()=>question,
   recap:()=><><Recap learned={def.body!.map(loc)} review={{when:say('Tomorrow.','明天。'),why:say('You needed one hint, so it comes back soon.','有一题你看过提示，所以会早一点再练。')}} resources={unit.resources?.map(r=>({title:loc(r.title),href:r.href,kind:say('Reading','阅读')}))}/><NextUp title={loc(contentName(contentById('heap-sort')!))} reason={say('It uses the heap you just learned.','会用到你刚学的堆。')} href="?view=home" onFree={()=>go('visualize')}/></>,
  };
  const menu:MenuItem[]=[{id:'free',label:say('Free mode','自由模式'),detail:say('Every control, no questions','所有功能都能用，没有题目'),onPick:()=>enter(jump(at('explore'),'explore'))},{id:'twin',label:say('See it inside a 3D computer','在 3D 计算机里看'),detail:say('Opens the 3D computer model','打开 3D 计算机模型')},{id:'progress',label:say('My progress in this unit','我在本单元的进度'),detail:say('Answers, time, save or clear','答题、用时、导出或清除'),onPick:()=>go('progress')},{id:'reset',label:say('Start this unit again','重新学这个单元'),onPick:()=>enter(startPath(unit.steps))},{id:'report',label:say('Report a mistake','报告内容错误')}];
@@ -107,7 +108,7 @@ function DividerLab(){
 }
 /** One step from another path: an experiment, or an exploration with sliders. */
 export function OtherStep({view}:{view:View}){
- const {say}=useSay(),lab=view==='lab',[sheet,setSheet]=useState<'menu'|'about'|'steps'|null>(null),[f,setF]=useState(FACTORY),[moved,setMoved]=useState(false),[ask,setAsk]=useState(false);
+ const {say}=useSay(),lab=view==='lab',[sheet,setSheet]=useState<SheetId|null>(null),[f,setF]=useState(FACTORY),[moved,setMoved]=useState(false),[ask,setAsk]=useState(false);
  const [path]=useState(()=>{let s=startPath(templates[lab?'experiment':'derivation'].steps.map(k=>({id:k,kind:k})));while(current(s).kind!==(lab?'lab':'explore'))s=advance(s);return s;});
  return <UnitShell title={lab?say('Ohm’s law and voltage dividers','欧姆定律与分压电路'):say('Bayes’ rule','贝叶斯更新')} path={path} onJump={()=>{}} onLeave={()=>go('home')} onBack={()=>{}} wide sheet={sheet} onSheet={setSheet} menu={[]} about={<p>{say('The numbers are chosen to keep the counting simple.','数字是为了方便计算而设定的。')}</p>} tutor={{open:ask,onToggle:()=>setAsk(!ask),panel:<p>{say('See the page “Ask”.','请看“问一问”那一页。')}</p>}}
   action={{label:say('Continue','继续'),onPress:()=>go('recap'),disabled:!lab&&!moved,reason:say('Move a slider first.','先动一动滑块。')}}>

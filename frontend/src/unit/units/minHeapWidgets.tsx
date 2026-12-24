@@ -1,12 +1,9 @@
-import {useCallback,useRef,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {heapCode} from '../../cs/algorithms/heap';
 import type {AlgorithmTrace,TraceStep} from '../../cs/core/contracts';
-import {comparePublicSample} from '../../cs/practice/compare';
-import {codingProblem} from '../../cs/judge/catalog';
-import {runPractice} from '../../cs/practice/runner';
-import {ExploreStage,Feedback,Panels,Readout,Timeline,type StageSize} from '../../unit/ui';
+import {ExploreStage,Feedback,Panels,PredictQuestion,Readout,Timeline,type StageSize} from '../ui';
 import {useSay} from '../../pages/ui';
-import {build,explainMoment,heapOf,swaps} from './heapUnit';
+import {build,explainMoment,heapOf,swaps} from './minHeapData';
 
 /** List cells and tree, laid out for the width at hand. The same number has the same place in both. */
 function Drawing({s,width,height,row=true}:{s:TraceStep;row?:boolean}&StageSize){
@@ -23,13 +20,24 @@ export function HeapPicture({s,row=false,legend=false}:{s:TraceStep;row?:boolean
  const {say}=useSay(),h=heapOf(s),v=h.items.map(i=>i.value).join(', ');
  return <ExploreStage label={say('The numbers as a tree.','把数画成一棵树。')} summary={say(`In list order: ${v}.`,`按列表顺序是：${v}。`)} ratio={.58} minHeight={row?230:180} maxHeight={320} legend={legend?[{id:'now',text:say('Being compared','正在比较'),color:'var(--accent-soft)'},{id:'small',text:say('Smallest so far','目前最小'),color:'var(--accent-strong)'}]:undefined}>{size=><Drawing s={s} row={row} {...size}/>}</ExploreStage>;
 }
-export function NumberRow({values}:{values:readonly number[]}){return <ul className="u-row pv-numbers">{values.map((v,i)=><li key={i}>{v}</li>)}</ul>;}
+export function NumberRow({values}:{values:readonly number[]}){return <ul className="u-row u-numbers">{values.map((v,i)=><li key={i}>{v}</li>)}</ul>;}
 
 const NAMES:Record<string,[string,string]>={i:['i (place being tidied)','i（正在整理的位置）'],root:['root (number moving down)','root（往下换的数）'],min:['min (smallest so far)','min（目前最小）'],length:['length (how many)','length（一共几个）']};
+/** Stops right before a swap and asks which number will end up on top there. The answer is the engine's own next swap. */
+function GuessNext({trace,frame,onFrame}:{trace:AlgorithmTrace;frame:number;onFrame:(f:number)=>void}){
+ const {say}=useSay(),[at,setAt]=useState<number|null>(null),[pick,setPick]=useState<string|null>(null);
+ const next=useMemo(()=>trace.steps.findIndex((s,i)=>i>frame+1&&s.event.operation==='array_swap'),[trace,frame]);
+ const open=()=>{let i=next;while(i>0&&trace.steps[i].event.operation!=='heapify')i--;onFrame(i);setAt(next);setPick(null);};
+ if(at===null||frame>at||trace.steps[at]?.event.operation!=='array_swap')return next<0?null:<div><button className="u-button" onClick={open}>{say('Guess the next swap','先猜下一次交换')}</button></div>;
+ const e=trace.steps[at].event as {left:number;right:number},h=heapOf(trace.steps[at-1]),here=[e.left,2*e.left+1,2*e.left+2].filter(i=>i<h.items.length),answer=String(e.right),right=pick===answer;
+ return <section className="u-code"><PredictQuestion prompt={say(`Which of these will be on top after the next swap: ${here.map(i=>h.items[i].value).join(', ')}?`,`下一次交换后，${here.map(i=>h.items[i].value).join('、')} 里哪个数会在上面？`)} choices={here.map(i=>({id:String(i),label:String(h.items[i].value)}))} value={pick} onPick={setPick} result={pick?(right?'correct':'wrong'):null}/>
+  {pick&&<Feedback tone={right?'correct':'wrong'} title={right?say('Correct','答对了'):say('Not quite','还差一点')}><p>{right?say('It is the smallest of them, so it moves up.','它是这几个数里最小的，所以换到上面。'):say('Look for the smallest of these numbers.','找出这几个数里最小的那个。')}</p></Feedback>}
+  <div><button className="u-button" onClick={()=>{onFrame(at);setAt(null);}}>{say('Show the swap','看看这次交换')}</button></div></section>;
+}
 /** The old lab's columns — tree and list, code, variables with call stack, place table — as one player. */
 export function HeapPlayer({trace,frame,onFrame}:{trace:AlgorithmTrace;frame:number;onFrame:(f:number)=>void}){
  const {say,lang}=useSay(),s=trace.steps[frame],h=heapOf(s);
- return <div className="u-split"><div><HeapPicture s={s} row legend/></div><div><Timeline frame={frame} frames={trace.steps.length} onFrame={onFrame} caption={explainMoment(s,lang)}/>
+ return <div className="u-split"><div><HeapPicture s={s} row legend/></div><div><Timeline frame={frame} frames={trace.steps.length} onFrame={onFrame} caption={explainMoment(s,lang)}/><GuessNext trace={trace} frame={frame} onFrame={onFrame}/>
   <Panels label={say('More views','更多视图')} panels={[
    {id:'code',name:say('Code','代码'),node:<ol className="u-codelines" aria-label={say('The method, line by line','做法，一行一行')}>{heapCode.map((l,i)=><li key={i} aria-current={i+1===s.sourceLine?'step':undefined}><code>{l}</code></li>)}</ol>},
    {id:'vars',name:say('Values','变量'),node:<><Readout items={Object.entries(s.variables).map(([k,v])=>({id:k,label:say(...(NAMES[k]??[k,k])),value:v===null?'—':String(v)}))}/><p><b>{say('Running now:','正在执行：')}</b> <code>{s.frames.length?s.frames.map(x=>x.functionName).join(' → '):say('finished','已结束')}</code></p><p><b>{say('List now:','当前的列表：')}</b> {s.result.join(', ')}</p></>},
@@ -42,14 +50,4 @@ export function HeapInput({trace,onTrace}:{trace:AlgorithmTrace;onTrace:(t:Algor
  return <div className="u-split"><div><HeapPicture s={trace.steps[0]} row/></div><div>
   <form className="u-code" onSubmit={e=>{e.preventDefault();apply();}}><label className="u-field-label" htmlFor="heap-input">{say('Your numbers','你的数')}</label><input id="heap-input" className="u-field" inputMode="text" value={text} onChange={e=>setText(e.target.value)} aria-invalid={bad} aria-describedby="heap-input-help"/><p id="heap-input-help" className="u-muted">{bad?say('Use 1 to 15 whole numbers between −999 and 999, with commas between them.','请输入 1 到 15 个整数，范围 −999 到 999，用逗号隔开。'):say('1 to 15 whole numbers, for example 9, 4, 7.','1 到 15 个整数，例如 9, 4, 7。')}</p><div className="u-row"><button className="u-button" type="submit">{say('Use these numbers','用这些数')}</button></div></form>
   <Readout items={[{id:'swaps',label:say('Swaps needed','需要交换'),value:say(`${n} time${n===1?'':'s'}`,`${n} 次`),main:true}]}/>{n===0&&<Feedback tone="correct" title={say('Already a heap','本来就是一个堆')}><p>{say('Every number is no larger than the two below it.','每个数都不大于它下面的两个数。')}</p></Feedback>}</div></div>;
-}
-
-const STARTER='def solve(values):\n    # tidy the list here\n    return values\n',HARNESS='\nimport json, sys\nprint(json.dumps(solve(json.load(sys.stdin))))\n';
-/** The learner sees only `solve`; reading and printing are added behind the scenes. Runs in the browser like today's practice. */
-export function PythonEditor(){
- const {say}=useSay(),[code,setCode]=useState(STARTER),[state,setState]=useState<'idle'|'busy'|'same'|'different'|'error'|'unavailable'>('idle'),[out,setOut]=useState(''),stop=useRef<AbortController|null>(null),example=codingProblem('min-heap').examples[0];
- const run=useCallback(async()=>{const c=new AbortController();stop.current=c;setState('busy');setOut('');try{const r=await runPractice(code+HARNESS,JSON.stringify(example.input)+'\n',()=>{},c.signal);if(r.status==='completed'){setOut(r.stdout.trim());setState(comparePublicSample('min-heap',0,r.stdout)==='matches'?'same':'different');}else if(r.status==='load_error')setState('unavailable');else{setOut(r.stderr.trim().split('\n').slice(-1)[0]??'');setState(r.status==='cancelled'?'idle':'error');}}catch{setState('unavailable');}},[code,example]);
- return <div className="u-code"><label className="u-field-label" htmlFor="heap-code">{say('Your code','你的代码')}</label><textarea id="heap-code" value={code} onChange={e=>setCode(e.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off"/>
-  <p>{say('Example:','例子：')} <code>{(example.input as number[]).join(', ')}</code></p><div className="u-row"><button className="u-button" disabled={state==='busy'} onClick={()=>void run()}>{state==='busy'?say('Running…','正在运行…'):say('Run and compare','运行并比对')}</button>{state==='busy'?<button className="u-button" onClick={()=>stop.current?.abort()}>{say('Stop','停止')}</button>:<button className="u-button" onClick={()=>{setCode(STARTER);setState('idle');}}>{say('Start over','重新写')}</button>}</div>
-  {state==='same'&&<Feedback tone="correct" title={say('A correct heap for this example','这个例子的结果是正确的堆')}><p>{out}</p></Feedback>}{state==='different'&&<Feedback tone="wrong" title={say('It ran, but this is not a heap yet','能运行，但结果还不是堆')}><p>{out}</p></Feedback>}{state==='error'&&<Feedback tone="wrong" title={say('Python stopped with a message','Python 停下来了，并给出提示')}><p>{out||say('It took too long or printed too much.','运行太久，或输出太多。')}</p></Feedback>}{state==='unavailable'&&<Feedback tone="note" title={say('Python cannot run at this address','当前地址不能运行 Python')}><p>{say('It works on this computer and on the published site.','在本机地址和正式网站上可以运行。')}</p></Feedback>}</div>;
 }

@@ -1,0 +1,65 @@
+# More ways to ask, used only for training. id | English || Chinese.
+min-heap/what-is-heap | meaning of heap | what does min heap mean | define heap | what are we building here || 堆的定义 | 什么叫堆 | 堆是一种什么结构 | 最小堆是干嘛的结构 | 讲讲堆是什么
+min-heap/why-useful | what is it good for | where do people use a heap | does anyone use this | priority queue use || 堆用在什么地方 | 有什么用处 | 优先队列和堆 | 学了有什么用 | 生活中的例子
+min-heap/heap-vs-sort | is it sorted | why isn't it in order | does this sort the numbers | not sorted at the end | difference between heap and sorting || 是排好序的吗 | 为什么没有按顺序 | 这算排序吗 | 结果不是从小到大 | 和排序的区别
+min-heap/why-smaller-child | why the smaller one | why not the larger child | which child to swap with | can I swap with the bigger one || 为什么是小的 | 和大的交换行不行 | 该和哪个孩子换 | 选哪一个孩子 | 为什么不选大的
+min-heap/why-backwards | why begin at the middle | why from the end to the front | why not from index 0 | why in reverse order | why does it not start with the top || 为什么从中间开始 | 为什么反过来 | 为什么不从头开始 | 为什么从后往前 | 起始位置为什么在那里
+min-heap/list-and-tree | which position is the parent | how to get the index of a child | array and tree relation | what do the positions mean | left child index || 父节点的位置 | 孩子的下标怎么求 | 数组和树的关系 | 位置怎么对应 | 左孩子在哪里
+min-heap/how-many-swaps | swap total | how many exchanges | swaps so far | how many times swapped || 交换总数 | 换了多少回 | 交换几次 | 到现在换了几次 | 需要换几次
+min-heap/equal-numbers | same numbers | two identical values | are repeats ok | equal values swap | ties || 相同的数 | 两个一样的值 | 数字相等 | 有重复怎么办 | 一样大要换吗
+min-heap/how-fast | running time | is it slow | complexity | how long for a million numbers | big O of building a heap || 运行时间 | 慢不慢 | 大 O 是多少 | 复杂度 | 数据很多要多久 | 速度快吗
+min-heap/what-to-return | return value | what is the output | should I return or print | what must my function give back || 返回值是什么 | 输出什么 | 要返回还是打印 | 函数返回什么 | 结果怎么返回
+dl-datapath/what-is-register | register meaning | what are r0 r1 r2 r3 | what is stored in r1 | register versus memory || 寄存器的作用 | r2 是什么 | 寄存器里存什么 | 寄存器跟存储器的区别 | 寄存器干什么用
+dl-datapath/what-is-alu | ALU meaning | what does the ALU do | where is the adding done | purpose of the ALU || ALU 是干什么的 | ALU 的作用 | 在哪里做加法 | 计算器这个部件是什么
+dl-datapath/what-is-tick | meaning of tick | clock cycle meaning | what is the clock | why do we need ticks || 周期的意思 | 什么是周期 | 时钟的作用 | 一个节拍是什么 | 时钟是什么
+dl-datapath/what-is-ps | ps meaning | picosecond | ps unit | how much time is a picosecond || 皮秒 | 皮秒是什么 | ps 什么意思 | 1 皮秒多长
+dl-datapath/read-instruction | explain the instruction load r2 | what is −1(r1) | meaning of the parentheses | how is the address written || 怎么看懂指令 | −1(r1) 是什么 | 括号是什么意思 | 指令里的数字什么意思 | 地址怎么写的
+dl-datapath/why-jump | what is the branch for | why does it loop | why does it run the same lines again | meaning of beq || beq 是干嘛的 | 为什么会循环 | 为什么重复执行 | 为什么跳转 | 怎么跳回去了
+dl-datapath/slowest-now | slowest instruction at the moment | which one limits the clock | what decides the clock now | current slowest || 哪条最慢 | 现在最慢的指令 | 时钟被谁限制 | 目前由哪条决定周期 | 哪条指令拖后腿
+dl-datapath/different-ticks | variable clock length | shorter ticks for fast instructions | must all ticks be equal | a different tick for each instruction || 周期长度可以变吗 | 快指令用短周期 | 为什么周期都相同 | 每条指令的周期不一样行吗
+dl-datapath/why-load-slow | load takes the longest why | why is load slower | why does load need all the parts | reason load is slow || load 慢的原因 | 为什么 load 这么久 | load 怎么是最慢的 | 为什么读存储器慢
+dl-datapath/what-is-pipeline | pipelining | overlap instructions | how are real CPUs faster | run instructions at the same time || 流水线的意思 | 什么是流水线 | 指令重叠 | 真正的 CPU 为什么快 | 同时做几条指令
+dl-datapath/what-is-store | store meaning | what is the store instruction | does store save to memory | store vs load || store 是什么 | store 的作用 | store 是写到存储器吗 | store 跟 load 不同在哪
+math-bayes/where-used | uses in real life | examples in medicine | why is this useful | where does this apply || 有什么用 | 现实中的用处 | 医学上的例子 | 应用在哪里 | 哪里用得到
+math-bayes/why-false | false positives | why do good ones ring | how can a good part set off the alarm | alarm makes mistakes || 误报 | 好的为什么会响 | 警报出错 | 警报为什么会弄错 | 假警报是什么
+math-bayes/not-ninety | why not 90% | should it not be 90 | isn't it ninety | 90 percent seems right || 为什么不是 90% | 难道不是 90% | 应该是 90% 吧 | 90% 为什么是错的 | 我觉得是 90%
+math-bayes/how-count | how to begin | where to start counting | steps to solve it | how do I calculate this || 怎么开始 | 从哪里入手 | 怎么算 | 解题步骤 | 怎么一步步数
+math-bayes/formula | Bayes formula | the equation | mathematical form | Bayes rule || 贝叶斯公式 | 公式怎么写 | 贝叶斯定理 | 用公式表示 | 数学公式
+math-bayes/this-many | so many false rings | most rings are false why | why 89 good parts | more good parts ring than bad || 误响为什么那么多 | 大部分响的都是合格品 | 为什么有 89 个 | 89 从哪里来 | 响的里面合格品更多
+math-bayes/which-slider | most important slider | biggest effect | which one to change | how to get over half || 哪个滑块最重要 | 影响最大的是哪个 | 动哪一个 | 怎样超过 50% | 先改哪个滑块
+math-bayes/quiet | no ring | alarm is silent | it did not ring | is a silent part good || 没响 | 不响是什么意思 | 没有响的零件 | 没响就是合格吗 | 警报不响
+math-bayes/prior | meaning of prior | meaning of posterior | prior and posterior | likelihood meaning || 先验 | 后验 | 先验是什么意思 | 后验是什么 | 似然的意思
+math-bayes/twice | testing two times | second alarm | repeat the test | two rings in a row || 测两次 | 响两次 | 第二次警报 | 再检查一遍 | 重复测试
+uniform-electric-field/what-is-field | electric field meaning | uniform field meaning | define electric field | what does a field do || 电场的意思 | 什么叫匀强电场 | 匀强电场的意思 | 电场的定义 | 场是什么意思
+uniform-electric-field/where-used | uses of electric fields | which machines use it | why is it useful | applications || 电场的应用 | 有什么用 | 什么机器用到 | 实际例子 | 哪里会用到
+uniform-electric-field/arrows | meaning of the arrows | arrow colours | what is the arrow | which arrow shows the speed || 箭头的意思 | 箭头是什么 | 箭头颜色 | 哪个箭头是速度 | 图里的箭头
+uniform-electric-field/negative | minus charge | why does it curve down | negative particle | opposite direction || 负电荷 | 负电荷的方向 | 为什么向下 | 为什么方向相反 | 负的电荷怎么走
+uniform-electric-field/heavier | more mass | effect of mass | heavy particle | what if the mass is bigger || 质量变大 | 质量的影响 | 重的粒子 | 更重会怎样 | 加大质量
+uniform-electric-field/gravity | gravity ignored | does gravity matter | why no gravity | will it fall || 重力 | 没有重力吗 | 为什么不考虑重力 | 忽略重力 | 会掉下去吗
+uniform-electric-field/formulas | formula for acceleration | which formula | calculate the force | how to compute force || 公式是什么 | 加速度公式 | 力怎么算 | 怎么计算加速度 | 计算公式
+uniform-electric-field/speed-force | does speed change the force | force at higher speed | does the force stay the same | constant acceleration || 速度影响力吗 | 力会变吗 | 加速度一直不变 | 越快力越大吗 | 力是不是固定的
+uniform-electric-field/get-higher | too low | I miss the target | hit the target | reach higher || 太低了 | 打不到目标 | 怎么命中 | 怎么才能打中 | 飞得更高
+uniform-electric-field/one-change | change one thing | why one at a time | can I change two settings | fair comparison || 只改一样 | 为什么一次改一个 | 能不能改两个 | 每次改一个的原因 | 一起改可以吗
+uniform-electric-field/units | nC meaning | nN meaning | the unit nC | what is N/C || nC 的意思 | nN 是什么意思 | 单位是什么意思 | 纳牛是什么 | nC 怎么读
+digital-logic-adder/what-is-gate | inside a gate | gates and transistors | what is a gate | how are gates built || 门是什么 | 门里面是什么 | 门怎么做出来的 | 晶体管和门 | 什么是门电路
+digital-logic-adder/why-binary | why binary | only two numbers | why not ten digits | meaning of 0 and 1 || 为什么是二进制 | 只有 0 和 1 | 为什么不用十个数字 | 0 是什么意思 | 二进制的好处
+digital-logic-adder/nand | NAND meaning | NAND gate | NAND versus AND | when does NAND give 0 || 与非门 | NAND 门 | 与非是什么意思 | NAND 和 AND 的区别 | 什么时候与非门是 0
+digital-logic-adder/gate-names | XOR meaning | NOR meaning | names of the gates | XOR versus OR || 异或 | 或非是什么 | 门的名字 | 异或门的作用 | XOR 是什么 | 或门是什么
+digital-logic-adder/carry | carry meaning | what is the C output | adding in binary | why carry || 进位 | 进位是什么 | C 是什么意思 | 二进制怎么相加 | 为什么有进位
+digital-logic-adder/faster | faster adder | speed up adding | why is the carry slow | do real computers wait || 更快的加法 | 加快速度 | 进位为什么慢 | 真的电脑也要等吗 | 怎么让加法变快
+digital-logic-adder/wiring | connect parts | draw a wire | remove a wire | cannot connect || 接线 | 怎么连线 | 删除导线 | 接不上 | 怎么把元件连起来
+digital-logic-adder/tests | test meaning | the test fails | why is it wrong | truth table || 测试是什么 | 测试没通过 | 真值表 | 为什么说我错了 | 检查什么
+digital-logic-adder/loop | never settles | oscillation | output connected to input | keeps flipping || 停不下来 | 振荡 | 输出连到输入 | 一直在变 | 稳定不下来
+digital-logic-adder/flip-flop | flip-flop meaning | how does it remember | what is D | clock input || 触发器 | 怎么记住 | D 是什么 | 时钟是干什么的 | 触发器的作用
+line-robot/where-used | uses of PID | where is this found in real life | which devices use PID | why is it useful || PID 的应用 | 有什么用 | 现实里用在哪 | 哪些设备用 PID | 实际例子
+line-robot/camera | the camera | which sensor | how does it see | where does the distance come from || 摄像头 | 传感器 | 怎么看见线 | 距离是怎么知道的 | 靠什么看线
+line-robot/why-swing | swinging | why does it wobble | goes too far | why does it go left and right || 晃动 | 为什么摇摆 | 冲过头 | 为什么左右晃 | 怎么晃来晃去
+line-robot/what-p | meaning of P | P too large | the P setting | what if P is bigger || P 的意思 | P 太大 | P 的作用 | P 越大会怎样 | 什么是比例
+line-robot/what-d | meaning of D | the D setting | make it calm | what if D is bigger || D 的意思 | D 的作用 | 怎么稳下来 | D 越大会怎样 | 什么是微分
+line-robot/what-i | meaning of I | the I setting | get rid of the leftover gap | what if I is on || I 的意思 | I 的作用 | 怎么去掉剩下的偏差 | 加上 I 会怎样 | 什么是积分
+line-robot/offset | it stops beside the line | gap remains | why not exactly on the line | always a bit off || 停在旁边 | 还有偏差 | 为什么不在线上 | 总是偏一点 | 为什么有剩余偏差
+line-robot/find-pull | calculate the wheel pull | pull of the wheel | the worn wheel | which number for the pull || 轮子的偏转 | 怎么算偏转 | 磨损的轮子 | 偏转是多少 | 怎么求轮子的偏转
+line-robot/order | tuning order | how to tune | recommended values | which first P or D || 调参顺序 | 怎么调 | 推荐的数值 | 先调 P 还是 I | 调参步骤
+line-robot/two-speeds | higher speed | why two speeds | unstable when fast | slow is fine fast is not || 两种速度 | 速度快了不稳 | 为什么测两个速度 | 快的时候晃 | 高速为什么不行
+*/what-happened | what just happened | what does this step show | explain this step | I don't understand this page | what is it doing || 这一步在干什么 | 解释这一步 | 看不懂这一步 | 这个画面是什么意思 | 刚刚怎么了
+none | what is your name | how old are you | sing me a song | I am hungry | who is the president | what should I eat tonight | how do I bake bread | how is the traffic | open the door | my homework is about history | write a poem | what is the best laptop | I want to sleep | when is the next holiday | how do birds fly | what is the tallest mountain | convert 5 miles to kilometres | tell me about dinosaurs | how do I learn guitar | can you call my mother | what day is it | what is bitcoin | how do I reset my password | which football team is best | what is a verb | hello there | good night | where can I buy shoes | how many planets are there | why do cats purr | who invented the telephone | is this website free | what is DNA | how does a rocket work | what is inflation | qwerty | ok | yes | nice | you are stupid || 你叫什么名字 | 你几岁 | 唱首歌 | 我饿了 | 总统是谁 | 今晚吃什么 | 面包怎么烤 | 现在堵车吗 | 把门打开 | 我的历史作业 | 写一首诗 | 买什么电脑好 | 我想睡觉 | 下个假期是哪天 | 鸟为什么会飞 | 最高的山是哪座 | 五英里是多少公里 | 讲讲恐龙 | 怎么学吉他 | 给我妈打电话 | 今天星期几 | 比特币是什么 | 忘记密码怎么办 | 哪个球队最强 | 动词是什么 | 你好 | 晚安 | 哪里能买鞋 | 太阳系有几颗行星 | 猫为什么打呼噜 | 电话是谁发明的 | 网站要付钱吗 | DNA 是什么 | 火箭怎么飞 | 通货膨胀是什么 | 哈哈哈 | 好的 | 嗯 | 不错 | 你真笨

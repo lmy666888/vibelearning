@@ -1,6 +1,6 @@
 import {useEffect,useId,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
 import {useSay} from '../pages/ui';
-import {formatValue,type FormatOptions} from './format';
+import {formatValue,shuffled,type FormatOptions} from './format';
 import type {Ladder} from './ladder';
 import type {StepKind} from './contract';
 import type {PathState} from './path';
@@ -22,21 +22,21 @@ export function Sheet({title,onClose,children}:{title:string;onClose:()=>void;ch
  return <div className="u-sheet" role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1} ref={ref} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onClose();}}}>
   <header><h2 id={id}>{title}</h2><button className="u-iconbtn" onClick={onClose} aria-label={say('Close','关闭')}><Icon name="close"/></button></header>{children}</div>;
 }
-export interface MenuItem {id:string;label:string;detail?:string;onPick?:()=>void}
+export interface MenuItem {id:string;label:string;detail?:string;onPick?:()=>void;href?:string}
 /** Every step with its state. Steps already seen, or passed over by the fast track, can be opened again. */
 export function StepList({path,onJump}:{path:PathState;onJump:(id:string)=>void}){
  const {say}=useSay();
  return <ol className="u-steps" aria-label={say('Steps','步骤')}>{path.steps.map((s,i)=>{const now=i===path.index,seen=path.visited.includes(s.id),over=path.skipped.includes(s.id);
   return <li key={s.id}><button aria-current={now?'step':undefined} disabled={!seen&&!over} onClick={()=>onJump(s.id)}><i data-done={seen&&!now||undefined}>{seen&&!now?'✓':i+1}</i><span>{s.remedyFor?say('An easier example','换个简单的例子'):stepName(s.kind,say)}{over&&<small>{say('Skipped, open any time','已跳过，随时可以看')}</small>}</span></button></li>;})}</ol>;
 }
-type SheetId='menu'|'about'|'steps';
+export type SheetId='menu'|'about'|'steps'|'extra';
 /**
  * The frame of every unit: title and progress on top, one step in the middle, one action bar below. On a wide screen the steps
  * stand on the left and the tutor docks on the right; on a phone both are sheets. Nothing floats, so nothing covers the content.
  */
-export function UnitShell({title,path,onJump,onLeave,onBack,menu,about,sheet,onSheet,action,hint,tutor,wide=false,children}:{
+export function UnitShell({title,path,onJump,onLeave,onBack,menu,about,sheet,onSheet,extra,action,hint,tutor,wide=false,children}:{
  title:string;path:PathState;onJump:(id:string)=>void;onLeave:()=>void;onBack?:()=>void;menu:MenuItem[];about:ReactNode;
- sheet:SheetId|null;onSheet:(s:SheetId|null)=>void;
+ sheet:SheetId|null;onSheet:(s:SheetId|null)=>void;/** Shown while `sheet` is "extra". */extra?:{title:string;node:ReactNode};
  action:{label:string;onPress:()=>void;disabled?:boolean;/** Says what is missing while the button is disabled. */reason?:string};
  hint?:{open:boolean;onToggle:()=>void};tutor:{open:boolean;onToggle:()=>void;panel:ReactNode};wide?:boolean;children:ReactNode;
 }){
@@ -55,7 +55,7 @@ export function UnitShell({title,path,onJump,onLeave,onBack,menu,about,sheet,onS
   </header>
   <div className="u-body">
    {docked&&<nav className="u-side" inert={!!sheet} aria-label={say('Steps of this unit','本单元的步骤')}><StepList path={path} onJump={onJump}/></nav>}
-   <main className="u-main" ref={main} tabIndex={-1} inert={over} data-wide={wide||undefined}><div className="u-column">{children}</div></main>
+   <main className="u-main" id="demo-main" ref={main} tabIndex={-1} inert={over} data-wide={wide||undefined}><div className="u-column">{children}</div></main>
    {docked&&tutor.open&&<aside className="u-dock" inert={!!sheet} aria-label={say('Ask about this page','问一问')}><header><h2>{say('Ask about this page','问一问')}</h2><button className="u-iconbtn" onClick={tutor.onToggle} aria-label={say('Close','关闭')}><Icon name="close"/></button></header>{tutor.panel}</aside>}
   </div>
   <footer className="u-actions" inert={over}><div>
@@ -66,8 +66,9 @@ export function UnitShell({title,path,onJump,onLeave,onBack,menu,about,sheet,onS
    <button className="u-button u-primary" disabled={action.disabled} aria-describedby={action.disabled&&action.reason?why:undefined} onClick={action.onPress}>{action.label}</button>
   </div></footer>
   {sheet&&<div className="u-scrim" onClick={e=>{if(e.target===e.currentTarget)onSheet(null);}}>{sheet==='menu'
-   ?<Sheet title={say('This unit','本单元')} onClose={()=>onSheet(null)}><ul className="u-menu">{menu.map(m=><li key={m.id}><button onClick={()=>{onSheet(null);m.onPick?.();}}><b>{m.label}</b>{m.detail&&<span>{m.detail}</span>}</button></li>)}</ul></Sheet>
+   ?<Sheet title={say('This unit','本单元')} onClose={()=>onSheet(null)}><ul className="u-menu">{menu.map(m=>{const text=<><b>{m.label}</b>{m.detail&&<span>{m.detail}</span>}</>;return <li key={m.id}>{m.href?<a href={m.href}>{text}</a>:<button onClick={()=>{onSheet(null);m.onPick?.();}}>{text}</button>}</li>;})}</ul></Sheet>
    :sheet==='steps'?<Sheet title={say('Steps','步骤')} onClose={()=>onSheet(null)}><StepList path={path} onJump={id=>{onSheet(null);onJump(id);}}/></Sheet>
+   :sheet==='extra'&&extra?<Sheet title={extra.title} onClose={()=>onSheet(null)}><div className="u-prose">{extra.node}</div></Sheet>
    :<Sheet title={say('About this content','关于这些内容')} onClose={()=>onSheet(null)}><div className="u-prose">{about}</div></Sheet>}</div>}
   {!sheet&&tutor.open&&!docked&&<div className="u-scrim" onClick={e=>{if(e.target===e.currentTarget)tutor.onToggle();}}><Sheet title={say('Ask about this page','问一问')} onClose={tutor.onToggle}>{tutor.panel}</Sheet></div>}
  </div>;
@@ -94,12 +95,12 @@ export function Panels({label,panels}:{label:string;panels:{id:string;name:strin
   {width>0&&<div className="u-panes">{shown.map(p=><section key={p.id} {...(split?{'aria-label':p.name}:{role:'tabpanel',id:`${id}-panel`,'aria-labelledby':`${id}-${p.id}`,tabIndex:0})}>{split&&<h3>{p.name}</h3>}{p.node}</section>)}</div>}</div>;
 }
 /** Play, step, speed and timeline for anything that runs in steps. Playing is off until asked for. */
-export function Timeline({frame,frames,onFrame,caption}:{frame:number;frames:number;onFrame:(f:number)=>void;caption:string}){
+export function Timeline({frame,frames,onFrame,caption,pace=900,count}:{frame:number;frames:number;onFrame:(f:number)=>void;caption:string;/** Milliseconds per moment at normal speed. */pace?:number;/** Shown instead of “3 / 48”, for example a time. */count?:string}){
  const {say}=useSay(),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState<'0.5'|'1'|'2'>('1'),last=frames-1,on=playing&&frame<last;
- useEffect(()=>{if(!on)return;const t=setTimeout(()=>onFrame(frame+1),900/+speed);return()=>clearTimeout(t);},[on,frame,speed,onFrame]);
+ useEffect(()=>{if(!on)return;const t=setTimeout(()=>onFrame(frame+1),pace/+speed);return()=>clearTimeout(t);},[on,frame,speed,pace,onFrame]);
  return <section className="u-timeline" aria-label={say('Playback','播放')}><p aria-live={on?'off':'polite'}>{caption}</p>
   <div className="u-row"><button className="u-iconbtn" disabled={!frame} onClick={()=>{setPlaying(false);onFrame(frame-1);}} aria-label={say('Previous moment','上一个动作')}><Icon name="back"/></button><button className="u-button" onClick={()=>{if(frame>=last)onFrame(0);setPlaying(!on);}}><Icon name={on?'pause':'play'}/>{on?say('Pause','暂停'):say('Play','播放')}</button><button className="u-iconbtn" disabled={frame>=last} onClick={()=>{setPlaying(false);onFrame(frame+1);}} aria-label={say('Next moment','下一个动作')}><Icon name="next"/></button>
-   <button className="u-button" onClick={()=>setSpeed(speed==='1'?'2':speed==='2'?'0.5':'1')} aria-label={say(`Speed: ${speed} times`,`速度：${speed} 倍`)}>{speed}×</button><span className="u-count">{frame+1} / {frames}</span></div>
+   <button className="u-button" onClick={()=>setSpeed(speed==='1'?'2':speed==='2'?'0.5':'1')} aria-label={say(`Speed: ${speed} times`,`速度：${speed} 倍`)}>{speed}×</button><span className="u-count">{count??`${frame+1} / ${frames}`}</span></div>
   <input aria-label={say('Timeline','时间轴')} aria-valuetext={say(`Moment ${frame+1} of ${frames}`,`第 ${frame+1} 个动作，共 ${frames} 个`)} type="range" min={0} max={last} value={frame} onChange={e=>{setPlaying(false);onFrame(Number(e.target.value));}}/></section>;
 }
 
@@ -107,8 +108,8 @@ export function StepCard({title,children}:{title:string;children:ReactNode}){ret
 export function Goals({items}:{items:string[]}){const {say}=useSay();return <section className="u-goals"><h3>{say('After this you can','学完之后你能')}</h3><ul>{items.slice(0,3).map(g=><li key={g}>{g}</li>)}</ul></section>;}
 
 /** One question, one choice. `result` appears only after checking; a prediction never gets one. */
-export function PredictQuestion({prompt,choices,value,onPick,result,locked=false}:{prompt:string;choices:{id:string;label:string}[];value:string|null;onPick:(id:string)=>void;result?:'correct'|'wrong'|null;locked?:boolean}){
- const id=useId(),group=useRef<HTMLDivElement>(null);
+export function PredictQuestion({prompt,choices:given,value,onPick,result,locked=false}:{prompt:string;choices:{id:string;label:string}[];value:string|null;onPick:(id:string)=>void;result?:'correct'|'wrong'|null;locked?:boolean}){
+ const id=useId(),group=useRef<HTMLDivElement>(null),choices=shuffled(given);
  const move=(d:number)=>{const i=choices.findIndex(c=>c.id===value),n=(i+d+choices.length)%choices.length;onPick(choices[n].id);group.current?.querySelectorAll<HTMLElement>('[role=radio]')[n]?.focus();};
  return <div className="u-question"><p id={id} className="u-prompt">{prompt}</p><div role="radiogroup" aria-labelledby={id} ref={group} onKeyDown={e=>{if(locked)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();move(-1);}}}>
   {choices.map((c,i)=>{const on=c.id===value;return <button key={c.id} role="radio" aria-checked={on} tabIndex={on||!value&&i===0?0:-1} disabled={locked&&!on} data-result={on&&result?result:undefined} onClick={()=>{if(!locked)onPick(c.id);}}><i aria-hidden="true">{on&&result?(result==='correct'?'✓':'✗'):''}</i><span>{c.label}</span></button>;})}
@@ -163,19 +164,15 @@ export function LabWorkbench({goal,done,bench,controls,readings,onRecord,columns
   <section><h3><label htmlFor={id}>{say('What did you find?','你发现了什么？')}</label></h3><textarea id={id} rows={3} maxLength={4000} value={conclusion} onChange={e=>onConclusion(e.target.value)} placeholder={say('One or two sentences. Only kept in this browser.','写一两句话，只保存在本浏览器。')}/></section></div>;
 }
 
-export function Recap({learned,review,resources}:{learned:string[];review:{when:string;why:string};resources?:{title:string;href:string;kind:string}[]}){
+export function Recap({learned,review,again,resources,more}:{learned:string[];review:{when:string;why:string};/** Steps worth another look, with the reason. */again?:{id:string;title:string;why:string;onOpen:()=>void}[];resources?:{title:string;href:string;kind:string}[];more?:ReactNode}){
  const {say}=useSay();
  return <div className="u-summary"><ul className="u-learned">{learned.map(l=><li key={l}>{l}</li>)}</ul>
   <section className="u-review"><h3>{say('Added to your review','已加入复习')}</h3><p><b>{review.when}</b> {review.why}</p></section>
-  {resources&&resources.length>0&&<details className="u-more"><summary>{say(`More on this (${resources.length})`,`延伸资源（${resources.length}）`)}</summary><ul>{resources.map(r=><li key={r.href}><a href={r.href}>{r.title}<small>{r.kind}</small></a></li>)}</ul></details>}</div>;
+  {again&&again.length>0&&<section><h3>{say('Worth another look','值得再看看')}</h3><ul className="u-again">{again.map(a=><li key={a.id}><button onClick={a.onOpen}><b>{a.title}</b><span>{a.why}</span></button></li>)}</ul></section>}
+  {(resources&&resources.length>0||more)&&<details className="u-more"><summary>{say('More on this','延伸资源')}</summary>{resources&&<ul>{resources.map(r=><li key={r.href}><a href={r.href} {...(/^https:/.test(r.href)?{target:'_blank',rel:'noopener noreferrer'}:{})}>{r.title}<small>{r.kind}</small></a></li>)}</ul>}{more}</details>}</div>;
 }
-export function NextUp({title,reason,href,onFree}:{title:string;reason:string;href:string;onFree?:()=>void}){const {say}=useSay();return <section className="u-next"><a href={href}><span><small>{say('Next unit','下一个单元')}</small><b>{title}</b><span>{reason}</span></span><Icon name="next"/></a>{onFree&&<button className="u-button" onClick={onFree}>{say('Keep playing in free mode','想再玩一会儿：自由模式')}</button>}</section>;}
+export function NextUp({label,title,reason,href,onFree}:{label?:string;title:string;reason:string;href:string;onFree?:()=>void}){const {say}=useSay();return <section className="u-next"><a href={href}><span><small>{label??say('Next unit','下一个单元')}</small><b>{title}</b><span>{reason}</span></span><Icon name="next"/></a>{onFree&&<button className="u-button" onClick={onFree}>{say('Keep playing in free mode','想再玩一会儿：自由模式')}</button>}</section>;}
 /** A short note inside the page during the first two units. It takes its own space, so it never hides what it explains. */
 export function CoachMark({children,onDone}:{children:ReactNode;onDone:()=>void}){const {say}=useSay();return <aside className="u-coach" aria-label={say('Tip','小提示')}><p>{children}</p><button className="u-button" onClick={onDone}>{say('Got it','知道了')}</button></aside>;}
 
-export type Tab='home'|'catalog'|'review'|'me';
-/** The one navigation of the whole site: tabs at the bottom on a phone, a bar on top on a computer. No subject is named here. */
-export function AppNav({current,onGo}:{current:Tab;onGo:(t:Tab)=>void}){
- const {say}=useSay(),tabs:[Tab,string,string][]=[['home',say('Home','首页'),'M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['catalog',say('Catalog','目录'),'M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z'],['review',say('Review','复习'),'M4 12a8 8 0 018-8c3 0 5.5 1.5 7 4M20 4v4h-4M20 12a8 8 0 01-8 8c-3 0-5.5-1.5-7-4M4 20v-4h4'],['me',say('Me','我的'),'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c1-4 4-6 8-6s7 2 8 6']];
- return <nav className="u-nav" aria-label={say('Main','主导航')}><b className="u-brand">VibeLearning</b><ul>{tabs.map(([id,label,d])=><li key={id}><button aria-current={id===current?'page':undefined} onClick={()=>onGo(id)}><svg className="u-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d}/></svg><span>{label}</span></button></li>)}</ul></nav>;
-}
+export {AppNav,type Tab} from './nav';
