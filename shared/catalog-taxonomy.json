@@ -3188,7 +3188,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "th-heat-engines",
@@ -3204,7 +3204,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "th-entropy",
@@ -3220,7 +3220,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "gas-law-syringe",
@@ -3236,7 +3236,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-microstates",
@@ -3252,7 +3252,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-boltzmann",
@@ -3268,7 +3268,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-ising",
@@ -3284,7 +3284,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ising-magnet",
@@ -3300,7 +3300,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-least-action",
@@ -3316,7 +3316,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-phase-space",
@@ -3332,7 +3332,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-hoop",
@@ -3348,7 +3348,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "double-pendulum-chaos",
@@ -3364,7 +3364,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-wave-in-glass",
@@ -3380,7 +3380,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-reflection",
@@ -3396,7 +3396,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-dipole",
@@ -3412,7 +3412,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "brewster-glass",
@@ -3428,7 +3428,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mp-photoelectric",
@@ -3444,7 +3444,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mp-infinite-well",
@@ -3460,7 +3460,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "photoelectric-effect-lab",
@@ -3476,7 +3476,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-tunnelling",
@@ -3492,7 +3492,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-oscillator",
@@ -3508,7 +3508,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-superposition",
@@ -3524,7 +3524,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "stern-gerlach-chain",
@@ -3540,7 +3540,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cp-step-size",
@@ -3556,7 +3556,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cp-long-runs",
@@ -3572,7 +3572,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "orbit-simulation-trust",
@@ -3588,7 +3588,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ns-heat-stability",
@@ -3604,7 +3604,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ns-wave-grid",
@@ -3620,7 +3620,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "heat-rod-fit",
@@ -3636,7 +3636,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "michelson-interferometer",
@@ -3652,7 +3652,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "la-order",

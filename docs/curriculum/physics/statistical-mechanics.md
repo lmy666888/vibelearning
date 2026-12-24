@@ -46,7 +46,7 @@
 - 测试：4 × 4 晶格的 Monte Carlo 平均与枚举全部 65,536 个状态的结果相差小于 0.02；48 × 48 晶格的磁化强度与 Onsager–Yang 精确解相差小于 0.01。
 - 供审核讲解时对照：L. Onsager, “Crystal Statistics. I”；C. N. Yang, “The Spontaneous Magnetization of a Two-Dimensional Ising Model”。
 - 引擎的全部用例见 [引擎验证](../ENGINE_VALIDATION.md)。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。没有复制教材的文字、图或习题。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.2.md)）。没有复制教材的文字、图或习题。
 
 ## 不做什么
 
