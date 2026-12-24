@@ -1,0 +1,8051 @@
+{
+ "generatedBy": "frontend/scripts/ux/report.mjs",
+ "items": [
+  {
+   "id": "math-functions",
+   "name": null,
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "kind": "interactive",
+   "ui": "original-journey",
+   "component": "MathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-derivatives",
+   "name": null,
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "kind": "interactive",
+   "ui": "original-journey",
+   "component": "MathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-integrals",
+   "name": null,
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "kind": "interactive",
+   "ui": "original-journey",
+   "component": "MathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "unit-circle",
+   "name": null,
+   "subject": "math",
+   "topic": "single-variable-calculus",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "VisualModule",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-surfaces",
+   "name": null,
+   "subject": "math",
+   "topic": "multivariable-calculus",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SurfaceWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-curvature",
+   "name": null,
+   "subject": "math",
+   "topic": "multivariable-calculus",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedMathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-vectors",
+   "name": null,
+   "subject": "math",
+   "topic": "linear-algebra",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "Foundations",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-eigensystem",
+   "name": null,
+   "subject": "math",
+   "topic": "linear-algebra",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedMathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-probability",
+   "name": null,
+   "subject": "math",
+   "topic": "probability",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "Foundations",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-bayes",
+   "name": null,
+   "subject": "math",
+   "topic": "probability",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedMathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "math-constrained-optimization",
+   "name": null,
+   "subject": "math",
+   "topic": "convex-optimization",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedMathLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "kepler-orbital-mechanics",
+   "name": null,
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "momentum-collisions",
+   "name": null,
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "harmonic-motion",
+   "name": null,
+   "subject": "physics",
+   "topic": "classical-mechanics",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "VisualModule",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "uniform-electric-field",
+   "name": null,
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "lorentz-force-2d",
+   "name": null,
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "multi-zone-em",
+   "name": null,
+   "subject": "physics",
+   "topic": "electromagnetism",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "double-slit-interference",
+   "name": null,
+   "subject": "physics",
+   "topic": "waves-optics",
+   "kind": "experiment",
+   "ui": "seven-stage-journey",
+   "component": "PhysicsLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "reverse-linked-list",
+   "name": null,
+   "subject": "cs",
+   "topic": "data-structures",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "CSWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "binary-tree-traversal",
+   "name": null,
+   "subject": "cs",
+   "topic": "data-structures",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "CSWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "min-heap",
+   "name": null,
+   "subject": "cs",
+   "topic": "data-structures",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "CSWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bst",
+   "name": null,
+   "subject": "cs",
+   "topic": "data-structures",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "ComputerTwin",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "hash-table",
+   "name": null,
+   "subject": "cs",
+   "topic": "data-structures",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "ComputerTwin",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "quick-sort",
+   "name": null,
+   "subject": "cs",
+   "topic": "algorithms",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "ComputerTwin",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "heap-sort",
+   "name": null,
+   "subject": "cs",
+   "topic": "algorithms",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "ComputerTwin",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "binary-search",
+   "name": null,
+   "subject": "cs",
+   "topic": "algorithms",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "ComputerTwin",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "computer-hardware",
+   "name": null,
+   "subject": "cs",
+   "topic": "computer-organization",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cpu-gpu-transfer",
+   "name": null,
+   "subject": "cs",
+   "topic": "computer-organization",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "system-call",
+   "name": null,
+   "subject": "cs",
+   "topic": "operating-systems",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "virtual-memory",
+   "name": null,
+   "subject": "cs",
+   "topic": "operating-systems",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "process-threads",
+   "name": null,
+   "subject": "cs",
+   "topic": "operating-systems",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "boot-sequence",
+   "name": null,
+   "subject": "cs",
+   "topic": "operating-systems",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cpp-call",
+   "name": null,
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cpp-allocation",
+   "name": null,
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "java-method",
+   "name": null,
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "java-allocation",
+   "name": null,
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "garbage-collection",
+   "name": null,
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "SystemsWorkspace",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-gradient-descent",
+   "name": null,
+   "subject": "ml",
+   "topic": "optimization",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "MLLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-neural-network",
+   "name": null,
+   "subject": "ml",
+   "topic": "neural-networks",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "MLLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-cnn",
+   "name": null,
+   "subject": "ml",
+   "topic": "deep-learning",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-tokenization",
+   "name": null,
+   "subject": "ml",
+   "topic": "language-representation",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-embeddings",
+   "name": null,
+   "subject": "ml",
+   "topic": "language-representation",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-attention",
+   "name": null,
+   "subject": "ml",
+   "topic": "transformers",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-transformers",
+   "name": null,
+   "subject": "ml",
+   "topic": "transformers",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-rag",
+   "name": null,
+   "subject": "ml",
+   "topic": "retrieval",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-inference",
+   "name": null,
+   "subject": "ml",
+   "topic": "inference",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ml-evaluation",
+   "name": null,
+   "subject": "ml",
+   "topic": "evaluation",
+   "kind": "interactive",
+   "ui": "seven-stage-journey",
+   "component": "AdvancedLab",
+   "shell": "old-lab",
+   "steps": [
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "stage-7"
+   ],
+   "questions": null,
+   "levels": null,
+   "features": [
+    "free-exploration",
+    "reset-progress",
+    "learning-analysis",
+    "videos",
+    "tutor"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "acid-base-titration",
+   "name": {
+    "en": "Acid–base titration",
+    "zh-CN": "酸碱滴定"
+   },
+   "subject": "chemistry",
+   "topic": "acid-base",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "digital-logic-adder",
+   "name": {
+    "en": "From NAND to a 4-bit adder",
+    "zh-CN": "从与非门到 4 位加法器"
+   },
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 5,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "levels"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "industrial-revolution-timeline",
+   "name": {
+    "en": "Technology chains of the Industrial Revolution",
+    "zh-CN": "工业革命中的技术链条"
+   },
+   "subject": "history",
+   "topic": "industrial-revolution",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-evaluation-strategy",
+   "name": {
+    "en": "Call-by-value vs call-by-name vs call-by-need",
+    "zh-CN": "传值、传名与传需求调用"
+   },
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related",
+    "animation"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-stack-heap",
+   "name": {
+    "en": "Stack vs heap",
+    "zh-CN": "栈与堆"
+   },
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related",
+    "animation"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-garbage-collection",
+   "name": {
+    "en": "Garbage collection strategies",
+    "zh-CN": "垃圾回收策略"
+   },
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-dynamic-dispatch",
+   "name": {
+    "en": "OOP dynamic dispatch",
+    "zh-CN": "面向对象的动态分派"
+   },
+   "subject": "cs",
+   "topic": "programming-languages",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related",
+    "animation"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "rc-circuit-basics",
+   "name": {
+    "en": "DC and RC circuits (nodal analysis)",
+    "zh-CN": "直流与 RC 电路（节点分析）"
+   },
+   "subject": "electronics",
+   "topic": "analog-circuits",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 3,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "levels",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "compilers-lexer",
+   "name": {
+    "en": "Lexing: the longest match wins",
+    "zh-CN": "词法分析：最长匹配优先"
+   },
+   "subject": "cs",
+   "topic": "compilers",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "compilers-parser",
+   "name": {
+    "en": "Recursive-descent parsing",
+    "zh-CN": "递归下降语法分析"
+   },
+   "subject": "cs",
+   "topic": "compilers",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "compilers-ir",
+   "name": {
+    "en": "From tree to three-address code",
+    "zh-CN": "从语法树到三地址码"
+   },
+   "subject": "cs",
+   "topic": "compilers",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "opt-fold-dead-code",
+   "name": {
+    "en": "Constant folding and dead code",
+    "zh-CN": "常量折叠与死代码消除"
+   },
+   "subject": "cs",
+   "topic": "compiler-optimization",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "opt-register-allocation",
+   "name": {
+    "en": "Register allocation by colouring",
+    "zh-CN": "用图着色分配寄存器"
+   },
+   "subject": "cs",
+   "topic": "compiler-optimization",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "toc-subset-construction",
+   "name": {
+    "en": "From NFA to DFA",
+    "zh-CN": "从 NFA 到 DFA"
+   },
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "toc-turing-machine",
+   "name": {
+    "en": "Turing machines",
+    "zh-CN": "图灵机"
+   },
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "toc-halting",
+   "name": {
+    "en": "The halting problem",
+    "zh-CN": "停机问题"
+   },
+   "subject": "cs",
+   "topic": "theory-of-computation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "net-sliding-window",
+   "name": {
+    "en": "Handshake and sliding window",
+    "zh-CN": "三次握手与滑动窗口"
+   },
+   "subject": "cs",
+   "topic": "computer-networks",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "net-congestion",
+   "name": {
+    "en": "Congestion control",
+    "zh-CN": "拥塞控制"
+   },
+   "subject": "cs",
+   "topic": "computer-networks",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "net-routing",
+   "name": {
+    "en": "Two ways to find a route",
+    "zh-CN": "两种路由算法"
+   },
+   "subject": "cs",
+   "topic": "computer-networks",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "practice",
+    "explain",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "net-dns",
+   "name": {
+    "en": "How a name becomes an address",
+    "zh-CN": "域名如何变成地址"
+   },
+   "subject": "cs",
+   "topic": "computer-networks",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explain",
+    "explore",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dist-two-phase-commit",
+   "name": {
+    "en": "Two-phase commit",
+    "zh-CN": "两阶段提交"
+   },
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dist-vector-clocks",
+   "name": {
+    "en": "Vector clocks",
+    "zh-CN": "向量时钟"
+   },
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cons-linearizability",
+   "name": {
+    "en": "Linearizable or eventual?",
+    "zh-CN": "线性一致还是最终一致？"
+   },
+   "subject": "cs",
+   "topic": "consistency",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "practice",
+    "explain",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cons-quorums",
+   "name": {
+    "en": "Read and write quorums",
+    "zh-CN": "读写法定人数"
+   },
+   "subject": "cs",
+   "topic": "consistency",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "db-bplus-tree",
+   "name": {
+    "en": "B+ tree: insert and split",
+    "zh-CN": "B+ 树：插入与分裂"
+   },
+   "subject": "cs",
+   "topic": "database-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "db-joins",
+   "name": {
+    "en": "Choosing a join algorithm",
+    "zh-CN": "选择连接算法"
+   },
+   "subject": "cs",
+   "topic": "database-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "db-isolation",
+   "name": {
+    "en": "Isolation levels and anomalies",
+    "zh-CN": "隔离级别与异常"
+   },
+   "subject": "cs",
+   "topic": "database-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "practice",
+    "explain",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "db-recovery",
+   "name": {
+    "en": "Write-ahead log and recovery",
+    "zh-CN": "预写日志与崩溃恢复"
+   },
+   "subject": "cs",
+   "topic": "database-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sec-encryption",
+   "name": {
+    "en": "Shared keys and public keys",
+    "zh-CN": "对称加密与公钥加密"
+   },
+   "subject": "cs",
+   "topic": "computer-security",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sec-hash-mac",
+   "name": {
+    "en": "Hashes and message authentication",
+    "zh-CN": "哈希与消息认证码"
+   },
+   "subject": "cs",
+   "topic": "computer-security",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "practice",
+    "explain",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "syssec-stack-overflow",
+   "name": {
+    "en": "Why a missing length check is dangerous",
+    "zh-CN": "为什么缺少长度检查很危险"
+   },
+   "subject": "cs",
+   "topic": "systems-security",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "practice",
+    "explain",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "syssec-access-control",
+   "name": {
+    "en": "Access control and the confused deputy",
+    "zh-CN": "访问控制与“糊涂代理”"
+   },
+   "subject": "cs",
+   "topic": "systems-security",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "alg-max-flow",
+   "name": {
+    "en": "Maximum flow",
+    "zh-CN": "最大流"
+   },
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "alg-edit-distance",
+   "name": {
+    "en": "Dynamic programming: edit distance",
+    "zh-CN": "动态规划：编辑距离"
+   },
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "alg-sat-reduction",
+   "name": {
+    "en": "NP-completeness by reduction",
+    "zh-CN": "NP 完全与归约"
+   },
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explain",
+    "explore",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "alg-random-min-cut",
+   "name": {
+    "en": "Randomized algorithms",
+    "zh-CN": "随机化算法"
+   },
+   "subject": "cs",
+   "topic": "advanced-algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "os-scheduling",
+   "name": {
+    "en": "Comparing CPU schedulers",
+    "zh-CN": "比较 CPU 调度器"
+   },
+   "subject": "cs",
+   "topic": "advanced-os",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "os-tlb",
+   "name": {
+    "en": "Virtual memory and the TLB",
+    "zh-CN": "虚拟内存与 TLB"
+   },
+   "subject": "cs",
+   "topic": "advanced-os",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "par-race",
+   "name": {
+    "en": "Races, locks and compare-and-swap",
+    "zh-CN": "数据竞争、锁与比较并交换"
+   },
+   "subject": "cs",
+   "topic": "parallel-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "par-amdahl",
+   "name": {
+    "en": "Amdahl’s law",
+    "zh-CN": "Amdahl 定律"
+   },
+   "subject": "cs",
+   "topic": "parallel-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "perf-cache",
+   "name": {
+    "en": "Writing cache-friendly loops",
+    "zh-CN": "写出缓存友好的循环"
+   },
+   "subject": "cs",
+   "topic": "performance-engineering",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "perf-pipeline",
+   "name": {
+    "en": "Pipelines and branch prediction",
+    "zh-CN": "流水线与分支预测"
+   },
+   "subject": "cs",
+   "topic": "performance-engineering",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "raft-fault-injection",
+   "name": {
+    "en": "Raft under faults",
+    "zh-CN": "故障中的 Raft"
+   },
+   "subject": "cs",
+   "topic": "distributed-systems",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "th-gas-molecules",
+   "name": {
+    "en": "What temperature and pressure are made of",
+    "zh-CN": "温度和压强从何而来"
+   },
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "th-heat-engines",
+   "name": {
+    "en": "How good can an engine be?",
+    "zh-CN": "热机最好能有多好？"
+   },
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "th-entropy",
+   "name": {
+    "en": "Why heat flows one way",
+    "zh-CN": "热量为什么只朝一个方向流"
+   },
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "gas-law-syringe",
+   "name": {
+    "en": "Gas in a syringe",
+    "zh-CN": "注射器中的气体"
+   },
+   "subject": "physics",
+   "topic": "thermodynamics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sm-microstates",
+   "name": {
+    "en": "Counting states",
+    "zh-CN": "数一数微观状态"
+   },
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explain",
+    "explore",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sm-boltzmann",
+   "name": {
+    "en": "Who gets the energy?",
+    "zh-CN": "能量归谁？"
+   },
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sm-ising",
+   "name": {
+    "en": "How a magnet makes up its mind",
+    "zh-CN": "磁体如何“拿定主意”"
+   },
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ising-magnet",
+   "name": {
+    "en": "A magnet near its critical point",
+    "zh-CN": "临界点附近的磁体"
+   },
+   "subject": "physics",
+   "topic": "statistical-mechanics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "am-least-action",
+   "name": {
+    "en": "The path of least action",
+    "zh-CN": "最小作用量的路径"
+   },
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "am-phase-space",
+   "name": {
+    "en": "Every motion on one map",
+    "zh-CN": "一张图看尽所有运动"
+   },
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "am-hoop",
+   "name": {
+    "en": "Lagrange’s shortcut",
+    "zh-CN": "拉格朗日的捷径"
+   },
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "double-pendulum-chaos",
+   "name": {
+    "en": "Two nearly equal double pendulums",
+    "zh-CN": "两个几乎相同的双摆"
+   },
+   "subject": "physics",
+   "topic": "analytical-mechanics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ed-wave-in-glass",
+   "name": {
+    "en": "Light enters glass",
+    "zh-CN": "光进入玻璃"
+   },
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ed-reflection",
+   "name": {
+    "en": "Mirrors of water and glass",
+    "zh-CN": "水和玻璃的镜子"
+   },
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ed-dipole",
+   "name": {
+    "en": "How an antenna radiates",
+    "zh-CN": "天线如何辐射"
+   },
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "brewster-glass",
+   "name": {
+    "en": "Which glass is it?",
+    "zh-CN": "这是哪种玻璃？"
+   },
+   "subject": "physics",
+   "topic": "electrodynamics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "mp-photoelectric",
+   "name": {
+    "en": "Light comes in packets",
+    "zh-CN": "光是一份一份的"
+   },
+   "subject": "physics",
+   "topic": "modern-physics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "mp-infinite-well",
+   "name": {
+    "en": "An electron in a box",
+    "zh-CN": "盒子里的电子"
+   },
+   "subject": "physics",
+   "topic": "modern-physics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "photoelectric-effect-lab",
+   "name": {
+    "en": "Measuring Planck’s constant",
+    "zh-CN": "测量普朗克常数"
+   },
+   "subject": "physics",
+   "topic": "modern-physics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qm-tunnelling",
+   "name": {
+    "en": "Through the wall",
+    "zh-CN": "穿墙而过"
+   },
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qm-oscillator",
+   "name": {
+    "en": "A spring that never rests",
+    "zh-CN": "永不静止的弹簧"
+   },
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qm-superposition",
+   "name": {
+    "en": "Superposition is not ignorance",
+    "zh-CN": "叠加不等于“不知道”"
+   },
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "stern-gerlach-chain",
+   "name": {
+    "en": "Asking an atom about its spin",
+    "zh-CN": "询问原子的自旋"
+   },
+   "subject": "physics",
+   "topic": "quantum-mechanics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cp-step-size",
+   "name": {
+    "en": "How wrong is my simulation?",
+    "zh-CN": "我的模拟错了多少？"
+   },
+   "subject": "physics",
+   "topic": "computational-physics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cp-long-runs",
+   "name": {
+    "en": "Simulating a planet for a long time",
+    "zh-CN": "长时间模拟一颗行星"
+   },
+   "subject": "physics",
+   "topic": "computational-physics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "orbit-simulation-trust",
+   "name": {
+    "en": "Can you trust this orbit?",
+    "zh-CN": "这条轨道可信吗？"
+   },
+   "subject": "physics",
+   "topic": "computational-physics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ns-heat-stability",
+   "name": {
+    "en": "When a finer grid makes it worse",
+    "zh-CN": "网格更细，结果反而更糟"
+   },
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ns-wave-grid",
+   "name": {
+    "en": "Ripples that are not there",
+    "zh-CN": "并不存在的波纹"
+   },
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "heat-rod-fit",
+   "name": {
+    "en": "Fit a simulation to a real rod",
+    "zh-CN": "让模拟吻合真实的金属棒"
+   },
+   "subject": "physics",
+   "topic": "numerical-simulation",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "michelson-interferometer",
+   "name": {
+    "en": "Michelson interferometer",
+    "zh-CN": "迈克尔逊干涉仪"
+   },
+   "subject": "physics",
+   "topic": "waves-optics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "la-order",
+   "name": {
+    "en": "Turn first or stretch first?",
+    "zh-CN": "先转还是先拉？"
+   },
+   "subject": "math",
+   "topic": "linear-algebra",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "la-repeated",
+   "name": {
+    "en": "Do it again and again",
+    "zh-CN": "一遍又一遍"
+   },
+   "subject": "math",
+   "topic": "linear-algebra",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "la-svd",
+   "name": {
+    "en": "A picture made of layers",
+    "zh-CN": "一层层叠出的图片"
+   },
+   "subject": "math",
+   "topic": "linear-algebra",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "st-averages",
+   "name": {
+    "en": "Why averages are bell-shaped",
+    "zh-CN": "平均值为什么呈钟形"
+   },
+   "subject": "math",
+   "topic": "statistics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "st-p-values",
+   "name": {
+    "en": "Twenty tests, one “discovery”",
+    "zh-CN": "二十次检验，一个“发现”"
+   },
+   "subject": "math",
+   "topic": "statistics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "st-intervals",
+   "name": {
+    "en": "What is 95 % sure?",
+    "zh-CN": "95% 的把握是对什么？"
+   },
+   "subject": "math",
+   "topic": "statistics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "de-tipping",
+   "name": {
+    "en": "One fish too many",
+    "zh-CN": "多捕了一点点"
+   },
+   "subject": "math",
+   "topic": "differential-equations",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "de-phase-plane",
+   "name": {
+    "en": "A map of all motions",
+    "zh-CN": "所有运动的地图"
+   },
+   "subject": "math",
+   "topic": "differential-equations",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "de-predator-prey",
+   "name": {
+    "en": "The spray that feeds the pest",
+    "zh-CN": "越喷越多的虫"
+   },
+   "subject": "math",
+   "topic": "differential-equations",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dm-counting",
+   "name": {
+    "en": "Counting without listing",
+    "zh-CN": "不逐个列举的计数"
+   },
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dm-hats",
+   "name": {
+    "en": "Nobody gets their own hat",
+    "zh-CN": "没人拿到自己的帽子"
+   },
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dm-bridges",
+   "name": {
+    "en": "The bridges of Königsberg",
+    "zh-CN": "柯尼斯堡的桥"
+   },
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dm-colouring",
+   "name": {
+    "en": "Exams without clashes",
+    "zh-CN": "不冲突的考试安排"
+   },
+   "subject": "math",
+   "topic": "discrete-mathematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "nm-rounding",
+   "name": {
+    "en": "The vanishing half",
+    "zh-CN": "消失的一半"
+   },
+   "subject": "math",
+   "topic": "numerical-methods",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "nm-roots",
+   "name": {
+    "en": "Fast or safe?",
+    "zh-CN": "快还是稳？"
+   },
+   "subject": "math",
+   "topic": "numerical-methods",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "nm-interpolation",
+   "name": {
+    "en": "More points, worse curve",
+    "zh-CN": "点越多，曲线越糟"
+   },
+   "subject": "math",
+   "topic": "numerical-methods",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "no-valley",
+   "name": {
+    "en": "Lost in a narrow valley",
+    "zh-CN": "困在狭长的山谷里"
+   },
+   "subject": "math",
+   "topic": "numerical-optimization",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "no-corners",
+   "name": {
+    "en": "The best plan sits in a corner",
+    "zh-CN": "最好的计划在角上"
+   },
+   "subject": "math",
+   "topic": "numerical-optimization",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ss-convolution",
+   "name": {
+    "en": "One click tells everything",
+    "zh-CN": "一声咔嗒就够了"
+   },
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ss-harmonics",
+   "name": {
+    "en": "Corners made of curves",
+    "zh-CN": "用曲线拼出直角"
+   },
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ss-sampling",
+   "name": {
+    "en": "Tones in disguise",
+    "zh-CN": "伪装的音"
+   },
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ss-filters",
+   "name": {
+    "en": "A filter is not a wall",
+    "zh-CN": "滤波器不是一堵墙"
+   },
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "oscilloscope-rc-filter",
+   "name": {
+    "en": "Measure and design a filter",
+    "zh-CN": "测量并设计滤波器"
+   },
+   "subject": "electronics",
+   "topic": "signals-and-systems",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ct-damping",
+   "name": {
+    "en": "The door that closes best",
+    "zh-CN": "关得最好的门"
+   },
+   "subject": "electronics",
+   "topic": "control-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ct-pid",
+   "name": {
+    "en": "Present, past and trend",
+    "zh-CN": "现在、过去和趋势"
+   },
+   "subject": "electronics",
+   "topic": "control-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ct-root-locus",
+   "name": {
+    "en": "Too eager to be stable",
+    "zh-CN": "太急就会失稳"
+   },
+   "subject": "electronics",
+   "topic": "control-systems",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cart-pole-pid",
+   "name": {
+    "en": "Balance a rod with PID",
+    "zh-CN": "用 PID 平衡倒立摆"
+   },
+   "subject": "electronics",
+   "topic": "control-systems",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sd-diode",
+   "name": {
+    "en": "A valve for electrons",
+    "zh-CN": "电子的单向阀"
+   },
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sd-mosfet",
+   "name": {
+    "en": "The gate is in charge",
+    "zh-CN": "栅极说了算"
+   },
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sd-inverter",
+   "name": {
+    "en": "Why chips get hot",
+    "zh-CN": "芯片为什么发热"
+   },
+   "subject": "electronics",
+   "topic": "semiconductor-devices",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dl-state-machines",
+   "name": {
+    "en": "Circuits that remember",
+    "zh-CN": "会记忆的电路"
+   },
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dl-datapath",
+   "name": {
+    "en": "A processor in one picture",
+    "zh-CN": "一幅图看懂处理器"
+   },
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "fsm-code-lock",
+   "name": {
+    "en": "Design a code detector",
+    "zh-CN": "设计密码检测器"
+   },
+   "subject": "electronics",
+   "topic": "digital-logic",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ch-limiting",
+   "name": {
+    "en": "What runs out first",
+    "zh-CN": "谁先用完"
+   },
+   "subject": "chemistry",
+   "topic": "stoichiometry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ch-balance",
+   "name": {
+    "en": "Nothing gets lost",
+    "zh-CN": "什么都没有消失"
+   },
+   "subject": "chemistry",
+   "topic": "stoichiometry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ch-half-life",
+   "name": {
+    "en": "Half, and half again",
+    "zh-CN": "一半，再一半"
+   },
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ch-arrhenius",
+   "name": {
+    "en": "Ten degrees warmer",
+    "zh-CN": "只热了十度"
+   },
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ch-equilibrium",
+   "name": {
+    "en": "A balance that pushes back",
+    "zh-CN": "会回推的平衡"
+   },
+   "subject": "chemistry",
+   "topic": "reaction-kinetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ec-cell",
+   "name": {
+    "en": "Two metals and a voltage",
+    "zh-CN": "两种金属，一个电压"
+   },
+   "subject": "chemistry",
+   "topic": "electrochemistry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ec-nernst",
+   "name": {
+    "en": "Almost empty, almost full voltage",
+    "zh-CN": "快用完了，电压几乎不变"
+   },
+   "subject": "chemistry",
+   "topic": "electrochemistry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "vs-shapes",
+   "name": {
+    "en": "Electrons keep their distance",
+    "zh-CN": "电子保持距离"
+   },
+   "subject": "chemistry",
+   "topic": "molecular-geometry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "vs-polar",
+   "name": {
+    "en": "Polar bonds, balanced molecule",
+    "zh-CN": "键有极性，分子却平衡"
+   },
+   "subject": "chemistry",
+   "topic": "molecular-geometry",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sp-beer",
+   "name": {
+    "en": "Each layer takes its share",
+    "zh-CN": "每一层取走一部分"
+   },
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sp-mixture",
+   "name": {
+    "en": "Two dyes in one glass",
+    "zh-CN": "一杯水里的两种染料"
+   },
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ge-punnett",
+   "name": {
+    "en": "Chance has no memory",
+    "zh-CN": "运气没有记忆"
+   },
+   "subject": "biology",
+   "topic": "genetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ge-linked",
+   "name": {
+    "en": "Genes that travel together",
+    "zh-CN": "结伴而行的基因"
+   },
+   "subject": "biology",
+   "topic": "genetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pg-hardy",
+   "name": {
+    "en": "Dominant does not mean winning",
+    "zh-CN": "显性不等于取胜"
+   },
+   "subject": "biology",
+   "topic": "population-genetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pg-drift",
+   "name": {
+    "en": "Evolution by accident",
+    "zh-CN": "偶然造成的演化"
+   },
+   "subject": "biology",
+   "topic": "population-genetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pn-enrichment",
+   "name": {
+    "en": "Too much of a good thing",
+    "zh-CN": "好东西太多了"
+   },
+   "subject": "biology",
+   "topic": "ecology",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pn-competition",
+   "name": {
+    "en": "Room for two?",
+    "zh-CN": "容得下两个吗？"
+   },
+   "subject": "biology",
+   "topic": "ecology",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "en-michaelis",
+   "name": {
+    "en": "Busy hands",
+    "zh-CN": "忙不过来的手"
+   },
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "en-inhibitors",
+   "name": {
+    "en": "Blocked, but how?",
+    "zh-CN": "被阻断了，但怎样阻断？"
+   },
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ne-spike",
+   "name": {
+    "en": "All or nothing",
+    "zh-CN": "全或无"
+   },
+   "subject": "biology",
+   "topic": "neuroscience",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ne-rhythm",
+   "name": {
+    "en": "How a nerve says “stronger”",
+    "zh-CN": "神经怎样表达“更强”"
+   },
+   "subject": "biology",
+   "topic": "neuroscience",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cr-packing",
+   "name": {
+    "en": "Stacking oranges",
+    "zh-CN": "堆橙子"
+   },
+   "subject": "materials",
+   "topic": "crystal-structure",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cr-bragg",
+   "name": {
+    "en": "Seeing atoms without a microscope",
+    "zh-CN": "不用显微镜看原子"
+   },
+   "subject": "materials",
+   "topic": "crystal-structure",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ph-lever",
+   "name": {
+    "en": "Half frozen",
+    "zh-CN": "凝固到一半"
+   },
+   "subject": "materials",
+   "topic": "phase-diagrams",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ph-eutectic",
+   "name": {
+    "en": "Two metals melt sooner",
+    "zh-CN": "两种金属熔得更早"
+   },
+   "subject": "materials",
+   "topic": "phase-diagrams",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "df-spread",
+   "name": {
+    "en": "A drunkard’s hurry",
+    "zh-CN": "醉汉赶路"
+   },
+   "subject": "materials",
+   "topic": "diffusion",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "df-heat",
+   "name": {
+    "en": "A hundred degrees are worth a lot",
+    "zh-CN": "一百度值很多"
+   },
+   "subject": "materials",
+   "topic": "diffusion",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "me-unload",
+   "name": {
+    "en": "What stays after the pull",
+    "zh-CN": "松手之后留下什么"
+   },
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "me-neck",
+   "name": {
+    "en": "The force drops, the metal does not weaken",
+    "zh-CN": "力下降，金属却没有变弱"
+   },
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "mb-drying",
+   "name": {
+    "en": "One per cent less water",
+    "zh-CN": "少了百分之一的水"
+   },
+   "subject": "chemical-engineering",
+   "topic": "material-balances",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "mb-recycle",
+   "name": {
+    "en": "Send it round again",
+    "zh-CN": "再送回去一次"
+   },
+   "subject": "chemical-engineering",
+   "topic": "material-balances",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "re-tank-tube",
+   "name": {
+    "en": "Tank or tube",
+    "zh-CN": "釜还是管"
+   },
+   "subject": "chemical-engineering",
+   "topic": "reactor-design",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "re-autocatalysis",
+   "name": {
+    "en": "When stirring wins",
+    "zh-CN": "搅拌取胜的时候"
+   },
+   "subject": "chemical-engineering",
+   "topic": "reactor-design",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "di-stages",
+   "name": {
+    "en": "Boil it again",
+    "zh-CN": "再沸腾一次"
+   },
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "di-reflux",
+   "name": {
+    "en": "Give some of it back",
+    "zh-CN": "把一部分送回去"
+   },
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "dye-colorimeter",
+   "name": {
+    "en": "Measure a dye with light",
+    "zh-CN": "用光测量色素"
+   },
+   "subject": "chemistry",
+   "topic": "spectroscopy",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "enzyme-inhibitor",
+   "name": {
+    "en": "Identify an enzyme inhibitor",
+    "zh-CN": "识别酶抑制剂"
+   },
+   "subject": "biology",
+   "topic": "enzyme-kinetics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "tensile-test",
+   "name": {
+    "en": "Tensile test of an unknown metal",
+    "zh-CN": "未知金属的拉伸试验"
+   },
+   "subject": "materials",
+   "topic": "mechanical-properties",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "distillation-column",
+   "name": {
+    "en": "Design a distillation column",
+    "zh-CN": "设计精馏塔"
+   },
+   "subject": "chemical-engineering",
+   "topic": "separations",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sc-ladder",
+   "name": {
+    "en": "Will the ladder slip?",
+    "zh-CN": "梯子会滑倒吗？"
+   },
+   "subject": "mechanical",
+   "topic": "statics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sc-tip",
+   "name": {
+    "en": "Slide or topple?",
+    "zh-CN": "滑动还是翻倒？"
+   },
+   "subject": "mechanical",
+   "topic": "statics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bm-diagrams",
+   "name": {
+    "en": "Where would the plank break?",
+    "zh-CN": "木板会在哪里断？"
+   },
+   "subject": "mechanical",
+   "topic": "beams",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bm-section",
+   "name": {
+    "en": "Why beams are shaped like an I",
+    "zh-CN": "梁为什么是工字形"
+   },
+   "subject": "mechanical",
+   "topic": "beams",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "fl-bernoulli",
+   "name": {
+    "en": "Fast water, low pressure",
+    "zh-CN": "水流越快，压强越低"
+   },
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "fl-pipe",
+   "name": {
+    "en": "What a narrow pipe costs",
+    "zh-CN": "细管的代价"
+   },
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ht-wall",
+   "name": {
+    "en": "Heat on its way out",
+    "zh-CN": "热量怎样离开房间"
+   },
+   "subject": "mechanical",
+   "topic": "heat-transfer",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ht-cover",
+   "name": {
+    "en": "A coat that cools",
+    "zh-CN": "越包越凉"
+   },
+   "subject": "mechanical",
+   "topic": "heat-transfer",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cy-turbine",
+   "name": {
+    "en": "An engine that feeds itself",
+    "zh-CN": "先喂饱自己的发动机"
+   },
+   "subject": "mechanical",
+   "topic": "power-cycles",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cy-steam",
+   "name": {
+    "en": "Why power plants need cooling towers",
+    "zh-CN": "电厂为什么需要冷却塔"
+   },
+   "subject": "mechanical",
+   "topic": "power-cycles",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "tr-forces",
+   "name": {
+    "en": "Reading a bridge",
+    "zh-CN": "读懂一座桥"
+   },
+   "subject": "civil",
+   "topic": "trusses",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "tr-spare",
+   "name": {
+    "en": "One bar too few, one too many",
+    "zh-CN": "少一根杆，多一根杆"
+   },
+   "subject": "civil",
+   "topic": "trusses",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bd-span",
+   "name": {
+    "en": "The bouncy floor",
+    "zh-CN": "晃动的地板"
+   },
+   "subject": "civil",
+   "topic": "deflection",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bd-supports",
+   "name": {
+    "en": "Where the concrete cracks",
+    "zh-CN": "混凝土在哪里开裂"
+   },
+   "subject": "civil",
+   "topic": "deflection",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bk-column",
+   "name": {
+    "en": "Press a ruler",
+    "zh-CN": "按压一把尺子"
+   },
+   "subject": "civil",
+   "topic": "stability",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "bk-snap",
+   "name": {
+    "en": "The lid that clicks",
+    "zh-CN": "会“咔嗒”响的瓶盖"
+   },
+   "subject": "civil",
+   "topic": "stability",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ob-burn",
+   "name": {
+    "en": "Push here, rise there",
+    "zh-CN": "在这里推，在那里升高"
+   },
+   "subject": "aerospace",
+   "topic": "orbital-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ob-catch",
+   "name": {
+    "en": "Brake to catch up",
+    "zh-CN": "减速才能追上"
+   },
+   "subject": "aerospace",
+   "topic": "orbital-mechanics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "hm-transfer",
+   "name": {
+    "en": "Two pushes to a higher orbit",
+    "zh-CN": "两次推动进入高轨道"
+   },
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "hm-window",
+   "name": {
+    "en": "When to leave for Mars",
+    "zh-CN": "什么时候出发去火星"
+   },
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "wg-lift",
+   "name": {
+    "en": "What holds an aircraft up",
+    "zh-CN": "是什么托起飞机"
+   },
+   "subject": "aerospace",
+   "topic": "aerodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "wg-drag",
+   "name": {
+    "en": "The engine stops: how far?",
+    "zh-CN": "发动机停了：能飞多远？"
+   },
+   "subject": "aerospace",
+   "topic": "aerodynamics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "kn-reach",
+   "name": {
+    "en": "How does the hand get there?",
+    "zh-CN": "手怎样到达那里？"
+   },
+   "subject": "robotics",
+   "topic": "kinematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "kn-singular",
+   "name": {
+    "en": "The stretched arm gets stuck",
+    "zh-CN": "伸直的手臂会卡住"
+   },
+   "subject": "robotics",
+   "topic": "kinematics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pp-astar",
+   "name": {
+    "en": "Searching with a sense of direction",
+    "zh-CN": "带着方向感搜索"
+   },
+   "subject": "robotics",
+   "topic": "path-planning",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pp-rrt",
+   "name": {
+    "en": "Growing a way at random",
+    "zh-CN": "随机长出一条路"
+   },
+   "subject": "robotics",
+   "topic": "path-planning",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "tk-line",
+   "name": {
+    "en": "Follow the line",
+    "zh-CN": "沿着线走"
+   },
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "tk-ahead",
+   "name": {
+    "en": "Where to look while driving",
+    "zh-CN": "开车时该看哪里"
+   },
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "truss-bridge",
+   "name": {
+    "en": "Design a light bridge",
+    "zh-CN": "设计一座轻的桥"
+   },
+   "subject": "civil",
+   "topic": "trusses",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pipe-flow",
+   "name": {
+    "en": "Pump an unknown oil",
+    "zh-CN": "抽送一种未知的油"
+   },
+   "subject": "mechanical",
+   "topic": "fluid-mechanics",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "orbit-docking",
+   "name": {
+    "en": "Reach the space station",
+    "zh-CN": "到达空间站"
+   },
+   "subject": "aerospace",
+   "topic": "orbital-transfer",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "line-robot",
+   "name": {
+    "en": "Teach a robot to follow a line",
+    "zh-CN": "教机器人沿线行驶"
+   },
+   "subject": "robotics",
+   "topic": "path-tracking",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "eb-blanket",
+   "name": {
+    "en": "A blanket of air",
+    "zh-CN": "空气做的毯子"
+   },
+   "subject": "earth",
+   "topic": "climate",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "eb-ice",
+   "name": {
+    "en": "Snowball Earth",
+    "zh-CN": "雪球地球"
+   },
+   "subject": "earth",
+   "topic": "climate",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cc-pulse",
+   "name": {
+    "en": "Where does a tonne of CO₂ go?",
+    "zh-CN": "一吨 CO₂ 去了哪里？"
+   },
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cc-bathtub",
+   "name": {
+    "en": "The tap and the tub",
+    "zh-CN": "水龙头和浴缸"
+   },
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-stripes",
+   "name": {
+    "en": "A tape recorder on the sea floor",
+    "zh-CN": "海底的录音带"
+   },
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "pl-depth",
+   "name": {
+    "en": "Why the sea is deepest far from the ridge",
+    "zh-CN": "为什么离洋脊越远海越深"
+   },
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sq-locate",
+   "name": {
+    "en": "Where was the earthquake?",
+    "zh-CN": "地震发生在哪里？"
+   },
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "sq-shadow",
+   "name": {
+    "en": "The shadow of the core",
+    "zh-CN": "地核的影子"
+   },
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "hr-size",
+   "name": {
+    "en": "How big is a point of light?",
+    "zh-CN": "一个光点有多大？"
+   },
+   "subject": "astronomy",
+   "topic": "stars",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "hr-life",
+   "name": {
+    "en": "Bright stars die young",
+    "zh-CN": "明亮的恒星寿命短"
+   },
+   "subject": "astronomy",
+   "topic": "stars",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ks-weigh",
+   "name": {
+    "en": "Weighing a black hole",
+    "zh-CN": "给黑洞称重"
+   },
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ks-halo",
+   "name": {
+    "en": "The galaxy that turns too fast",
+    "zh-CN": "转得太快的星系"
+   },
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "rs-lines",
+   "name": {
+    "en": "Fingerprints that slide",
+    "zh-CN": "会移动的指纹"
+   },
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "rs-hubble",
+   "name": {
+    "en": "Everything flees. From us?",
+    "zh-CN": "万物都在远离。远离我们吗？"
+   },
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "rg-outlier",
+   "name": {
+    "en": "One wrong point",
+    "zh-CN": "一个错误的点"
+   },
+   "subject": "data-science",
+   "topic": "regression",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "rg-degree",
+   "name": {
+    "en": "Too good to be true",
+    "zh-CN": "好得不真实"
+   },
+   "subject": "data-science",
+   "topic": "regression",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cv-folds",
+   "name": {
+    "en": "Test without new data",
+    "zh-CN": "没有新数据也能检验"
+   },
+   "subject": "data-science",
+   "topic": "model-validation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cv-leak",
+   "name": {
+    "en": "The test that knew the answers",
+    "zh-CN": "知道答案的检验"
+   },
+   "subject": "data-science",
+   "topic": "model-validation",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "by-coin",
+   "name": {
+    "en": "Two people, one coin",
+    "zh-CN": "两个人，一枚硬币"
+   },
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "by-rank",
+   "name": {
+    "en": "Five stars from five people",
+    "zh-CN": "五个人给的五星"
+   },
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ab-power",
+   "name": {
+    "en": "How many visitors are enough?",
+    "zh-CN": "多少访客才够？"
+   },
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ab-curse",
+   "name": {
+    "en": "The curse of the winner",
+    "zh-CN": "赢家的诅咒"
+   },
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "lp-shadow",
+   "name": {
+    "en": "What is one more hour worth?",
+    "zh-CN": "多一小时值多少？"
+   },
+   "subject": "operations",
+   "topic": "linear-programming",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "lp-whole",
+   "name": {
+    "en": "No half buses",
+    "zh-CN": "没有半辆客车"
+   },
+   "subject": "operations",
+   "topic": "linear-programming",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qu-busy",
+   "name": {
+    "en": "Why the queue explodes",
+    "zh-CN": "队伍为什么突然变长"
+   },
+   "subject": "operations",
+   "topic": "queueing",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qu-pool",
+   "name": {
+    "en": "One queue for all",
+    "zh-CN": "所有人排一个队"
+   },
+   "subject": "operations",
+   "topic": "queueing",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "iv-order",
+   "name": {
+    "en": "How much to order at once?",
+    "zh-CN": "一次订多少？"
+   },
+   "subject": "operations",
+   "topic": "inventory",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "iv-news",
+   "name": {
+    "en": "How many loaves for tomorrow?",
+    "zh-CN": "明天准备多少面包？"
+   },
+   "subject": "operations",
+   "topic": "inventory",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qb-bloch",
+   "name": {
+    "en": "An arrow in a ball",
+    "zh-CN": "球中的一支箭头"
+   },
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qb-watch",
+   "name": {
+    "en": "A watched qubit never turns",
+    "zh-CN": "被盯着的量子比特不转动"
+   },
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qt-bell",
+   "name": {
+    "en": "Two coins that agree",
+    "zh-CN": "两枚总是一致的硬币"
+   },
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qt-game",
+   "name": {
+    "en": "A game that proves something",
+    "zh-CN": "一个能证明问题的游戏"
+   },
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qa-deutsch",
+   "name": {
+    "en": "One question instead of five",
+    "zh-CN": "一次提问代替五次"
+   },
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "qa-grover",
+   "name": {
+    "en": "Searching by swinging",
+    "zh-CN": "摇摆着搜索"
+   },
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "kind": "interactive",
+   "ui": "lesson-player",
+   "component": "LessonPlayer",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "explore",
+    "explain",
+    "practice",
+    "summary"
+   ],
+   "questions": 2,
+   "levels": null,
+   "features": [
+    "steps",
+    "hint",
+    "feedback",
+    "reset-step",
+    "summary",
+    "related"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "seismic-network",
+   "name": {
+    "en": "Find the earthquake",
+    "zh-CN": "找到地震的位置"
+   },
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "cluster-age",
+   "name": {
+    "en": "How old is this star cluster?",
+    "zh-CN": "这个星团多大年龄？"
+   },
+   "subject": "astronomy",
+   "topic": "stars",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "ab-launch",
+   "name": {
+    "en": "Launch the new page?",
+    "zh-CN": "要上线新页面吗？"
+   },
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "checkout-staff",
+   "name": {
+    "en": "How many tills to open?",
+    "zh-CN": "要开几个收银台？"
+   },
+   "subject": "operations",
+   "topic": "queueing",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  },
+  {
+   "id": "grover-circuit",
+   "name": {
+    "en": "Build a quantum search",
+    "zh-CN": "搭建量子搜索"
+   },
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "kind": "experiment",
+   "ui": "lab-bench",
+   "component": "LabBench",
+   "shell": "site",
+   "steps": [
+    "predict",
+    "apparatus",
+    "bench",
+    "instruments",
+    "notebook"
+   ],
+   "questions": null,
+   "levels": 0,
+   "features": [
+    "undo-redo",
+    "prediction",
+    "notebook",
+    "checks",
+    "export-report",
+    "safety"
+   ],
+   "walkedToEnd": true
+  }
+ ]
+}
