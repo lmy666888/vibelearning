@@ -1,4 +1,4 @@
-/** Locally authored teaching summaries. Automated content checks, human review pending. */
+/** Locally authored teaching summaries. Review state lives in shared/catalog-taxonomy.json. */
 export const corpus=[
  {id:'local-memory-v1',title:'Memory and storage',text:'File data is cached in physical memory as pages. A cache hit can avoid another filesystem read. Virtual memory provides translation, protection and controlled sharing.',terms:['ram','memory','cache','page','内存','缓存','页'],source:'https://docs.kernel.org/admin-guide/mm/concepts.html'},
  {id:'local-attention-v1',title:'Scaled dot-product attention',text:'Scaled dot-product attention applies softmax to QK transpose divided by sqrt(dk), then multiplies by V. Attention weights alone are not a complete causal explanation.',terms:['attention','query','key','value','注意力','查询'],source:'https://arxiv.org/abs/1706.03762'},

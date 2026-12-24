@@ -10,7 +10,7 @@ import {Controls,L,Visual,choice,ensureChoice,fb} from './common';
  * standard histories; links are the textbook "bottleneck" narrative, a simplification.
  */
 interface Ev {id:string;year:number;lane:'power'|'textiles'|'iron';label:Localized;detail:Localized}
-export const LANES=[{id:'power',label:L('Steam power','蒸汽动力')},{id:'textiles',label:L('Textiles','纺织')},{id:'iron',label:L('Iron & railways','钢铁与铁路')}] as const;
+export const LANES=[{id:'power',label:L('Steam power','蒸汽动力')},{id:'textiles',label:L('Textiles','纺织')},{id:'iron',label:L('Iron & railways','炼铁与铁路')}] as const;
 export const EVENTS:Ev[]=[
  {id:'darby-coke',year:1709,lane:'iron',label:L('Coke smelting','焦炭炼铁'),detail:L('Abraham Darby smelts iron with coke instead of charcoal at Coalbrookdale, freeing iron-making from shrinking woodland.','亚伯拉罕·达比在科尔布鲁克代尔用焦炭代替木炭炼铁，使炼铁不再受森林减少的限制。')},
  {id:'newcomen',year:1712,lane:'power',label:L('Newcomen engine','纽科门蒸汽机'),detail:L('Thomas Newcomen’s atmospheric engine pumps water out of mines. It works, but wastes a lot of coal.','托马斯·纽科门的常压蒸汽机用来抽出矿井里的水。它能用，但非常耗煤。')},
@@ -22,14 +22,14 @@ export const EVENTS:Ev[]=[
  {id:'watt-rotary',year:1781,lane:'power',label:L('Rotary motion','旋转运动'),detail:L('Watt’s sun-and-planet gear turns the engine’s up-and-down motion into rotation, so steam can drive machinery, not just pumps.','瓦特的行星齿轮把活塞的往复运动变成旋转运动，蒸汽机从此不只能抽水，还能带动机器。')},
  {id:'puddling',year:1784,lane:'iron',label:L('Puddling','搅炼法'),detail:L('Henry Cort’s puddling process turns coke-smelted pig iron into wrought iron on a large scale.','亨利·科特的搅炼法能大规模地把焦炭炼出的生铁转化为熟铁。')},
  {id:'power-loom',year:1785,lane:'textiles',label:L('Power loom','动力织布机'),detail:L('Edmund Cartwright patents a power loom. With yarn now plentiful, weaving becomes the bottleneck to mechanise.','埃德蒙·卡特赖特取得动力织布机专利。纱线已经充足，织布成了下一个需要机械化的瓶颈。')},
- {id:'trevithick',year:1804,lane:'iron',label:L('First steam locomotive','第一台蒸汽机车'),detail:L('Richard Trevithick’s high-pressure locomotive hauls a load on the Penydarren tramway in Wales.','理查德·特里维西克的高压蒸汽机车在威尔士的佩尼达伦轨道上拉动货物。')},
+ {id:'trevithick',year:1804,lane:'iron',label:L('Steam locomotive on rails','铁轨上的蒸汽机车'),detail:L('Richard Trevithick’s locomotive hauls a load on the Penydarren tramway in Wales. High-pressure steam lets him drop the condenser, so the engine is small enough to carry itself.','理查德·特里维西克的蒸汽机车在威尔士的佩尼达伦轨道上拉动货物。他改用高压蒸汽，不再需要冷凝器，机器小到能装在车上自己跑。')},
  {id:'rocket',year:1829,lane:'iron',label:L('Stephensons’ Rocket','斯蒂芬森的“火箭号”'),detail:L('The Stephensons’ Rocket wins the Rainhill Trials, held to choose locomotives for a new railway.','斯蒂芬森父子的“火箭号”赢得了雨山机车比赛，这场比赛是为一条新铁路挑选机车。')},
  {id:'liverpool-manchester',year:1830,lane:'iron',label:L('Liverpool & Manchester Railway','利物浦—曼彻斯特铁路'),detail:L('The first intercity railway worked by steam locomotives opens, linking the port to the cotton mills.','第一条由蒸汽机车运营的城际铁路通车，把港口和棉纺厂连接起来。')},
 ];
 export const LINKS=[
  {from:'newcomen',to:'watt-condenser',label:L('made more efficient','提高效率')},
  {from:'watt-condenser',to:'watt-rotary',label:L('adapted to turn machines','改造为带动机器')},
- {from:'watt-condenser',to:'trevithick',label:L('steam engine design','蒸汽机设计')},
+ {from:'watt-condenser',to:'trevithick',label:L('high pressure, no condenser','改用高压，去掉冷凝器')},
  {from:'flying-shuttle',to:'spinning-jenny',label:L('yarn shortage','纱线短缺'),need:'yarn'},
  {from:'flying-shuttle',to:'water-frame',label:L('yarn shortage','纱线短缺'),need:'yarn'},
  {from:'spinning-jenny',to:'spinning-mule',label:L('combined','结合')},
@@ -85,7 +85,7 @@ export const lesson:LessonDef={
   {id:'explore',kind:'explore',title:L('Follow a chain','沿着链条走'),Stage:ExploreStage,
    body:L('Select any development (click, or Tab then Enter). Its upstream causes and downstream consequences light up, and the arrows say why each step followed.','选择任意一项发明（点击，或按 Tab 再按回车）。它的上游原因和下游影响会被高亮，箭头上写着每一步为什么会发生。')},
   {id:'explain',kind:'explain',title:L('Bottlenecks move','瓶颈在移动'),Stage:ChainsStage,
-   body:L('Mechanising one step makes the neighbouring step the slowest. In textiles the bottleneck moved from weaving to spinning and back to weaving.\n\nThe chains also connect: the steam engine’s design fed into locomotives, and cheaper wrought iron into rails.','把某一步机械化后，相邻的那一步就成了最慢的。在纺织业，瓶颈从织布移到纺纱，又回到织布。\n\n这些链条彼此相连：蒸汽机的设计延续到机车，更便宜的熟铁变成了铁轨。')},
+   body:L('Mechanising one step makes the neighbouring step the slowest. In textiles the bottleneck moved from weaving to spinning and back to weaving.\n\nThe chains also connect: steam engines became small enough for locomotives once high pressure replaced the condenser, and cheaper wrought iron into rails.','把某一步机械化后，相邻的那一步就成了最慢的。在纺织业，瓶颈从织布移到纺纱，又回到织布。\n\n这些链条彼此相连：蒸汽机改用高压、去掉冷凝器后，小到可以装上机车；更便宜的熟铁变成了铁轨。')},
   {id:'practice-combine',kind:'practice',title:L('Variation: two parents','变式：两个来源'),Stage:StaticStage,
    body:L('Some inventions combine earlier ones.','有些发明是把早先的发明结合起来。'),
    question:{prompt:L('Which development built on both the spinning jenny and the water frame?','哪一项发明同时建立在珍妮纺纱机和水力纺纱机之上？'),choices:combineChoices,answer:ensureChoice(both,combineChoices),

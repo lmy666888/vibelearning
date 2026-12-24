@@ -83,7 +83,7 @@ export const lesson:LessonDef={
      d:fb(L('The release cascades.','释放会连锁进行。'),L(`Freeing #${D} drops #${C}'s count to zero too.`,`释放 #${D} 会让 #${C} 的计数也归 0。`),L('Follow the arrow out of the freed object.','顺着被释放对象发出的箭头看。')),
      'c-d':fb(L('The order is reversed.','顺序反了。'),L(`#${C} is still referenced by #${D} until #${D} is freed.`,`在 #${D} 被释放之前，#${C} 仍被它引用。`),L('Which count reaches zero first?','哪个计数先归 0？'))}}},
   {id:'summary',kind:'summary',title:L('Summary','小结'),Stage:ExploreStage,
-   body:L('Tracing (mark–sweep): reclaims everything unreachable, cycles included, but must pause to trace.\n\nReference counting: frees immediately and incrementally, but leaks cycles without a backup cycle collector.\n\nGenerational: traces young objects cheaply, using a remembered set for old→young references.','追踪式（标记–清除）：回收所有不可达对象（包括环），但需要暂停来做追踪。\n\n引用计数：立即、增量地释放，但没有额外的环检测时会泄漏环。\n\n分代：低成本地追踪年轻对象，用记忆集处理“老指向新”的引用。')},
+   body:L('Tracing (mark–sweep): reclaims everything unreachable, cycles included, but tracing usually needs pauses in the program.\n\nReference counting: frees immediately and incrementally, but leaks cycles without a backup cycle collector.\n\nGenerational: traces young objects cheaply, using a remembered set for old→young references.','追踪式（标记–清除）：回收所有不可达对象（包括环），但追踪时通常需要暂停程序。\n\n引用计数：立即、增量地释放，但没有额外的环检测时会泄漏环。\n\n分代：低成本地追踪年轻对象，用记忆集处理“老指向新”的引用。')},
  ],
 };
 export const ids={A,B,C,D};
