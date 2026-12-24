@@ -63,7 +63,11 @@ let settled=(()=>{const a=accountStore.getState();return a.state!=='anonymous'||
 // Facts held when the previous page was left before its account check settled (same tab only).
 try{const raw=typeof sessionStorage!=='undefined'?sessionStorage.getItem(HELD):null;if(raw){sessionStorage.removeItem(HELD);const v=JSON.parse(raw);if(Array.isArray(v))held.push(...v.filter(x=>validEvent(x)).slice(0,50));}}catch{/* storage unavailable */}
 function settle(){if(settled)return;settled=true;for(const e of held.splice(0))commit(e);}
-accountStore.subscribe(settle);
+// The check may have finished before this module loaded. Nothing would call settle() then, so file those facts now.
+if(settled)for(const e of held.splice(0))commit(e);
+// Leaving a page also breaks off the check, which looks like a server that cannot be reached. Wait a moment before filing the
+// facts as anonymous: if the page is really going away, `pagehide` hands them to the next page instead.
+accountStore.subscribe(s=>{if(s.state==='unavailable'||s.state==='offline')setTimeout(settle,300);else settle();});
 if(typeof window!=='undefined'){setTimeout(settle,8000);window.addEventListener('pagehide',()=>{if(!settled&&held.length)try{sessionStorage.setItem(HELD,JSON.stringify(held));}catch{/* lost with the page */}});}
 export const accountSettled=()=>settled;
 function commit(event:LoopEvent){
