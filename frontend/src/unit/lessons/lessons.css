@@ -1,0 +1,21 @@
+/* Pictures of the older lessons inside the new page: picture, playback, controls. Sizes follow the rules of the new page. */
+.u-shell .u-lesson{container:lesson/inline-size;display:grid;gap:var(--sp-4);grid-template-columns:minmax(0,1fr);max-width:none;min-height:0;margin:0;padding:0;align-content:start;animation:none}
+.u-lesson .lp-visual,.u-lesson .lp-controls{grid-area:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);align-content:start;min-width:0;padding:0;background:none;border:0;font-size:1rem}
+.u-lesson .lp-visual>*,.u-lesson .lp-controls>*{min-width:0;max-width:100%}
+.u-lesson .lp-controls:not(:empty){gap:var(--sp-3);padding:var(--sp-4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.u-lesson .lp-detail,.u-lesson figcaption,.u-lesson .lp-table,.u-lesson .ip-steps,.u-lesson .ip-frame,.u-lesson .ip-object{font-size:.9375rem;line-height:1.55}
+.u-lesson .lp-detail{margin:0;color:var(--text)}
+.u-lesson small,.u-lesson .ip-kind,.u-lesson .ip-state{font-size:.8125rem;text-transform:none}
+.u-lesson :is(.ip-node .ip-badge,.ip-edge text,.ip-node text,.ip-sm-edge text,.ip-sm-start){font-size:12.5px}
+.u-lesson .lp-segmented{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.u-lesson .lp-segmented button{min-height:44px;min-width:44px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:.9375rem;cursor:pointer}
+.u-lesson .lp-segmented button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:650}.u-lesson .lp-segmented button:disabled{opacity:.5;cursor:default}
+.u-shell .u-lesson.lp :is(label,div,p) input[type=range],.u-shell .u-lesson input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.u-lesson summary{display:flex;align-items:center;min-height:44px;min-width:44px;cursor:pointer}
+.u-lesson .lp-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.u-lesson .lp-table :is(th,td){text-align:start;padding:var(--sp-2);border-bottom:1px solid var(--border);overflow-wrap:anywhere;vertical-align:top}.u-lesson .lp-table caption{padding-bottom:var(--sp-2);color:var(--text)}
+.u-lesson .lp-table [aria-current=true]{background:var(--accent-soft)}
+.u-card code,.u-question code,.u-feedback code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.94em;padding:0 4px;border-radius:4px;background:var(--surface-2)}
+.u-lesson .ip-source code,.u-lesson .ip-source{padding:0;background:none;border:0;font-size:.9375rem}.u-lesson .ip-source{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2)}
+@container lesson (max-width:560px){.u-lesson .ip-stackheap{grid-template-columns:minmax(0,1fr)}.u-lesson .ip-arrows{display:none}}
+@container unit (min-width:1000px){.u-shell .u-lesson:has(>.lp-controls:not(:empty)){grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:var(--sp-5) var(--sp-6);align-items:start}.u-lesson .lp-visual{grid-column:1;grid-row:1}.u-lesson .lp-controls{grid-column:2;grid-row:1}.u-lesson-time{grid-column:1}}
+.u-lesson .ip-stackheap h4{text-transform:none;letter-spacing:0;font-size:.9375rem}.u-lesson .ip-steps{padding-left:var(--sp-5);font-family:inherit}
