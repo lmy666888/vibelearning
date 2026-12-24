@@ -1134,7 +1134,7 @@
    "component": "目录、NextUp",
    "sources": [
     "src/learning/courses/CourseOutline.tsx",
-    "src/learning/courses/CourseCatalog.tsx"
+    "src/pages/Subject.tsx"
    ]
   },
   {
@@ -1459,7 +1459,7 @@
    ],
    "component": "设置",
    "sources": [
-    "src/app/SiteNavigation.tsx",
+    "src/unit/site/SiteHeader.tsx",
     "src/components/layout/Header.tsx",
     "src/pages/Settings.tsx"
    ]
@@ -1511,7 +1511,8 @@
    ],
    "component": "目录（由分类数据生成），旧链接转到科目页",
    "sources": [
-    "src/app/SubjectNavigation.tsx"
+    "src/pages/Subject.tsx",
+    "src/app/routes/legacy.ts"
    ]
   },
   {
@@ -1526,7 +1527,7 @@
    ],
    "component": "改为每个单元的难度：入门、进阶、挑战",
    "sources": [
-    "src/curriculum/TierNavigation.tsx"
+    "src/unit/site/cards.tsx"
    ]
   },
   {
@@ -2104,6 +2105,7 @@
   "src/experiments/components/LorentzCanvas.tsx": "现在已没有页面使用（由 WorkspaceCanvas 代替）",
   "src/interactive/primitives/CodeStepper.tsx": "现在没有页面使用；代码面板会复用",
   "src/interactive/primitives/Waveform.tsx": "现在没有页面使用",
-  "src/interactive/primitives/gallery.tsx": "组件演示，没有页面使用"
+  "src/interactive/primitives/gallery.tsx": "组件演示，没有页面使用",
+  "src/developer/UnitDetails.tsx": "只在开发环境里的单元详情"
  }
 }

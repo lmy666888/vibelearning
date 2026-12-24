@@ -247,3 +247,4 @@
 | `src/interactive/primitives/CodeStepper.tsx` | 现在没有页面使用；代码面板会复用 |
 | `src/interactive/primitives/Waveform.tsx` | 现在没有页面使用 |
 | `src/interactive/primitives/gallery.tsx` | 组件演示，没有页面使用 |
+| `src/developer/UnitDetails.tsx` | 只在开发环境里的单元详情 |
