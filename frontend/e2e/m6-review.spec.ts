@@ -40,7 +40,7 @@ test('persona 5: a learner returns after a week to continue and review, without 
  await stack.getByRole('link',{name:'Practise now'}).click();
  await expect(page).toHaveURL(/\/interactive\/pl-stack-heap\?review=1$/);
  await answerUntilRight(page);
- await page.getByRole('navigation',{name:'Site'}).getByRole('link',{name:'Review',exact:true}).click();
+ await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Review',exact:true}).click();
  const concept=page.locator('[data-testid=review-concepts] tr',{hasText:'Stack vs heap'});
  await expect(concept).toBeVisible();
  const after=parseInt(await concept.locator('td').nth(1).innerText(),10); // "Recall now" (the row header is a th)

@@ -31,7 +31,7 @@ export function inspect({touch,phone,terms,contrast}){
    if(cut&&!(cut.r.width<=2||cut.r.height<=2)&&!el.closest('pre,textarea')){
     const scrolls=cut.horizontal?/auto|scroll/.test(cut.x):/auto|scroll/.test(cut.y),table=!!el.closest('table')||!!cut.a.querySelector?.(':scope table,:scope pre');
     if(cut.ellipsis){if(!el.closest('[title],[aria-label]'))add('truncated',el,text,gone?cut.r:r,'ellipsis without a way to read the rest');}
-    else if(scrolls){if(cut.horizontal&&!table)add('truncated',el,text,gone?cut.r:r,'cut at the edge of a sideways-scrolling row');}
+    else if(scrolls){/* A board that is moved like a map, labelled as such, always ends somewhere. */if(cut.horizontal&&!table&&!cut.a.matches?.(':is(.u-pan,.ip-map .ip-scroll)[role=region][aria-label],.lt-heatmap-scroll[aria-label]'))add('truncated',el,text,gone?cut.r:r,'cut at the edge of a sideways-scrolling row');}
     else add('truncated',el,text,gone?cut.r:r,cut.a instanceof SVGElement?'outside the drawing':'clipped');
    }
    if(gone)continue;

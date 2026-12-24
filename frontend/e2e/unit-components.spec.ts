@@ -23,7 +23,7 @@ test('the sample unit can be finished, and reacts to answers',async({page})=>{
  await expect(page.locator('.u-card')).toContainText('It is not, and that is fine');await next.click();
  for(let i=0;i<2;i++){await choose('7');await next.click();await expect(page.locator('.u-feedback')).toContainText('7 is larger');await next.click();}
  await expect(where).toContainText('An easier example');await expect(where).toContainText('of 10');await next.click();await expect(where).toContainText('Practice');
- await choose('2');await next.click();await next.click();await choose('3');await next.click();await next.click();await expect(where).toContainText('Write the code');await next.click();
+ await choose('2');await next.click();await next.click();await choose('3');await next.click();await next.click();await choose('Directly below the top');await next.click();await next.click();await expect(where).toContainText('Write the code');await next.click();
  await choose('1, 2, 8, 5');await next.click();await next.click();await expect(where).toContainText('Step 10 of 10');await expect(page.locator('.u-review')).toBeVisible();
 });
 test('the tutor answers about the page, asks back when unsure and says where answers come from',async({page})=>{
@@ -41,5 +41,5 @@ test('an experiment records readings and can be undone',async({page})=>{
 test('Python runs in the browser for the code step',async({page,browserName})=>{
  test.skip(browserName==='firefox','The local headers do not let Firefox start the Python worker; the published site does.');test.slow();
  await page.goto('/dev/components?view=code&lang=en');await page.getByRole('button',{name:'Run and compare'}).click();await expect(page.locator('.u-feedback')).toContainText('not a heap yet',{timeout:45000});
- await page.getByLabel('Your code').fill('import heapq\ndef solve(values):\n    heapq.heapify(values)\n    return values\n');await page.getByRole('button',{name:'Run and compare'}).click();await expect(page.locator('.u-feedback')).toContainText('A correct heap',{timeout:45000});
+ await page.getByRole('button',{name:'Use a plain text box'}).click();await page.getByLabel('Your code').fill('import heapq\ndef solve(values):\n    heapq.heapify(values)\n    return values\n');await page.getByRole('button',{name:'Run and compare'}).click();await expect(page.locator('.u-feedback')).toContainText('Correct for these numbers',{timeout:45000});
 });

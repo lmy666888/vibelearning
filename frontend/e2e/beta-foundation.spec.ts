@@ -5,8 +5,8 @@ test('a cancelled panel drag cannot retain window listeners after leaving Physic
   window.removeEventListener=((type:string,fn:EventListenerOrEventListenerObject,options?:unknown)=>{active.delete(fn);remove(type,fn,options as boolean);}) as typeof remove;
   (window as unknown as {pendingDrags:()=>number}).pendingDrags=()=>active.size;(window as unknown as {dragNames:()=>string[]}).dragNames=()=>[...active].map(f=>typeof f==='function'?f.name:'object');
  });
- await page.goto('/?lab=physics');const handle=page.getByRole('separator',{name:'Resize left panel',exact:true});const box=await handle.boundingBox();expect(box).not.toBeNull();await page.mouse.move(box!.x+box!.width/2,box!.y+50);const initial=await page.evaluate(()=>(window as unknown as {pendingDrags:()=>number}).pendingDrags());await page.mouse.down();
- await page.getByRole('link',{name:'← Demo home',exact:true}).evaluate((el:HTMLElement)=>el.click());await expect(page.getByRole('button',{name:'Start Learning',exact:false})).toBeVisible();
+ await page.goto('/?lab=physics&open=lab');const handle=page.getByRole('separator',{name:'Resize left panel',exact:true});const box=await handle.boundingBox();expect(box).not.toBeNull();await page.mouse.move(box!.x+box!.width/2,box!.y+50);const initial=await page.evaluate(()=>(window as unknown as {pendingDrags:()=>number}).pendingDrags());await page.mouse.down();
+ await page.getByRole('link',{name:'← Demo home',exact:true}).evaluate((el:HTMLElement)=>el.click());await expect(page.getByRole('button',{name:'Start with calculus',exact:false})).toBeVisible();
  expect(await page.evaluate(()=>(window as unknown as {pendingDrags:()=>number}).pendingDrags())).toBe(initial);await page.mouse.up();
 });
 test('anonymous learning survives analytics withdrawal, offline recovery, rotation and large text',async({page})=>{
@@ -25,7 +25,7 @@ test('learning-loop store subscriptions return to baseline after closing the tut
  expect(await page.evaluate(()=>(window as unknown as {subscriptionCounts:()=>number[]}).subscriptionCounts())).toEqual(before);
 });
 test('Monaco models are disposed when leaving the editor',async({page})=>{
- await page.goto('/?demo=local&lab=cs');await page.getByRole('button',{name:'My Solution',exact:true}).click();await page.locator('.monaco-editor').first().waitFor();
+ await page.goto('/?demo=local&lab=cs&open=lab');await page.getByRole('button',{name:'My Solution',exact:true}).click();await page.locator('.monaco-editor').first().waitFor();
  const found=await page.evaluate(async()=>{const url=performance.getEntriesByType('resource').map(e=>e.name).find(url=>url.includes('monaco-editor')&&url.includes('editor')&&url.includes('api'));if(!url)return false;const m=await import(url);if(!m.editor?.getModels)return false;(window as unknown as {modelCount:()=>number}).modelCount=()=>m.editor.getModels().length;return true;});
  expect(found).toBe(true);expect(await page.evaluate(()=>(window as unknown as {modelCount:()=>number}).modelCount())).toBe(1);
  await page.getByRole('link',{name:'← Demo home',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as unknown as {modelCount:()=>number}).modelCount())).toBe(0);

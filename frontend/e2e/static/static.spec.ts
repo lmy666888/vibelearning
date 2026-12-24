@@ -12,11 +12,11 @@ const test=base.extend<{clean:void}>({clean:[async({context},use)=>{
 const main=(page:Page)=>page.locator('main').first();
 
 test('a new visitor finds a lesson in the catalog and finishes it @smoke',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Make an idea');
+ await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Learn by trying things out');
  await page.getByRole('button',{name:'Skip guide'}).click();
  await expect(page.getByTestId('static-notice')).toHaveText(/static demo: learning records are kept only in this browser/);
- await page.getByRole('navigation',{name:'Site'}).getByRole('link',{name:'Catalog',exact:true}).click();
- await page.getByTestId('content-pl-stack-heap').getByRole('heading').getByRole('link').click();
+ await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Catalog',exact:true}).click();
+ await page.locator('main a[href="/catalog/cs"]').click();await page.getByTestId('content-pl-stack-heap').getByRole('link').click();
  await expect(page.locator('main.lp')).toBeVisible();
  for(let i=0;i<12&&!await page.getByTestId('lesson-summary').isVisible();i++){
   if(await page.locator('fieldset.lp-question').isVisible())await answerUntilRight(page);
@@ -38,7 +38,7 @@ test('an experiment runs to its last check @smoke',async({page})=>{
 });
 
 test('Python practice runs in its isolated frame and is compared in the browser @smoke',async({page})=>{
- await page.goto('/?lab=cs');await page.getByRole('button',{name:'My Solution',exact:true}).click();
+ await page.goto('/?lab=cs&open=lab');await page.getByRole('button',{name:'My Solution',exact:true}).click();
  await page.getByRole('button',{name:'Use plain editor',exact:true}).click();
  const source=page.getByLabel('Python source code',{exact:true}),run=page.getByRole('button',{name:'Practice Run',exact:true}),comparison=page.getByTestId('practice-comparison');
  await source.fill('import json, sys\nvalues = json.load(sys.stdin)\nprint(json.dumps(values[::-1]))');await run.click();
@@ -89,7 +89,7 @@ for(const [lang,banned,note] of [
  ['zh-CN',/使用 Google|登录以|请先登录|Mock 网关|重试同步|账号学习记录|导出我的数据/,'登录和跨设备同步将在完整版提供。'],
 ] as const)test(`no page offers an account, a server feature or AI (${lang})`,async({page})=>{
  await page.goto('/settings');await page.locator('.global-language select').selectOption(lang);await expect(page.locator('html')).toHaveAttribute('lang',lang);
- for(const path of ['/?view=welcome','/catalog','/review','/me','/settings','/interactive/pl-stack-heap','/?lab=physics','/?lab=cs','/?lab=math','/?lab=ml','/?lab=cs&course=bst&topic=bst','/?lab=math&course=math-surfaces']){
+ for(const path of ['/?view=welcome','/catalog','/review','/me','/settings','/interactive/pl-stack-heap','/?lab=physics&open=lab','/?lab=cs&open=lab','/?lab=math&open=lab','/?lab=ml&open=lab','/?lab=cs&course=bst&topic=bst','/?lab=math&course=math-surfaces']){
   await page.goto(path);await expect(page.locator('#demo-main')).toBeVisible();await expect(page.locator('.m6-loading')).toHaveCount(0);
   await page.waitForLoadState('networkidle');
   expect(await page.locator('body').innerText(),path).not.toMatch(banned);

@@ -1,3 +1,4 @@
+import {switchLab} from './site';
 import {test,expect,type Page} from '@playwright/test';
 const assistant=(p:Page)=>p.getByRole('region',{name:'Learning Assistant',exact:true});
 const journey=(p:Page)=>p.getByRole('region',{name:'Your learning journey',exact:true});
@@ -19,7 +20,7 @@ for(const lab of ['math','physics','cs'] as const)test(`${lab}: review disclosur
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.postData()??'');});
  // Mock navigation destination only: no external video or educational review is claimed here.
  await context.route('https://www.youtube.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>Mock navigation destination only</p>'}));
- await page.goto(lab==='math'?'/?demo=local&lab=math&topic=math-derivatives':lab==='cs'?'/?demo=local&lab=cs':'/?demo=local');
+ await page.goto(lab==='math'?'/?demo=local&lab=math&topic=math-derivatives':lab==='cs'?'/?demo=local&lab=cs&open=lab':'/?demo=local&lab=physics&open=lab');
  if(lab==='math')await derivativeError(page);
  if(lab==='physics'){await page.locator('#plugin-charge').fill('2');await page.locator('#plugin-charge').fill('-2');}
  if(lab==='cs'){
@@ -60,9 +61,9 @@ test('cold route, history and Chinese question retain actual state and lazy work
  await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('zh-CN');const a=page.getByRole('region',{name:'学习助手',exact:true});
  await a.getByRole('button',{name:'学习助手',exact:true}).click();await a.getByRole('textbox').fill('为什么有限割线斜率和导数不同？');
  await a.getByRole('button',{name:'本地提问',exact:true}).click();await expect(a.getByTestId('assistant-answer')).toContainText('自动核验');
- await expect(a).toContainText('暂无符合筛选条件');await a.getByRole('checkbox',{name:'包含其他语言资源（主动选择）',exact:true}).check();await expect(a).toContainText('教学内容待人工审核');await page.locator('nav.subject-navigation a[href*="lab=cs"]').click();await expect(page.locator('.cs-shell')).toBeVisible();
- await page.goBack();await expect(page.getByRole('spinbutton',{name:'割线间隔 h',exact:true})).toHaveValue('0.02');
- await page.goForward();await expect(page.locator('.cs-shell')).toBeVisible();await page.goto('/?demo=local&lab=unknown');await expect(page.locator('.lab-experiment-label')).toBeVisible();
+ await expect(a).toContainText('暂无符合筛选条件');await a.getByRole('checkbox',{name:'包含其他语言资源（主动选择）',exact:true}).check();await expect(a).toContainText('教学内容待人工审核');await switchLab(page,'cs');await expect(page.locator('.cs-shell')).toBeVisible();
+ await page.evaluate(()=>history.go(-3));await expect(page.getByRole('spinbutton',{name:'割线间隔 h',exact:true})).toHaveValue('0.02');
+ await page.evaluate(()=>history.go(3));await expect(page.locator('.cs-shell')).toBeVisible();await page.goto('/?demo=local&lab=unknown');await expect(page).toHaveURL(/\/catalog$/);
 });
 test('backend outage and pending review preserve genuinely supported local activities',async({page})=>{
  const calls:string[]=[];await page.route('**/api/**',r=>{calls.push(r.request().method());return r.abort();});

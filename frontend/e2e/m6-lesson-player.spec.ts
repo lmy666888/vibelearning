@@ -1,3 +1,4 @@
+import {narrow} from './site';
 import {test,expect,type Page} from '@playwright/test';
 
 const lesson=(page:Page)=>page.locator('main.lp');
@@ -6,8 +7,8 @@ const question=(page:Page)=>lesson(page).locator('fieldset.lp-question');
 test('persona 1: a new university visitor finds and completes call-by-value vs call-by-name',async({page})=>{
  // Home: the value proposition is visible before anything else is asked.
  await page.goto('/?view=welcome');
- await expect(page.getByRole('heading',{level:1})).toContainText('Make an idea');
- await expect(page.getByText('No registration · Browser-local progress')).toBeVisible();
+ await expect(page.getByRole('heading',{level:1})).toContainText('Learn by trying things out');
+ await expect(page.getByText(/no account/i).first()).toBeVisible();
  // Onboarding: University + Computer Science, goal skipped.
  const guide=page.getByRole('region',{name:'Get started'});
  await guide.getByRole('button',{name:'University'}).click();
@@ -15,12 +16,12 @@ test('persona 1: a new university visitor finds and completes call-by-value vs c
  await guide.getByRole('button',{name:'Skip this step'}).click();
  await expect(page.getByRole('region',{name:'Picked for you'}).getByRole('link',{name:'Call-by-value vs call-by-name vs call-by-need'})).toBeVisible();
  // Catalog: Engineering → University → Computer Science.
- await page.getByRole('navigation',{name:'Site'}).getByRole('link',{name:'Catalog',exact:true}).click();
- await page.getByRole('group',{name:'Area'}).getByRole('button',{name:'Engineering'}).click();
+ await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Catalog',exact:true}).click();
+ await narrow(page,{area:'Engineering'});
  await page.getByLabel('Level').selectOption('undergrad');
- await page.getByRole('group',{name:'Subject'}).getByRole('button',{name:'Computer Science'}).click();
+ await narrow(page,{subject:'Computer Science'});
  await expect(page).toHaveURL(/domain=engineering/);await expect(page).toHaveURL(/stage=undergrad/);await expect(page).toHaveURL(/subject=cs/);
- await page.getByTestId('content-pl-evaluation-strategy').getByRole('heading').getByRole('link').click();
+ await page.getByTestId('content-pl-evaluation-strategy').getByRole('link').click();
  await expect(page).toHaveURL(/\/interactive\/pl-evaluation-strategy$/);
  await expect(page.getByRole('heading',{level:1})).toHaveText('Call-by-value vs call-by-name vs call-by-need');
 

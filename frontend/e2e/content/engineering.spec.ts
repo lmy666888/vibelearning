@@ -4,7 +4,7 @@ import {smokeExperiment,smokeLesson} from '../support/contentSmoke';
 for(const id of ['sc-ladder','sc-tip','bm-diagrams','bm-section','fl-bernoulli','fl-pipe','ht-wall','ht-cover','cy-turbine','cy-steam',
  'tr-forces','tr-spare','bd-span','bd-supports','bk-column','bk-snap','ob-burn','ob-catch','hm-transfer','hm-window',
  'wg-lift','wg-drag','kn-reach','kn-singular','pp-astar','pp-rrt','tk-line','tk-ahead'])smokeLesson(id);
-for(const id of ['truss-bridge','pipe-flow','orbit-docking','line-robot'])smokeExperiment(id);
+for(const id of ['truss-bridge','pipe-flow','orbit-docking'])smokeExperiment(id);
 
 async function handsOn(page:Page,id:string,heading:string){await page.goto(`/interactive/${id}`);const title=page.locator('main.lp h2').first();await expect(title).toBeVisible();
  for(let i=0;i<4&&(await title.textContent())!==heading;i++)await page.getByRole('button',{name:'Continue →'}).click();await expect(title).toHaveText(heading);}
@@ -40,7 +40,4 @@ test('oil: claims need readings first',async({page})=>{
 });
 test('docking: a push raises the opposite side and uses fuel; undo gives it back',async({page})=>{
  await page.goto('/experiment/orbit-docking');const fuel=page.getByText(/^Fuel left/),before=await fuel.textContent();await press(page,'+50');await expect(page.getByText(/^300\.0 \/ 4\d\d\.\d km$/)).toBeVisible();await expect(fuel).not.toHaveText(before!);await page.getByRole('button',{name:'↶ Undo'}).click();await expect(fuel).toHaveText(before!);
-});
-test('line robot: one set of knobs serves both speeds',async({page})=>{
- await page.goto('/experiment/line-robot');await press(page,'it swings faster');await slide(page,/^P:/,20);await slide(page,/^D:/,10);await slide(page,/^I:/,8);await press(page,'Drive for 15 s');await passed(page,'slow');await press(page,'0.6 m/s','Drive for 15 s');await passed(page,'both');
 });

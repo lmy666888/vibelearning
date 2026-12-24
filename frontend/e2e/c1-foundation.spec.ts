@@ -10,12 +10,12 @@ test('catalog search understands both languages, abbreviations and synonyms',asy
  for(const [q,topic] of [['导数','math/single-variable-calculus'],['eigenvalue','math/linear-algebra'],['OS','cs/operating-systems'],['编译','cs/compilers']]){await box.fill(q);await expect(topics.locator(`[data-topic="${topic}"]`),q).toBeVisible();}
  await expect(page).toHaveURL(/q=/);await expect(topics.locator('[data-topic="cs/compilers"]')).not.toContainText('Coming soon');
  await box.fill('markov chain');await expect(topics.locator('[data-topic="math/stochastic-processes"]')).toContainText('Coming soon');
- await page.getByLabel('Available only').click();await expect(page.getByLabel('Available only')).toBeChecked();await expect(topics).toHaveCount(0);
- await box.fill('zzzzqqq');await expect(page.getByRole('status').filter({hasText:'0 items'})).toBeVisible();
+ await page.locator('.u-filters summary').click();await page.getByLabel('Available only').click();await expect(page.getByLabel('Available only')).toBeChecked();await expect(topics).toHaveCount(0);
+ await box.fill('zzzzqqq');await expect(page.getByRole('status').filter({hasText:'0 units'})).toBeVisible();
 });
 test('topic map: choosing a topic shows what comes before and after, and the link can be shared',async({page})=>{
  await page.goto('/catalog');await page.getByRole('button',{name:'Topic map'}).click();await expect(page).toHaveURL(/view=map/);
- await page.getByRole('region',{name:'Filters'}).getByRole('button',{name:'Computer Science'}).click();
+ await page.locator('.u-filters summary').click();await page.getByRole('combobox',{name:'Subject'}).selectOption({label:'Computer Science'});
  const node=page.locator('.ip-map-node').filter({hasText:'Compilers'});await node.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/topic=cs%2Fcompilers/);
  const detail=page.getByRole('region',{name:'Selected topic'});await expect(detail.locator('[data-topic="cs/algorithms"]')).toBeVisible();await expect(detail.locator('[data-topic="cs/compiler-optimization"]')).toBeVisible();
  await page.reload();await expect(detail.getByRole('heading',{level:2})).toHaveText('Compilers');
@@ -29,8 +29,8 @@ test('learning paths say plainly what has content today',async({page})=>{
  await cs.locator('[data-availability="available"] a').first().click();await expect(page).toHaveURL(/\/catalog\//);
 });
 // Everything published is reviewed today; the pending label is covered by src/pages/ReviewStatus.test.tsx.
-test('the review state of explanations is shown on cards, lessons and experiments',async({page})=>{
- await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=reviewed]')).toBeVisible();
+test('the review state of explanations is shown on lessons and experiments, and a card says so when it is missing',async({page})=>{
+ await page.goto('/catalog/electronics');await expect(page.getByTestId('content-rc-circuit-basics')).not.toContainText('not reviewed');
  for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
 });
 

@@ -7,7 +7,7 @@ function watch(page:Page,base:string){const bad:string[]=[],host=new URL(base).h
 
 test('pages load, and a circuit reading is computed',async({page,baseURL})=>{
  const bad=watch(page,baseURL!);
- for(const p of ['/','/catalog','/interactive/pl-stack-heap','/experiment/acid-base-titration','/?lab=physics','/?lab=cs']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();}
+ for(const p of ['/','/catalog','/interactive/pl-stack-heap','/experiment/acid-base-titration','/?lab=physics&open=lab','/?lab=cs&open=lab']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();}
  await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.getByTestId('volt-reading')).toHaveText('0.00 V');expect(bad).toEqual([]);
 });
 test('sign in with the local learner; an answer reaches the review page through the database and ETL',async({page,baseURL})=>{
@@ -21,7 +21,7 @@ test('sign in with the local learner; an answer reaches the review page through 
  expect(bad).toEqual([]);
 });
 test('Python practice runs in the browser sandbox',async({page})=>{
- await page.goto('/?lab=cs&demo=local');await page.getByRole('button',{name:'My Solution',exact:true}).click();
+ await page.goto('/?lab=cs&demo=local&open=lab');await page.getByRole('button',{name:'My Solution',exact:true}).click();
  await expect(page.getByText('Monaco · Python 3',{exact:true})).toBeVisible({timeout:30_000});
  await page.getByRole('button',{name:'Use plain editor',exact:true}).click();
  await page.getByLabel('Python source code',{exact:true}).fill('import json, sys\nvalues = json.load(sys.stdin)\nprint(json.dumps(values[::-1]))');

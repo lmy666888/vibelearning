@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
-async function open(page:Page,id:string,lab='cs'){await page.goto(`/?demo=local&lab=${lab}&course=${id}`);await page.getByRole('button',{name:'Free exploration',exact:true}).click();}
+async function open(page:Page,id:string,lab='cs'){await page.goto(`/?demo=local&lab=${lab}&course=${id}&open=lab`);await page.getByRole('button',{name:'Free exploration',exact:true}).click();}
 const sizes=[[1920,1080],[1440,900],[1366,768],[1280,720],[1024,768],[768,1024],[390,844],[375,667]];
 for(const id of ['computer-hardware','virtual-memory','system-call','cpu-gpu-transfer','garbage-collection'])test(`M51 responsive synchronized workspace ${id}`,async({page})=>{
  test.setTimeout(60000);await open(page,id);const model=page.getByTestId('course-model');await model.getByRole('button',{name:'Next',exact:true}).click();const step=await model.getByTestId('system-step').textContent();await model.getByRole('combobox',{name:'Speed',exact:true}).selectOption('2');await model.getByRole('button',{name:'Physical hardware view',exact:true}).click();

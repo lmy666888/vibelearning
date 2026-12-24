@@ -2,7 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {smokeExperiment,smokeLesson} from '../support/contentSmoke';
 
 for(const id of ['la-order','la-repeated','la-svd','st-averages','st-p-values','st-intervals','de-tipping','de-phase-plane','de-predator-prey','dm-counting','dm-hats','dm-bridges','dm-colouring','nm-rounding','nm-roots','nm-interpolation','no-valley','no-corners',
- 'ss-convolution','ss-harmonics','ss-sampling','ss-filters','ct-damping','ct-pid','ct-root-locus','sd-diode','sd-mosfet','sd-inverter','dl-state-machines','dl-datapath'])smokeLesson(id);
+ 'ss-convolution','ss-harmonics','ss-sampling','ss-filters','ct-damping','ct-pid','ct-root-locus','sd-diode','sd-mosfet','sd-inverter','dl-state-machines'])smokeLesson(id);
 for(const id of ['oscilloscope-rc-filter','cart-pole-pid','fsm-code-lock'])smokeExperiment(id);
 
 async function handsOn(page:Page,id:string,heading:string){await page.goto(`/interactive/${id}`);const title=page.locator('main.lp h2').first();await expect(title).toBeVisible();
@@ -27,9 +27,6 @@ test('sampling: a tone above half the rate is mistaken for a lower one',async({p
 });
 test('state machine lesson: overlapping hits are found only by the machine that remembers',async({page})=>{
  await handsOn(page,'dl-state-machines','Send bits');const note=page.getByTestId('fsm-note');await press(page,'Send 1','Send 0','Send 1');await expect(note).toContainText('2 found so far.');await press(page,'start from nothing');await expect(note).toContainText('1 found so far. Shortest input on which it misses one: 10101.');
-});
-test('processor lesson: the program ends with the sum in memory',async({page})=>{
- await handsOn(page,'dl-datapath','Tick by tick');const next=page.getByRole('button',{name:'Next step ›'});while(await next.isEnabled())await next.click();await expect(page.getByTestId('cpu-note')).toContainText('Memory word 8: 21.');
 });
 test('filter experiment: a square wave cannot be read as a ratio, and an untested design does not pass',async({page})=>{
  await page.goto('/experiment/oscilloscope-rc-filter');await press(page,'it halves');await passed(page,'hypothesis');await press(page,'square','Record output / input');await expect(page.getByRole('alert')).toContainText('for a sine wave only');

@@ -1,3 +1,4 @@
+import {switchLab} from './site';
 import {test,expect} from '@playwright/test';
 import problems from '../../shared/cs/problems.json' with {type:'json'};
 const realComparison=(globalThis as unknown as {process?:{env:Record<string,string|undefined>}}).process?.env.M24_REAL_COMPARISON==='1';
@@ -16,7 +17,7 @@ async function open(page:import('@playwright/test').Page){
  page.on('requestfailed',r=>{if(r.url().includes('practice-runtime'))console.log('PRACTICE_NETWORK_ERROR',r.url(),r.failure()?.errorText);});
  page.on('pageerror',e=>console.log('PRACTICE_PAGE_ERROR',e.message));
  page.on('console',m=>{if(m.type()==='error')console.log('PRACTICE_CONSOLE_ERROR',m.text());});
- await page.goto('/?lab=cs&demo=local');await page.getByRole('button',{name:'My Solution',exact:true}).click();
+ await page.goto('/?lab=cs&demo=local&open=lab');await page.getByRole('button',{name:'My Solution',exact:true}).click();
  await page.getByRole('heading',{name:'Browser Python practice',exact:true}).waitFor();
  if(await page.getByRole('button',{name:'Use plain editor',exact:true}).isVisible())await page.getByRole('button',{name:'Use plain editor',exact:true}).click();
  await page.getByLabel('Python source code',{exact:true}).waitFor();
@@ -26,7 +27,7 @@ async function run(page:import('@playwright/test').Page,source:string){
  await expect(page.getByTestId('practice-status')).toBeVisible({timeout:40000});console.log('PRACTICE_RESULT',await page.getByTestId('practice-status').textContent(),await page.getByTestId('practice-stderr').textContent());
 }
 test('REAL Pyodide: success, wrong output, syntax/runtime errors, strict format, sequential cleanup',async({page})=>{
- test.setTimeout(120000);await page.goto('/?lab=cs&demo=local');await page.getByRole('button',{name:'My Solution',exact:true}).click();
+ test.setTimeout(120000);await page.goto('/?lab=cs&demo=local&open=lab');await page.getByRole('button',{name:'My Solution',exact:true}).click();
  await expect(page.getByText('Monaco · Python 3',{exact:true})).toBeVisible({timeout:15000});
  const input=page.locator('.monaco-editor textarea');await input.focus();const modifier=await page.evaluate(()=>navigator.userAgent.includes('Macintosh')?'Meta':'Control');await page.keyboard.press(modifier+'+A');await page.keyboard.insertText(reverse);await page.keyboard.press('ControlOrMeta+Enter');
  await expect(page.getByTestId('practice-status')).toBeVisible({timeout:40000});
@@ -46,8 +47,8 @@ test('REAL Pyodide: bounded timeout, Stop, responsive page, navigation and draft
  test.setTimeout(90000);await open(page);await run(page,'while True: pass');await expect(page.getByTestId('practice-status')).toContainText('timed out');
  await page.getByRole('button',{name:'Practice Run',exact:true}).click();await expect(page.getByText('Python running in an isolated browser Worker…',{exact:true})).toBeVisible({timeout:30000});
  await page.getByRole('button',{name:'Stop practice',exact:true}).click();await expect(page.getByTestId('practice-status')).toContainText('stopped');await expect(page.locator('iframe')).toHaveCount(0);await expect.poll(()=>page.workers().filter(w=>w.url().startsWith('blob:null/')).length).toBe(0);
- await page.getByRole('button',{name:'Practice Run',exact:true}).click();await page.getByRole('link',{name:'Physics Lab',exact:true}).click();await expect(page.getByRole('heading',{name:'Offline experiment guide'})).toBeVisible();await expect(page.locator('iframe')).toHaveCount(0);await expect.poll(()=>page.workers().filter(w=>w.url().startsWith('blob:null/')).length).toBe(0);
- await page.getByRole('link',{name:'Computer Science Lab',exact:true}).click();await page.getByRole('button',{name:'My Solution',exact:true}).click();await page.getByRole('button',{name:'Use plain editor',exact:true}).click();await expect(page.getByLabel('Python source code',{exact:true})).toHaveValue('while True: pass');
+ await page.getByRole('button',{name:'Practice Run',exact:true}).click();await switchLab(page,'physics');await expect(page.getByRole('heading',{name:'Offline experiment guide'})).toBeVisible();await expect(page.locator('iframe')).toHaveCount(0);await expect.poll(()=>page.workers().filter(w=>w.url().startsWith('blob:null/')).length).toBe(0);
+ await switchLab(page,'cs');await page.getByRole('button',{name:'My Solution',exact:true}).click();await page.getByRole('button',{name:'Use plain editor',exact:true}).click();await expect(page.getByLabel('Python source code',{exact:true})).toHaveValue('while True: pass');
  await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('zh-CN');await expect(page.getByRole('button',{name:'练习运行',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'正式提交 — 暂不可用'})).toBeDisabled();
 });
 test('REAL browser isolation: opaque origin and CSP deny API/outside-network access',async({page})=>{
@@ -70,7 +71,7 @@ for(const order of ['preorder','inorder','postorder'])test(`REAL Python public s
 });
 test('REAL Python public sample: min-heap and no runtime download on reference view',async({page})=>{
  test.setTimeout(60000);const assets:string[]=[];page.on('request',r=>{if(/pyodide|python_stdlib/.test(r.url()))assets.push(r.url());});
- await page.goto('/?lab=cs&demo=local');await page.getByRole('button',{name:'Play algorithm'}).click();await page.waitForTimeout(250);expect(assets).toEqual([]);
+ await page.goto('/?lab=cs&demo=local&open=lab');await page.getByRole('button',{name:'Play algorithm'}).click();await page.waitForTimeout(250);expect(assets).toEqual([]);
  await page.getByRole('button',{name:'My Solution',exact:true}).click();await page.getByRole('button',{name:/Min Heap \/ Heapify/}).click();
  const editor=page.getByLabel('Python source code',{exact:true});if(await page.getByRole('button',{name:'Use plain editor',exact:true}).isVisible())await page.getByRole('button',{name:'Use plain editor',exact:true}).click();
  await run(page,'import json,sys,heapq\nv=json.load(sys.stdin)\nheapq.heapify(v)\nprint(json.dumps(v))');await expect(page.getByTestId('practice-comparison')).toContainText('Output matches');expect(assets.some(u=>u.endsWith('.wasm'))).toBe(true);

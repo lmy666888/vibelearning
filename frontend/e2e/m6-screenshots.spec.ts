@@ -112,7 +112,7 @@ test('M6.5 review loop (local)',async({page})=>{
 });
 
 test('M6.6 circuit, home, light theme',async({page})=>{
- await page.setViewportSize({width:1440,height:1000});await page.goto('/');await expect(page.locator('.demo-doors')).toBeVisible();await page.waitForTimeout(500);
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/');await expect(page.getByTestId('first-units')).toBeVisible();await page.waitForTimeout(500);
  await page.screenshot({path:out+'m66-home.png',fullPage:true});
  await page.goto('/experiment/rc-circuit-basics?task=rc');await page.getByLabel('Prediction (s)').fill('1');await page.getByRole('button',{name:'Record prediction'}).click();
  await page.locator('[data-part=switch]').click();await page.getByRole('button',{name:'+2 s',exact:true}).click();await expect(page.getByTestId('sim-time')).toHaveText('t = 2.00 s');await page.waitForTimeout(300);
