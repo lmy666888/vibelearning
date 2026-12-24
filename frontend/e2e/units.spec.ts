@@ -114,3 +114,7 @@ test('logic: a full adder and a 4-bit adder from packaged parts, whose last carr
  for(const n of ['A: 1','A: 2','A: 4','B: 1','B: 8'])await page.getByRole('switch',{name:n,exact:true}).click(); // 7 + 9
  await expect(page.locator('.u-readout').filter({hasText:'C4'})).toHaveText(/S\s*0\s*C4\s*1/);
 });
+test('works at a local network address, where the browser has no randomUUID',async({page})=>{
+ test.setTimeout(60000);const errors=watch(page);await page.addInitScript(()=>{Object.defineProperty(Crypto.prototype,'randomUUID',{value:undefined,configurable:true});});
+ await page.setViewportSize({width:393,height:852});await page.goto('/interactive/math-bayes');await finish(page);expect(errors).toEqual([]);
+});

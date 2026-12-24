@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "build:static": "npm run practice:assets && tsc --noEmit && vite build --mode static",
     "preview:static": "node static/preview.ts",
+    "preview:lan": "vite preview --mode static --outDir dist-static --host 0.0.0.0 --port 4180 --strictPort",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:local": "playwright test -c playwright.local.config.ts",
