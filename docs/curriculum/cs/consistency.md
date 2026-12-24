@@ -35,7 +35,7 @@
 
 - 测试：历史检查器与枚举全部排列的结果在 250 段随机历史上一致；法定人数对 N ≤ 7 的全部组合检查。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Herlihy, Wing, “Linearizability: A Correctness Condition for Concurrent Objects”。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

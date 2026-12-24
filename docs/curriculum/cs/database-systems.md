@@ -41,7 +41,7 @@
 
 - 测试：B+ 树在随机插入后检查全部不变量；三种 join 的结果相同，读页数与公式一致；恢复对每个崩溃点和每种写回组合检查。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Ramakrishnan, Gehrke, *Database Management Systems*；Berenson 等, “A Critique of ANSI SQL Isolation Levels”。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

@@ -43,7 +43,7 @@
 
 - 测试：无丢包时的利用率与公式比较；距离向量、Dijkstra 与 Floyd–Warshall 在 60 个随机网络上一致；Reno 窗口序列由手工推演。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Kurose, Ross, *Computer Networking: A Top-Down Approach*；RFC 5681（拥塞控制）、RFC 2453（RIP）、RFC 1034（DNS）。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

@@ -37,7 +37,7 @@
 
 - 测试：SHA-256 与 FIPS 180-4 向量、浏览器 Web Crypto（0–139 字节的每种长度）一致；HMAC 与 RFC 4231 向量一致；RSA 用教科书例子 (61, 53, 17) → d = 2753。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Katz, Lindell, *Introduction to Modern Cryptography*。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

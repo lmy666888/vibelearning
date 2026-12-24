@@ -40,7 +40,7 @@
 
 - 测试：最大流与枚举得到的最小割在 80 个随机网络上相等；归约在 150 个随机公式上双向成立；收缩算法 3000 次运行的成功率高于理论下界。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Cormen, Leiserson, Rivest, Stein, *Introduction to Algorithms*；Karger 的收缩算法论文。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 
