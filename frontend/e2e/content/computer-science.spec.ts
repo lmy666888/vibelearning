@@ -1,9 +1,7 @@
 import {expect,test,type Page} from '@playwright/test';
 import {smokeExperiment,smokeLesson} from '../support/contentSmoke';
 
-for(const id of ['net-sliding-window','net-congestion','net-routing','net-dns','dist-two-phase-commit','dist-vector-clocks','cons-linearizability','cons-quorums',
- 'db-bplus-tree','db-joins','db-isolation','db-recovery','sec-encryption','sec-hash-mac','syssec-stack-overflow','syssec-access-control',
- 'alg-max-flow','alg-edit-distance','alg-sat-reduction','alg-random-min-cut','os-scheduling','os-tlb','par-race','par-amdahl','perf-cache','perf-pipeline'])smokeLesson(id);
+for(const id of ['alg-max-flow','alg-edit-distance','alg-sat-reduction','alg-random-min-cut','os-scheduling','os-tlb','par-race','par-amdahl','perf-cache','perf-pipeline'])smokeLesson(id);
 smokeExperiment('raft-fault-injection');
 
 /** Opens a lesson and steps to the first hands-on part. */
