@@ -6,7 +6,7 @@ import {course,courseHref} from '../learning/courses/catalog';
 
 const clone=()=>structuredClone(raw) as unknown as Taxonomy;
 /** Everything planned so far is built, so the coming-soon rules are tested on a synthetic entry. */
-const withPlanned=()=>{const t=clone(),base=t.content.find(c=>c.player==='lab')!,{player:_,...rest}=base;t.content.push({...rest,id:'planned-example',availability:'coming-soon'});return t;};
+const withPlanned=()=>{const t=clone(),base=t.content.find(c=>c.player==='lab')!,{player:_,...rest}=base;t.content.push({...rest,id:'planned-example',availability:'coming-soon',contentReview:'pending'});return t;};
 describe('catalog taxonomy',()=>{
  it('maps all 47 activity placements and 50 academic courses without renaming',()=>{
   const placed=Object.keys(pro.activityPlacement);
@@ -22,8 +22,10 @@ describe('catalog taxonomy',()=>{
   const pendingDomains:string[]=[];
   for(const d of taxonomy.domains){const ok=taxonomy.content.some(c=>c.availability==='available'&&taxonomy.subjects.find(s=>s.id===c.subject)!.domain===d.id);expect(ok||pendingDomains.includes(d.id)).toBe(true);}
  });
- it('defaults every review status to pending and never lets unbuilt content claim a review',()=>{
-  expect(taxonomy.content.every(c=>c.contentReview==='pending')).toBe(true);
+ it('defaults the review status to pending, takes reviews from the checklists and never lets unbuilt content claim a review',()=>{
+  // Only what the owner has ticked in a checklist of docs/curriculum/review may be called reviewed.
+  const lists=Object.values(import.meta.glob('../../../docs/curriculum/review/*.md',{query:'?raw',import:'default',eager:true}) as Record<string,string>),ticked=lists.flatMap(t=>[...t.matchAll(/^- \[x\] 通过\s*`([a-z0-9-]+)`/gm)].map(m=>m[1]));
+  expect(ticked.length).toBeGreaterThan(0);expect(taxonomy.content.filter(c=>reviewOf(c)==='reviewed').map(c=>c.id).sort()).toEqual([...ticked].sort());
   const a=clone();delete a.content[0].contentReview;expect(reviewOf(validateTaxonomy(a).content[0])).toBe('pending');
   const b=clone();(b.content[0] as {contentReview:string}).contentReview='approved';expect(()=>validateTaxonomy(b)).toThrow(/^content:/);
   const c=withPlanned();c.content.at(-1)!.contentReview='reviewed';expect(()=>validateTaxonomy(c)).toThrow(/coming_soon_shape/);

@@ -37,7 +37,7 @@
 
 - 测试：枚举全部交错顺序：两个普通加一共 20 种，只有 2 种得到 2；原子、比较并交换、加锁版本在 2 个和 3 个线程下总是正确。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Herlihy, Shavit, *The Art of Multiprocessor Programming*；Amdahl 1967、Gustafson 1988 的论文。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

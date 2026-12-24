@@ -21,7 +21,7 @@ export function sweep(rows:readonly ScopeRow[]):ScopeRow[]{let best:ScopeRow[]=[
 export const rcFilterLab:ExperimentDefinition<FilterState,FilterAction>={
  id:'oscilloscope-rc-filter',domain:'engineering',stage:'intermediate',title:L('Measure and design a filter','测量并设计滤波器'),
  objectives:[L('Measure a frequency response with generator and oscilloscope','用信号发生器和示波器测量频率响应'),L('Find an unknown capacitor from the cutoff frequency','由截止频率求出未知电容'),L('Choose a resistor that removes a disturbance and keeps the signal','选择电阻，去除干扰并保留信号')],
- safetyRules:[L('The generator gives 1 V, which is harmless. Never connect an oscilloscope to the mains without a proper probe.','信号发生器输出 1 V，没有危险。没有合适的探头时，切勿把示波器接到市电。')],
+ safetyRules:[L('The generator gives 1 V, which is harmless. Never connect an oscilloscope to the mains: its ground clip is joined to earth and can cause a short circuit.','信号发生器输出 1 V，没有危险。切勿把示波器接到市电：探头的接地夹与大地相连，可能造成短路。')],
  apparatus:[{id:'gen',name:L('Signal generator, 1 V amplitude','信号发生器，振幅 1 V')},{id:'rc',name:L('Adjustable resistor and an unlabelled capacitor in series','可调电阻与一个没有标签的电容串联')},{id:'scope',name:L('Two-channel oscilloscope','双通道示波器'),detail:L('Readings are right to about 1 %','读数误差约 1%')}],
  instruments:[{id:'g',name:L('Output / input','输出 / 输入'),observable:'gain',unit:'',digits:3}],
  init(seed){const g=createRng(seed);return {seed,nF:Math.round((4+18*uniform(g))*10)/10,R:10,f:100,wave:'sine',out:'C',rows:[],prediction:null,predictedFirst:false,claim:null,clean:null};},step:s=>s,

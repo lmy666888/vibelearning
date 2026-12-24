@@ -1,0 +1,17 @@
+import {useMemo} from 'react';
+import {useSay} from '../../../pages/ui';
+import {LabBench} from '../../bench/LabBench';
+import {useRun} from '../../bench/useRun';
+import {Plot2D} from '../../../interactive/primitives/Plot2D';
+import {Claim,Dial,L,Options,Readouts} from '../parts';
+import {EXPOSURES,SHIFTS,clusterAge,curve,seen} from './definition';
+
+export default function ClusterAgeBench(){
+ const {say,lang}=useSay(),api=useRun(clusterAge,'cluster-age:main'),s=api.state,go=api.dispatch,stars=useMemo(()=>seen(s),[s.seed,s.minutes]),line=curve(s.shift,s.young).filter(p=>p[1]<=19&&p[1]>=0),blue=stars.length?stars.reduce((a,b)=>b.bv<a.bv?b:a):null;
+ return <LabBench def={clusterAge} api={api} steps={api.run.actions.slice(0,api.run.cursor).map(clusterAge.describe)} lead={L('A new star cluster has been found. All its stars are equally old and equally far away. Measure colour and brightness, then find distance and age.','发现了一个新星团，其中的恒星年龄相同、距离相同。测量颜色和亮度，再求出距离和年龄。')}
+  apparatus={<><Options label={say('Exposure','曝光')} value={s.minutes||null} options={EXPOSURES.map(e=>[e[0],say(`${e[0]} min`,`${e[0]} 分钟`)])} onPick={minutes=>go({type:'expose',minutes})}/><Dial label={say('Move the curve down (distance modulus)','把曲线下移（距离模数）')} value={s.shift} min={SHIFTS[0]} max={SHIFTS[1]} step={.1} unit="mag" onSet={value=>go({type:'shift',value})}/><Dial label={say('Age of the curve','曲线的年龄')} value={s.young} min={.1} max={10} step={.1} unit={say('billion years','十亿年')} onSet={value=>go({type:'age',value})}/></>}
+  bench={<Plot2D lang={lang} label={say('Colour and brightness','颜色与亮度')} spec={{x:{label:say('Colour index B − V: blue → red','色指数 B − V：蓝 → 红'),min:-.3,max:1.8},y:{label:say('Brightness (minus magnitude)','亮度（星等的负值）'),min:-19,max:0},series:[...(stars.length?[{id:'s',label:say('stars','恒星'),kind:'points' as const,points:stars.map(q=>[q.bv,-q.m] as [number,number])}]:[]),{id:'c',label:say('your curve','你的曲线'),kind:'line',points:line.length?line.map(p=>[p[0],-p[1]] as [number,number]):[[0,null]]}],markers:line.length?[{x:line.at(-1)![0],y:-line.at(-1)![1],label:say('end','末端')}]:[]}}/>}
+  instruments={<><Readouts items={[[say('Stars measured','测得的恒星'),s.minutes?String(stars.length):'—'],[say('Bluest star, B − V','最蓝的恒星 B − V'),blue?blue.bv.toFixed(2):'—'],[say('End of your curve, B − V','曲线末端 B − V'),line.length?line.at(-1)![0].toFixed(2):'—'],[say('Distance modulus','距离模数'),`${s.shift.toFixed(1)} mag`]]}/>{s.minutes>0&&<><Claim label={say('Distance','距离')} unit="pc" step={5} value={s.claimPc} onClaim={pc=>go({type:'distance',pc})}/><Claim label={say('Age','年龄')} unit={say('billion years','十亿年')} step={.1} value={s.claimAge} onClaim={gyr=>go({type:'years',gyr})}/></>}</>}
+  notebook={{hypothesisPrompt:L('A cluster grows old. Which stars leave the main sequence first?','星团逐渐变老，哪些恒星最先离开主序？'),hypothesisDone:s.prediction!==null,hypothesisControl:<Options label={say('Prediction','预测')} value={s.prediction} options={[['blue',say('The blue, bright ones','蓝色、明亮的')],['all',say('The yellow, medium ones','黄色、中等的')],['red',say('The red, faint ones','红色、暗淡的')]]} onPick={value=>go({type:'predict',value})}/>,
+   table:{caption:say('Ten bluest stars','最蓝的十颗恒星'),columns:['#','B − V',say('Magnitude','星等')],rows:[...stars].sort((a,b)=>a.bv-b.bv).slice(0,10).map((q,i)=>[i+1,q.bv.toFixed(3),q.m.toFixed(2)])},results:[{label:say('Distance (mine)','距离（我的）'),value:s.claimPc===null?'—':`${s.claimPc} pc`},{label:say('Age (mine)','年龄（我的）'),value:s.claimAge===null?'—':say(`${s.claimAge} billion years`,`${s.claimAge} 十亿年`)}]}}/>;
+}

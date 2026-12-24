@@ -28,9 +28,10 @@ test('learning paths say plainly what has content today',async({page})=>{
  await expect(cs.getByText(/\d+ of \d+ topics have content now/)).toBeVisible();await expect(cs.locator('[data-availability="coming-soon"]')).toHaveCount(0);await expect(physics.locator('[data-availability="coming-soon"]')).toHaveCount(0);
  await cs.locator('[data-availability="available"] a').first().click();await expect(page).toHaveURL(/\/catalog\//);
 });
-test('unreviewed explanations are labelled on cards, lessons and experiments',async({page})=>{
- await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=pending]')).toBeVisible();
- for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=pending]')).toContainText('have not been reviewed by a person');}
+// Everything published is reviewed today; the pending label is covered by src/pages/ReviewStatus.test.tsx.
+test('the review state of explanations is shown on cards, lessons and experiments',async({page})=>{
+ await page.goto('/catalog?subject=electronics');await expect(page.getByTestId('content-rc-circuit-basics').locator('[data-review=reviewed]')).toBeVisible();
+ for(const p of ['/interactive/pl-stack-heap','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
 });
 
 const gallery=async(page:Page,query='')=>{await page.goto(`/gallery.html${query}`);await expect(page.getByTestId('ConceptMap')).toBeVisible();};
@@ -53,6 +54,6 @@ async function audit(page:Page,name:string){
 for(const theme of ['dark','light'])for(const width of [1280,390])test(`no axe violations in the new views: ${theme}, ${width}px`,async({page})=>{
  test.setTimeout(120_000);await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});
  await page.addInitScript(t=>localStorage.setItem('vibelearning.preferences.v1',JSON.stringify({version:1,onboarded:false,theme:t})),theme);const found:string[]=[];
- for(const p of ['/catalog?q=heap','/catalog?view=map&topic=cs/compilers','/catalog?view=paths','/catalog/cs/compilers','/interactive/os-scheduling','/interactive/opt-register-allocation','/interactive/dist-two-phase-commit','/experiment/raft-fault-injection','/interactive/ed-dipole','/interactive/qm-tunnelling','/experiment/michelson-interferometer','/experiment/gas-law-syringe','/interactive/dl-state-machines','/interactive/st-intervals','/experiment/fsm-code-lock','/experiment/cart-pole-pid','/interactive/ch-balance','/interactive/cr-packing','/interactive/ge-punnett','/interactive/mb-recycle','/experiment/tensile-test','/experiment/enzyme-inhibitor','/interactive/tr-forces','/interactive/hm-window','/interactive/pp-astar','/experiment/truss-bridge','/experiment/orbit-docking','/experiment/line-robot']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();await expect(page.getByText('Loading…')).toHaveCount(0);found.push(...await audit(page,p));}
+ for(const p of ['/catalog?q=heap','/catalog?view=map&topic=cs/compilers','/catalog?view=paths','/catalog/cs/compilers','/interactive/os-scheduling','/interactive/opt-register-allocation','/interactive/dist-two-phase-commit','/experiment/raft-fault-injection','/interactive/ed-dipole','/interactive/qm-tunnelling','/experiment/michelson-interferometer','/experiment/gas-law-syringe','/interactive/dl-state-machines','/interactive/st-intervals','/experiment/fsm-code-lock','/experiment/cart-pole-pid','/interactive/ch-balance','/interactive/cr-packing','/interactive/ge-punnett','/interactive/mb-recycle','/experiment/tensile-test','/experiment/enzyme-inhibitor','/interactive/eb-ice','/interactive/qb-bloch','/experiment/checkout-staff','/experiment/grover-circuit','/interactive/tr-forces','/interactive/hm-window','/interactive/pp-astar','/experiment/truss-bridge','/experiment/orbit-docking','/experiment/line-robot']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();await expect(page.getByText('Loading…')).toHaveCount(0);found.push(...await audit(page,p));}
  await gallery(page,`?theme=${theme}`);found.push(...await audit(page,'gallery'));expect(found).toEqual([]);
 });

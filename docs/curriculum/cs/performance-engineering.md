@@ -37,7 +37,7 @@
 
 - 测试：未命中数与按缓存行计数的结果一致；全相联 LRU 与栈距离法在 30 条随机访问序列上一致；停顿数与手工画的流水线图一致。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Hennessy, Patterson, *Computer Architecture: A Quantitative Approach*。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

@@ -10,7 +10,7 @@ const ANSWERS:Record<string,string[]>={
  'st-averages':['skewed','4'],'st-p-values':['64','higher'],'st-intervals':['16','less'],
  'de-tipping':['gone','gone'],'de-phase-plane':['spiral','leave'],'de-predator-prey':['more','hunters'],
  'dm-bridges':['never','1'],'dm-counting':['120','20'],'dm-hats':['same','74'],'dm-colouring':['3','order'],
- 'nm-rounding':['zero','6'],'nm-roots':['5','loop'],'nm-interpolation':['worse','ends'],'no-valley':['10','500'],'no-corners':['corner','same'],
+ 'nm-rounding':['zero','6'],'nm-roots':['4','loop'],'nm-interpolation':['worse','ends'],'no-valley':['10','500'],'no-corners':['corner','same'],
  'ss-convolution':['triangle','3'],'ss-harmonics':['stays','3'],'ss-sampling':['100','4000'],'ss-filters':['0.71','0.1'],
  'ct-damping':['medium','4'],'ct-pid':['below','over'],'ct-root-locus':['grows','6'],
  'sd-diode':['10','2'],'sd-mosfet':['same','4'],'sd-inverter':['switch','4'],

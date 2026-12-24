@@ -110,6 +110,22 @@
    }
   },
   {
+   "id": "earth",
+   "domain": "science",
+   "name": {
+    "en": "Earth and Environment",
+    "zh-CN": "地球与环境"
+   }
+  },
+  {
+   "id": "astronomy",
+   "domain": "science",
+   "name": {
+    "en": "Astronomy",
+    "zh-CN": "天文"
+   }
+  },
+  {
    "id": "cs",
    "domain": "engineering",
    "name": {
@@ -172,6 +188,30 @@
    "name": {
     "en": "Robotics",
     "zh-CN": "机器人"
+   }
+  },
+  {
+   "id": "data-science",
+   "domain": "engineering",
+   "name": {
+    "en": "Statistics and Data Science",
+    "zh-CN": "统计与数据科学"
+   }
+  },
+  {
+   "id": "operations",
+   "domain": "engineering",
+   "name": {
+    "en": "Operations Research",
+    "zh-CN": "运筹与工业工程"
+   }
+  },
+  {
+   "id": "quantum-computing",
+   "domain": "engineering",
+   "name": {
+    "en": "Quantum Computing",
+    "zh-CN": "量子计算"
    }
   },
   {
@@ -1621,6 +1661,264 @@
     "electronics/control-systems",
     "robotics/kinematics"
    ]
+  },
+  {
+   "id": "climate",
+   "subject": "earth",
+   "name": {
+    "en": "Energy balance and greenhouse effect",
+    "zh-CN": "能量平衡与温室效应"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "carbon-cycle",
+   "subject": "earth",
+   "name": {
+    "en": "Carbon cycle",
+    "zh-CN": "碳循环"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "earth/climate",
+    "math/differential-equations"
+   ]
+  },
+  {
+   "id": "plate-tectonics",
+   "subject": "earth",
+   "name": {
+    "en": "Plate tectonics",
+    "zh-CN": "板块构造"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "seismic-waves",
+   "subject": "earth",
+   "name": {
+    "en": "Seismic waves",
+    "zh-CN": "地震波"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/waves-optics"
+   ]
+  },
+  {
+   "id": "stars",
+   "subject": "astronomy",
+   "name": {
+    "en": "Stars and their evolution",
+    "zh-CN": "恒星与演化"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/thermodynamics"
+   ]
+  },
+  {
+   "id": "dynamical-masses",
+   "subject": "astronomy",
+   "name": {
+    "en": "Weighing with orbits",
+    "zh-CN": "用轨道称质量"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/classical-mechanics"
+   ]
+  },
+  {
+   "id": "spectra-redshift",
+   "subject": "astronomy",
+   "name": {
+    "en": "Spectra and redshift",
+    "zh-CN": "光谱与红移"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "physics/waves-optics"
+   ]
+  },
+  {
+   "id": "regression",
+   "subject": "data-science",
+   "name": {
+    "en": "Regression and overfitting",
+    "zh-CN": "回归与过拟合"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra",
+    "math/statistics"
+   ]
+  },
+  {
+   "id": "model-validation",
+   "subject": "data-science",
+   "name": {
+    "en": "Cross-validation",
+    "zh-CN": "交叉验证"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "data-science/regression"
+   ]
+  },
+  {
+   "id": "bayesian-updating",
+   "subject": "data-science",
+   "name": {
+    "en": "Bayesian updating",
+    "zh-CN": "贝叶斯更新"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "ab-testing",
+   "subject": "data-science",
+   "name": {
+    "en": "A/B testing and power",
+    "zh-CN": "A/B 测试与统计功效"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/statistics"
+   ]
+  },
+  {
+   "id": "linear-programming",
+   "subject": "operations",
+   "name": {
+    "en": "Linear programming",
+    "zh-CN": "线性规划"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra"
+   ]
+  },
+  {
+   "id": "queueing",
+   "subject": "operations",
+   "name": {
+    "en": "Queueing",
+    "zh-CN": "排队论"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "inventory",
+   "subject": "operations",
+   "name": {
+    "en": "Inventory",
+    "zh-CN": "库存模型"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/probability"
+   ]
+  },
+  {
+   "id": "qubits-gates",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Qubits and gates",
+    "zh-CN": "量子比特与量子门"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "math/linear-algebra",
+    "math/probability"
+   ]
+  },
+  {
+   "id": "entanglement",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Entanglement",
+    "zh-CN": "量子纠缠"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "quantum-computing/qubits-gates"
+   ]
+  },
+  {
+   "id": "algorithms",
+   "subject": "quantum-computing",
+   "name": {
+    "en": "Quantum algorithms",
+    "zh-CN": "量子算法"
+   },
+   "stages": [
+    "undergrad"
+   ],
+   "availability": "available",
+   "prerequisites": [
+    "quantum-computing/qubits-gates"
+   ]
   }
  ],
  "content": [
@@ -1634,7 +1932,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-derivatives",
@@ -1646,7 +1944,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-integrals",
@@ -1658,7 +1956,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "unit-circle",
@@ -1670,7 +1968,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-surfaces",
@@ -1682,7 +1980,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-curvature",
@@ -1694,7 +1992,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-vectors",
@@ -1706,7 +2004,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-eigensystem",
@@ -1718,7 +2016,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-probability",
@@ -1730,7 +2028,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-bayes",
@@ -1742,7 +2040,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "math-constrained-optimization",
@@ -1754,7 +2052,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kepler-orbital-mechanics",
@@ -1766,7 +2064,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "momentum-collisions",
@@ -1778,7 +2076,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "harmonic-motion",
@@ -1790,7 +2088,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "uniform-electric-field",
@@ -1802,7 +2100,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "lorentz-force-2d",
@@ -1814,7 +2112,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "multi-zone-em",
@@ -1826,7 +2124,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "double-slit-interference",
@@ -1838,7 +2136,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "reverse-linked-list",
@@ -1850,7 +2148,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "binary-tree-traversal",
@@ -1862,7 +2160,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "min-heap",
@@ -1874,7 +2172,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bst",
@@ -1886,7 +2184,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hash-table",
@@ -1898,7 +2196,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "quick-sort",
@@ -1910,7 +2208,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "heap-sort",
@@ -1922,7 +2220,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "binary-search",
@@ -1934,7 +2232,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "computer-hardware",
@@ -1946,7 +2244,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpu-gpu-transfer",
@@ -1958,7 +2256,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "system-call",
@@ -1970,7 +2268,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "virtual-memory",
@@ -1982,7 +2280,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "process-threads",
@@ -1994,7 +2292,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "boot-sequence",
@@ -2006,7 +2304,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpp-call",
@@ -2018,7 +2316,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cpp-allocation",
@@ -2030,7 +2328,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "java-method",
@@ -2042,7 +2340,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "java-allocation",
@@ -2054,7 +2352,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "garbage-collection",
@@ -2066,7 +2364,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-gradient-descent",
@@ -2078,7 +2376,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-neural-network",
@@ -2090,7 +2388,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-cnn",
@@ -2102,7 +2400,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-tokenization",
@@ -2114,7 +2412,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-embeddings",
@@ -2126,7 +2424,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-attention",
@@ -2138,7 +2436,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-transformers",
@@ -2150,7 +2448,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-rag",
@@ -2162,7 +2460,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-inference",
@@ -2174,7 +2472,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ml-evaluation",
@@ -2186,7 +2484,7 @@
    "availability": "available",
    "origin": "curated",
    "verified": true,
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "acid-base-titration",
@@ -2202,7 +2500,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "digital-logic-adder",
@@ -2218,7 +2516,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "industrial-revolution-timeline",
@@ -2234,7 +2532,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-evaluation-strategy",
@@ -2250,7 +2548,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-stack-heap",
@@ -2266,7 +2564,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-garbage-collection",
@@ -2282,7 +2580,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pl-dynamic-dispatch",
@@ -2298,7 +2596,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "rc-circuit-basics",
@@ -2314,7 +2612,7 @@
    "origin": "curated",
    "verified": false,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "compilers-lexer",
@@ -2330,7 +2628,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "compilers-parser",
@@ -2346,7 +2644,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "compilers-ir",
@@ -2362,7 +2660,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "opt-fold-dead-code",
@@ -2378,7 +2676,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "opt-register-allocation",
@@ -2394,7 +2692,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "toc-subset-construction",
@@ -2410,7 +2708,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "toc-turing-machine",
@@ -2426,7 +2724,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "toc-halting",
@@ -2442,7 +2740,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "net-sliding-window",
@@ -2458,7 +2756,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "net-congestion",
@@ -2474,7 +2772,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "net-routing",
@@ -2490,7 +2788,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "net-dns",
@@ -2506,7 +2804,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dist-two-phase-commit",
@@ -2522,7 +2820,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dist-vector-clocks",
@@ -2538,7 +2836,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cons-linearizability",
@@ -2554,7 +2852,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cons-quorums",
@@ -2570,7 +2868,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "db-bplus-tree",
@@ -2586,7 +2884,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "db-joins",
@@ -2602,7 +2900,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "db-isolation",
@@ -2618,7 +2916,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "db-recovery",
@@ -2634,7 +2932,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sec-encryption",
@@ -2650,7 +2948,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sec-hash-mac",
@@ -2666,7 +2964,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "syssec-stack-overflow",
@@ -2682,7 +2980,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "syssec-access-control",
@@ -2698,7 +2996,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "alg-max-flow",
@@ -2714,7 +3012,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "alg-edit-distance",
@@ -2730,7 +3028,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "alg-sat-reduction",
@@ -2746,7 +3044,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "alg-random-min-cut",
@@ -2762,7 +3060,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "os-scheduling",
@@ -2778,7 +3076,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "os-tlb",
@@ -2794,7 +3092,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "par-race",
@@ -2810,7 +3108,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "par-amdahl",
@@ -2826,7 +3124,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "perf-cache",
@@ -2842,7 +3140,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "perf-pipeline",
@@ -2858,7 +3156,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "raft-fault-injection",
@@ -2874,7 +3172,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "th-gas-molecules",
@@ -2890,7 +3188,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "th-heat-engines",
@@ -2906,7 +3204,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "th-entropy",
@@ -2922,7 +3220,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "gas-law-syringe",
@@ -2938,7 +3236,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-microstates",
@@ -2954,7 +3252,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-boltzmann",
@@ -2970,7 +3268,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sm-ising",
@@ -2986,7 +3284,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ising-magnet",
@@ -3002,7 +3300,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-least-action",
@@ -3018,7 +3316,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-phase-space",
@@ -3034,7 +3332,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "am-hoop",
@@ -3050,7 +3348,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "double-pendulum-chaos",
@@ -3066,7 +3364,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-wave-in-glass",
@@ -3082,7 +3380,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-reflection",
@@ -3098,7 +3396,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ed-dipole",
@@ -3114,7 +3412,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "brewster-glass",
@@ -3130,7 +3428,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mp-photoelectric",
@@ -3146,7 +3444,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mp-infinite-well",
@@ -3162,7 +3460,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "photoelectric-effect-lab",
@@ -3178,7 +3476,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-tunnelling",
@@ -3194,7 +3492,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-oscillator",
@@ -3210,7 +3508,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "qm-superposition",
@@ -3226,7 +3524,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "stern-gerlach-chain",
@@ -3242,7 +3540,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cp-step-size",
@@ -3258,7 +3556,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cp-long-runs",
@@ -3274,7 +3572,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "orbit-simulation-trust",
@@ -3290,7 +3588,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ns-heat-stability",
@@ -3306,7 +3604,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ns-wave-grid",
@@ -3322,7 +3620,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "heat-rod-fit",
@@ -3338,7 +3636,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "michelson-interferometer",
@@ -3354,7 +3652,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "la-order",
@@ -3370,7 +3668,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "la-repeated",
@@ -3386,7 +3684,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "la-svd",
@@ -3402,7 +3700,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "st-averages",
@@ -3418,7 +3716,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "st-p-values",
@@ -3434,7 +3732,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "st-intervals",
@@ -3450,7 +3748,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "de-tipping",
@@ -3466,7 +3764,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "de-phase-plane",
@@ -3482,7 +3780,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "de-predator-prey",
@@ -3498,7 +3796,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dm-counting",
@@ -3514,7 +3812,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dm-hats",
@@ -3530,7 +3828,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dm-bridges",
@@ -3546,7 +3844,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dm-colouring",
@@ -3562,7 +3860,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "nm-rounding",
@@ -3578,7 +3876,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "nm-roots",
@@ -3594,7 +3892,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "nm-interpolation",
@@ -3610,7 +3908,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "no-valley",
@@ -3626,7 +3924,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "no-corners",
@@ -3642,7 +3940,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ss-convolution",
@@ -3658,7 +3956,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ss-harmonics",
@@ -3674,7 +3972,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ss-sampling",
@@ -3690,7 +3988,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ss-filters",
@@ -3706,7 +4004,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "oscilloscope-rc-filter",
@@ -3722,7 +4020,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ct-damping",
@@ -3738,7 +4036,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ct-pid",
@@ -3754,7 +4052,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ct-root-locus",
@@ -3770,7 +4068,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cart-pole-pid",
@@ -3786,7 +4084,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sd-diode",
@@ -3802,7 +4100,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sd-mosfet",
@@ -3818,7 +4116,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sd-inverter",
@@ -3834,7 +4132,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dl-state-machines",
@@ -3850,7 +4148,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dl-datapath",
@@ -3866,7 +4164,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "fsm-code-lock",
@@ -3882,7 +4180,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-limiting",
@@ -3898,7 +4196,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-balance",
@@ -3914,7 +4212,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-half-life",
@@ -3930,7 +4228,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-arrhenius",
@@ -3946,7 +4244,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ch-equilibrium",
@@ -3962,7 +4260,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ec-cell",
@@ -3978,7 +4276,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ec-nernst",
@@ -3994,7 +4292,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "vs-shapes",
@@ -4010,7 +4308,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "vs-polar",
@@ -4026,7 +4324,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sp-beer",
@@ -4042,7 +4340,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sp-mixture",
@@ -4058,7 +4356,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ge-punnett",
@@ -4074,7 +4372,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ge-linked",
@@ -4090,7 +4388,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pg-hardy",
@@ -4106,7 +4404,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pg-drift",
@@ -4122,7 +4420,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pn-enrichment",
@@ -4138,7 +4436,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pn-competition",
@@ -4154,7 +4452,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "en-michaelis",
@@ -4170,7 +4468,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "en-inhibitors",
@@ -4186,7 +4484,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ne-spike",
@@ -4202,7 +4500,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ne-rhythm",
@@ -4218,7 +4516,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cr-packing",
@@ -4234,7 +4532,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cr-bragg",
@@ -4250,7 +4548,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ph-lever",
@@ -4266,7 +4564,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ph-eutectic",
@@ -4282,7 +4580,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "df-spread",
@@ -4298,7 +4596,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "df-heat",
@@ -4314,7 +4612,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "me-unload",
@@ -4330,7 +4628,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "me-neck",
@@ -4346,7 +4644,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mb-drying",
@@ -4362,7 +4660,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "mb-recycle",
@@ -4378,7 +4676,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "re-tank-tube",
@@ -4394,7 +4692,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "re-autocatalysis",
@@ -4410,7 +4708,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "di-stages",
@@ -4426,7 +4724,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "di-reflux",
@@ -4442,7 +4740,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "dye-colorimeter",
@@ -4458,7 +4756,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "enzyme-inhibitor",
@@ -4474,7 +4772,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tensile-test",
@@ -4490,7 +4788,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "distillation-column",
@@ -4506,7 +4804,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sc-ladder",
@@ -4522,7 +4820,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "sc-tip",
@@ -4538,7 +4836,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bm-diagrams",
@@ -4554,7 +4852,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bm-section",
@@ -4570,7 +4868,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "fl-bernoulli",
@@ -4586,7 +4884,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "fl-pipe",
@@ -4602,7 +4900,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ht-wall",
@@ -4618,7 +4916,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ht-cover",
@@ -4634,7 +4932,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cy-turbine",
@@ -4650,7 +4948,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "cy-steam",
@@ -4666,7 +4964,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tr-forces",
@@ -4682,7 +4980,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tr-spare",
@@ -4698,7 +4996,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bd-span",
@@ -4714,7 +5012,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bd-supports",
@@ -4730,7 +5028,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bk-column",
@@ -4746,7 +5044,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "bk-snap",
@@ -4762,7 +5060,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ob-burn",
@@ -4778,7 +5076,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "ob-catch",
@@ -4794,7 +5092,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hm-transfer",
@@ -4810,7 +5108,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "hm-window",
@@ -4826,7 +5124,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "wg-lift",
@@ -4842,7 +5140,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "wg-drag",
@@ -4858,7 +5156,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kn-reach",
@@ -4874,7 +5172,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "kn-singular",
@@ -4890,7 +5188,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pp-astar",
@@ -4906,7 +5204,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pp-rrt",
@@ -4922,7 +5220,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tk-line",
@@ -4938,7 +5236,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "tk-ahead",
@@ -4954,7 +5252,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lesson",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "truss-bridge",
@@ -4970,7 +5268,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "pipe-flow",
@@ -4986,7 +5284,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "orbit-docking",
@@ -5002,7 +5300,7 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
   },
   {
    "id": "line-robot",
@@ -5018,7 +5316,631 @@
    "origin": "curated",
    "verified": true,
    "player": "lab",
-   "contentReview": "pending"
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "eb-blanket",
+   "subject": "earth",
+   "topic": "climate",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A blanket of air",
+    "zh-CN": "空气做的毯子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "eb-ice",
+   "subject": "earth",
+   "topic": "climate",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Snowball Earth",
+    "zh-CN": "雪球地球"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "cc-pulse",
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where does a tonne of CO₂ go?",
+    "zh-CN": "一吨 CO₂ 去了哪里？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "cc-bathtub",
+   "subject": "earth",
+   "topic": "carbon-cycle",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The tap and the tub",
+    "zh-CN": "水龙头和浴缸"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "pl-stripes",
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A tape recorder on the sea floor",
+    "zh-CN": "海底的录音带"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "pl-depth",
+   "subject": "earth",
+   "topic": "plate-tectonics",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why the sea is deepest far from the ridge",
+    "zh-CN": "为什么离洋脊越远海越深"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "sq-locate",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Where was the earthquake?",
+    "zh-CN": "地震发生在哪里？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "sq-shadow",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The shadow of the core",
+    "zh-CN": "地核的影子"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "hr-size",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How big is a point of light?",
+    "zh-CN": "一个光点有多大？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "hr-life",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Bright stars die young",
+    "zh-CN": "明亮的恒星寿命短"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "ks-weigh",
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Weighing a black hole",
+    "zh-CN": "给黑洞称重"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "ks-halo",
+   "subject": "astronomy",
+   "topic": "dynamical-masses",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The galaxy that turns too fast",
+    "zh-CN": "转得太快的星系"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "rs-lines",
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Fingerprints that slide",
+    "zh-CN": "会移动的指纹"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "rs-hubble",
+   "subject": "astronomy",
+   "topic": "spectra-redshift",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Everything flees. From us?",
+    "zh-CN": "万物都在远离。远离我们吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "rg-outlier",
+   "subject": "data-science",
+   "topic": "regression",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One wrong point",
+    "zh-CN": "一个错误的点"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "rg-degree",
+   "subject": "data-science",
+   "topic": "regression",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Too good to be true",
+    "zh-CN": "好得不真实"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "cv-folds",
+   "subject": "data-science",
+   "topic": "model-validation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Test without new data",
+    "zh-CN": "没有新数据也能检验"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "cv-leak",
+   "subject": "data-science",
+   "topic": "model-validation",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The test that knew the answers",
+    "zh-CN": "知道答案的检验"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "by-coin",
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two people, one coin",
+    "zh-CN": "两个人，一枚硬币"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "by-rank",
+   "subject": "data-science",
+   "topic": "bayesian-updating",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Five stars from five people",
+    "zh-CN": "五个人给的五星"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "ab-power",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How many visitors are enough?",
+    "zh-CN": "多少访客才够？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "ab-curse",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "The curse of the winner",
+    "zh-CN": "赢家的诅咒"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "lp-shadow",
+   "subject": "operations",
+   "topic": "linear-programming",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "What is one more hour worth?",
+    "zh-CN": "多一小时值多少？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "lp-whole",
+   "subject": "operations",
+   "topic": "linear-programming",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "No half buses",
+    "zh-CN": "没有半辆客车"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qu-busy",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Why the queue explodes",
+    "zh-CN": "队伍为什么突然变长"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qu-pool",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One queue for all",
+    "zh-CN": "所有人排一个队"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "iv-order",
+   "subject": "operations",
+   "topic": "inventory",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How much to order at once?",
+    "zh-CN": "一次订多少？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "iv-news",
+   "subject": "operations",
+   "topic": "inventory",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "How many loaves for tomorrow?",
+    "zh-CN": "明天准备多少面包？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qb-bloch",
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "An arrow in a ball",
+    "zh-CN": "球中的一支箭头"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qb-watch",
+   "subject": "quantum-computing",
+   "topic": "qubits-gates",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A watched qubit never turns",
+    "zh-CN": "被盯着的量子比特不转动"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qt-bell",
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Two coins that agree",
+    "zh-CN": "两枚总是一致的硬币"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qt-game",
+   "subject": "quantum-computing",
+   "topic": "entanglement",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "A game that proves something",
+    "zh-CN": "一个能证明问题的游戏"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qa-deutsch",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "One question instead of five",
+    "zh-CN": "一次提问代替五次"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "qa-grover",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "interactive",
+   "name": {
+    "en": "Searching by swinging",
+    "zh-CN": "摇摆着搜索"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lesson",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "seismic-network",
+   "subject": "earth",
+   "topic": "seismic-waves",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Find the earthquake",
+    "zh-CN": "找到地震的位置"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "cluster-age",
+   "subject": "astronomy",
+   "topic": "stars",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "How old is this star cluster?",
+    "zh-CN": "这个星团多大年龄？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "ab-launch",
+   "subject": "data-science",
+   "topic": "ab-testing",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Launch the new page?",
+    "zh-CN": "要上线新页面吗？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "checkout-staff",
+   "subject": "operations",
+   "topic": "queueing",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "How many tills to open?",
+    "zh-CN": "要开几个收银台？"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "reviewed"
+  },
+  {
+   "id": "grover-circuit",
+   "subject": "quantum-computing",
+   "topic": "algorithms",
+   "stage": "undergrad",
+   "kind": "experiment",
+   "name": {
+    "en": "Build a quantum search",
+    "zh-CN": "搭建量子搜索"
+   },
+   "availability": "available",
+   "origin": "curated",
+   "verified": true,
+   "player": "lab",
+   "contentReview": "reviewed"
   }
  ]
 }

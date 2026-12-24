@@ -37,7 +37,7 @@
 
 - 测试：甘特图与手工计算一致；SRTF 的平均等待在 200 组随机作业上不高于其他策略；TLB 复用全相联 LRU 缓存模型，并与栈距离法比较。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Silberschatz, Galvin, Gagne, *Operating System Concepts*。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

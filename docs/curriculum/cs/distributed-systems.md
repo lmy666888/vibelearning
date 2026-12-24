@@ -47,7 +47,7 @@
 
 - 测试：Raft 的安全性质（每个任期至多一个主节点、日志匹配、已提交条目不变）在 60 组随机故障下逐刻检查；向量时钟与先后关系的传递闭包比较。详见 [引擎验证](../ENGINE_VALIDATION.md)。
 - 供审核讲解时对照：Ongaro, Ousterhout, “In Search of an Understandable Consensus Algorithm”；Lamport, “Time, Clocks, and the Ordering of Events”。没有复制其中的文字、图或习题。
-- 讲解文字由 AI 编写，尚未经人审核（`contentReview: pending`）。
+- 讲解文字由 AI 编写，已由站点所有者审核（`contentReview: reviewed`，见[审核清单](../review/C1.1.md)）。
 
 ## 不做什么
 

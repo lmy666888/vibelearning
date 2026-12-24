@@ -44,7 +44,7 @@ function combinational(level:Omit<Level,'test'>):(c:Circuit)=>TestResult{
 function level(l:Omit<Level,'test'>):Level{return {...l,test:combinational(l)};}
 
 export const LEVELS:Level[]=[
- level({id:'nand-universal',title:L('NAND is universal','与非门是万能的'),
+ level({id:'nand-universal',title:L('NAND is universal','只用与非门就够了'),
   goal:L('Using only NAND gates, build NOT A, A AND B and A OR B.','只用与非门（NAND），搭出 NOT A、A AND B 和 A OR B。'),
   hint:L('NAND with both inputs tied to A gives NOT A. AND is NOT of NAND. OR is NAND of the two inverted inputs (De Morgan).','把 NAND 的两个输入都接 A，就得到 NOT A。AND 是 NAND 再取反。OR 是两个取反输入的 NAND（德摩根定律）。'),
   io:[sw('A',40,80),sw('B',40,240),led('NOT',620,60),led('AND',620,160),led('OR',620,260)],palette:['nand'],
