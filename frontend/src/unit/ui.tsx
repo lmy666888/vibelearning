@@ -56,7 +56,7 @@ export function UnitShell({title,path,onJump,onLeave,onBack,menu,about,sheet,onS
   </header>
   <div className="u-body">
    {docked&&<nav className="u-side" inert={!!sheet} aria-label={say('Steps of this unit','本单元的步骤')}><StepList path={path} onJump={onJump}/></nav>}
-   <main className="u-main" id="demo-main" ref={main} tabIndex={-1} inert={over} data-wide={wide||undefined}><div className="u-column">{children}</div></main>
+   <main className="u-main" id="demo-main" ref={main} tabIndex={0} inert={over} data-wide={wide||undefined}><div className="u-column">{children}</div></main>
    {docked&&tutor.open&&<aside className="u-dock" inert={!!sheet} aria-label={say('Ask about this page','问一问')}><header><h2>{say('Ask about this page','问一问')}</h2><button className="u-iconbtn" onClick={tutor.onToggle} aria-label={say('Close','关闭')}><Icon name="close"/></button></header>{tutor.panel}</aside>}
   </div>
   <footer className="u-actions" inert={over}><div>

@@ -69,7 +69,7 @@ line-robot/order | which one do I tune first | what is the best way to tune this
 line-robot/two-speeds | why do I need both speeds | it fails at the higher speed | why is it harder when it drives fast || 为什么两种速度都要试 | 速度一快就不稳 | 开快了为什么更难
 # Questions the lessons do not answer.
 */what-happened | what's going on now | explain what I see here | what is happening on this page || 现在是什么情况 | 帮我解释一下这个画面 | 刚才发生了什么
-none | what's the weather today | who are you | tell me a joke | what is the capital of France | how do I cook rice | can you write my essay | who won the world cup | what time is it | translate this into Spanish | I am bored | how old is the universe | what is love | recommend a movie | how do I install Python on my laptop | when was Napoleon born | how much does this site cost | delete my account | how do plants make food | play some music | what is the stock price of Apple | how do I lose weight | what is a black hole | my phone is broken | solve x squared plus 3x equals 4 | who is your creator | good morning | how do vaccines work | why is the sky blue | what is the meaning of life | book me a flight | is it going to rain tomorrow | how far is the moon | what is photosynthesis | give me your password | thanks bye | how do I tie a tie | who painted the Mona Lisa | what language should I learn first | how many people live in China | asdfgh || 今天天气怎么样 | 你是谁 | 讲个笑话 | 法国的首都是哪里 | 米饭怎么煮 | 帮我写作文 | 世界杯谁赢了 | 现在几点了 | 把这句话翻译成西班牙语 | 好无聊啊 | 宇宙有多少岁 | 爱是什么 | 推荐一部电影 | 怎么在电脑上安装软件 | 拿破仑哪年出生 | 这个网站收费吗 | 帮我注销账号 | 植物怎么制造养分 | 放首歌听听 | 苹果的股价是多少 | 怎么减肥 | 黑洞是什么 | 我的手机坏了 | 解一下 x 的平方加 3x 等于 4 | 谁开发了你 | 早上好 | 疫苗是怎么起作用的 | 天空为什么是蓝色的 | 人生的意义是什么 | 帮我订机票 | 明天会下雨吗 | 月亮离我们多远 | 什么是光合作用 | 告诉我你的密码 | 谢谢再见 | 领带怎么打 | 蒙娜丽莎是谁画的 | 我该先学哪门语言 | 中国有多少人口 | 啊啊啊啊
+none | what's the weather today | who are you | tell me a joke | what is the capital of France | how do I cook rice | can you write my essay | who won the world cup | what time is it | translate this into Spanish | I am bored | how old is the universe | what is love | recommend a movie | how do I install Python on my laptop | when was Napoleon born | how much does this site cost | delete my account | how do plants make food | play some music | what is the stock price of Apple | how do I lose weight | what is a black hole | my phone is broken | solve x squared plus 3x equals 4 | who is your creator | good morning | how do vaccines work | why is the sky blue | what is the meaning of life | book me a flight | is it going to rain tomorrow | how far is the moon | what is photosynthesis | give me your password | thanks bye | how do I tie a tie | who painted the Mona Lisa | what language should I learn first | how many people live in China | asdfgh | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 今天天气怎么样 | 你是谁 | 讲个笑话 | 法国的首都是哪里 | 米饭怎么煮 | 帮我写作文 | 世界杯谁赢了 | 现在几点了 | 把这句话翻译成西班牙语 | 好无聊啊 | 宇宙有多少岁 | 爱是什么 | 推荐一部电影 | 怎么在电脑上安装软件 | 拿破仑哪年出生 | 这个网站收费吗 | 帮我注销账号 | 植物怎么制造养分 | 放首歌听听 | 苹果的股价是多少 | 怎么减肥 | 黑洞是什么 | 我的手机坏了 | 解一下 x 的平方加 3x 等于 4 | 谁开发了你 | 早上好 | 疫苗是怎么起作用的 | 天空为什么是蓝色的 | 人生的意义是什么 | 帮我订机票 | 明天会下雨吗 | 月亮离我们多远 | 什么是光合作用 | 告诉我你的密码 | 谢谢再见 | 领带怎么打 | 蒙娜丽莎是谁画的 | 我该先学哪门语言 | 中国有多少人口 | 啊啊啊啊 | 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡
 # U1.3 second batch, first test: 84.9 % in English, just below the limit. Its misses were looked at.
 net-sliding-window/what-is-window | what's this window thing | how many can be travelling unconfirmed || 这个窗口指的是啥 | 没确认的包最多能有多少个
 net-sliding-window/what-is-ack | what does it reply when a packet comes in | meaning of ack please || 收到包之后会回什么 | 确认消息是干嘛的
@@ -305,3 +305,163 @@ alg-random-min-cut/how-sure | after ten runs, can I trust it | how certain can I
 alg-random-min-cut/multiply-failures | why is it one minus p to the power k | shouldn't two tries double the chance || 为什么是 1 减 p 的 k 次方 | 试两次概率不就翻倍吗
 alg-random-min-cut/the-guarantee | what is the lower line in the chart | why does theory promise so little || 图里较低的那条线是什么 | 理论为什么只保证这么一点
 alg-random-min-cut/fixed-seed | I went back and saw the same result | are the choices truly by chance || 我往回看，结果一模一样 | 这些选择真的是随机的吗
+# First test of the 18 units of batch 4 and the off-topic questions used until then (2026-12-24). Misses were looked at.
+reverse-linked-list/what-is-linked-list | sorry, but what kind of thing is this list | what are these boxes with arrows called || 这种带箭头的一排方框叫什么 | 我不懂链表是个什么东西
+reverse-linked-list/list-vs-array | couldn't we do this with a normal array | is finding an element slower than in an array || 用普通数组不是更简单吗 | 找一个元素会比数组慢吗
+reverse-linked-list/what-is-pointer | what exactly is inside curr.next | is a pointer just an address in memory || curr.next 里面到底是什么 | 指针是不是一个内存地址
+reverse-linked-list/prev-curr-next | I mix up prev and curr | tell me the job of each of these names || 我分不清 prev 和 curr | 这几个名字各自负责什么
+reverse-linked-list/why-remember | couldn't I turn the arrow right away | what happens to boxes 3 and 4 if I forget to save || 直接把箭头转过来不行吗 | 忘了保存的话 3 和 4 会怎么样
+reverse-linked-list/numbers-move | so 1 stays in its box | do we copy the values to a new list || 那 1 还在原来的方框里吗 | 是不是把值抄到新的链表里
+reverse-linked-list/how-long | is it slow if I have thousands of boxes | how much work is it per box || 几千个方框会不会很慢 | 每个方框要做多少工作
+reverse-linked-list/empty-list | does my code break if the list is empty | what about reversing just one box || 链表是空的代码会出错吗 | 只反转一个方框行吗
+reverse-linked-list/where-used | when would a programmer need this | does it matter outside of exams || 程序员什么时候会用到它 | 除了考试还有用吗
+binary-tree-traversal/what-is-tree | why is this picture called a binary tree | can a node have three below it || 为什么这个图叫二叉树 | 一个节点下面能挂三个吗
+binary-tree-traversal/what-is-traversal | what do you mean by traversing | do we really look at every node || “遍历”是要干什么 | 真的每个节点都要看吗
+binary-tree-traversal/three-orders | I always confuse preorder and postorder | how does inorder differ from the others || 我老是搞混前序和后序 | 中序和另外两种差在哪
+binary-tree-traversal/what-is-recursion | how can visit use visit itself | explain recursion like I'm ten || visit 里面怎么又用 visit | 用简单的话讲讲递归
+binary-tree-traversal/when-stop | why does it turn around at the bottom | what does it do when there is no child || 到最底下为什么就掉头了 | 没有孩子的时候它做什么
+binary-tree-traversal/who-waits | why are 4 and 2 in the waiting list | what is that stack on the side || 为什么 4 和 2 在等 | 旁边那一叠是什么
+binary-tree-traversal/inorder-sorted | is the result always from small to large | funny, the numbers are in order now || 结果每次都会从小到大吗 | 怎么数字刚好按顺序出来了
+binary-tree-traversal/write-a-tree | how should I type my own numbers | what do I put where there is no node || 我自己的数该怎么写进去 | 没有节点的位置填什么
+binary-tree-traversal/where-used | what would I use postorder for in real life | is there any program that needs this || 后序在现实里能干什么 | 有什么程序需要这个
+bst/what-is-bst | so which numbers go left and which go right | what makes a tree a search tree || 哪些数在左边哪些在右边 | 什么样的树才算搜索树
+bst/how-insert | how does it decide where 6 goes | do the other nodes shift when I add one || 它怎么决定 6 放在哪 | 加一个数其他节点要挪吗
+bst/how-search | how do I look for 14 in here | when can I be sure it isn't there || 怎么在里面找 14 | 什么时候能确定没有这个数
+bst/why-fast | what's the benefit over checking all of them | how can it be so quick with a thousand entries || 比全部看一遍好在哪里 | 一千个数怎么也能这么快
+bst/why-line | my tree looks like a staircase, why | why are ordered numbers a problem here || 我的树怎么像楼梯一样 | 为什么按顺序放反而不好
+bst/how-balance | can one prevent the tree from getting too deep | are there trees that fix themselves || 能不能防止树变得太深 | 有没有会自己调整的树
+bst/bst-vs-heap | isn't that just a heap | how does this compare with the heap from before || 这不就是堆吗 | 和前面学的堆比有什么不一样
+bst/duplicates | what if I put in the same value again | why is there only one 8 || 同一个值再放一次会怎样 | 为什么只有一个 8
+bst/read-in-order | how could I print all values from small to large | which node holds the biggest value || 怎么从小到大打印所有值 | 最大的值在哪个节点
+hash-table/what-is-hash-table | what is this table with slots for | is that the same as a dict || 这张带格子的表是做什么的 | 这和字典是一回事吗
+hash-table/why-remainder | why don't we just use the number itself as the slot | how did 20 end up in slot 3 || 为什么不直接用这个数当格子号 | 20 怎么算出来是格子 3
+hash-table/what-is-collision | 20 and 37 both want slot 3, now what | why did 37 land in slot 4 || 20 和 37 都要去格子 3 怎么办 | 37 怎么跑到格子 4 了
+hash-table/how-find | how does it get back to 37 later | can it stop looking at an empty slot || 以后怎么再找到 37 | 看到空格子就能停下吗
+hash-table/always-one-step | does it take one look every time | can searching here ever be slow || 每次都是看一眼就找到吗 | 在这里查找也会慢吗
+hash-table/table-full | what if I add more numbers than there are slots | does the table become larger by itself || 数比格子还多怎么办 | 这张表会自己变大吗
+hash-table/words-as-keys | can I look up people by name | how would the word apple get a slot || 能按人名来查吗 | “苹果”这个词怎么分到格子
+hash-table/hash-vs-tree | when should I prefer the search tree | can I get the numbers out in order || 什么时候用搜索树更合适 | 能把数按大小取出来吗
+hash-table/negative | does it work with -5 | why isn't the slot negative || -5 也能放吗 | 格子号为什么不是负数
+binary-search/what-is-binary-search | what's the trick of this search | why do we open it in the middle || 这种找法的窍门是什么 | 为什么要从中间看
+binary-search/must-be-sorted | would it still work if the numbers were shuffled | my numbers changed places, why || 把数打乱了还能找到吗 | 我输入的数怎么换了位置
+binary-search/lo-hi-mid | what are those three markers | what does hi point at || 那三个记号是什么 | hi 指的是哪里
+binary-search/even-count | there are 4 left, which one is in the middle | why does it pick the left of the two || 还剩 4 个，哪个算中间 | 为什么选两个里左边那个
+binary-search/not-found | what do I get if 40 isn't in there | how does it realise there is no such number || 要是没有 40 会得到什么 | 它怎么发现没有这个数的
+binary-search/how-many-looks | how many tries for ten thousand entries | why does doubling the list cost only one more || 一万个数要试几次 | 数多一倍为什么只多一次
+binary-search/sorting-costs | isn't sorting more work than just looking | I need only one lookup, should I bother || 排序不是比直接找更费事吗 | 我只找一次，有必要吗
+binary-search/first-of-equal | there are three 5s, which one do I get | how to get the earliest one || 有三个 5，找到的是哪个 | 怎么拿到最前面的那个
+binary-search/where-used | where would I ever use this | do apps search like this || 我在哪里会用到它 | 手机应用也是这样查找的吗
+quick-sort/what-is-quick-sort | summarise this sorting method for me | what is the plan behind it || 帮我概括一下这种排序 | 它的思路是怎样的
+quick-sort/what-is-pivot | why is 5 special here | who decides which number divides the rest || 为什么 5 这么特别 | 谁来决定用哪个数分
+quick-sort/i-and-j | what are the little i and j for | why does i stay where it is || 那个小小的 i 和 j 干什么用 | i 怎么停着不走
+quick-sort/swap-with-itself | it swapped 3 with 3, is that a bug | why a swap without any effect || 3 和 3 交换，是不是出错了 | 为什么有一次交换没有效果
+quick-sort/when-slow | in which case does it need the most comparisons | what if one half is always empty || 什么情况比较次数最多 | 如果总有一半是空的呢
+quick-sort/sorted-is-easy | it was sorted before, why still so much work | shouldn't it stop if everything is in order || 本来就有序怎么还要这么多步 | 都排好了不该停下来吗
+quick-sort/how-avoid | how do professionals choose the pivot | what could I change to avoid bad luck || 专业的程序怎么选基准 | 怎么改才不会碰到坏运气
+quick-sort/how-fast | how long would a million entries take | is it faster than comparing everything with everything || 一百万条要排多久 | 比两两都比快多少
+quick-sort/extra-space | do I need additional memory for this | is everything done inside one list || 需要额外的内存吗 | 全都在一个列表里完成吗
+heap-sort/what-is-heap-sort | walk me through heap sort briefly | what happens first, what second || 简单说说堆排序的过程 | 先做什么后做什么
+heap-sort/what-is-max-heap | why is there a tree next to the list | when is something a heap || 列表旁边为什么有棵树 | 满足什么才叫堆
+heap-sort/max-or-min | couldn't the smallest be on top instead | why do we start with the biggest number || 不能让最小的在上面吗 | 为什么先处理最大的数
+heap-sort/where-below | which places are below place 3 | how do I get from the list to the tree || 位置 3 的下面是哪些位置 | 怎么从列表得到这棵树
+heap-sort/sift-down | why does the small number wander down | which of the two below does it trade with || 小的数为什么一直往下走 | 和下面两个里的哪一个换
+heap-sort/green-numbers | why are some numbers green at the end | do the last ones still get compared || 后面几个数为什么变绿了 | 最后面的还会再比较吗
+heap-sort/heap-vs-quick | should I use quick sort or this one | why isn't heap sort used everywhere || 我该用快速排序还是这个 | 为什么不到处都用堆排序
+heap-sort/how-fast | how many steps would a thousand numbers need | does the order at the start change the speed || 一千个数要多少步 | 一开始的顺序影响速度吗
+heap-sort/equal-numbers | what if two values are identical | will people with equal age stay in order || 两个值一模一样怎么办 | 同龄的人先后会变吗
+computer-hardware/what-is-cache | why isn't main memory enough, why this cache too | what does the cache store || 有内存了为什么还要缓存 | 缓存里存的是什么
+computer-hardware/what-is-register | why does the number go into a register at the end | how much fits into a register || 数最后为什么要进寄存器 | 一个寄存器能放多少
+computer-hardware/ram-vs-ssd | why do I have 16 GB of one and 500 GB of the other | will my file survive a power cut || 为什么一个 16 GB 一个 500 GB | 停电后我的文件还在吗
+computer-hardware/why-not-direct | why make it so complicated instead of reading the SSD | couldn't the CPU use the file on the drive itself || 干嘛这么麻烦，不直接读 SSD | CPU 不能直接用硬盘上的文件吗
+computer-hardware/what-is-cpu | what is the job of the processor | how many things can it do per second || 处理器的工作是什么 | 它一秒能做多少事
+computer-hardware/is-it-moved | is 42 still on the drive afterwards | why do I see 42 in three places || 之后硬盘上还有 42 吗 | 为什么三个地方都是 42
+computer-hardware/copy-too-old | the cache says 43 and memory 42, which is true | when does the new value reach memory || 缓存是 43，内存是 42，信哪个 | 新的值什么时候到内存
+computer-hardware/buy-what | my laptop is slow, what should I upgrade | would more memory speed things up || 我的笔记本很慢，该换什么 | 多加点内存会快吗
+cpu-gpu-transfer/what-is-gpu | what does a graphics card actually do | is the GPU another processor || 显卡到底是干什么的 | GPU 是另一个处理器吗
+cpu-gpu-transfer/why-gpu-fast | how come it beats the CPU | what makes it good at pixels || 它凭什么比 CPU 快 | 为什么它特别会算像素
+cpu-gpu-transfer/what-is-vram | is graphics memory separate from RAM | I ran out of VRAM, what now || 显存和内存是分开的吗 | 显存用完了怎么办
+cpu-gpu-transfer/why-copy | why send the number over there first | can't the card see my main memory || 为什么要先把数送过去 | 显卡看不到我的内存吗
+cpu-gpu-transfer/why-wait | why can't I read the result immediately | how do I know when it's finished || 为什么不能马上读结果 | 怎么知道它算完了没有
+cpu-gpu-transfer/always-faster | should I move every calculation to the GPU | when is the trip not worth it || 是不是所有计算都该搬到 GPU | 什么时候不值得送过去
+cpu-gpu-transfer/shared-memory | my laptop has no graphics card, what then | how is it on a MacBook || 我的笔记本没有显卡怎么办 | MacBook 上是怎样的
+cpu-gpu-transfer/ai-use | why does ChatGPT need so many graphics cards | what has machine learning to do with GPUs || ChatGPT 为什么要那么多显卡 | 机器学习和 GPU 有什么关系
+system-call/what-is-syscall | what does it mean to call the system | when does my program have to ask || “调用系统”是什么意思 | 我的程序什么时候得去请求
+system-call/what-is-kernel | who or what is the kernel | is that a physical part || 内核到底是谁 | 它是一个实物部件吗
+system-call/user-kernel-mode | why does the processor change its mode | what is my program forbidden to do || 处理器为什么要换状态 | 我的程序被禁止做什么
+system-call/why-check | what is being verified in step 3 | why is it so suspicious of my program || 第 3 步在核对什么 | 为什么对我的程序这么不放心
+system-call/kernel-is-safe | can I trick the system into reading any file | the kernel has all rights, so why refuse || 能骗系统读任意文件吗 | 内核权限最大，为什么还要拒绝
+system-call/page-cache | why was opening the file faster this time | where does it get the bytes if not from the disk || 这次打开文件怎么更快了 | 不从硬盘读，字节哪来的
+system-call/cost | is asking the system expensive | should I read one byte at a time || 请求系统代价高吗 | 一次读一个字节好不好
+system-call/error-code | I got -1 back, what does it tell me | how should my program react to a refusal || 我得到了 -1，说明什么 | 被拒绝了程序该怎么做
+virtual-memory/what-is-virtual | why doesn't a program see real addresses | what is this virtual thing good for || 程序为什么看不到真实地址 | 虚拟这一套有什么好处
+virtual-memory/what-is-page | how big is one page | why chop memory into pieces || 一页有多少个位置 | 为什么要把内存切成块
+virtual-memory/how-calculate | how do you get 28714 | show me how to work out the real address || 28714 是怎么来的 | 教我算真实地址
+virtual-memory/what-is-tlb | what is the small memory with recent translations | why not look in the table every time || 存最近翻译的那个小东西是什么 | 每次都去查表不行吗
+virtual-memory/miss-is-fault | is it bad if the TLB has no entry | does my program stop when a translation is missing || TLB 里没有是坏事吗 | 缺少翻译时程序会停吗
+virtual-memory/what-is-page-fault | the page isn't there, what happens next | who brings the page back || 这一页不在，接下来怎么办 | 谁把这一页拿回来
+virtual-memory/why-protected | why may I not change this page | what is a segfault || 为什么不许我改这一页 | segfault 是怎么回事
+virtual-memory/more-than-ram | can I open more programs than fit in memory | why does everything crawl when RAM is full || 能开超过内存容量的程序吗 | 内存一满怎么就变慢了
+virtual-memory/two-programs | could another program read my passwords in memory | why don't both programs clash at 8234 || 别的程序能读到我内存里的密码吗 | 两个程序都用 8234 怎么不打架
+process-threads/what-is-process | when does a program become a process | what belongs to a process || 程序什么时候算进程 | 一个进程包括些什么
+process-threads/what-is-thread | what are A and B exactly | how is a thread different from a process || A 和 B 到底是什么 | 线程和进程差在哪里
+process-threads/what-shared | does B see what A writes | what does each thread keep to itself || A 写的东西 B 看得到吗 | 每个线程自己留着什么
+process-threads/what-is-switch | what gets saved when A is paused | who tells A to stop || A 暂停时保存了什么 | 是谁让 A 停下的
+process-threads/really-same-time | do A and B run simultaneously | what if the computer has only one core || A 和 B 是一起跑的吗 | 电脑只有一个核心怎么办
+process-threads/what-is-lock | why does B lock the number | what do others do while it's locked || B 为什么要锁住这个数 | 锁着的时候别人干什么
+process-threads/lost-update | why do two plus-ones give only one | how come the result is wrong without locking || 加了两次为什么只多了一 | 不锁结果怎么就错了
+process-threads/when-which | I'm writing a program, threads or processes | why does every browser tab get its own process || 我写程序该用线程还是进程 | 为什么每个标签页一个进程
+process-threads/talk-to-q | how could P send something to Q | is there a way for programs to share || P 怎么把东西传给 Q | 程序之间有办法共用吗
+boot-sequence/what-is-booting | what does it do in the seconds after I turn it on | what is meant by booting || 开机那几秒它在干什么 | boot 是指什么
+boot-sequence/what-is-uefi | what's this UEFI screen | which program is on the mainboard chip || 那个 UEFI 界面是什么 | 主板芯片里是什么程序
+boot-sequence/what-is-loader | why not start the system directly | can I choose between Windows and Linux at the start || 为什么不直接启动系统 | 开机时能选 Windows 或 Linux 吗
+boot-sequence/os-in-chip | does the operating system come with the hardware | could I install a different system || 操作系统是硬件自带的吗 | 我能装别的系统吗
+boot-sequence/why-each-time | why isn't it still in memory from yesterday | why does my laptop wake up so fast || 昨天载入的怎么不在内存里了 | 笔记本唤醒为什么那么快
+boot-sequence/first-program | what does the system start right after itself | where does the login come from || 系统起来后先启动什么 | 登录界面是从哪来的
+boot-sequence/what-are-drivers | how does it learn to use my screen | what is being prepared in stage 7 || 它怎么知道怎么用我的屏幕 | 第 7 步在准备什么
+boot-sequence/secure-boot | how do I stop malware from starting first | why won't it boot from my stick || 怎么防止恶意软件抢先启动 | 为什么不能从我的 U 盘启动
+boot-sequence/does-not-start | my PC shows only black, help | it hangs on the logo, what's broken || 我的电脑一片黑，怎么办 | 卡在标志不动，是哪里坏了
+cpp-call/what-is-stack | where does f keep its variables | what is that place the function gets || f 的变量放在什么地方 | 函数得到的那个位置是什么
+cpp-call/what-is-reference | what is the & doing there | is alias a copy of box || 那个 & 是干嘛的 | alias 是 box 的副本吗
+cpp-call/alias-cleaned-twice | won't alias also destroy the box | why is the count 1 and not 2 || alias 不会也销毁 box 吗 | 次数为什么是 1 不是 2
+cpp-call/what-is-destructor | what happens at the last bracket | who calls the clean-up || 最后那个括号处发生了什么 | 是谁去调用清理的
+cpp-call/dangling | may I return alias itself | why is a reference to box useless later || 我能直接返回 alias 吗 | 为什么之后 box 的引用没用了
+cpp-call/early-return | what if there's an error halfway | does it also tidy up when I return in the middle || 中途出错了怎么办 | 在中间 return 也会收拾吗
+cpp-call/stack-or-heap | I want to keep the object after the call | is there a limit for things on the stack || 我想调用后还留着对象 | 栈上能放的东西有限制吗
+cpp-call/java-difference | how would Java handle this | is the object also gone at the bracket in Java || 换成 Java 会怎样 | Java 里到括号对象也没了吗
+cpp-allocation/what-is-heap | where is the object if not on the stack | does heap here mean the sorted tree thing || 不在栈上那对象在哪 | 这里的堆是那种树吗
+cpp-allocation/what-is-unique-ptr | what is p in this code | why use unique_ptr rather than a normal pointer || 代码里的 p 是什么 | 为什么用 unique_ptr 不用普通指针
+cpp-allocation/what-is-raii | what is the idea behind letting p clean up | does the same trick close files || 让 p 来清理是什么思路 | 关文件也能用这一招吗
+cpp-allocation/what-is-leak | nobody calls delete, is that a problem | my program eats up all the memory || 没人调用 delete 有问题吗 | 我的程序把内存吃光了
+cpp-allocation/double-delete | why is deleting it two times dangerous | what if I delete p myself as well || 为什么删两次很危险 | 我自己再 delete 一次 p 呢
+cpp-allocation/alias-is-owner | is alias responsible too | which of the two has to clean up || alias 也要负责吗 | 两个里面谁该清理
+cpp-allocation/hand-over | can p give the object to someone else | how do I get the object out of f || p 能把对象给别人吗 | 怎么把对象带出 f
+cpp-allocation/several-owners | two parts of my program need the same object | is there a pointer that counts || 我的程序有两处要用同一个对象 | 有会计数的指针吗
+cpp-allocation/garbage-in-cpp | does C++ tidy up by itself like Java | why is there no collector in C++ || C++ 会像 Java 那样自己打扫吗 | C++ 为什么没有回收器
+java-method/what-is-jvm | what is this Java machine | how can one program run on Mac and Windows || 这个 Java 虚拟机是啥 | 一个程序怎么能在 Mac 和 Windows 上都跑
+java-method/what-is-bytecode | what does the compiler produce | can the processor read a .class file || 编译器生成的是什么 | 处理器能读 .class 文件吗
+java-method/class-loading | what goes on in the first step | why must a class be checked before use || 第一步在做什么 | 类用之前为什么要检查
+java-method/stack-vs-heap | is the Box on the stack | where do A and B live || Box 在栈上吗 | A 和 B 住在哪里
+java-method/assign-copies | do I have two boxes after B = A | I changed B and A changed too || B = A 之后是两个 Box 吗 | 我改了 B，A 也跟着变
+java-method/what-is-null | what does it mean if a variable is null | my program crashed with a null pointer || 变量是 null 说明什么 | 我的程序报空指针崩了
+java-method/java-slow | doesn't the virtual machine cost speed | is Java much slower than C++ || 虚拟机不会拖慢速度吗 | Java 比 C++ 慢很多吗
+java-method/pass-object | can a method alter the object I give it | does the method receive a copy || 方法能改我给它的对象吗 | 方法收到的是副本吗
+java-allocation/when-cleared | how long until the object is really gone | does it vanish right away || 对象多久才真的没了 | 它会立刻消失吗
+java-allocation/what-is-gc | who does the tidying in Java | what is the job of the collector || Java 里是谁在打扫 | 回收器负责什么
+java-allocation/null-deletes | I set A to null, is the object deleted | why can I still read B.value || 我把 A 设成 null，对象删了吗 | 为什么还能读 B.value
+java-allocation/what-is-root | from where does it start searching | does a reference inside another object keep it alive || 它从哪里开始找 | 别的对象里的引用能留住它吗
+java-allocation/circle | X points to Y and Y to X, are they stuck forever | why not just count references || X 指向 Y，Y 又指向 X，会永远留着吗 | 为什么不干脆数引用
+java-allocation/java-leak | how can memory run out in spite of the collector | my list gets longer and longer || 有回收器内存怎么还会用完 | 我的列表越来越长
+java-allocation/need-null | do I have to write B = null at the end | should I help the collector || 最后一定要写 B = null 吗 | 我要不要帮帮回收器
+java-allocation/gc-pause | does my program freeze while it cleans | can the collector cause lag || 清理的时候程序会卡住吗 | 回收器会造成卡顿吗
+java-allocation/compare-cpp | is the Java way better than owners | what do I lose with a collector || Java 的办法比主人好吗 | 用回收器有什么坏处
+raft-fault-injection/what-is-raft | in one sentence, what does Raft do | why do these computers need rules || 用一句话说 Raft 做什么 | 这些计算机为什么需要规则
+raft-fault-injection/where-used | does any real product rely on this | who needs five computers for one list || 有真实的产品靠它吗 | 谁会用五台电脑存一份列表
+raft-fault-injection/election | why did N3 become the boss | how do they pick somebody new || 为什么是 N3 当头 | 他们怎么挑出新的
+raft-fault-injection/what-is-term | what is the number behind the leader | why did it go from 1 to 2 || 主节点后面那个数字是什么 | 它为什么从 1 变成 2
+raft-fault-injection/what-is-commit | when is my data really safe | it is in the list, so is it final || 我的数据什么时候才真的安全 | 已经在列表里就算定了吗
+raft-fault-injection/why-majority | why isn't two of five enough | what is so special about three || 五个里两个为什么不够 | 三个有什么特别的
+raft-fault-injection/why-stop | why does everything freeze with three nodes off | wouldn't it be nicer if the two just carried on || 关了三个为什么全停了 | 剩下两个接着干不好吗
+raft-fault-injection/split-brain | both sides have a leader, is that a mistake | which half is allowed to continue || 两边都有主节点，是不是错了 | 哪一半可以继续
+raft-fault-injection/how-split | which button cuts the connection | how do I get everybody together again || 断开连接点哪个按钮 | 怎么让大家重新连在一起
+raft-fault-injection/refused | N2 didn't accept my entry | who do I have to send it to || N2 不收我的数据 | 我该发给哪一个
+raft-fault-injection/lists-agree | v2 is gone after the repair, why | how does N5 learn what it missed || 修好以后 v2 怎么没了 | N5 错过的怎么补上

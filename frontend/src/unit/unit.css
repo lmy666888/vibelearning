@@ -7,7 +7,8 @@ html body :is(div,main,nav,section):where(.u-shell,.u-site,.u-flow,.u-bar) :is(b
 html body :is(div,main,nav,section):where(.u-shell,.u-site,.u-flow,.u-bar) :is(ul,ol){list-style:none}
 main.u-flow:focus-visible{outline:none}
 :is(.u-shell,.u-site,.u-flow,.u-bar) :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.u-main:focus-visible,.u-sheet:focus-visible{outline:none!important}
+.u-main:focus-visible{outline-offset:-3px!important}
+.u-sheet:focus-visible{outline:none!important}
 .u-icon{width:24px;height:24px;flex:none;display:block}
 .u-iconbtn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:none;cursor:pointer;flex:none}
 .u-iconbtn:hover:not(:disabled){background:var(--surface-2)}.u-iconbtn:disabled{opacity:.35;cursor:default}

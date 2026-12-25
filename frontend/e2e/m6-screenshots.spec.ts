@@ -43,7 +43,7 @@ test.describe('M6.2 learning time',()=>{
   await page.setViewportSize({width:1280,height:900});await seeded(page,'anonymous','en');
   await page.goto('/me');await ready(page);await expect(page.getByTestId('lt-total')).not.toHaveAttribute('data-ms','0');await page.waitForTimeout(400);
   await page.screenshot({path:out+'m62-me.png',fullPage:true});
-  await page.goto('/?demo=local&lab=cs&course=bst&topic=bst');await expect(page.getByTestId('learning-time-live')).toBeVisible();await page.waitForTimeout(800);
+  await page.goto('/?demo=local&lab=cs&course=bst&topic=bst&open=lab');await expect(page.getByTestId('learning-time-live')).toBeVisible();await page.waitForTimeout(800);
   await page.screenshot({path:out+'m62-workspace-indicator.png',clip:{x:0,y:0,width:1280,height:150}});
  });
  test('My learning (zh-CN, mobile)',async({page})=>{

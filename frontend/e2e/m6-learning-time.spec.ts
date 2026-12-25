@@ -2,7 +2,7 @@ import {expect,test,type BrowserContext,type Page} from '@playwright/test';
 
 // M6.2 learning time, driven by Playwright's fake clock. Exact arithmetic is unit-tested
 // (src/learningTime/*.test.ts); these checks prove the browser wiring end to end.
-const T0=Date.parse('2026-12-15T10:00:00+08:00'),LAB='/?demo=local&lab=cs&course=bst&topic=bst';
+const T0=Date.parse('2026-12-15T10:00:00+08:00'),LAB='/?demo=local&lab=cs&course=bst&topic=bst&open=lab';
 const ACCOUNT='11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222';
 test.use({timezoneId:'Asia/Shanghai',locale:'en-US'});
 
