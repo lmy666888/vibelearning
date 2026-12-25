@@ -1650,6 +1650,96 @@
    "level": "intro",
    "minutes": 12,
    "tags": []
+  },
+  "ml-gradient-descent": {
+   "line": {
+    "en": "Fit a line to three points by taking small steps downhill.",
+    "zh-CN": "一小步一小步走下坡，让直线对准三个点。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "ml-neural-network": {
+   "line": {
+    "en": "Follow one example through a small neural network, and watch it learn.",
+    "zh-CN": "跟着一个例子走过小小的神经网络，看它怎样学习。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "ml-cnn": {
+   "line": {
+    "en": "Slide a small filter over a picture and see what it finds.",
+    "zh-CN": "让小小的滤波器滑过图像，看它能找到什么。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "ml-tokenization": {
+   "line": {
+    "en": "See how a text becomes a row of numbers that a model can use.",
+    "zh-CN": "看文字怎样变成一串模型能用的数字。"
+   },
+   "level": "intro",
+   "minutes": 10,
+   "tags": []
+  },
+  "ml-embeddings": {
+   "line": {
+    "en": "Give words a place in space, and measure how close two of them are.",
+    "zh-CN": "给词在空间里安排位置，再量一量它们有多近。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "ml-attention": {
+   "line": {
+    "en": "See how one word collects information from the others.",
+    "zh-CN": "看一个词怎样从其他词那里收集信息。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "ml-transformers": {
+   "line": {
+    "en": "Follow two words through all the steps of a transformer block.",
+    "zh-CN": "跟着两个词走完 transformer 模块的每一步。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "ml-inference": {
+   "line": {
+    "en": "See how a model draws its next word, and what the temperature does.",
+    "zh-CN": "看模型怎样抽出下一个词，以及温度有什么作用。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "ml-rag": {
+   "line": {
+    "en": "Search notes for a question, answer with the source, or say “I do not know”.",
+    "zh-CN": "为问题查找资料，带上来源回答，或者说“不知道”。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "ml-evaluation": {
+   "line": {
+    "en": "Count hits, false alarms and misses, and see what spoils an exam.",
+    "zh-CN": "数一数命中、误报和漏掉，看看什么会让考试失去意义。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
   }
  }
 }
