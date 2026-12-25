@@ -866,7 +866,7 @@
     "visualize",
     "explore"
    ],
-   "component": "3D 场景适配器",
+   "component": "等高线地图、可转动的侧面图；原三维场景在“原来的实验页”",
    "sources": [
     "src/math/multivariable/SurfaceWorkspace.tsx",
     "src/math/multivariable/Surface3D.tsx",
