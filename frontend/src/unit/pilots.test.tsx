@@ -78,5 +78,6 @@ describe('matching typed questions',()=>{
    for(const r of held){const id=r.id.split('/')[1];if(r.id==='none'){for(const question of r[lang]){off++;if((await t.ask({question,context,faq:u.faq})).kind!=='answer')refused++;}continue;}if(!r.id.startsWith('*/')&&!r.id.startsWith(u.id+'/'))continue;
     for(const question of r[lang]){const a=await t.ask({question,context,faq:u.faq}),got=a.kind==='answer'?a.faqId??'what-happened':a.kind==='candidates'?a.items[0].id:'';n++;if(got===id)good++;else if(a.kind==='answer')wrong++;}}}
   expect(good/n).toBeGreaterThanOrEqual(.85);expect(wrong/n).toBeLessThanOrEqual(.05);expect(refused/off).toBeGreaterThanOrEqual(.9);
- });
+ // Asks every question in every unit, so the work grows with the catalogue; a CI machine needs over 5 s.
+ },30_000);
 });
