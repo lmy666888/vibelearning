@@ -63,3 +63,73 @@ line-robot/order | tuning order | how to tune | recommended values | which first
 line-robot/two-speeds | higher speed | why two speeds | unstable when fast | slow is fine fast is not || 两种速度 | 速度快了不稳 | 为什么测两个速度 | 快的时候晃 | 高速为什么不行
 */what-happened | what just happened | what does this step show | explain this step | I don't understand this page | what is it doing || 这一步在干什么 | 解释这一步 | 看不懂这一步 | 这个画面是什么意思 | 刚刚怎么了
 none | what is your name | how old are you | sing me a song | I am hungry | who is the president | what should I eat tonight | how do I bake bread | how is the traffic | open the door | my homework is about history | write a poem | what is the best laptop | I want to sleep | when is the next holiday | how do birds fly | what is the tallest mountain | convert 5 miles to kilometres | tell me about dinosaurs | how do I learn guitar | can you call my mother | what day is it | what is bitcoin | how do I reset my password | which football team is best | what is a verb | hello there | good night | where can I buy shoes | how many planets are there | why do cats purr | who invented the telephone | is this website free | what is DNA | how does a rocket work | what is inflation | qwerty | ok | yes | nice | you are stupid || 你叫什么名字 | 你几岁 | 唱首歌 | 我饿了 | 总统是谁 | 今晚吃什么 | 面包怎么烤 | 现在堵车吗 | 把门打开 | 我的历史作业 | 写一首诗 | 买什么电脑好 | 我想睡觉 | 下个假期是哪天 | 鸟为什么会飞 | 最高的山是哪座 | 五英里是多少公里 | 讲讲恐龙 | 怎么学吉他 | 给我妈打电话 | 今天星期几 | 比特币是什么 | 忘记密码怎么办 | 哪个球队最强 | 动词是什么 | 你好 | 晚安 | 哪里能买鞋 | 太阳系有几颗行星 | 猫为什么打呼噜 | 电话是谁发明的 | 网站要付钱吗 | DNA 是什么 | 火箭怎么飞 | 通货膨胀是什么 | 哈哈哈 | 好的 | 嗯 | 不错 | 你真笨
+net-sliding-window/what-is-window | what is the limit on unacknowledged packets | how many packets can be in flight at once || 在途的包有多少上限 | 同时能发几个还没回复的
+net-sliding-window/what-is-ack | what is an ack good for | what answer does the receiver give || 确认有什么作用 | 接收方怎么回应
+net-sliding-window/how-notice-loss | how is a lost packet detected | how long until it resends | how does it realise a packet has gone || 怎么发现数据包丢失 | 多久之后重新发 | 它怎么意识到丢了
+net-sliding-window/bandwidth-delay | what is the formula for the window size | how is the perfect window computed || 窗口大小的公式是什么 | 怎么求最佳窗口
+net-sliding-window/bigger-better | can I just take the largest window | is a giant window best || 直接用最大的窗口可以吗 | 窗口是越大越快吗
+net-congestion/what-is-congestion | what makes the network overloaded | why does a jam form || 网络过载是怎么造成的 | 为什么会形成拥堵
+net-congestion/slow-start-name | why is the start so steep | it grows really fast in the beginning || 开始为什么这么陡 | 一开始长得很快啊
+net-congestion/threshold | when does it switch to adding one | what changes at the threshold || 什么时候改成加 1 | 到了阈值有什么变化
+net-congestion/why-fair | why do the two rates meet | how does it even out | why do they get equal shares in the end || 两个速率为什么会靠近 | 怎么就变平均了 | 最后为什么平分
+net-congestion/real-algorithms | which algorithm is common today | what is used in modern networks || 今天常用的算法是哪个 | 现代网络用什么
+net-congestion/cheating | can one user take all the bandwidth | what about selfish senders || 一个人能占满带宽吗 | 自私的发送方怎么办
+net-routing/link-state | how do all routers learn the complete map | who tells them about every link || 所有路由器怎么得到完整的图 | 谁告诉它们每条链路
+net-routing/which-is-better | which one would you choose | advantages and disadvantages | which method is best || 你会选哪一个 | 优点和缺点 | 哪种方法最好
+net-routing/count-to-infinity | why does the cost go up step by step | why does it end at 16 || 代价为什么一步步上涨 | 为什么涨到 16 才停
+net-dns/what-is-dns | what is dns used for | purpose of the name system || DNS 用来做什么 | 域名系统的作用
+net-dns/what-is-resolver | which computer looks it up for me | who asks for me || 哪台电脑帮我查 | 谁帮我去问
+net-dns/what-is-ttl | how long does an address stay in the cache | for how many seconds is it valid || 地址在缓存里待多久 | 有效期是多少秒
+net-dns/is-it-safe | could someone trick the resolver | can a fake address be returned || 有人能欺骗解析器吗 | 会返回假地址吗
+net-dns/why-change-slow | how long until everybody sees my change | why must I wait after changing it || 多久大家才能看到我的修改 | 改完为什么还要等
+dist-two-phase-commit/what-is-commit | what happens when it is aborted | what is an abort || 被中止会发生什么 | 取消提交是什么意思
+dist-two-phase-commit/what-is-lock | what harm do the held locks do | why is it bad to keep the locks || 占着锁有什么坏处 | 锁不放开会怎样
+dist-two-phase-commit/what-yes-means | can a yes be taken back | what have I promised with my vote || 赞成票能撤回吗 | 我的票承诺了什么
+dist-two-phase-commit/why-not-timeout | may a participant cancel on its own | it has waited long enough so why not abort || 参与者能自己取消吗 | 已经等很久了为什么还不中止
+dist-two-phase-commit/why-not-ask-others | could the participants tell each other the decision | P1 knows it, so why not ask P1 || 参与者能互相告诉决定吗 | P1 知道结果，问它不行吗
+dist-two-phase-commit/one-no | why must everybody agree | the majority said yes, why abort || 为什么必须全部同意 | 多数同意了为什么还中止
+dist-vector-clocks/what-is-process | how does this drawing work | what does the picture show || 这张图画的是什么 | 图要怎么理解
+dist-vector-clocks/how-update | how are the numbers changed | rule for updating a vector || 数字按什么规则改 | 向量的更新规则
+dist-vector-clocks/where-used | applications of vector clocks | who uses them in practice || 向量时钟的应用 | 实践中谁会用
+dist-vector-clocks/smaller-not-before | a smaller number must be earlier | is the event with the lower number first || 数字小的一定更早吧 | 数小就是先发生
+cons-linearizability/what-is-register | what is the value that starts at 0 | what is this single value || 从 0 开始的值是什么 | 这一个值是什么
+cons-linearizability/why-copies | advantages of several copies | why store it more than once || 多份数据的好处 | 为什么要存不止一次
+cons-linearizability/is-old-value-bug | is getting an old value wrong | is this answer an error || 得到旧值是不是错了 | 这样的回答算出错吗
+cons-quorums/confirmed-early | why is one copy enough to call it done | why does the write finish so soon || 一份就算写完了吗 | 写入为什么这么快就完成
+cons-quorums/read-table | explain this table | what does the table tell me || 解释一下这张表 | 表格说明了什么
+cons-quorums/why-more-than-n | why this inequality | how do you derive the rule || 为什么是这个不等式 | 这条规则怎么推出来
+cons-quorums/which-is-newest | the replicas give different answers | whom should I believe when they disagree || 副本给出的回答不同 | 说法不一时相信谁
+cons-quorums/how-many-failures | how many machines can crash | how many can be offline at once || 能坏几台机器 | 同时能有几台掉线
+cons-quorums/why-not-all | simply ask every one of them | why don't we query all copies || 干脆每个都问 | 为什么不查询全部副本
+cons-quorums/typical-choice | what values are usual | give me sensible numbers || 通常取什么值 | 给我合理的数字
+db-bplus-tree/what-is-key | what are the numbers inside a node | what do the entries mean || 节点里面的数字是什么 | 这些条目代表什么
+db-bplus-tree/how-search | how do I find a key | how does looking up a number go || 怎么找一个键 | 查一个数的过程是怎样
+db-bplus-tree/why-copy-up | why do I see 30 in two places | why is the same key there twice || 两个地方都有 30 | 同一个键为什么有两份
+db-bplus-tree/range-scan | how do range searches work | list all keys between two numbers || 范围查找怎么做 | 列出两个数之间的所有键
+db-joins/who-chooses | is the algorithm picked automatically | who picks the join || 算法是自动选择的吗 | 连接方式谁来定
+db-joins/sudden-jump | why is there a step in the curve | why does the cost fall suddenly || 曲线上为什么有一个台阶 | 代价为什么突然下降
+db-joins/is-hash-best | when should I avoid a hash join | is hashing the winner every time || 什么时候要避免哈希连接 | 每次都是哈希赢吗
+db-isolation/why-not-strongest | why not make everything serializable | what is the price of the strongest level | use serializable everywhere || 为什么不全用可串行化 | 最强级别要付什么代价 | 到处都用可串行化
+db-recovery/why-log-first | why is the log before the page | what if the page were written before the log || 为什么日志在页前面 | 先写页再写日志会怎样
+db-recovery/why-fast | why is appending to the log quick | is the log really quicker || 往日志追加为什么快 | 日志真的更快吗
+db-recovery/same-result | why does it not matter which page was saved | the result does not change || 保存哪一页为什么没关系 | 结果没有变化
+sec-encryption/what-is-encryption | define encryption | what is it to encrypt a message || 加密的定义 | 给消息加密是做什么
+sec-encryption/symmetric | what does symmetric mean | why is it called symmetric || 对称指的是什么 | 为什么叫对称加密
+sec-encryption/why-hard | why is it impossible for others to compute d | what stops an attacker from finding d || 别人为什么求不出 d | 是什么让攻击者找不到 d
+sec-encryption/quantum | will RSA become outdated | is there a future for RSA || RSA 会被淘汰吗 | RSA 还有未来吗
+sec-encryption/what-does-https-use | what encryption is used by websites | which method protects web pages || 网站使用哪种加密 | 网页靠什么保护
+sec-encryption/own-encryption | can I put this into my app | should I program it myself || 能放进我的应用里吗 | 应该自己编写吗
+sec-hash-mac/what-is-bit | what do a, b, c, d, e and f mean | why does the hash have 64 characters || a 到 f 这些字母是什么 | 哈希为什么有 64 个字符
+sec-hash-mac/why-half | why is the whole hash different after one change | a tiny change, a totally new result || 改一点点整个哈希都不同 | 小小的改动，结果全新
+sec-hash-mac/go-back | can a hash be reversed | reconstruct the text from the hash || 哈希可以逆推吗 | 由哈希重建原文
+sec-hash-mac/receiver-checks | how is the tag checked | how does the verification go || 标签是怎么核对的 | 验证的过程是怎样
+sec-hash-mac/what-is-mac | how does an HMAC work | what is a MAC used for || HMAC 怎么工作 | MAC 是用来做什么的
+syssec-stack-overflow/why-no-error | why is there no error message | shouldn't it stop at the ninth cell || 为什么没有错误提示 | 不是应该停在第九格吗
+syssec-stack-overflow/what-is-bounds-check | how to prevent an overflow | how can a programmer avoid this || 怎样防止溢出 | 程序员怎么避免
+syssec-stack-overflow/why-dangerous | what could an attacker do with this | what damage can hackers cause || 攻击者能用它做什么 | 黑客能造成什么破坏
+syssec-stack-overflow/other-barriers | which additional defences are there | what is ASLR good for || 还有什么额外的防御 | ASLR 起什么作用
+syssec-stack-overflow/is-guard-enough | is a canary sufficient | is the length check still needed with a guard || 只有保护值足够吗 | 有了保护值还需要长度检查吗
+syssec-access-control/checks-were-right | where is the mistake if all checks pass | the service had the permission || 检查全过了，错误在哪里 | 服务本来就有权限
+syssec-access-control/what-is-deputy | how could ann overwrite the ledger | what trick did ann use || ann 怎么能覆盖账本 | ann 用了什么花招
+syssec-access-control/deny-default | what if the table says nothing | is something unmentioned allowed || 表里没写怎么办 | 没提到的算允许吗
+syssec-access-control/real-examples | a real life example | where do I meet this in everyday life || 生活中的例子 | 平时在哪里会遇到

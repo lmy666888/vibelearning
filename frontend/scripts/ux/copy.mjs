@@ -11,8 +11,10 @@ export function texts(source,file){
  const code=source.replace(/\/\*[\s\S]*?\*\/|(?<![:'"`\\])\/\/[^\n]*/g,'');
  return [...code.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`|>([^<>{}\n]+)</g)].map(m=>m[1]??m[2]??m[3]??m[4]).map(t=>t.replace(/\$\{[^}]*\}/g,' ')).filter(t=>!/^\\n?import |\bimport json|^\.\/[\w \/-]+\.json$/.test(t)).filter(t=>/[\u4e00-\u9fff]/.test(t)||/\S\s+\S/.test(t)&&!/^[a-z-]+(?: [a-z][\w-]*)*$/.test(t));
 }
+/** Texts of a unit in a file named after it may use a word its subject needs, as in terms.json. */
+const unit=f=>/^src\/unit\/lessons\/([a-z0-9-]+)\.tsx?$/.exec(f)?.[1]??'';
 export function scan(files,terms=json('scripts/ux/terms.json').terms){
- const hits=[];for(const f of files)for(const t of texts(readFileSync(f,'utf8'),f))for(const {id,pattern} of terms)if(new RegExp(pattern,'i').test(t))hits.push({file:f,term:id,text:t.slice(0,90)});return hits;
+ const hits=[];for(const f of files)for(const t of texts(readFileSync(f,'utf8'),f))for(const {id,pattern,allow=[]} of terms)if(!allow.some(a=>new RegExp(`^${a.replace('*','.*')}$`).test(unit(f)))&&new RegExp(pattern,'i').test(t))hits.push({file:f,term:id,text:t.slice(0,90)});return hits;
 }
 export function run(){
  const files=[...walk('src').filter(f=>/\.(tsx?|json)$/.test(f)&&!/\.test\.|\/generated\/|src\/static\/api|src\/unit\/match\//.test(f)),'../shared/catalog-copy.json'],hits=scan(files),fresh=hits.filter(h=>NEW.test(h.file)),old={};

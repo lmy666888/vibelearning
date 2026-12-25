@@ -12,7 +12,7 @@ export type Name=keyof typeof HISTORIES;
 export const verdict=(h:Name)=>({lin:!!linearization(HISTORIES[h]),seq:!!sequentialOrder(HISTORIES[h])});
 const NAMES:Record<Name,[string,string]>={stale:['Read after the write','写完之后读'],overlap:['Reads during the write','写的过程中读'],back:['Two readers','两个读者'],never:['New value, then old','先新后旧']};
 const show=(o:HistoryOp)=>`${o.kind==='write'?'W':'R'}(${o.value})`;
-function Chart({name,lang}:{name:Name;lang:StageProps['lang']}){const zh=isZh(lang),ops=HISTORIES[name],ps=[...new Set(ops.map(o=>o.process))];return <Lanes lang={lang} label={zh?'操作历史':'History'} spec={{axis:{label:zh?'真实时间':'Real time',min:0,max:Math.max(...ops.map(o=>o.end))},lanes:ps.map(p=>({id:p,label:zh?`客户端 ${p}`:`Client ${p}`})),spans:ops.map(o=>({lane:o.process,from:o.start,to:o.end,label:show(o),slot:o.kind==='write'?0:1}))}}/>;}
+export function Chart({name,lang}:{name:Name;lang:StageProps['lang']}){const zh=isZh(lang),ops=HISTORIES[name],ps=[...new Set(ops.map(o=>o.process))];return <Lanes lang={lang} label={zh?'操作历史':'History'} spec={{axis:{label:zh?'真实时间':'Real time',min:0,max:Math.max(...ops.map(o=>o.end))},lanes:ps.map(p=>({id:p,label:zh?`客户端 ${p}`:`Client ${p}`})),spans:ops.map(o=>({lane:o.process,from:o.start,to:o.end,label:show(o),slot:o.kind==='write'?0:1}))}}/>;}
 function Stale({lang}:StageProps){return <Visual><Chart name="stale" lang={lang}/></Visual>;}
 function Back({lang}:StageProps){return <Visual><Chart name="back" lang={lang}/></Visual>;}
 function Explore({lang}:StageProps){

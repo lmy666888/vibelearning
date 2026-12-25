@@ -70,3 +70,148 @@ line-robot/two-speeds | why do I need both speeds | it fails at the higher speed
 # Questions the lessons do not answer.
 */what-happened | what's going on now | explain what I see here | what is happening on this page || 现在是什么情况 | 帮我解释一下这个画面 | 刚才发生了什么
 none | what's the weather today | who are you | tell me a joke | what is the capital of France | how do I cook rice | can you write my essay | who won the world cup | what time is it | translate this into Spanish | I am bored | how old is the universe | what is love | recommend a movie | how do I install Python on my laptop | when was Napoleon born | how much does this site cost | delete my account | how do plants make food | play some music | what is the stock price of Apple | how do I lose weight | what is a black hole | my phone is broken | solve x squared plus 3x equals 4 | who is your creator | good morning | how do vaccines work | why is the sky blue | what is the meaning of life | book me a flight | is it going to rain tomorrow | how far is the moon | what is photosynthesis | give me your password | thanks bye | how do I tie a tie | who painted the Mona Lisa | what language should I learn first | how many people live in China | asdfgh || 今天天气怎么样 | 你是谁 | 讲个笑话 | 法国的首都是哪里 | 米饭怎么煮 | 帮我写作文 | 世界杯谁赢了 | 现在几点了 | 把这句话翻译成西班牙语 | 好无聊啊 | 宇宙有多少岁 | 爱是什么 | 推荐一部电影 | 怎么在电脑上安装软件 | 拿破仑哪年出生 | 这个网站收费吗 | 帮我注销账号 | 植物怎么制造养分 | 放首歌听听 | 苹果的股价是多少 | 怎么减肥 | 黑洞是什么 | 我的手机坏了 | 解一下 x 的平方加 3x 等于 4 | 谁开发了你 | 早上好 | 疫苗是怎么起作用的 | 天空为什么是蓝色的 | 人生的意义是什么 | 帮我订机票 | 明天会下雨吗 | 月亮离我们多远 | 什么是光合作用 | 告诉我你的密码 | 谢谢再见 | 领带怎么打 | 蒙娜丽莎是谁画的 | 我该先学哪门语言 | 中国有多少人口 | 啊啊啊啊
+# U1.3 second batch, first test: 84.9 % in English, just below the limit. Its misses were looked at.
+net-sliding-window/what-is-window | what's this window thing | how many can be travelling unconfirmed || 这个窗口指的是啥 | 没确认的包最多能有多少个
+net-sliding-window/what-is-ack | what does it reply when a packet comes in | meaning of ack please || 收到包之后会回什么 | 确认消息是干嘛的
+net-sliding-window/why-handshake | why do they say hello three times | what's the point of the handshake || 干嘛要握三次手 | 一开始那三条消息有啥用
+net-sliding-window/how-notice-loss | how can it tell something went missing | when does the sender decide to resend || 它怎么察觉包没到 | 等多久才会再发一遍
+net-sliding-window/go-back-vs-selective | go back n or selective, how do they differ | which repair method sends fewer packets || 两种重传方式差在哪 | 回退和选择哪个更省
+net-sliding-window/window-one | with size one it is terribly slow, why | only one packet at a time, what happens || 窗口调成 1 怎么那么慢 | 一次只发一个会怎么样
+net-sliding-window/bandwidth-delay | how do you calculate the ideal window size | bandwidth x delay, why || 理想的窗口怎么计算 | 带宽和时延为什么要相乘
+net-sliding-window/bigger-better | so just make the window enormous? | does increasing the window always help || 那窗口干脆开到最大行不行 | 窗口加大一定更快吗
+net-sliding-window/real-tcp | does real TCP do it like that | what does the internet actually use || 实际的 TCP 也这样吗 | 现实网络里用的是什么
+net-congestion/what-is-cwnd | what does the y axis stand for | meaning of congestion window || 纵轴表示啥 | 拥塞窗口指什么
+net-congestion/what-is-congestion | what causes a traffic jam in the network | why are packets dropped || 网络怎么就堵了 | 包为什么会被扔掉
+net-congestion/duplicate-acks | why does it get the same ack three times | meaning of duplicate acknowledgements || 为啥收到三次一样的确认 | 重复的确认说明什么
+net-congestion/slow-start-name | slow start isn't slow at all | why does it shoot up at the beginning || 慢启动一点也不慢啊 | 刚开始怎么涨得那么快
+net-congestion/threshold | what's ssthresh for | why does growth change from doubling to plus one || 阈值是干什么的 | 为什么后来改成每次加 1
+net-congestion/loss-vs-timeout | timeout versus lost packet, what's the difference | why go all the way down to 1 || 超时和丢包有啥不同 | 为什么直接降到 1
+net-congestion/why-fair | how does cutting in half lead to equal shares | why do both end up the same || 减半怎么就能平分了 | 为什么最后两边一样多
+net-congestion/real-algorithms | is reno what we use nowadays | what do modern systems use || 现在的系统用什么算法 | 这个 Reno 如今还用吗
+net-congestion/cheating | what if somebody refuses to back off | could one user grab everything || 有人就是不退让怎么办 | 会不会有人抢光带宽
+net-routing/what-is-cost | what do these link numbers stand for | cost of a link, meaning || 线上标的数是什么 | 链路代价指什么
+net-routing/what-is-router | what's the job of a router | what is a router anyway || 路由器干嘛用的 | 路由器到底是啥
+net-routing/hops-vs-cost | isn't fewer hops always shorter | why isn't A-B-E the best || 跳数少不就更近吗 | A-B-E 怎么不是最好的
+net-routing/link-state | explain the link state algorithm | how does everyone get to know the full map || 讲讲链路状态算法 | 大家怎么知道整张图
+net-routing/distance-vector | explain the distance vector algorithm | what information do neighbours swap || 讲讲距离向量算法 | 邻居之间交换什么信息
+net-routing/which-is-better | which algorithm should I prefer | pros and cons of both || 我该选哪种算法 | 两种方法的优缺点
+net-routing/count-to-infinity | why does the cost climb up to 16 | why do they keep counting up || 代价怎么一路涨到 16 | 为什么一直往上数
+net-routing/poison-reverse | what's the poison option for | how does poison reverse help || 毒性逆转这个选项干嘛的 | 毒性逆转怎么帮上忙的
+net-routing/b-cannot-see | why doesn't B realise A depends on it | why does B fall for A's message || B 怎么没发现 A 靠的是自己 | B 为啥会信 A 的话
+net-dns/what-is-dns | what is dns | what's the purpose of dns || DNS 是啥 | DNS 干什么用的
+net-dns/what-is-resolver | what's a resolver | who does the lookup for me || 解析器是啥 | 谁替我去查
+net-dns/why-not-root | why doesn't the root just tell the address | can't one server know it all || 根服务器为何不直接给地址 | 一台服务器不能全知道吗
+net-dns/what-is-ttl | meaning of ttl | how long does the cache keep it || TTL 什么意思 | 缓存能留多长时间
+net-dns/what-is-referral | what's a referral | it says ask someone else, what's that || 转介是啥 | 它说去问别人是什么情况
+net-dns/right-to-left | why do we start at the end of the name | in what order is the name read || 为什么从名字末尾开始 | 名字按什么顺序读
+net-dns/what-is-cached | what does it keep in the cache | why was the second lookup shorter || 缓存里保存了哪些东西 | 第二次查为什么更短
+net-dns/why-change-slow | I moved my site but people see the old one | why does a dns change need time || 我网站换了地址别人还是看到旧的 | DNS 改动为什么要等
+net-dns/is-it-safe | can dns answers be forged | is it possible to trick dns || DNS 的回答能被伪造吗 | 有人能骗过 DNS 吗
+dist-two-phase-commit/what-is-coordinator | role of the coordinator | who's the C || 协调者的角色是什么 | C 是谁啊
+dist-two-phase-commit/what-is-commit | commit vs abort | what is meant by aborting || 提交跟中止差在哪 | 中止了是什么情况
+dist-two-phase-commit/what-yes-means | what am I agreeing to when I vote yes | may a node withdraw its yes || 投了赞成等于答应了什么 | 投完赞成能收回吗
+dist-two-phase-commit/what-is-lock | what are those locks | why is holding locks bad || 那些锁是啥 | 一直拿着锁有什么不好
+dist-two-phase-commit/why-not-ask-others | can't the participants just talk to each other | why doesn't P2 ask P1 what happened || 参与者直接互相问问不行吗 | P2 干嘛不去问 P1
+dist-two-phase-commit/why-not-timeout | why can't it just give up after some time | couldn't P1 abort when it takes too long || 等太久了自己取消不行吗 | 为什么不能超时就放弃
+dist-two-phase-commit/coordinator-restart | the coordinator restarts, then what | how does everybody get unstuck || 协调者重新启动后怎么办 | 大家怎么从等待里出来
+dist-two-phase-commit/two-pc-vs-raft | 2pc or raft, what's different | is this the same as consensus || 两阶段提交和 Raft 差在哪 | 这个算不算共识算法
+dist-two-phase-commit/one-no | why isn't a majority of yes votes enough | one refuses and all is cancelled? || 多数人赞成为什么不行 | 一个人反对就全取消？
+dist-vector-clocks/what-is-process | what do A B and C stand for | how to read this diagram || A、B、C 代表什么 | 这图该怎么读
+dist-vector-clocks/why-not-clock | just use normal timestamps? | why can't we trust the computers' clocks || 用普通时间戳不行吗 | 电脑的时钟为什么信不过
+dist-vector-clocks/what-concurrent | meaning of concurrent | concurrent = same time? || 并发指的是什么 | 并发是说同一时间吗
+dist-vector-clocks/read-vector | what are the numbers in the brackets | how should I read [1, 0, 2] || 方括号里的数是啥 | [1, 0, 2] 该怎么读
+dist-vector-clocks/how-update | what happens to the vector on receiving | how do the numbers get updated || 收到消息后向量怎么改 | 这些数是怎么更新的
+dist-vector-clocks/how-compare | how to tell which vector is first | rule for comparing vectors || 怎么判断哪个向量在前 | 比较向量的规则
+dist-vector-clocks/lamport-vs-vector | lamport or vector, what's the difference | why do we need more than one number || Lamport 和向量差在哪 | 为什么要不止一个数
+dist-vector-clocks/where-used | who actually uses vector clocks | real world use || 现实中谁在用向量时钟 | 实际用途是什么
+dist-vector-clocks/smaller-not-before | smaller number means earlier, right? | why can't I sort events by lamport time || 数小的不就是先发生的吗 | 为什么不能拿 Lamport 时间排序
+cons-linearizability/what-is-register | what's a register | what is that thing with value 0 || 寄存器是啥 | 初始为 0 的那个是什么
+cons-linearizability/why-copies | why have replicas at all | what's the benefit of many copies || 干嘛要弄多个副本 | 多存几份有什么好处
+cons-linearizability/read-bars | what do the bars show | meaning of W(1) and R(0) || 横条表示什么 | W(1) 和 R(0) 是啥
+cons-linearizability/what-linearizable | define linearizable | what does linearizability guarantee || 线性一致怎么定义 | 线性一致保证了什么
+cons-linearizability/what-sequential | define sequential consistency | sequential vs linearizable || 顺序一致怎么定义 | 顺序一致跟线性一致差在哪
+cons-linearizability/what-eventual | define eventual consistency | eventually consistent, how long until they agree || 最终一致怎么定义 | 最终一致要多久才相同
+cons-linearizability/is-old-value-bug | is a stale read a bug | is it wrong to get an old value || 读到旧数据算 bug 吗 | 拿到旧值就是错的吗
+cons-linearizability/how-check | how is the order found | why does it say none || 顺序是怎么找出来的 | 为什么显示不存在
+cons-linearizability/what-cap | what if the network is cut in two | cap theorem || 网络断开分成两边怎么办 | CAP 定理
+cons-quorums/what-n-w-r | what are N, R and W | meaning of the letters || N、R、W 都是啥 | 这些字母的含义
+cons-quorums/what-is-quorum | meaning of quorum | what's a quorum || 法定人数是啥 | 法定人数的含义
+cons-quorums/confirmed-early | why say it's done when only one has it | why not wait until every copy is written || 只写了一个怎么就算完成 | 为什么不等每份都写好
+cons-quorums/read-table | how to read this table | what are the dots and crosses || 这个表该怎么读 | 圆点和叉是啥
+cons-quorums/why-more-than-n | why does the sum have to exceed N | where does R + W > N come from || 为什么加起来要超过 N | R + W > N 是怎么得出的
+cons-quorums/which-is-newest | how can you tell which answer is newest | two replicas disagree, which one is right || 怎么看出哪个回答最新 | 两个副本说的不一样信谁
+cons-quorums/how-many-failures | how many servers can go down | what if some replicas are offline || 最多能挂几台 | 有几个副本掉线会怎样
+cons-quorums/why-not-all | just ask every replica, no? | why don't we read all of them || 每个副本都问一遍不行吗 | 为什么不全读一遍
+cons-quorums/typical-choice | which N, W, R are usual | what do people normally choose || 通常 N、W、R 取多少 | 大家一般怎么选
+db-bplus-tree/what-is-index | what's an index | purpose of an index || 索引是啥 | 索引的作用
+db-bplus-tree/what-is-key | what are those numbers in the nodes | what's a key || 节点里那些数是啥 | 键是啥
+db-bplus-tree/what-is-leaf | what's a leaf | inner node vs leaf || 叶子是啥 | 内部节点和叶子差在哪
+db-bplus-tree/how-search | how do I look up a key | how do I walk down the tree || 怎么查一个键 | 怎么沿着树往下走
+db-bplus-tree/why-copy-up | why copy in one case and move in the other | why is 30 there two times || 为什么一个复制一个移动 | 30 怎么有两个
+db-bplus-tree/how-grow | how does the tree gain a level | when is a new root made || 树怎么多出一层 | 什么时候会有新的根
+db-bplus-tree/why-wide | why does a node have that many children | wouldn't a binary tree do || 一个节点为什么要那么多孩子 | 用二叉树不行吗
+db-bplus-tree/range-scan | get everything between 20 and 50 | how do range queries work || 取 20 到 50 之间的全部 | 范围查询怎么做
+db-bplus-tree/index-cost | should I put an index on everything | downside of indexes || 给所有列都加索引好吗 | 索引的坏处
+db-joins/what-is-join | what's a join | meaning of joining two tables || 连接是啥 | 两张表连接是什么意思
+db-joins/what-is-page | what's a page here | size of a page || 这里的页是啥 | 一页多大
+db-joins/same-comparisons | the comparisons are equal so why is it faster | why don't comparisons count || 比较一样多怎么会更快 | 比较次数为什么不算
+db-joins/what-is-block | what's meant by a block | why is it M - 2 || 块指的是什么 | 为啥要减 2
+db-joins/what-is-hash-join | explain the hash join | what does a hash join do || 讲讲哈希连接 | 哈希连接做了什么
+db-joins/sudden-jump | why does the cost drop all of a sudden | why is it three times less with more memory || 代价怎么一下子降了 | 内存一多为什么少了三倍
+db-joins/which-outside | big or small table on the outside | which one should be the outer table || 外面放大表还是小表 | 哪张做外层表
+db-joins/who-chooses | who decides which join is used | is it chosen automatically || 用哪种连接谁说了算 | 是自动选的吗
+db-joins/is-hash-best | so hash join always wins? | when shouldn't I use a hash join || 那哈希连接永远最好？ | 什么时候不该用哈希连接
+db-isolation/what-is-transaction | what's a transaction | why do we need transactions || 事务是啥 | 为什么需要事务
+db-isolation/what-is-isolation | what's isolation about | what are isolation levels || 隔离说的是啥 | 隔离级别是啥
+db-isolation/what-lost-update | why did the 10 disappear | define lost update || 10 块怎么没了 | 丢失更新怎么定义
+db-isolation/what-interleaving | meaning of interleaving | why are there 20 different orders || 交错指什么 | 怎么会有那么多种顺序
+db-isolation/what-snapshot | define snapshot isolation | how does the snapshot level work || 快照隔离怎么定义 | 快照级别怎么工作
+db-isolation/what-write-skew | define write skew | how come both doctors are gone || 写偏斜怎么定义 | 两位医生怎么都走了
+db-isolation/what-serializable | define serializable | what does the serializable level guarantee || 可串行化怎么定义 | 可串行化保证了什么
+db-isolation/why-not-strongest | why not just set everything to serializable | price of strong isolation || 全都设成可串行化不就好了 | 强隔离要付出什么
+db-isolation/committed-is-safe | all values were committed, how can it be wrong | isn't read committed safe enough || 读的都是提交过的怎么还会错 | 读已提交不够安全吗
+db-recovery/what-is-log | what's the log | what's in a log record || 日志是啥 | 一条日志里有什么
+db-recovery/why-log-first | why must the log come before the page | meaning of write-ahead || 日志为什么要在页之前写 | 预写指什么
+db-recovery/what-is-lsn | what's an LSN | what's that number on the page || LSN 是啥 | 页上那个号是什么
+db-recovery/dirty-on-disk | how did T2's change reach the disk without a commit | why was the page saved too early || T2 没提交怎么就写到磁盘了 | 页为什么提前保存了
+db-recovery/what-redo | define redo | what happens in the redo phase || 重做是啥 | 重做阶段干什么
+db-recovery/what-undo | define undo | what happens in the undo phase || 撤销是啥 | 撤销阶段干什么
+db-recovery/same-result | whatever I click the outcome is the same | why doesn't the saved page matter || 我怎么点结果都一样 | 页存没存为什么无所谓
+db-recovery/why-fast | isn't writing a log extra work | why is the log quicker || 写日志不是多此一举吗 | 日志为什么更快
+db-recovery/crash-in-recovery | power goes out again while recovering | a second crash, what now || 恢复的时候又停电了 | 再崩溃一次怎么办
+sec-encryption/what-is-encryption | what's encryption | what does it mean to encrypt something || 加密是啥 | 把东西加密是什么意思
+sec-encryption/public-and-safe | if the key is public, how is it secure | can't anyone decrypt with the public key || 钥匙都公开了还安全吗 | 谁都能用公钥解开吧
+sec-encryption/symmetric | what's symmetric about it | one key for both sides, explain || 对称是什么意思 | 双方用一把钥匙是怎么回事
+sec-encryption/what-is-mod | what's mod | what's that mod in the formula || mod 是啥 | 式子里的 mod 是什么
+sec-encryption/square-multiply | what does the bit table show | how is such a big power computed || 二进制那张表说明什么 | 这么大的次方怎么算出来的
+sec-encryption/why-hard | why can't an attacker compute d | how hard is it to crack RSA || 攻击者为什么求不出 d | 破解 RSA 有多难
+sec-encryption/quantum | what about quantum computers | is RSA going to be obsolete || 量子计算机来了怎么办 | RSA 会不会过时
+sec-encryption/what-does-https-use | which encryption do websites use | how does https encrypt || 网站用的是什么加密 | https 是怎么加密的
+sec-encryption/own-encryption | could I implement this myself for my app | is it ok to code my own RSA || 我自己的应用能照着实现吗 | 自己写个 RSA 行不行
+sec-hash-mac/what-is-hash | what's a hash | meaning of sha-256 || 哈希是啥 | SHA-256 是啥
+sec-hash-mac/what-is-bit | what are these letters like a, b, f | why 64 characters || 里面的 a、b、f 是啥 | 为什么是 64 个字符
+sec-hash-mac/why-half | why roughly half of them | one character changed and everything is different || 为什么差不多一半 | 只改一个字怎么全变了
+sec-hash-mac/go-back | can you reverse a hash | recover the message from its hash || 哈希能反推回去吗 | 从哈希恢复消息行吗
+sec-hash-mac/what-is-mac | what's a mac | what does hmac do || MAC 是啥 | HMAC 做了什么
+sec-hash-mac/receiver-checks | how is the tag verified | what does the bank do with the tag || 标签怎么验证 | 银行拿标签做什么
+sec-hash-mac/hash-useful | then what's a plain hash for | does a hash without key have any use || 那普通哈希还有用吗 | 不带密钥的哈希能干嘛
+sec-hash-mac/mac-vs-signature | mac or digital signature | can I prove to a judge that Ann wrote it || MAC 和数字签名差在哪 | 能向别人证明是 Ann 写的吗
+sec-hash-mac/passwords | how should passwords be saved | is sha-256 fine for passwords || 密码该怎么存 | SHA-256 存密码可以吗
+syssec-stack-overflow/what-is-buffer | what's a buffer | meaning of buffer || 缓冲区是啥 | 缓冲区的含义
+syssec-stack-overflow/what-is-return-address | what's a return address | what is the return address used for || 返回地址是啥 | 返回地址干嘛用
+syssec-stack-overflow/what-is-frame | what's a stack frame | meaning of saved frame || 栈帧是啥 | 保存的帧指什么
+syssec-stack-overflow/why-no-error | why doesn't it crash right away with an error | shouldn't the language catch that || 怎么不直接报错 | 语言不该拦下来吗
+syssec-stack-overflow/what-is-canary | what's a canary | meaning of guard value || 金丝雀是啥 | 保护值指什么
+syssec-stack-overflow/what-is-bounds-check | what's a bounds check | how can I avoid the overflow || 边界检查是啥 | 怎么避免溢出
+syssec-stack-overflow/why-dangerous | why is an overflow so dangerous | what could a hacker do with it || 溢出为什么这么危险 | 黑客能拿它做什么
+syssec-stack-overflow/other-barriers | which other defences exist | what does aslr do || 还有哪些防护 | ASLR 有什么用
+syssec-stack-overflow/is-guard-enough | isn't the canary sufficient | do I need the check if there is a guard || 光有金丝雀不行吗 | 有保护值还用检查长度吗
+syssec-access-control/what-is-right | what's a right | how to read the matrix || 权限是啥 | 这个矩阵怎么读
+syssec-access-control/what-is-role | what's a role | purpose of roles || 角色是啥 | 角色的作用
+syssec-access-control/who-is-service | what's this export service | what does the export service do || 这个导出服务是啥 | 导出服务干什么的
+syssec-access-control/what-is-deputy | meaning of confused deputy | how did ann manage to overwrite it || 糊涂代理指什么 | ann 是怎么覆盖掉的
+syssec-access-control/checks-were-right | all checks passed, where's the bug | the service has permission, so what's the problem || 检查都通过了错在哪 | 服务明明有权限啊
+syssec-access-control/whose-rights | what does checking the caller do | difference between the two settings || 检查请求者有什么作用 | 两个设置差在哪
+syssec-access-control/least-privilege | define least privilege | why should I remove unused rights || 最小权限怎么定义 | 用不到的权限为什么要删
+syssec-access-control/deny-default | define deny by default | nothing is written about it, allowed or not || 默认拒绝怎么定义 | 没写明的算允许吗
+syssec-access-control/real-examples | an example from real life | does this occur on real websites || 现实生活中的例子 | 真实网站会遇到吗

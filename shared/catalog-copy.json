@@ -674,6 +674,150 @@
    "level": "advanced",
    "minutes": 12,
    "tags": []
+  },
+  "net-sliding-window": {
+   "line": {
+    "en": "Send several packets at once, and repair the gap when one is lost.",
+    "zh-CN": "一次发出好几个数据包，丢了一个再把缺口补上。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "net-congestion": {
+   "line": {
+    "en": "Speed up slowly, slow down quickly, and everybody gets a share.",
+    "zh-CN": "慢慢加速，快快减速，大家就都能分到一份。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "net-routing": {
+   "line": {
+    "en": "Find the cheapest path with a map, or only by asking the neighbours.",
+    "zh-CN": "用一张地图找最省的路，或者只靠问邻居。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "net-dns": {
+   "line": {
+    "en": "Three short questions turn a name into an address.",
+    "zh-CN": "三次简短的询问，把名字变成地址。"
+   },
+   "level": "intro",
+   "minutes": 10,
+   "tags": []
+  },
+  "dist-two-phase-commit": {
+   "line": {
+    "en": "Several databases do something together: all of them, or none.",
+    "zh-CN": "几个数据库一起做一件事：要么全做，要么全不做。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "dist-vector-clocks": {
+   "line": {
+    "en": "Find out what could have caused what, without looking at a clock.",
+    "zh-CN": "不看时钟，也能知道谁可能影响了谁。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "cons-linearizability": {
+   "line": {
+    "en": "Many copies, but does it look like one?",
+    "zh-CN": "数据有很多份，看起来像只有一份吗？"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "cons-quorums": {
+   "line": {
+    "en": "Ask enough copies, and at least one of them knows the news.",
+    "zh-CN": "问够多的副本，至少有一个知道最新的消息。"
+   },
+   "level": "core",
+   "minutes": 10,
+   "tags": []
+  },
+  "db-bplus-tree": {
+   "line": {
+    "en": "Find one row among millions by reading only a few pages.",
+    "zh-CN": "在几百万行里找到一行，只需读几页。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "db-joins": {
+   "line": {
+    "en": "Three ways to combine two tables, and one of them is far cheaper.",
+    "zh-CN": "合并两张表有三种办法，其中一种省得多。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "db-isolation": {
+   "line": {
+    "en": "Two correct programs run at once, and money disappears.",
+    "zh-CN": "两个都没错的程序同时运行，钱却不见了。"
+   },
+   "level": "core",
+   "minutes": 14,
+   "tags": []
+  },
+  "db-recovery": {
+   "line": {
+    "en": "The power fails, and a short list of changes puts everything right.",
+    "zh-CN": "突然断电，靠一份简短的改动清单就能恢复原样。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "sec-encryption": {
+   "line": {
+    "en": "Lock with a key that everybody has. Open with one that only you have.",
+    "zh-CN": "用人人都有的钥匙锁上，用只有你有的钥匙打开。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "sec-hash-mac": {
+   "line": {
+    "en": "Notice when a message was changed, even if someone did it on purpose.",
+    "zh-CN": "发现消息被改过，哪怕是有人故意改的。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "syssec-stack-overflow": {
+   "line": {
+    "en": "One missing check, and an input overwrites what lies behind it.",
+    "zh-CN": "少了一次检查，输入就会盖掉后面的内容。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "syssec-access-control": {
+   "line": {
+    "en": "Every check passes, and still the wrong person gets in.",
+    "zh-CN": "每次检查都通过了，不该进的人还是进来了。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

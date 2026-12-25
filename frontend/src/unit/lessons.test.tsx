@@ -6,7 +6,7 @@ import {lessonLoaders} from '../interactive/lessons';
 import {LESSON_PROGRESS_KEY} from '../interactive/player/progress';
 import {useLanguageStore} from '../stores/languageStore';
 import {describe as inWords} from './lessons/fromLesson';
-import {openRecord,saveUnit,statuses} from './player/progress';
+import {OLD_ORDER,openRecord,saveUnit,statuses} from './player/progress';
 import type {UnitModule} from './player/types';
 import {unitLoaders} from './units';
 
@@ -18,11 +18,21 @@ afterEach(()=>{cleanup();localStorage.clear();useLanguageStore.getState().setLan
 const store=(id:string,step:number,done=false)=>{const v=JSON.stringify({v:1,lessons:{[id]:{step,done,answers:{}}}});localStorage.setItem(LESSON_PROGRESS_KEY,v);return v;};
 
 describe('units made from lessons',()=>{
- it('are all twelve of the first batch',()=>{expect(ids.length).toBeGreaterThanOrEqual(12);});
+ it('cover the first two batches',()=>{expect(ids.length).toBeGreaterThanOrEqual(28);});
+ it.each(ids)('%s: the noted old order is the order the older lesson had',async id=>{
+  const usual=['predict','explore','explain','practice'],kinds=(await lessonLoaders[id]()).steps.map(s=>s.kind).slice(0,4);expect(OLD_ORDER[id]??usual).toEqual(kinds);
+ });
+ it('an older lesson with another order opens where something is still missing',()=>{
+  const at=(id:string,step:number)=>{localStorage.clear();store(id,step);return openRecord(modules.find(m=>m[0]===id)![1].unit,'anonymous').at;};
+  // Practice came before the explanation here, so that one is still to be read.
+  expect(at('net-routing',3)).toBe('explain');expect(at('net-routing',4)).toBe('posttest');
+  // Here the explanation came first, and the picture is still missing.
+  expect(at('net-dns',2)).toBe('visualize');expect(at('net-dns',3)).toBe('practice');
+ });
  it.each(modules)('%s carries the old place over and leaves the old record alone',(id,{unit})=>{
   // The old lesson had predict, explore, explain, practice, summary. The new page opens at the matching step.
   for(const [step,at] of [[1,'visualize'],[2,unit.path==='algorithm'?'explore':'explain'],[3,'practice'],[4,'posttest']] as const){localStorage.clear();const raw=store(id,step),r=openRecord(unit,'anonymous');
-   expect([at,'explain'],`${id} step ${step}`).toContain(r.at);expect(r.done).toBe(false);expect(r.visited).toContain('intro');expect(statuses('anonymous')(id)).toBe('started');saveUnit('anonymous',id,r);expect(localStorage.getItem(LESSON_PROGRESS_KEY)).toBe(raw);}
+   expect([at,'explain',...(OLD_ORDER[id]?['visualize']:[])],`${id} step ${step}`).toContain(r.at);expect(r.done).toBe(false);expect(r.visited).toContain('intro');expect(statuses('anonymous')(id)).toBe('started');saveUnit('anonymous',id,r);expect(localStorage.getItem(LESSON_PROGRESS_KEY)).toBe(raw);}
   localStorage.clear();store(id,4,true);expect(openRecord(unit,'anonymous').done).toBe(true);expect(statuses('anonymous')(id)).toBe('done');
   localStorage.clear();store(id,0);expect(openRecord(unit,'anonymous').at).toBe('intro');
  });
@@ -32,7 +42,7 @@ describe('units made from lessons',()=>{
     let used=0;const Shown=()=>{const v=useView({step,touch:()=>{used++;},guesses:{},question});return <div>{v.view(step)}</div>;};
     const {container,unmount}=render(<MemoryRouter><Shown/></MemoryRouter>),stage=container.querySelector<HTMLElement>('.u-lesson');
     expect(container.querySelector('.ip-invalid'),step.id).toBeNull();expect(container.textContent).not.toContain('`');
-    if(['visualize','explore'].includes(step.kind)){expect(inWords(stage,lang),`${step.id} ${lang}`).toBeTruthy();const b=container.querySelector('button:not(:disabled)');expect(b).not.toBeNull();fireEvent.click(b!);expect(used).toBeGreaterThan(0);}
+    if(['visualize','explore'].includes(step.kind)){expect(inWords(stage,lang),`${step.id} ${lang}`).toBeTruthy();const b=container.querySelector('button:not(:disabled)'),slide=container.querySelector<HTMLInputElement>('input[type=range]');expect(b??slide).not.toBeNull();if(b)fireEvent.click(b);else fireEvent.change(slide!,{target:{value:slide!.max}});expect(used).toBeGreaterThan(0);}
     unmount();}}
  });
  it.each(modules)('%s has texts in both languages, no two answers alike and a reply to every wrong choice',(_,{unit})=>{
