@@ -1398,6 +1398,168 @@
    "level": "core",
    "minutes": 15,
    "tags": []
+  },
+  "la-order": {
+   "line": {
+    "en": "Turn, stretch and mirror a letter, and see why the order counts.",
+    "zh-CN": "旋转、拉宽、翻转一个字母，看看为什么顺序很重要。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "la-repeated": {
+   "line": {
+    "en": "Let people move house every year and find the balance they always reach.",
+    "zh-CN": "让人们年年搬家，找到他们总会到达的平衡。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "la-svd": {
+   "line": {
+    "en": "Rebuild a face from a few simple layers and save most of the numbers.",
+    "zh-CN": "用几层简单的图叠出一张笑脸，省下大部分数据。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "no-valley": {
+   "line": {
+    "en": "Walk downhill through a narrow valley, and learn why it takes so long.",
+    "zh-CN": "沿着狭窄的山谷往下走，弄清为什么要走这么久。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "no-corners": {
+   "line": {
+    "en": "Plan a small workshop and find out what one more hour is worth.",
+    "zh-CN": "给小工厂做计划，算出多一小时值多少。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "de-tipping": {
+   "line": {
+    "en": "Fish a lake a little harder each year and find the point of no return.",
+    "zh-CN": "每年多捕一点鱼，找出再也回不去的那个点。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "de-phase-plane": {
+   "line": {
+    "en": "Draw place against speed and see every motion of a spring at once.",
+    "zh-CN": "用位置和速度作图，一眼看到弹簧的所有运动。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "de-predator-prey": {
+   "line": {
+    "en": "Spray against aphids and watch their average number go up.",
+    "zh-CN": "喷药对付蚜虫，却看着它们的平均数量上升。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "nm-rounding": {
+   "line": {
+    "en": "Watch a correct formula give 0 instead of one half.",
+    "zh-CN": "看一个正确的公式怎样算出 0，而不是二分之一。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "nm-roots": {
+   "line": {
+    "en": "Race a safe method against a fast one, then make the fast one fail.",
+    "zh-CN": "让稳妥的方法和快速的方法比赛，再让快的那个失败。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "nm-interpolation": {
+   "line": {
+    "en": "Give a curve more points and watch it get worse.",
+    "zh-CN": "给曲线更多的点，看它越来越糟。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "st-averages": {
+   "line": {
+    "en": "Average lopsided waiting times and watch a bell appear.",
+    "zh-CN": "对不对称的等待时间求平均，看钟形曲线出现。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "st-p-values": {
+   "line": {
+    "en": "Test something useless again and again until chance hands you a “discovery”.",
+    "zh-CN": "反复检验没用的东西，直到偶然送给你一个“发现”。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "st-intervals": {
+   "line": {
+    "en": "Repeat one survey a hundred times and count how often it misses the truth.",
+    "zh-CN": "把一项调查重复一百次，数一数它错过真实值多少次。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "dm-counting": {
+   "line": {
+    "en": "Count teams, codes and ice creams with two simple questions.",
+    "zh-CN": "用两个简单的问题数清队伍、密码和冰淇淋。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "dm-hats": {
+   "line": {
+    "en": "Mix up the hats of 1000 guests and be surprised by the result.",
+    "zh-CN": "把 1000 位客人的帽子弄混，结果会让你意外。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "dm-bridges": {
+   "line": {
+    "en": "Try to cross every bridge once, then see at a glance why it fails.",
+    "zh-CN": "试着每座桥只走一次，然后一眼看出为什么做不到。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "dm-colouring": {
+   "line": {
+    "en": "Plan exams without clashes and see how a good start can be a trap.",
+    "zh-CN": "安排不冲突的考试，看看好的开头怎样变成陷阱。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

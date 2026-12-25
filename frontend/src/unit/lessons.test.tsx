@@ -29,7 +29,7 @@ describe('units made from lessons',()=>{
   // Here the explanation came first, and the picture is still missing.
   expect(at('net-dns',2)).toBe('visualize');expect(at('net-dns',3)).toBe('practice');
   // Mechanics explains before it lets people try. Whoever has not read the explanation starts there.
-  for(const id of ['am-hoop','am-least-action','am-phase-space']){expect(at(id,2),id).toBe('explain');expect(at(id,3),id).toBe('practice');}
+  for(const id of ['am-hoop','am-least-action','am-phase-space','la-order','la-svd','de-tipping','de-predator-prey','no-valley']){expect(at(id,2),id).toBe('explain');expect(at(id,3),id).toBe('practice');}
   // The same place, but here the explanation was read first and the picture is still missing.
   expect(at('sm-microstates',2)).toBe('visualize');
  });

@@ -701,3 +701,147 @@ lorentz-force-2d/drift | drift | loops | curls | both fields | moves sideways | 
 lorentz-force-2d/where-used | use | northern lights | accelerator | motor | mass spectrometer | solar wind | what is it used for | does this happen in nature | which machines use it || 用途 | 极光 | 加速器 | 电动机 | 质谱仪 | 太阳风 | 有什么用处 | 自然界里有吗 | 哪些机器用到它
 lorentz-force-2d/fly-straight | straight | balance | E = vB | upwards | equal forces | goal | how do I balance the two forces | what electric field cancels the magnetic force | it still curves downwards | straight line | set for a straight path || 直飞 | 平衡 | E = vB | 向上 | 力相等 | 目标 | 怎么让两个力平衡 | 多大的电场能抵消磁场力 | 它还是往下弯 | 直线 | 怎么设成直的 | 走直线
 lorentz-force-2d/why-two-speeds | second speed | twice | E/B | velocity selector | last column | gate | why is one record not enough | what do I learn from two speeds | why only one speed gets through || 第二个速度 | 两次 | E/B | 速度选择器 | 最后一列 | 门 | 为什么一条记录不够 | 两个速度能说明什么 | 为什么只有一种速度能通过
+la-order/what-is-matrix | matrix | table of numbers | four numbers | what does the matrix do to a picture | explain matrices | the square of numbers | define matrix | what is a matrix good for in this lesson | why four numbers and not more | can you explain what this grid of numbers means || 矩阵 | 数表 | 四个数 | 矩阵对图形做什么 | 解释矩阵 | 方括号里的数 | 矩阵的定义 | 这节课里的矩阵有什么用 | 为什么是四个数 | 这几个数排成的格子是什么
+la-order/why-order | order | AB BA | swap | first turn then stretch | not the same result | commute | why different when I change the order || 顺序 | 交换 | 先后 | 先转再拉 | 结果不一样 | 交换律 | 换了顺序为什么不同
+la-order/read-columns | columns | first column | unit arrows | where does (1, 0) go | read the matrix | where does a point go | what does the second column say | meaning of the left column | which part of the matrix tells the new position || 列 | 第一列 | 单位箭头 | (1, 0) 去哪了 | 读矩阵 | 点变到哪里 | 第二列说明什么 | 左边一列的含义 | 每列是什么意思 | 矩阵哪一部分说明新位置
+la-order/what-is-determinant | determinant | area | factor | how much larger does the area get | what is the determinant good for | size of the letter | what does det mean | how is the area calculated from the matrix | area factor of the matrix | why does the area double || 行列式 | 面积 | 倍数 | 面积变大多少 | 行列式有什么用 | 字母的大小 | det 是什么 | 怎么从矩阵算面积 | 矩阵的面积倍数 | 面积为什么变两倍
+la-order/minus-sign | negative | minus | flipped | mirror | sign of the determinant | why is it less than zero | reflection | how can the determinant be negative | does negative mean a smaller area | what is a determinant of −1 | is the area negative || 负数 | 负号 | 翻面 | 镜像 | 行列式的符号 | 为什么小于零 | 反射 | 行列式怎么会是负的 | 负的表示面积更小吗 | 行列式等于 −1 是什么意思 | 面积是负的吗
+la-order/what-is-shear | shear | slanted | lean | tilt | push sideways | italic | cards || 错切 | 倾斜 | 歪 | 斜 | 往旁边推 | 斜体 | 纸牌
+la-order/three-outlines | outlines | colours of the letters | picture | what are the different letters | A then B | which one is which || 轮廓 | 字母的颜色 | 图 | 不同的字母是什么 | 先 A 后 B | 各是哪个
+la-order/how-to-multiply | multiply | product | formula | calculate BA | combine two matrices | row times column | two moves in one | step by step matrix multiplication | how do I compute the matrix of both moves | how do you multiply matrices || 相乘 | 乘积 | 公式 | 计算 BA | 合并两个矩阵 | 行乘列 | 两次合成一次 | 一步步讲矩阵相乘 | 两次变换的矩阵怎么计算 | 怎样做矩阵乘法
+la-repeated/what-is-eigenvector | eigenvector | direction | special direction | arrow that does not turn | keeps pointing the same way | explain eigenvector || 特征向量 | 方向 | 特殊方向 | 不转向的箭头 | 一直指同一方向 | 解释特征向量
+la-repeated/what-is-eigenvalue | eigenvalue | factor | lambda | how much longer | growth per step | explain eigenvalue | what do the eigenvalues 1 and 0.7 say | meaning of the value | how much does the arrow grow || 特征值 | 倍数 | 长了几倍 | 每步增长 | 解释特征值 | 特征值 1 和 0.7 说明什么 | 这个值的含义 | 箭头变长了几倍
+la-repeated/still-moving | standstill | balance | moving house | constant | do people stay where they are | nothing changes any more || 静止 | 平衡 | 搬家 | 不变 | 人们留在原地吗 | 不再变化
+la-repeated/start-forgotten | start | forget | 0.7 | other beginning | same end | why does it always end the same | initial shares | does it matter where people live at first | everybody in the city or everybody in the country gives the same | why does the first year not matter || 起点 | 忘掉 | 0.7 | 换个开头 | 终点一样 | 为什么总是同样的结局 | 最初的份额 | 一开始住哪里有关系吗 | 都住城市或都住乡村结果相同 | 第一年为什么不重要
+la-repeated/rabbits-rule | rabbits | Fibonacci | 1.62 | golden ratio | pairs | how do the rabbits multiply | how many rabbits are there each month | why do rabbits grow by 1.62 | young and adult pairs || 兔子 | 斐波那契 | 1.62 | 黄金分割 | 对数 | 兔子怎么繁殖 | 每个月有多少兔子 | 兔子为什么按 1.62 倍增长 | 幼兔和成年兔
+la-repeated/two-lines | graph | lines | level line | picture | curve | what do I see in the plot | explain the graph | what does the diagram with the lines show | what are the lines in the graph || 图 | 线 | 水平线 | 图像 | 曲线 | 图里看到的是什么 | 解释这幅图 | 有线的图表示什么 | 图上的线是什么
+la-repeated/where-used-repeat | use | Google | search engine | bridges | page rank | application | example | is this useful in real life | who needs this | what can I do with it || 用途 | 谷歌 | 搜索引擎 | 桥 | 网页排名 | 应用 | 例子 | 在生活里有用吗 | 谁需要这个 | 能拿来做什么
+la-repeated/find-balance | two thirds | 67 | solve | equation | final share | calculate the end | compute the balance | how do I compute the final shares | is there a short way to the result | which calculation gives the balance || 三分之二 | 67 | 求解 | 方程 | 最终份额 | 算出终点 | 计算平衡 | 最终份额怎么计算 | 有没有捷径算出结果 | 平衡用什么算式
+la-svd/what-is-layer | layer | row numbers | column numbers | 65 numbers | simple picture | what is a layer made of || 图层 | 层 | 行的数 | 列的数 | 65 个数 | 简单的图 | 一层由什么组成
+la-svd/what-is-singular-value | singular value | bars | strength | how important is a layer | height of the bars | sorted || 奇异值 | 柱子 | 强度 | 一层有多重要 | 柱子的高度 | 排序
+la-svd/how-many-layers | how many | enough layers | loss | stop | quality | number of layers | part lost || 几层 | 够了吗 | 损失 | 停 | 质量 | 层数 | 丢失的部分
+la-svd/why-not-noise | noise | random dots | cannot be compressed | no pattern | why so bad | chaos || 噪声 | 随机点 | 不能压缩 | 没有规律 | 为什么这么差 | 混乱
+la-svd/busy-but-simple | cloth | chequered | stripes | rank | complicated | one layer is enough | looks full || 格子布 | 格子 | 条纹 | 秩 | 复杂 | 一层就够 | 看起来很满
+la-svd/is-it-jpeg | JPEG | photo | camera | file format | image compression | phone pictures | does my phone camera work like this | how are my photos saved || JPEG | 照片 | 相机 | 文件格式 | 图片压缩 | 手机照片 | 我手机的相机是这样工作的吗 | 我的照片是怎么存的
+la-svd/ellipse | ellipse | circle | stretch | longest arrow | axes | 6.7 | how is the ellipse connected with singular values | why draw a circle || 椭圆 | 圆 | 拉伸 | 最长的箭头 | 轴 | 6.7 | 椭圆和奇异值有什么关系 | 为什么要画圆
+la-svd/other-uses-svd | other uses | films | recommendations | data | clean | trends | what else | do film services use this | which companies use it | can I use it for something other than pictures || 其他用途 | 电影 | 推荐 | 数据 | 清理 | 趋势 | 还有什么用 | 影视网站用它吗 | 哪些公司用它 | 除了图片还能用吗
+no-valley/what-is-descent | gradient descent | downhill | slope | method | step by step down | search for the minimum || 梯度下降 | 下坡 | 坡度 | 方法 | 一步步往下 | 寻找最小值
+no-valley/why-zigzag | zigzag | crooked | side to side | walls | not straight | jumps across the valley || 之字形 | 弯弯曲曲 | 左右跳 | 谷壁 | 不直 | 在山谷两边跳
+no-valley/step-size | step size | learning rate | too large | too small | limit | it climbs instead of falling || 步长 | 学习率 | 太大 | 太小 | 上限 | 不降反升
+no-valley/condition-number | condition number | κ | kappa | ratio | narrow | how steep across | what does kappa mean | what is a large kappa || 条件数 | κ | kappa | 比值 | 狭窄 | 横向有多陡 | kappa 是什么意思 | kappa 很大表示什么
+no-valley/what-is-momentum | momentum | β | inertia | rolling ball | memory of the last step | faster || 惯性 | 动量 | β | 滚动的球 | 记住上一步 | 更快
+no-valley/read-contours | contour lines | rings | map | height | curves in the picture | ovals | how do I read this valley map | what does the drawing of the valley show || 等高线 | 圈 | 地图 | 高度 | 图里的曲线 | 椭圆 | 山谷地图怎么读 | 这幅山谷图画的是什么
+no-valley/root-rule | square root | √κ | number of steps | table | rule | ten times as many | how many steps for a kappa of 1000 | how do I work out the number of steps with momentum || 平方根 | √κ | 步数 | 表格 | 规律 | 十倍 | κ 为 1000 要几步 | 有惯性时的步数怎么计算
+no-valley/real-landscapes | several valleys | local minimum | stuck | AI training | mountains | wrong valley || 多个山谷 | 局部最小 | 卡住 | 训练 AI | 山 | 走错山谷
+no-corners/what-is-region | region | border | allowed | possible plans | coloured area | axes | what is the coloured shape | what does the area in the diagram show || 区域 | 边界 | 允许 | 可行的计划 | 有颜色的部分 | 坐标轴 | 有颜色的形状是什么 | 图中的面积表示什么
+no-corners/why-corner | corner | why at a corner | best plan | edge | not inside | ruler | why is it enough to look at the corners | why does the best point lie on a corner || 角 | 为什么在角上 | 最好的计划 | 边 | 不在内部 | 直尺 | 为什么看角就够了 | 最好的点为什么在角上
+no-corners/profit-line | profit line | slope | line of equal profit | parallel | turning line | what is the line || 利润线 | 斜率 | 等利润线 | 平行 | 转动的线 | 这条线是什么
+no-corners/why-jump | jump | suddenly | leap | nothing happens and then | changes all at once | slider || 跳 | 突然 | 一下子 | 先不动然后 | 突然改变 | 滑块
+no-corners/simplex | simplex | algorithm | walk along the edge | neighbour corner | method | from corner to corner | how does a computer find the best corner | how does the method move from one corner to the next || 单纯形 | 算法 | 沿着边走 | 相邻的角 | 方法 | 从角到角 | 计算机怎么找到最好的角 | 方法怎样从一个角到下一个角
+no-corners/worth-of-hour | worth | extra hour | shadow price | overtime | value of an hour | pay for more hours || 价值 | 多一小时 | 影子价格 | 加班 | 一小时值多少 | 为更多工时付钱
+no-corners/use-everything | idle | left over | unused hours | use up | waste | all hours || 闲置 | 剩余 | 没用的工时 | 用完 | 浪费 | 所有工时
+no-corners/half-chair | half | fraction | whole numbers | round | integer | 12.5 || 半把 | 小数 | 整数 | 取整 | 四舍五入 | 12.5
+de-tipping/what-is-equilibrium | equilibrium | balance | zero line | constant | crossing | growth equals catch || 平衡点 | 平衡 | 零线 | 不变 | 交点 | 增长等于捕捞
+de-tipping/stable-unstable | stable | unstable | ball in a bowl | push | comes back | runs away | how can I tell if a balance is stable | why is 20 t unstable and 80 t stable | which balance is safe || 稳定 | 不稳定 | 碗里的球 | 扰动 | 回来 | 跑掉 | 怎么判断平衡是否稳定 | 为什么 20 t 不稳定而 80 t 稳定 | 哪个平衡是安全的
+de-tipping/what-is-tipping | tipping point | critical | collapse | no return | 12.5 | sudden | what happens if more than the maximum is caught | when is the lake lost | where is the critical point || 临界点 | 临界 | 崩溃 | 回不去 | 12.5 | 突然 | 捕得超过最大量会怎样 | 湖什么时候没救 | 临界的地方在哪里
+de-tipping/small-cause | small change | one ton more | 12 and 13 | tiny difference | large effect | why so much || 小变化 | 多一吨 | 12 和 13 | 差别很小 | 影响很大 | 为什么这么多
+de-tipping/two-pictures | pictures | lower curve | upper curve | net change | hill | diagram || 图 | 下面的曲线 | 上面的曲线 | 净变化 | 山形 | 图表
+de-tipping/why-half | half | 50 t | growth | fastest | largest growth | full lake | when do the fish multiply best | which stock gives the largest growth || 一半 | 50 t | 增长 | 最快 | 最大增长 | 满的湖 | 鱼什么时候繁殖得最快 | 多少鱼时增长最多
+de-tipping/way-back | recover | way back | less fishing | repair | come back | too late | can the fish return | how do we save the lake | does the stock come back after a collapse || 恢复 | 回去 | 少捕鱼 | 修复 | 回来 | 太晚 | 鱼能回来吗 | 怎么救这个湖 | 崩溃之后数量还能回升吗
+de-tipping/real-lakes | real | ocean | cod | climate | true in nature | model || 真实 | 海洋 | 鳕鱼 | 气候 | 自然中成立吗 | 模型
+de-phase-plane/what-is-phase-plane | phase plane | map | axes | place and speed | diagram | state || 相平面 | 地图 | 坐标轴 | 位置和速度 | 图 | 状态
+de-phase-plane/why-spiral | spiral | winding | round | circles inward | turn | why not straight || 螺旋 | 绕 | 圆 | 往里转 | 一圈 | 为什么不直
+de-phase-plane/what-are-arrows | arrows | field | direction | little arrows | where does it go next || 箭头 | 场 | 方向 | 小箭头 | 接下来往哪走
+de-phase-plane/p-and-q | p | q | trace | determinant | sliders | friction | strength of the spring || p | q | 迹 | 行列式 | 滑块 | 摩擦 | 弹簧强度
+de-phase-plane/five-types | types | saddle | node | centre | spiral or node | tell apart | names || 类型 | 鞍点 | 结点 | 中心 | 螺旋还是结点 | 区分 | 名称
+de-phase-plane/no-crossing | cross | meet | intersect | touch | two paths | overlap || 相交 | 相遇 | 交叉 | 碰到 | 两条路径 | 重叠
+de-phase-plane/friction-holds | pencil | upright | tip over | balance a pencil | brake | falls || 铅笔 | 立住 | 倒下 | 让铅笔平衡 | 刹车 | 倒
+de-phase-plane/beyond-springs | other systems | general | linear | only springs | elsewhere | nonlinear || 其他系统 | 一般 | 线性 | 只有弹簧 | 别的地方 | 非线性
+de-predator-prey/why-cycle | cycle | up and down | swing | again and again | ladybirds later | repeats || 循环 | 涨落 | 摆动 | 一遍遍 | 瓢虫晚 | 重复
+de-predator-prey/spray-backfires | spray | poison | more aphids | backfires | pesticide | wrong effect || 喷药 | 毒药 | 蚜虫更多 | 适得其反 | 农药 | 反效果
+de-predator-prey/mean-and-balance | average | mean | balance | marked point | whole cycle | resting point | does the average depend on the beginning | how do I get the average from the balance || 平均 | 平均值 | 平衡 | 标出的点 | 整个循环 | 平衡点 | 平均值和开始时有关吗 | 怎么从平衡点得到平均值
+de-predator-prey/whose-needs | c/d | needs | growth rate a | who decides | letters in the formula | hunters decide | why do the ladybirds set the number of aphids | aphids multiply faster but their average stays | what fixes the average of the aphids || c/d | 需要 | 增长率 a | 谁决定 | 公式里的字母 | 捕食者决定 | 为什么瓢虫决定蚜虫的数量 | 蚜虫繁殖更快但平均不变 | 蚜虫的平均值由什么决定
+de-predator-prey/read-loop | loop | lower picture | round curve | closed | direction | dot || 圈 | 下图 | 圆形曲线 | 闭合 | 方向 | 点
+de-predator-prey/only-prey-killed | only aphids | special poison | better way | protect ladybirds | how to fight | alternative | what should the gardener do | what if the ladybirds are not harmed | a spray that leaves ladybirds alive || 只杀蚜虫 | 专门的药 | 更好的办法 | 保护瓢虫 | 怎么对付 | 替代方法 | 园丁该怎么做 | 瓢虫不受伤害会怎样 | 不伤害瓢虫的药
+de-predator-prey/is-it-real | real | nature | hares | lynx | history | garden || 真实 | 自然 | 野兔 | 猞猁 | 历史 | 花园
+de-predator-prey/coupled | coupled | system of equations | two equations | depend on each other | connected || 耦合 | 方程组 | 两个方程 | 互相影响 | 相连
+nm-rounding/what-is-rounding | rounding | digits | double | precision | 16 digits | stored numbers | how precise is a computer | what happens to digits after the 16th | how accurate are the stored numbers || 舍入 | 位数 | 双精度 | 精度 | 16 位 | 存储的数 | 计算机的精度有多高 | 16 位之后的数字怎么了 | 存的数有多准
+nm-rounding/what-is-cancellation | cancellation | subtraction | equal digits | nearly equal | lost digits | minus | what does cancellation mean | explain why digits cancel || 相消 | 减法 | 相同的数字 | 几乎相等 | 丢失的数字 | 减 | 相消是什么意思 | 数字为什么会消掉
+nm-rounding/no-warning | warning | error message | no message | silent | computer mistake | bug | why does nobody tell me it is wrong | it just prints 0 | the result is wrong without a message || 警告 | 错误提示 | 没有提示 | 不出声 | 计算机错误 | 漏洞 | 为什么没人告诉我错了 | 它只显示 0 | 结果错了却没有消息
+nm-rounding/why-shaking | shaking | jagged | jumps | noise in the curve | stairs | drops to 0 || 抖动 | 锯齿 | 跳动 | 曲线的噪声 | 台阶 | 跌到 0
+nm-rounding/how-to-rewrite | rewrite | other formula | avoid | sine | trick | better form || 改写 | 别的公式 | 避免 | 正弦 | 技巧 | 更好的形式
+nm-rounding/why-not-point-one | 0.1 | binary | powers of two | ten times 0.1 | exact | decimal | which decimals cannot be stored | why is a sum of 0.1 not exact || 0.1 | 二进制 | 2 的幂 | 十个 0.1 | 精确 | 十进制 | 哪些小数存不了 | 0.1 相加为什么不精确
+nm-rounding/compare-numbers | compare | equal | tolerance | == | close enough | test | can I use == with decimals | how do I see whether two numbers are the same || 比较 | 相等 | 容差 | == | 足够接近 | 检验 | 小数能用等号比较吗 | 怎么看两个数是不是一样
+nm-rounding/how-many-left | correct digits | six digits | count | significant | trust | how many | how many digits are right | how many places can I believe || 正确的位数 | 六位 | 数一数 | 有效数字 | 可信 | 多少位 | 有几位是正确的 | 几位可以相信
+nm-roots/what-is-root | root | zero | solution | equation | solve | x² − 2 || 根 | 零点 | 解 | 方程 | 求解 | x² − 2
+nm-roots/how-bisection | bisection | halving | interval | half | sign change | safe method || 二分法 | 对半 | 区间 | 一半 | 变号 | 稳妥的方法
+nm-roots/how-newton | Newton | tangent | slope | f divided by slope | method | zigzag lines || 牛顿法 | 切线 | 斜率 | f 除以斜率 | 方法 | 折线
+nm-roots/why-doubling | doubling | fast | squared | digits double | four steps | speed | why does Newton need only four steps | why are so few steps enough for Newton || 翻倍 | 快 | 平方 | 位数翻倍 | 四步 | 速度 | 牛顿法为什么四步就够 | 牛顿法为什么步数这么少
+nm-roots/which-is-better | better | choose | combine | which method | compare | recommend | why use bisection at all if Newton is faster | halving or Newton || 更好 | 选择 | 结合 | 哪种方法 | 比较 | 推荐 | 牛顿法快，还要二分法干什么 | 对半分好还是牛顿法好
+nm-roots/why-loop | loop | stuck | back and forth | 0 and 1 | trap | endless | why does Newton get trapped | Newton repeats the same two values || 循环 | 卡住 | 来回 | 0 和 1 | 陷阱 | 无穷 | 牛顿法为什么会被困住 | 牛顿法重复同样两个值
+nm-roots/good-start | start | starting point | level | flies away | diverges | arctan | what starting value is good | how do I choose the first guess || 起点 | 初始值 | 平坦 | 飞走 | 发散 | arctan | 什么起始值好 | 第一个猜测怎么选
+nm-roots/read-distance | table | distance | e-5 | error column | small numbers | notation || 表格 | 距离 | e-5 | 误差列 | 很小的数 | 记法
+nm-interpolation/what-is-interpolation | interpolation | polynomial | degree | between points | curve through points | define || 插值 | 多项式 | 次数 | 点之间 | 经过点的曲线 | 定义
+nm-interpolation/more-is-worse | more points | worse | wild | too many points | higher degree | more data | I use more points and it goes wild | why does adding points not help || 更多点 | 更糟 | 乱摆 | 点太多 | 次数更高 | 更多数据 | 点加多了反而乱摆 | 加点为什么没有用
+nm-interpolation/why-ends | ends | edges | border | Runge | swings outside | margin || 两端 | 边缘 | 边上 | 龙格 | 外侧摆动 | 端点
+nm-interpolation/crowded-points | crowded | Chebyshev | half circle | shadows | positions | dense || 较密 | 切比雪夫 | 半圆 | 影子 | 位置 | 密集
+nm-interpolation/bump-and-wave | bump | wave | corner | which curve | shape | difficult curve || 钟形 | 波形 | 尖角 | 哪条曲线 | 形状 | 难的曲线
+nm-interpolation/largest-error | error | largest | distance | deviation | how wrong | readout || 误差 | 最大 | 距离 | 偏差 | 错多少 | 读数
+nm-interpolation/splines | splines | pieces | fonts | alternative | smooth | drawing || 样条 | 小段 | 字体 | 替代 | 平滑 | 绘图
+nm-interpolation/where-to-put | where | measure | sensors | place points | spacing | even | at what positions do I measure | which places are best for measuring || 哪里 | 测量 | 传感器 | 放点 | 间距 | 均匀 | 在什么位置测量 | 哪些地方最适合测量
+st-averages/data-or-averages | raw data | more data | lopsided | histogram | large sample | normal data || 原始数据 | 更多数据 | 不对称 | 直方图 | 大样本 | 正态数据
+st-averages/why-bell | bell | normal | Gauss | central limit theorem | reason | shape | why do averages look normal | why are sums of many values normal || 钟形 | 正态 | 高斯 | 中心极限定理 | 原因 | 形状 | 平均值为什么像正态分布 | 很多值的总和为什么是正态的
+st-averages/what-is-spread | sigma | standard deviation | scatter | spread | variation | what is sigma | what does the sigma stand for || 标准差 | 波动 | 离散 | 分散 | 变化 | sigma 是什么 | sigma 代表什么
+st-averages/why-root | root | square root | √n | divide | slowly | precision || 根号 | 平方根 | √n | 除 | 慢 | 精度
+st-averages/how-many-needed | sample size | how many people | survey | 1000 | four times | poll || 样本量 | 多少人 | 调查 | 1000 | 四倍 | 民调
+st-averages/what-is-skewness | skewness | tail | symmetric | asymmetry | readout || 偏度 | 尾巴 | 对称 | 不对称 | 读数
+st-averages/when-it-fails | fails | wealth | exceptions | independent | giant values | limits | when is the theorem not true | which data break the rule || 不成立 | 财富 | 例外 | 独立 | 极大值 | 限制 | 定理什么时候不对 | 哪些数据不符合规律
+st-averages/what-group-means | group | values per group | n | bars | 5000 | slider || 组 | 每组个数 | n | 柱子 | 5000 | 滑块
+st-p-values/what-is-p | p | p-value | probability | small p | meaning | definition || p | p 值 | 概率 | p 很小 | 含义 | 定义
+st-p-values/p-not-probability | 97 percent | sure | proves | useless | certain | chance of being right || 97% | 确定 | 证明 | 无效 | 肯定 | 对的概率
+st-p-values/many-tests | twenty tests | false alarm | 64 | multiple | by accident | foods | testing 20 things gives one hit | why do I find something when I test a lot || 二十次检验 | 误报 | 64 | 多重 | 碰巧 | 食物 | 检验 20 样总会中一个 | 检验很多时为什么总能发现什么
+st-p-values/what-is-shuffling | shuffle | labels | regroup | permutation | mix | bars || 打乱 | 标签 | 重新分组 | 置换 | 混合 | 柱子
+st-p-values/why-005 | 0.05 | limit | threshold | 5 percent | significant | significance level | why not one percent | why this number as the limit || 0.05 | 界限 | 门槛 | 5% | 显著 | 显著性水平 | 为什么不是 1% | 为什么用这个数当界限
+st-p-values/why-not-peek | peek | look early | stop | coin | in between | test repeatedly | can I stop as soon as p is small | what is bad about testing several times during the study || 偷看 | 提前看 | 停止 | 硬币 | 中途 | 反复检验 | p 一变小就能停吗 | 试验中多次检验有什么不好
+st-p-values/size-of-effect | size | strong | large effect | important | how much | magnitude | does p show how good the fertiliser is | does p measure the strength || 大小 | 强 | 效果大 | 重要 | 多少 | 幅度 | p 能看出肥料有多好吗 | p 衡量强度吗
+st-p-values/trust-a-study | trust | good study | headline | believe | registered | repeat | when is a trial reliable | what makes a study good || 相信 | 好研究 | 标题 | 可信 | 登记 | 重复 | 试验什么时候可靠 | 什么样的研究好
+st-intervals/what-is-interval | confidence interval | plus minus | range | margin | error bars | what do the numbers from 168 to 172 say | what is the interval in the report || 置信区间 | 正负 | 范围 | 误差 | 误差线 | 168 到 172 这些数说明什么 | 报告里的区间是什么
+st-intervals/about-people | people | adults | heights | everybody | most persons | normal height || 人 | 成年人 | 身高 | 所有人 | 大多数人 | 正常身高
+st-intervals/single-interval | 95 percent | my interval | probability | sure | contains the truth | certain || 95% | 我的区间 | 概率 | 把握 | 包含真实值 | 确定
+st-intervals/horizontal-lines | lines | hundred | picture | misses | colours | upright line || 横线 | 一百 | 图 | 错过 | 颜色 | 竖线
+st-intervals/student-factor | Student | t | 2.78 | 1.96 | factor | small sample || t | t 分布 | 2.78 | 1.96 | 系数 | 小样本
+st-intervals/make-narrower | narrower | more precise | shrink | more people | half the width | smaller | how do I reduce the margin of error | my range is too wide | how can the interval become smaller || 更窄 | 更精确 | 缩小 | 更多人 | 宽度减半 | 更小 | 怎么减小误差范围 | 我的范围太宽 | 区间怎么才能变小
+st-intervals/margin-in-polls | poll | election | party | leads | votes | margin of error | one party has 33 and the other 31 | is the first party really ahead || 民调 | 选举 | 政党 | 领先 | 选票 | 误差范围 | 一个党 33 另一个 31 | 第一名真的领先吗
+st-intervals/overlap | overlap | two groups | compare | difference | same | intervals touch || 重叠 | 两组 | 比较 | 差值 | 相同 | 区间相交
+dm-counting/two-questions | which formula | begin | four cases | decide | recipe | where to start | how do I solve such a problem | what do I do first in a counting task || 哪个公式 | 开始 | 四种情况 | 判断 | 步骤 | 从哪开始 | 这类题怎么做 | 计数题第一步做什么
+dm-counting/does-order-matter | order | sequence | team | PIN | swap | same pick | is AB the same as BA | when do I count the order | does the sequence matter here || 顺序 | 先后 | 队伍 | PIN 码 | 交换 | 同一种选法 | AB 和 BA 一样吗 | 什么时候算顺序 | 这里先后有关系吗
+dm-counting/why-multiply | multiply | add | times | plus | product | 10 · 9 || 乘 | 加 | 相乘 | 相加 | 乘积 | 10 · 9
+dm-counting/why-divide | divide | 6 | factorial | 3! | 720 | too many || 除 | 6 | 阶乘 | 3! | 720 | 太多
+dm-counting/dividing-with-repeats | repeats | AAB | twice the same | again | does not divide | repetition || 重复 | AAB | 两次相同 | 再选 | 除不尽 | 允许重复
+dm-counting/marks-dividers | marks | dividers | dots and bars | separators | n + k − 1 | ice cream || 圆点 | 隔板 | 点和竖线 | 分隔 | n + k − 1 | 冰淇淋
+dm-counting/what-is-choose | C(n, k) | choose | binomial | notation | combination | what does the C in brackets mean | what is 10 choose 3 || C(n, k) | 组合数 | 二项式 | 记号 | 组合 | 括号前的 C 是什么意思 | 10 选 3 是什么
+dm-counting/check-by-hand | check | test | list | verify | small example | correct | how do I know that my result is correct | how can I be sure of the number || 检验 | 测试 | 列表 | 验证 | 小例子 | 对吗 | 怎么知道结果正确 | 怎么确定这个数没错
+dm-hats/inclusion-exclusion | inclusion exclusion | plus and minus | overlap | method | add subtract | formula || 容斥 | 加减 | 重叠 | 方法 | 先加后减 | 公式
+dm-hats/counted-twice | twice | double | 103 | too many | sum is wrong | multiples of 6 | how do I notice that something is counted double | why subtract the multiples of 6 || 两次 | 重复 | 103 | 太多 | 总和不对 | 6 的倍数 | 怎么发现数重了 | 6 的倍数为什么要减掉
+dm-hats/same-for-thousand | 1000 guests | 37 percent | same chance | more guests | flat curve | large party | why does it not matter how many guests come | why is it still 37 with more people || 1000 位客人 | 37% | 概率一样 | 客人更多 | 曲线变平 | 大型聚会 | 来多少客人为什么没关系 | 人更多了为什么还是 37
+dm-hats/what-is-e | e | 1/e | 2.718 | Euler | 0.368 | constant | what kind of number is e | tell me about e || e | 1/e | 2.718 | 欧拉 | 0.368 | 常数 | e 是什么样的数 | 说说 e
+dm-hats/read-party-table | table | guest row | hat number | one party | rows | own hat | who has whose hat | how do I see which hat a guest has || 表格 | 客人一行 | 帽子号 | 一次聚会 | 行 | 自己的帽子 | 谁拿了谁的帽子 | 怎么看某位客人拿了哪顶帽子
+dm-hats/simulation-differs | simulation | differ | calculated | 2000 | not exact | random || 模拟 | 不同 | 计算值 | 2000 | 不精确 | 随机
+dm-hats/two-guests | two guests | one guest | 50 percent | zero | first points | few guests || 两位客人 | 一位客人 | 50% | 零 | 前几个点 | 客人少
+dm-hats/uses-of-overlap | use | surveys | at least one | everyday | application | purpose | why do I learn this | what is it good for | where do I need it || 用途 | 问卷 | 至少一个 | 日常 | 应用 | 目的 | 为什么学这个 | 这有什么好处 | 哪里需要它
+dm-bridges/why-even | even | odd | pairs | arrive and leave | number of lines | three lines || 偶数 | 奇数 | 成对 | 进和出 | 线数 | 三条线
+dm-bridges/where-to-start | start | begin | house | first corner | how do I solve it | end | which place is the right one to start | from which corner does it work || 开始 | 起点 | 小房子 | 第一个角 | 怎么解 | 终点 | 哪个地点是正确的起点 | 从哪个角可以
+dm-bridges/just-not-found | impossible | proof | try longer | nobody found | sure | all walks | how can we know there is none | I have not tried all of them | is it really impossible || 不可能 | 证明 | 再试 | 没人找到 | 确定 | 所有路线 | 怎么能知道没有 | 我还没全部试过 | 真的不可能吗
+dm-bridges/what-is-graph | graph | points and lines | network | edges | map | nodes | why is a place only a dot | what does the word graph mean || 图 | 点和线 | 网络 | 边 | 地图 | 节点 | 地点为什么画成点 | “图”这个词是什么意思
+dm-bridges/what-is-degree | degree | number at the place | count lines | badge | odd place || 度 | 地点的数字 | 数线 | 标记 | 奇数地点
+dm-bridges/one-more-bridge | new bridge | build | add a line | one bridge | two bridges | extra | why only one and not two | why does one more help || 新桥 | 建造 | 加一条线 | 一座桥 | 两座桥 | 额外 | 为什么只要一座不是两座 | 多一座为什么有用
+dm-bridges/every-place-once | every place | Hamilton | visit points | salesman | places not lines | cities | what if each town is visited only once | passing every point one time || 每个地点 | 哈密顿 | 走遍点 | 推销员 | 点而不是线 | 城市 | 每座城市只去一次呢 | 每个点只走一遍
+dm-bridges/real-routes | snow plough | post | refuse | route planning | practice | use | how is clearing snow planned | is this used for collecting rubbish || 扫雪车 | 邮递 | 垃圾 | 路线规划 | 实际 | 用途 | 除雪怎么安排 | 收垃圾会用到吗
+dm-colouring/why-colours | colours | slots | map | meaning of colours | network | lines || 颜色 | 时段 | 地图 | 颜色的含义 | 网络 | 线
+dm-colouring/odd-ring | ring | odd | five | three slots | circle | E clashes | what is the difference between 5 and 6 exams | why does an odd number need one more || 环 | 奇数 | 五门 | 三个时段 | 圆圈 | E 冲突 | 5 门和 6 门有什么区别 | 奇数为什么要多一个
+dm-colouring/greedy-trap | greedy | automatic | one after the other | order | trap | program | why is the first decision bad | how can an early choice ruin the plan || 贪心 | 自动 | 依次 | 顺序 | 陷阱 | 程序 | 第一个决定为什么不好 | 早期的选择怎么会毁掉安排
+dm-colouring/lower-limit | fewest | minimum | lower limit | prove | best | fewer || 最少 | 最小值 | 下界 | 证明 | 最好 | 更少
+dm-colouring/d-plus-one | d + 1 | upper limit | always enough | most clashes | maximum | sufficient | how many slots are enough at most | what is the largest number of slots I need || d + 1 | 上界 | 总够 | 最多冲突 | 最大 | 足够 | 最多几个时段就够 | 需要的时段最多是多少
+dm-colouring/why-hard | hard | computer | try all | fast method | large | time | why is there no fast solution | can a supercomputer solve it || 难 | 计算机 | 全试 | 快速方法 | 大型 | 时间 | 为什么没有快速解法 | 超级计算机能解决吗
+dm-colouring/how-to-use-slots | click | button | slot | dash | red line | control | what does a red line mean | how do I use the buttons || 点击 | 按钮 | 时段按钮 | 横线 | 红线 | 操作 | 红色的线是什么意思 | 按钮怎么用
+dm-colouring/other-colouring | other uses | radio | seating | Sudoku | chemicals | frequencies | is it used for mobile phones | which other tasks are the same || 其他用途 | 电台 | 座位 | 数独 | 化学品 | 频率 | 手机网络用得上吗 | 还有哪些任务一样

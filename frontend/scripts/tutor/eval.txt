@@ -883,3 +883,147 @@ lorentz-force-2d/drift | why does it make loops with an electric field | the cir
 lorentz-force-2d/where-used | what is the practical use of this force | how does an electric motor use this || 这个力有什么实际用途 | 电动机怎么用到它
 lorentz-force-2d/fly-straight | how strong must the electric field be so that it goes straight | which way must the electric field point || 电场要多强它才走直线 | 电场要指向哪边
 lorentz-force-2d/why-two-speeds | why should I record two different speeds | which speed passes the gate || 为什么要记录两个不同的速度 | 哪个速度能通过这道门
+la-order/what-is-matrix | what are matrices used for with pictures | tell me in plain words what a matrix is || 矩阵和图片有什么关系 | 用大白话说说矩阵是什么
+la-order/why-order | how can the result depend on which move I do first | is AB always unlike BA || 结果怎么会取决于先做哪个 | AB 和 BA 总是不同吗
+la-order/read-columns | how are the two arrows found in the matrix | why read it column by column || 两个箭头在矩阵里怎么找 | 为什么要一列一列看
+la-order/what-is-determinant | what is the number in the determinant column | how can one number describe the area || 行列式那一栏的数是什么 | 一个数怎么能说明面积
+la-order/minus-sign | why does the mirror have −1 | is a flipped letter shown by the minus || 翻转为什么对应 −1 | 负号表示字母翻面了吗
+la-order/what-is-shear | what is the difference between shearing and turning | explain the shear with the cards || 错切和旋转有什么不同 | 用纸牌解释错切
+la-order/three-outlines | how do I tell the outlines apart | which letter is A then B and which is B then A || 几个轮廓怎么分辨 | 哪个是先 A 后 B，哪个是先 B 后 A
+la-order/how-to-multiply | how is the product of two matrices calculated | what goes into the first column of BA || 两个矩阵的乘积怎么计算 | BA 的第一列填什么
+la-repeated/what-is-eigenvector | what is so special about an eigenvector | why does this arrow not turn || 特征向量有什么特别 | 这个箭头为什么不转向
+la-repeated/what-is-eigenvalue | how do I see the eigenvalue in the table | is the eigenvalue a length or a factor || 表里怎么看出特征值 | 特征值是长度还是倍数
+la-repeated/still-moving | does the moving ever come to an end | the numbers are steady, but do people still leave || 搬家最后会结束吗 | 数字稳定了，人还会离开吗
+la-repeated/start-forgotten | why does the system forget how it began | would another start change the end || 系统为什么会忘记开头 | 换个起点会改变终点吗
+la-repeated/rabbits-rule | how does the number of rabbits develop | why do young rabbits not have babies yet || 兔子的数量怎么变化 | 小兔子为什么还不能生
+la-repeated/two-lines | what do the lines in the chart mean | why does the curve approach the level line || 图里两条线各代表什么 | 曲线为什么靠近水平线
+la-repeated/where-used-repeat | what is a practical example | how does this rank web pages || 有什么实际例子 | 这怎么给网页排名
+la-repeated/find-balance | how can I calculate where it ends | why must leaving and arriving be equal || 怎么计算最后停在哪 | 离开和到来为什么要相等
+la-svd/what-is-layer | how do 64 numbers become a whole picture | what does a layer look like || 64 个数怎么变成整幅图 | 图层长什么样
+la-svd/what-is-singular-value | what do high and low bars mean | how do I know which layer is important || 柱子高低代表什么 | 怎么知道哪一层重要
+la-svd/how-many-layers | how many layers are good enough for the face | how much loss is acceptable || 笑脸几层就够好了 | 损失多少可以接受
+la-svd/why-not-noise | why does saving layers not help with random dots | what makes noise so hard to shrink || 对随机点减少层数为什么没用 | 噪声为什么这么难压缩
+la-svd/busy-but-simple | how can such a busy pattern be simple | why is one layer enough for the stripes || 这么花的图案怎么算简单 | 条纹为什么一层就够
+la-svd/is-it-jpeg | what is the difference to JPEG | are pictures on the internet stored in layers || 和 JPEG 有什么区别 | 网上的图片是按层存的吗
+la-svd/ellipse | what do the singular values have to do with the ellipse | how do I get the largest stretch || 奇异值和椭圆是什么关系 | 最大的拉伸怎么求
+la-svd/other-uses-svd | what else can be done with singular values | is it used to clean noisy measurements || 奇异值还能做什么 | 它用来清理有噪声的测量吗
+no-valley/what-is-descent | what does going downhill mean for a computer | how does it know the direction to go || 对计算机来说下山是什么意思 | 它怎么知道往哪个方向走
+no-valley/why-zigzag | what causes the zigzag path | why does it jump to the other wall every time || 之字形路径是什么造成的 | 为什么每次都跳到对面谷壁
+no-valley/step-size | what is the largest step I may take | why does a small step take forever || 步子最大能多大 | 步子小为什么要走很久
+no-valley/condition-number | what does the slider for the steepness mean | is a high condition number a problem || 陡峭度的滑块是什么意思 | 条件数高有问题吗
+no-valley/what-is-momentum | why does adding the last step help | how strong should momentum be || 加上上一步为什么有帮助 | 惯性该设多大
+no-valley/read-contours | what do the rings in the picture show | how can I see where it is deep || 图里的一圈圈表示什么 | 怎么看出哪里深
+no-valley/root-rule | how does the number of steps grow with momentum | what does the root in the table mean || 有惯性时步数怎样增长 | 表格里的根号是什么意思
+no-valley/real-landscapes | can the search end in a small hollow | how is it in a landscape with mountains || 会不会停在一个小坑里 | 有很多山的地形会怎样
+no-corners/what-is-region | what does the area inside the lines mean | how do I see whether a plan is possible || 线里面的区域是什么意思 | 怎么看一个计划可不可行
+no-corners/why-corner | why does the solution sit in a corner | why is no point in the middle better || 解为什么在角上 | 中间的点为什么不会更好
+no-corners/profit-line | what is the straight line that I can move | why do all points on the line earn the same || 能移动的那条直线是什么 | 线上的点利润为什么都一样
+no-corners/why-jump | why is there no change for a while and then a big one | what makes the best corner switch || 为什么一阵子没变化，然后变很多 | 什么让最好的角换掉
+no-corners/simplex | in which order does the method try the corners | when does the simplex method stop || 这个方法按什么顺序试各个角 | 单纯形法什么时候停
+no-corners/worth-of-hour | what does an additional hour bring | which extra hours are worth nothing || 多出的一小时能带来什么 | 哪些多出的工时没有价值
+no-corners/use-everything | is it wrong that assembly hours are left | must all hours be used in the best plan || 组装工时有剩，是不是错了 | 最好的计划必须用完全部工时吗
+no-corners/half-chair | what if the result has a decimal point | can I really build half a chair || 结果带小数点怎么办 | 真能做半把椅子吗
+de-tipping/what-is-equilibrium | what is a balance point of the lake | how do I read the balance from the curve || 湖的平衡点是什么 | 怎么从曲线读出平衡
+de-tipping/stable-unstable | what is meant by a stable balance | why does a small push decide at the lower point || 稳定的平衡是什么意思 | 在下面那个点，小扰动为什么起决定作用
+de-tipping/what-is-tipping | how do I recognise the tipping point | why does the collapse come without warning || 怎么认出临界点 | 崩溃为什么没有预兆
+de-tipping/small-cause | why do such small differences matter so much | what is the big difference between 12 and 13 tons || 这么小的差别为什么这么重要 | 12 吨和 13 吨有什么大区别
+de-tipping/two-pictures | what do I see in the picture below | how do the two diagrams belong together || 下面那幅图看的是什么 | 两幅图有什么联系
+de-tipping/why-half | why is the growth largest in the middle | how many fish give the best yearly growth || 中间为什么增长最多 | 每年增长最多时有多少鱼
+de-tipping/way-back | what helps the lake after a collapse | why is it not enough to fish as before || 崩溃后怎么帮助湖 | 像以前那样捕为什么不够
+de-tipping/real-lakes | do lakes in nature really collapse like that | what does the model of the lake ignore || 自然界会发生吗 | 湖的模型没考虑什么
+de-phase-plane/what-is-phase-plane | what is shown on this map | why do I need both place and speed || 这张地图画的是什么 | 为什么位置和速度都要
+de-phase-plane/why-spiral | why does the curve go round the centre | why does the spring draw a spiral || 曲线为什么绕着中心走 | 弹簧为什么画出螺旋
+de-phase-plane/what-are-arrows | what is the direction of the arrows for | must a path follow the arrows || 箭头的方向有什么用 | 路径一定要跟着箭头吗
+de-phase-plane/p-and-q | what happens when I change p | which slider is the spring || 改变 p 会怎样 | 哪个滑块是弹簧
+de-phase-plane/five-types | how do I know that it is a spiral and not a node | what are the names of the five kinds || 怎么知道是螺旋而不是结点 | 五种情况分别叫什么
+de-phase-plane/no-crossing | why is there never a crossing | can the lines on the map meet || 为什么从来没有交点 | 图上的线会相遇吗
+de-phase-plane/friction-holds | can friction save the pencil from falling | why does braking not make it stable || 摩擦能不能不让铅笔倒 | 刹车为什么不能让它稳定
+de-phase-plane/beyond-springs | is this method only good for a weight on a spring | which other motions can I draw || 这方法只适合弹簧上的重物吗 | 还能画哪些运动
+de-predator-prey/why-cycle | why do they go up and down in turn | does the cycle ever die out || 为什么轮流上升下降 | 循环会慢慢消失吗
+de-predator-prey/spray-backfires | how can spraying make it worse | why do the aphids gain from the poison || 喷药怎么会更糟 | 蚜虫为什么从毒药中得到好处
+de-predator-prey/mean-and-balance | where in the picture is the average | why do the average and the balance agree || 图里哪里是平均值 | 平均和平衡为什么一致
+de-predator-prey/whose-needs | why is the aphid average not about the aphids | who decides how many aphids there are || 蚜虫平均值的式子为什么和蚜虫自己无关 | 有多少蚜虫由谁决定
+de-predator-prey/read-loop | what does the ring in the diagram tell me | where on the ring are there few aphids || 图里的环说明什么 | 环上哪里蚜虫少
+de-predator-prey/only-prey-killed | what would be a good way to get rid of aphids | does it help to spare the ladybirds || 除掉蚜虫的好办法是什么 | 放过瓢虫有帮助吗
+de-predator-prey/is-it-real | has this been observed outside | would it work the same in my garden || 野外观察到过吗 | 我家花园里也会这样吗
+de-predator-prey/coupled | what is meant by a coupled system here | why do I need two equations at once || 这里说的耦合系统是什么 | 为什么同时要两个方程
+nm-rounding/what-is-rounding | how many digits does a computer keep | why are numbers cut off || 计算机保留多少位 | 数为什么被截断
+nm-rounding/what-is-cancellation | what happens when two almost equal numbers are subtracted | why are only bad digits left || 两个差不多的数相减会怎样 | 为什么只剩下不好的数字
+nm-rounding/no-warning | the answer is wrong but there is no error, why | does a computer notice such mistakes || 答案错了却没有报错，为什么 | 计算机会发现这种错吗
+nm-rounding/why-shaking | why does the graph tremble near zero | what causes the jumps at small x || 图像在零附近为什么抖 | x 很小时的跳动是什么造成的
+nm-rounding/how-to-rewrite | how can the same formula be written better | what is the trick with the sine || 同一个公式怎么写更好 | 用正弦是什么技巧
+nm-rounding/why-not-point-one | why can a computer not hold one tenth | what is the problem with decimals like 0.1 || 计算机为什么存不下十分之一 | 0.1 这样的小数有什么问题
+nm-rounding/compare-numbers | how do I compare two calculated values | are two results equal if they differ a tiny bit || 两个算出的值怎么比较 | 相差一点点算相等吗
+nm-rounding/how-many-left | how do I count the reliable digits | why did ten digits get lost || 怎么数可靠的位数 | 为什么丢了十位
+nm-roots/what-is-root | what is a root and why do we need it | what does the crossing with the zero line mean || 根是什么，为什么需要它 | 与零线的交点是什么意思
+nm-roots/how-bisection | how do I carry out bisection | what do I do after finding the middle || 二分法怎么做 | 找到中点之后做什么
+nm-roots/how-newton | how do I do one step of Newton | why divide by the slope || 牛顿法一步怎么做 | 为什么要除以斜率
+nm-roots/why-doubling | why is Newton so much faster | how can the error shrink so quickly || 牛顿法为什么快这么多 | 误差怎么缩小得这么快
+nm-roots/which-is-better | which of the two methods is the best | when is the slow method better || 两种方法哪个最好 | 什么时候慢的方法更好
+nm-roots/why-loop | why does Newton go back and forth forever | why do 0 and 1 keep coming back || 牛顿法为什么一直来回 | 0 和 1 为什么反复出现
+nm-roots/good-start | how do I choose a start for Newton | why does Newton run away from a bad start || 牛顿法的起点怎么选 | 起点不好时牛顿法为什么跑掉
+nm-roots/read-distance | what does the table with the steps show | what do the tiny numbers in the table mean || 带步数的表格表示什么 | 表里很小的数是什么意思
+nm-interpolation/what-is-interpolation | what does the word interpolation mean | why put a curve through measured points || 插值这个词是什么意思 | 为什么让曲线穿过测量点
+nm-interpolation/more-is-worse | why does the error rise when I raise the degree | why are many points not better || 次数增加时误差为什么变大 | 点多为什么不更好
+nm-interpolation/why-ends | why is the curve bad at both ends | what happens outside the last points || 曲线两头为什么不好 | 最靠边的点那里发生了什么
+nm-interpolation/crowded-points | what is the trick with points closer at the ends | how are Chebyshev points found || 两端更密的点有什么诀窍 | 切比雪夫点怎么求
+nm-interpolation/bump-and-wave | why does one curve work and another not | why is the bump harder than the wave || 为什么有的曲线行，有的不行 | 钟形为什么比波形难
+nm-interpolation/largest-error | what does the largest error stand for | how big is the error between the points || 最大误差代表什么 | 点与点之间误差多大
+nm-interpolation/splines | what can I use instead of one polynomial | how do splines work || 不用一个多项式还能用什么 | 样条怎么工作
+nm-interpolation/where-to-put | what is the best place for my measuring points | where should more points be || 我的测量点放哪里最好 | 哪里该多放点
+st-averages/data-or-averages | do more measurements make the data normal | why does the shape of the raw data not change || 测量更多，数据就变正态吗 | 原始数据的形状为什么不变
+st-averages/why-bell | why is the bell curve everywhere | what makes averages bell-shaped || 钟形曲线为什么到处都有 | 是什么让平均值呈钟形
+st-averages/what-is-spread | what is the meaning of the standard deviation | how do I read the spread in the readout || 标准差的含义是什么 | 读数里的标准差怎么看
+st-averages/why-root | what is the reason for the root in the formula | why does the scatter fall only with √n || 公式里为什么有根号 | 波动为什么只按 √n 减小
+st-averages/how-many-needed | how big must a survey be | how many more people for half the uncertainty || 调查规模要多大 | 不确定度减半要多加多少人
+st-averages/what-is-skewness | what is skewness good for | how lopsided are the waiting times || 偏度有什么用 | 等待时间有多不对称
+st-averages/when-it-fails | where does the central limit theorem not work | what if one value is gigantic || 中心极限定理在哪里不适用 | 有一个值特别大怎么办
+st-averages/what-group-means | what is the number of values per group | what does the group size change || 每组的个数是什么 | 组的大小会改变什么
+st-p-values/what-is-p | what does the p-value measure | how is the p-value to be read || p 值衡量什么 | p 值该怎么读
+st-p-values/p-not-probability | does p = 0.05 mean 95 % that it works | is p the probability that nothing happens || p = 0.05 是说有 95% 会有效吗 | p 是没有作用的概率吗
+st-p-values/many-tests | why do twenty tests almost always find something | what is the danger of testing many foods || 二十次检验为什么几乎总能发现什么 | 检验很多食物有什么危险
+st-p-values/what-is-shuffling | why do you swap the labels of the plants | what do we learn from random regrouping || 为什么交换植物的标签 | 随机重新分组能知道什么
+st-p-values/why-005 | who decided on the limit 0.05 | why is the border exactly there || 0.05 这个界限谁决定的 | 界线为什么正好在那里
+st-p-values/why-not-peek | why is it wrong to check the coin after 20 tosses | may I end the study early || 抛 20 次就检查为什么不对 | 可以提早结束研究吗
+st-p-values/size-of-effect | can a tiny effect be significant | does significant mean important || 很小的效果也能显著吗 | 显著就等于重要吗
+st-p-values/trust-a-study | how do I judge a study | what should I look for in a report about a study || 怎么评价一项研究 | 看研究报道该留意什么
+st-intervals/what-is-interval | what is a 95 % interval | how do I read mean plus or minus something || 95% 区间是什么 | 平均值加减一个数怎么读
+st-intervals/about-people | is my height in the interval too | why does the interval not describe single people || 我的身高也在区间里吗 | 区间为什么不描述个人
+st-intervals/single-interval | what does 95 % say about my one interval | how certain is a single survey || 95% 对我这一个区间说明什么 | 单独一次调查有多可靠
+st-intervals/horizontal-lines | why do some of the lines miss | what are the lines around the upright one || 有些横线为什么没碰到 | 竖线周围的横线是什么
+st-intervals/student-factor | what changes with small samples | why is 1.96 wrong for five values || 小样本有什么不同 | 五个值用 1.96 为什么不对
+st-intervals/make-narrower | how can my interval get smaller | does asking more people narrow the range || 我的区间怎样才能更小 | 问更多人会缩小范围吗
+st-intervals/margin-in-polls | what does the margin of a poll tell me | when is a lead in a poll real || 民调的误差范围说明什么 | 民调里的领先什么时候是真的
+st-intervals/overlap | the intervals cross each other, what does that mean | is there a difference if the ranges overlap || 两个区间交叉说明什么 | 范围重叠还有差别吗
+dm-counting/two-questions | how can I find the right counting rule | what do I check before calculating || 怎么找到正确的计数规则 | 计算前要检查什么
+dm-counting/does-order-matter | why is the order not counted for a team | when is the order important || 队伍为什么不计顺序 | 顺序什么时候重要
+dm-counting/why-multiply | why do I multiply the numbers of choices | when do I multiply and when do I add || 选择的数目为什么相乘 | 什么时候乘，什么时候加
+dm-counting/why-divide | what is the reason for dividing by 3! | why are there six times too many || 除以 3! 的原因是什么 | 为什么多出了六倍
+dm-counting/dividing-with-repeats | why can I not divide by k! if things repeat | what is different when a flavour is taken twice || 可以重复时为什么不能除以 k! | 同一口味选两次有什么不同
+dm-counting/marks-dividers | how does the trick with dots and bars go | why are there three dividers for four flavours || 点和竖线的技巧怎么用 | 四种口味为什么是三个隔板
+dm-counting/what-is-choose | what does the notation C(n, k) say | how many ways to choose three from ten || C(n, k) 这个记号说的是什么 | 十个里选三个有多少种
+dm-counting/check-by-hand | how can I find out if I counted wrong | should I write down a small example || 怎么知道自己数错了 | 要不要写个小例子
+dm-hats/inclusion-exclusion | how do I count overlapping groups correctly | why does it go plus, minus, plus || 重叠的组怎么数才对 | 为什么是加、减、加
+dm-hats/counted-twice | why was the number 6 counted two times | how do I avoid counting twice || 6 为什么被数了两次 | 怎么避免重复数
+dm-hats/same-for-thousand | how can it be 37 % for any number of guests | does the size of the party matter || 不管多少客人怎么都是 37% | 聚会大小有影响吗
+dm-hats/what-is-e | where does the e come from | what is special about 0.368 || e 是从哪来的 | 0.368 有什么特别
+dm-hats/read-party-table | how is the table with the guests to be read | which guest got which hat || 有客人的那张表怎么读 | 哪位客人拿到哪顶帽子
+dm-hats/simulation-differs | why does the simulated chance change each time | which is correct, simulation or calculation || 模拟的概率为什么每次都变 | 模拟和计算哪个正确
+dm-hats/two-guests | what about two guests only | why does one guest give zero || 只有两位客人呢 | 一位客人为什么是零
+dm-hats/uses-of-overlap | what can I do with this in practice | which real tasks have overlapping groups || 实际中能拿它做什么 | 哪些实际任务有重叠的组
+dm-bridges/why-even | why is an odd number of lines a problem | what does it mean that lines are used in pairs || 线数是奇数为什么是问题 | 线成对使用是什么意思
+dm-bridges/where-to-start | how do I find the starting place | from where can the house be drawn || 怎么找到起点 | 小房子从哪里能画成
+dm-bridges/just-not-found | what makes you so sure there is no walk | maybe there is a way that nobody tried || 你怎么这么肯定没有路线 | 也许有条没人试过的路
+dm-bridges/what-is-graph | what is the meaning of graph in this lesson | why can the map be drawn so simply || 这节课里“图”的意思是什么 | 地图为什么能画得这么简单
+dm-bridges/what-is-degree | what does the number of lines next to a point mean | what is an odd place || 点旁边的线数是什么意思 | 什么叫奇数地点
+dm-bridges/one-more-bridge | is one additional bridge really enough | what does the new bridge do to the odd places || 多加一座桥真的够吗 | 新桥对奇数地点有什么作用
+dm-bridges/every-place-once | is it as easy if I visit each place once | what about a round trip through all towns || 每个地点去一次也这么容易吗 | 走遍所有城市的旅行呢
+dm-bridges/real-routes | who uses this for planning routes | how does it help the winter road service || 谁用它规划路线 | 它怎么帮助冬季道路清扫
+dm-colouring/why-colours | why is colouring the same as planning exams | what is a colour in the timetable || 涂色为什么等于安排考试 | 时间表里的颜色是什么
+dm-colouring/odd-ring | why is a ring of five harder than one of six | why can I not alternate with five || 五个的环为什么比六个的难 | 五个为什么不能交替
+dm-colouring/greedy-trap | why does the program use four slots and I only two | what is wrong with taking the first free slot || 程序为什么用四个时段，我只用两个 | 放进第一个空时段有什么不对
+dm-colouring/lower-limit | how do I prove that no better plan exists | what shows me the smallest possible number || 怎么证明没有更好的安排 | 从哪里看出最小的可能数
+dm-colouring/d-plus-one | how many slots are guaranteed to be enough | why add one to the number of clashes || 几个时段保证够用 | 冲突数为什么要加一
+dm-colouring/why-hard | why can the best plan not be found quickly | could one try all the plans || 最好的安排为什么不能很快找到 | 能不能把所有安排都试一遍
+dm-colouring/how-to-use-slots | how do I put an exam into slot 3 | what happens when I press an exam || 怎么把考试放进时段 3 | 按一下考试会怎样
+dm-colouring/other-colouring | what else is planned with colours | is a seating plan the same problem || 还有什么用颜色来安排 | 排座位是同样的问题吗

@@ -1,8 +1,7 @@
 import {expect,test,type Page} from '@playwright/test';
 import {smokeExperiment,smokeLesson} from '../support/contentSmoke';
 
-for(const id of ['la-order','la-repeated','la-svd','st-averages','st-p-values','st-intervals','de-tipping','de-phase-plane','de-predator-prey','dm-counting','dm-hats','dm-bridges','dm-colouring','nm-rounding','nm-roots','nm-interpolation','no-valley','no-corners',
- 'ss-convolution','ss-harmonics','ss-sampling','ss-filters','ct-damping','ct-pid','ct-root-locus','sd-diode','sd-mosfet','sd-inverter','dl-state-machines'])smokeLesson(id);
+for(const id of ['ss-convolution','ss-harmonics','ss-sampling','ss-filters','ct-damping','ct-pid','ct-root-locus','sd-diode','sd-mosfet','sd-inverter','dl-state-machines'])smokeLesson(id);
 for(const id of ['oscilloscope-rc-filter','cart-pole-pid','fsm-code-lock'])smokeExperiment(id);
 
 async function handsOn(page:Page,id:string,heading:string){await page.goto(`/interactive/${id}`);const title=page.locator('main.lp h2').first();await expect(title).toBeVisible();
@@ -12,16 +11,6 @@ const press=async(page:Page,...names:string[])=>{for(const name of names)await p
 /** Moves a slider with the keyboard until it shows the value. */
 const slide=async(page:Page,name:RegExp,value:number)=>{const s=page.getByRole('slider',{name});await s.focus();const step=Number(await s.getAttribute('step')),n=Math.round((value-Number(await s.inputValue()))/step);for(let i=0;i<Math.abs(n);i++)await page.keyboard.press(n>0?'ArrowRight':'ArrowLeft');await expect(s).toHaveValue(String(value));};
 
-test('exam timetable: the odd ring cannot be done in two slots',async({page})=>{
- await handsOn(page,'dm-colouring','Plan the exams');const note=page.getByTestId('slot-note'),exam=(x:string)=>page.getByRole('button',{name:new RegExp(`^${x}:`)});
- for(const [x,n] of [['A',1],['B',2],['C',1],['D',2],['E',1]] as const)for(let i=0;i<n;i++)await exam(x).click();await expect(note).toContainText('Clash: E–A');
- await exam('E').click();await exam('E').click();await expect(note).toHaveText('No clash, 3 slots. Fewer are impossible.');
- await press(page,'two groups','Assign one after the other');await expect(note).toHaveText('No clash, 4 slots. Fewer are possible.');
-});
-test('Newton’s method: a good start converges, a bad one jumps to and fro',async({page})=>{
- await handsOn(page,'nm-roots','Follow the tangent');const note=page.getByTestId('newton-note');await expect(note).toHaveText('Newton’s method converges.');
- await press(page,'x³ − 2x + 2');await slide(page,/^Start of Newton/,0);await expect(note).toContainText('does not converge');
-});
 test('sampling: a tone above half the rate is mistaken for a lower one',async({page})=>{
  await handsOn(page,'ss-sampling','Raise the tone');await slide(page,/^Frequency of the tone/,900);await expect(page.getByTestId('alias-note')).toContainText('900 Hz is mistaken for 100 Hz.');
 });

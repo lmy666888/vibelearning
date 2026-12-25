@@ -3,16 +3,17 @@ import {bisect,newton} from '../../engines/numerics';
 import {Plot2D} from '../primitives/Plot2D';
 import type {LessonDef,StageProps} from '../player/types';
 import {Controls,L,Visual,choice,ensureChoice} from './common';
-import {Note,Pick,Range,Table,closest,isZh,no,span,values} from './parts';
+import {Note,Pick,Range,Table,closest,isZh,no,small,span,values} from './parts';
 
 export const TASKS={two:{f:(x:number)=>x*x-2,d:(x:number)=>2*x,a:0,b:2,root:Math.SQRT2,name:'x² − 2'},cubic:{f:(x:number)=>x**3-2*x+2,d:(x:number)=>3*x*x-2,a:-3,b:2,root:bisect(x=>x**3-2*x+2,-3,2,1e-14).root,name:'x³ − 2x + 2'},arc:{f:Math.atan,d:(x:number)=>1/(1+x*x),a:-3,b:3.5,root:0,name:'arctan x'}};
 export type Task=keyof typeof TASKS;
 export const halvings=bisect(TASKS.two.f,1,2,1e-10).steps.length,newtonSteps=newton(TASKS.two.f,TASKS.two.d,1,1e-14).x.findIndex(x=>Math.abs(x-Math.SQRT2)<5e-11),trap=newton(TASKS.cubic.f,TASKS.cubic.d,0,1e-10);
+const gap=(d:number)=>d===0?'0':small(Math.abs(d));
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[k,setK]=useState<Task>('two'),[x0,setX0]=useState(1),[n,setN]=useState(1),t=TASKS[k],run=newton(t.f,t.d,x0,1e-12),shown=run.x.slice(0,n+1),clamp=(v:number,m:number)=>Math.max(-m,Math.min(m,v)),Y=k==='arc'?3:8,zig=shown.flatMap((x,i):[number,number|null][]=>i<shown.length-1?[[clamp(x,6),0],[clamp(x,6),clamp(t.f(x),Y)],[clamp(shown[i+1],6),0]]:[]),bis=bisect(t.f,k==='two'?1:t.a,t.b,1e-12).steps,far=shown.some(x=>Math.abs(x)>6);
  const end={converged:zh?'牛顿法收敛。':'Newton’s method converges.',limit:zh?'牛顿法不收敛：它在来回跳。':'Newton’s method does not converge: it jumps to and fro.',flat:zh?'切线水平，无法继续。':'The tangent is level; it cannot go on.',diverged:zh?'牛顿法跑向无穷远。':'Newton’s method runs away.'}[run.end];
  return <><Visual><Plot2D lang={lang} label={zh?`${t.name} 的切线`:`Tangents to ${t.name}`} spec={{x:{label:'x',min:-6,max:6},y:{label:'f(x)',min:-Y,max:Y},series:[{id:'f',label:t.name,kind:'line',points:span(-6,6,240).map(x=>{const y=t.f(x);return [x,Math.abs(y)>Y?null:y];})},{id:'z',label:zh?'零线':'Zero',kind:'line',points:[[-6,0],[6,0]]},...(zig.length?[{id:'n',label:zh?'牛顿法':'Newton',kind:'line' as const,points:zig}]:[])],markers:[{x:clamp(x0,6),y:0,label:zh?'起点':'start'}]}}/>
-  <Table caption={zh?'与根的距离':'Distance from the root'} head={[zh?'步':'Step',zh?'牛顿法':'Newton',zh?'二分法':'Bisection']} rows={Array.from({length:Math.min(9,Math.max(run.x.length,6))},(_,i)=>[i,run.x[i]===undefined?'':Math.abs(run.x[i]-t.root).toExponential(1),bis[i]?Math.abs(bis[i].m-t.root).toExponential(1):''])}/>{far&&<p className="lp-detail">{zh?'有些点在图外。':'Some points lie outside the picture.'}</p>}</Visual>
+  <Table caption={zh?'与根的距离':'Distance from the root'} head={[zh?'步':'Step',zh?'牛顿法':'Newton',zh?'二分法':'Bisection']} rows={Array.from({length:Math.min(9,Math.max(run.x.length,6))},(_,i)=>[i,run.x[i]===undefined?'':gap(run.x[i]-t.root),bis[i]?gap(bis[i].m-t.root):''])}/>{far&&<p className="lp-detail">{zh?'有些点在图外。':'Some points lie outside the picture.'}</p>}</Visual>
   <Controls label={zh?'问题':'Problem'}><Pick label={zh?'函数':'Function'} value={k} options={(Object.keys(TASKS) as Task[]).map(q=>[q,TASKS[q].name] as const)} onChange={setK}/><Range label={zh?'牛顿法的起点':'Start of Newton’s method'} value={x0} min={-3} max={3} step={.1} onChange={setX0}/><Range label={zh?'显示几步':'Steps shown'} value={n} min={1} max={8} onChange={setN}/><Note id="newton-note">{end}</Note></Controls></>;
 }
 function Speed({lang}:StageProps){const zh=isZh(lang),r=newton(TASKS.two.f,TASKS.two.d,1,1e-14).x,b=bisect(TASKS.two.f,1,2,1e-14).steps;return <Visual><Table caption={zh?'求 √2：正确的小数位':'Finding √2: correct decimals'} head={[zh?'步':'Step',zh?'牛顿法':'Newton',zh?'二分法':'Bisection']} rows={[1,2,3,4,5].map(i=>[i,r[i]?Math.min(16,-Math.log10(Math.max(1e-16,Math.abs(r[i]-Math.SQRT2)))).toFixed(1):'',(-Math.log10(Math.abs(b[i-1].m-Math.SQRT2))).toFixed(1)])}/></Visual>;}
