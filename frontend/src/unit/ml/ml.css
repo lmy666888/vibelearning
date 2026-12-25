@@ -1,0 +1,6 @@
+/* Pictures and number fields of the machine-learning units. */
+.a-cells{display:grid;gap:var(--sp-2);grid-template-columns:repeat(var(--n),minmax(0,72px));margin:0;padding:0;border:0}
+.a-cells legend{padding:0 0 var(--sp-2);font-size:.9375rem}
+.a-cells .u-field{min-height:44px;padding:0 var(--sp-2);text-align:center;font-variant-numeric:tabular-nums}
+.a-quote{margin:0;padding:var(--sp-3) var(--sp-4);border-inline-start:3px solid var(--accent);background:var(--surface-2);display:grid;gap:var(--sp-2)}
+.a-quote a{display:inline-flex;align-items:center;min-height:44px}

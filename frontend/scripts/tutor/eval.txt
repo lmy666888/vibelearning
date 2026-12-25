@@ -1117,3 +1117,103 @@ math-probability/two-tries | how likely is it to succeed twice | why is the midd
 math-probability/own-numbers | can I use my own data | how many numbers can I enter || 可以用我自己的数据吗 | 最多能输入几个数
 math-probability/find-four | how do I find four numbers with mean 5 | what must the numbers add up to || 怎么找平均数是 5 的四个数 | 这些数加起来要是多少
 math-probability/small-sample | how many measurements do I need | is four numbers enough to know the truth || 我需要多少个测量值 | 四个数足够知道真相吗
+ml-gradient-descent/what-is-loss | how is the loss worked out from the three points | when is the loss exactly zero || 损失这个值是拿什么算的 | 损失 1.67 算大还是算小
+ml-gradient-descent/what-is-descent | what does the formula for the new w and b say | why does the machine go against the gradient || 能带我走一遍梯度下降吗 | 小球是按什么规则移动的
+ml-gradient-descent/step-size | I doubled the learning rate, what should I expect | people usually set the learning rate to which value || 步长调大会学得更快吗 | 合理的步长怎么挑
+ml-gradient-descent/jumps | the loss gets bigger instead of smaller | why does the ball land on the opposite side each time || 步长太大时球在谷的两侧跳 | 步子太大损失为什么会爆掉
+ml-gradient-descent/shorter-steps | the first step is long and the later ones are short | why does it creep towards the bottom || 快到圆圈时球几乎不动了 | 步子会自己变小吗
+ml-gradient-descent/saddle-place | how do you get off a saddle | why is there no movement in the saddle example || 马鞍上斜率是零，可那不是最低处吧 | 球就停在马鞍那里了
+ml-gradient-descent/two-valleys | does the starting place decide which valley you get | is a local minimum the best place || 有两个谷，它会到哪一个 | 会不会错过更深的那个谷
+ml-gradient-descent/read-map | which axis is w and which is b | I see a small green circle, is that the target || 带圈的地图我看不懂 | 地图上颜色深说明什么
+ml-gradient-descent/find-step | four steps are not enough for me to get under 0.001 | should I try a step size near 0.6 for the experiment || 怎么这么快就让损失降到 0.001 以下 | 完成目标大概要多大的步长
+ml-gradient-descent/use-of-descent | are neural networks trained with gradient descent | is this used for anything important || 真正的 AI 是用梯度下降学习的吗 | 生活里哪些地方用这个方法
+ml-neural-network/what-is-neuron | what job does a hidden circle have | where does the 0.46 inside the hidden circle come from || 神经元像脑细胞吗 | h₁ 拿输入做了什么
+ml-neural-network/what-is-weight | can a connection also pull the answer down | is a bigger weight a stronger connection || 线上写着数，是干什么的 | 为什么有的线粗有的线细
+ml-neural-network/why-squeeze | what is the tanh curve needed for | why are sums squeezed in the middle layer || 可以省掉压缩这一步吗 | 总和为什么要变到 −1 和 1 之间
+ml-neural-network/what-is-output | how should I understand the number p | from which value of p on is the answer 1 || p 是 0.59，那是对还是错 | 网络对这个答案有多大把握
+ml-neural-network/backwards | each connection gets its share of the mistake, how | how does the network know how to change each weight || 误差是怎么回到权重上的 | 为什么要倒着穿过网络
+ml-neural-network/others-worse | why does practising one example harm the others | what is the dashed curve that goes up || 一个例子变好了，另外三个却忘了 | 四个例子的总损失怎么上升了
+ml-neural-network/one-round | what are the phases of one training round | at which moment do the weights change || 一轮里各步的先后是怎样的 | 往回传完以后做什么
+ml-neural-network/zero-weight | why does a weight stay as it was when its input is 0 | some rows show no change at all || 从 x₂ 出来的权重一直没变 | 这个权重怎么会斜率为零
+ml-neural-network/faster-learning | how can the network learn faster in twelve changes | after twelve changes I am still not low enough || 损失应该降到 0.1 以下，可是没有 | 要达到目标，步长加大有用吗
+ml-neural-network/real-networks | how many neurons do networks for images have | is this tiny network realistic || 和 ChatGPT 比，九个权重太少了吧 | 大型网络也是这样搭的吗
+ml-cnn/what-is-filter | what is the small square that moves over the picture | how would you describe a kernel to a beginner || 粉色框里的四个数是什么 | 滤波器能在照片里找到什么
+ml-cnn/one-number | which four products give the 6 | can you calculate one cell with me || 结果的第一个数是怎么来的 | 是先乘后加吗
+ml-cnn/what-is-step | does it have to visit every position | why do I get fewer numbers when the filter moves by 2 || 滤波器每次跳两格会怎样 | 步幅大一点会更快吗
+ml-cnn/what-is-border | an extra ring was put round my image, why | what changes at the rim with a border of zeros || 图像周围的零是做什么的 | 一定要加边框吗
+ml-cnn/result-size | I lose a row and a column, is that normal | how can I predict the number of rows I get || 结果的格子比图像少 | 加了边框结果有多大
+ml-cnn/colour-layers | how many layers does a colour picture have | what does choosing two layers do || 红绿蓝的图像会怎么处理 | 选两层时每个数都翻倍
+ml-cnn/turned-filter | what is the difference to a mathematical convolution | what happens when the filter is turned by half a circle || 这真的是数学课上的卷积吗 | 转过滤波器后正负号为什么变了
+ml-cnn/what-is-pooling | of all the results only the strongest survives, for what purpose | why does only one number remain after pooling || 最大的数上的绿点是什么意思 | 把较小的数丢掉为什么没关系
+ml-cnn/build-edge | which filter reacts only to the edge | my result at the edge is not 6 yet || 怎么让平的地方消失、边缘却很强 | 四个滤波器的数该怎么设
+ml-cnn/who-makes-filters | are the filters set by hand or learned | how does a network come up with useful filters || 滤波器的数是人挑的吗 | 网络是在训练中找到滤波器的吗
+ml-tokenization/what-is-token | what are the pieces of a text called | can a token be shorter than a word || token 就是一个词吗 | 用最简单的话说说 token
+ml-tokenization/what-is-id | is there a reason that learn is entry 38 | who gives the pieces their numbers || learn 是 38、ing 是 39，有什么含义吗 | 计算机为什么要给词块编号
+ml-tokenization/what-is-unknown | why is a piece dashed and orange | zero appears although I typed a normal word || 我的名字变成橙色，编号是零 | 遇到没见过的词，模型怎么办
+ml-tokenization/three-ways | when is cutting at spaces a good idea | what does the table with the three ways compare || 字符、词、词块，哪种最好 | 这三种切法差在哪里
+ml-tokenization/space-sign | which character is this flat bracket supposed to be | why does a blank get its own box || 空格的位置有个奇怪的符号 | 空格会占一个 token 吗
+ml-tokenization/chinese-text | I pasted a Chinese sentence and it was treated as one word | how are Chinese characters turned into tokens || 中文句子没有空格，怎么切 | 中文词都显示成不认识
+ml-tokenization/why-not-letters | what speaks against using letters only | why do many pieces make a model slower || 按字符切不会有不认识的，为什么不总这样 | 用单个字符会更慢吗
+ml-tokenization/whole-words | why isn't there an entry for each word in the language | what happens with rare or misspelled words || 把一种语言的所有词列成表不是更简单 | 全新的词它怎么应付
+ml-tokenization/few-pieces | can I type learn several times to save pieces | how do I reach 14 characters with 4 pieces || 我要 14 个字符但只能有 4 块 | 哪些词用的块数少
+ml-tokenization/real-lists | by what method do companies choose their token list | about how many tokens is one page || ChatGPT 的词表也只有 42 项吗 | 公司为什么按 token 收费
+ml-embeddings/what-is-embedding | what is the point of giving a word coordinates | how do numbers capture what cat means || 简单说，嵌入是什么东西 | 一个词怎么变成一串数
+ml-embeddings/what-is-dot | which numbers of the arrows belong together when multiplying | why is the dot product of a longer arrow bigger || 怎么由两支箭头得到点积 | 点积和箭头长度有关吗
+ml-embeddings/what-is-cosine | what does it mean if the cosine is close to 1 | how similar are cat and my arrow || 余弦 0.958 算很相似吗 | 余弦最大和最小是多少
+ml-embeddings/distance-or-cosine | the two measures disagree, whom do I believe | why do people prefer the cosine || 两支箭头方向相同但离得远，算相似吗 | 什么时候看距离而不看余弦
+ml-embeddings/zero-arrow | what is the cosine of an arrow at (0, 0) | why does it show no value for the direction || 我的箭头在原点，没有结果 | 没有长度的箭头有方向吗
+ml-embeddings/where-from | how did cat and dog get their places | are the arrows chosen by hand || 每个词的位置是有人写下来的吗 | 训练怎么安排词的位置
+ml-embeddings/how-many-numbers | how many dimensions does a real word vector have | would three numbers be better than two || 每个词只有两个数，不会太少吗 | GPT 里一个词的一串数有多长
+ml-embeddings/turning-round | what happens to the cosine during a full turn | why do the two curves have the shape of a wave || 箭头转动时曲线像波浪 | 转到多少度余弦最大
+ml-embeddings/find-differing | how can the closest word by direction and by distance be different | should I use a very short arrow for the experiment || 余弦说是狗，距离要说别的词 | 我需要让两个答案不同的箭头
+ml-embeddings/use-of-embeddings | how do recommendations use embeddings | what is it good for to compare words like this || 谷歌搜索用嵌入吗 | 人们用嵌入做什么东西
+ml-attention/what-is-attention | how does one word take in information from another | why is attention useful for language || 用一句话说说注意力做什么 | 词之间的蓝线表示什么
+ml-attention/what-is-qkv | what role does the key play | why does each word have three pairs of numbers || 查询、键、值分别是什么 | K 是标签、V 是内容吗
+ml-attention/what-is-softmax | how are the scores turned into percentages | why is a share never zero || 为什么两份正好凑成一整份 | 67% 和 33% 是怎么算的
+ml-attention/why-root | the dot product was 1 but the table says 0.707 | why are the scores made smaller before softmax || 没有根号会出什么问题 | 为什么除以 √2 而不是 2
+ml-attention/later-words | why may a word not see the words after it | what happens when I hide later words || 为什么对词 1 遮住词 2 | “后面的词”这个开关是做什么的
+ml-attention/own-word | the thick line goes back to the same word | is it useful that a word looks at itself || 词可以关注自己吗 | 词 1 把最大的份额给了自己
+ml-attention/mixed-result | what does the word take away after all of this | how do 67 % and 33 % lead to the result || (1.66, 2.66) 代表什么 | 两个内容是怎么合在一起的
+ml-attention/explains-model | does a thick line prove that this word was important | is attention a good explanation of the model || 注意力的份额能说明回答的理由吗 | 从这些线能看出模型怎么想吗
+ml-attention/towards-other | what must I enter so that word 2 gets 90 % | how can I turn the question towards the other word || 词 2 应该超过 90%，可是没有 | 问题填什么数它才会看词 2
+ml-attention/real-attention | what is multi-head attention | how long can the text be in a real model || 真正的模型有几个注意力头 | GPT 会把每个词和所有词比较吗
+ml-transformers/what-is-transformer | what parts does a transformer block have | how many layers does a big model stack || 能通俗地介绍一下 transformer 吗 | GPT 就是很多个这样的模块吗
+ml-transformers/why-position | what is a position encoding | would the model mix up the order of the words || “狗咬人”和“人咬狗”它怎么区分 | 为什么给词的位置加上数
+ml-transformers/why-add | why does each part add something and not replace the word | the input is carried past the attention part, why || 旧的内容留着不丢，是为了什么 | 没有残差会丢掉什么
+ml-transformers/what-is-even | the values are rescaled after the second step, what for | why should the numbers have mean 0 || 归一化对两个数做了什么 | 层归一化有必要吗
+ml-transformers/small-network | why is there a small network after attention | why do negative numbers become 0 there || 前馈这一步发生什么 | 小网络是分别处理每个词的吗
+ml-transformers/ends-same | I tried many inputs and saw just two results | both words are at (−1, 1) in the end || 最后又是 (−1, 1)，怎么改都一样 | 我的两个词最后的数为什么完全相同
+ml-transformers/word-as-point | how should I picture a word in this diagram | which point belongs to word 1 || 有蓝点和粉点的图怎么看 | 点之间的箭头是什么意思
+ml-transformers/does-it-learn | could this block write a text | does this small model understand language || 拿它当聊天机器人用行不行 | 模块知道词的意思吗
+ml-transformers/both-ends | I have recorded one end, what now | must the first number be larger than the second || 这次词 1 要停在 (1, −1) | 什么输入会得到另一种结局
+ml-transformers/from-block-to-word | how does a transformer predict the next word | where do the words come from in the end || 两个数怎么变成下一个词 | 最后一个模块之后模型做什么
+ml-inference/what-is-temperature | why does a high temperature give more surprising words | should I use a low temperature for facts || 温度低回答会很死板吗 | 温度 2 对柱子有什么影响
+ml-inference/what-is-score-here | what do the scores in the table mean | a word has minus one, how can that be || model 是 2 分、learn 是 1 分，谁定的 | 分数是怎么变成概率的
+ml-inference/black-mark | why was a less likely word chosen | how does the strip decide which word comes next || 长条上的标记代表什么 | 为什么选中了概率小的词
+ml-inference/start-number | playing it twice gives an identical text | which control changes the luck of the draw || 以后还能重现一模一样的抽取吗 | 怎样得到别的随机的词
+ml-inference/answers-differ | yesterday the chatbot said something else | can one question have many answers || 同一个问题，回复不同，为什么 | 回答是由偶然决定的吗
+ml-inference/does-it-learn-now | does it remember what I told it | does the model still learn when it answers || 我和它聊天时模型会变好吗 | 训练和推理有什么不同
+ml-inference/when-stops | why did the text stop after two words | what does the word "end" do || 抽到“结束”会发生什么 | 回复有时为什么这么短
+ml-inference/scores-shift | the bars look different at the second draw | does the word before influence the next one || 第一个词之后概率就不同了 | 刚写的词会改变后面的分数吗
+ml-inference/two-settings | help, my best word only has 80 % | I can't push the best word below 50 % || 最好的词要超过 95%，怎么做 | 一次高于 95%、一次低于 50%，温度各是多少
+ml-inference/is-likely-true | the bar for this word is highest, so is it the truth | why does AI sometimes make things up || 可能性大就等于真的吗 | 聊天机器人为什么告诉我错误的事实
+ml-rag/what-is-rag | what does the assistant do before it answers | why put notes next to the question || “先检索再生成”说的是什么 | 助手查资料分哪几步
+ml-rag/what-is-score | what does the 2 in the circle mean | how are the three notes sorted || 注意力那份资料为什么得 2 分 | 它怎么数出哪份资料最合适
+ml-rag/one-or-two | what is better, one source or two | when does a second source help || 该允许一个还是两个来源 | 我允许两个来源，只得到一个
+ml-rag/no-answer | the page replies that it has nothing for me | which questions can the notes answer || 它说没有关于我问题的资料 | 为什么它答不了天气的问题
+ml-rag/wrong-note | why was a note about memory found for a dance program | the note doesn't fit my question at all || 我问的是别的事，它却找到了资料 | “program”为什么也算命中
+ml-rag/by-meaning | how can a search understand what I mean | why isn't a similar word found || 没有完全相同的词也能找到吗 | 用嵌入能让查找更好吗
+ml-rag/is-it-a-model | is there a language model behind the answer | why does the answer quote the note word for word || 这一页的回答是谁写的 | 我的问题会被发到服务器吗
+ml-rag/sources-enough | a cited reply can still be nonsense, can't it | should I check the source myself || 它给出了来源，我就可以相信吗 | 如果来源本身是错的呢
+ml-rag/two-and-none | how do I ask something that uses two notes | what question finds no source at all || 一个问题有两个来源、一个没有，怎么做 | 用哪些词能同时找到两份资料
+ml-rag/where-used | when would a company use RAG | is RAG useful for news || RAG 适合用来做什么 | 公司的帮助页面是这样工作的吗
+ml-evaluation/four-boxes | I see a table with two rows and two columns of counts | the model cried wolf, how is that called || 误报和漏掉有什么不同 | “说是，对”数的是什么
+ml-evaluation/what-is-precision | of everything it flagged, what part was justified | why can't the precision be calculated here || 精确率是说“是”说对了多少吗 | 精确率是 50%，这告诉我什么
+ml-evaluation/what-is-recall | how many of the real cases did the model find | why does recall go down with a higher limit || 召回率是说真正的案例找到多少吗 | 我提高门槛后召回率下降了
+ml-evaluation/best-limit | how should I set the limit | which is worse, a miss or a false alarm || 门槛总该是 50% 吗 | 查病的时候门槛该低一些吗
+ml-evaluation/three-groups | what do I use between practice and the final exam | why must the exam cases stay separate || 练习、预演和考试案例各有什么用 | 为什么不用学过的案例来测试
+ml-evaluation/case-in-both | what is a data leak | why is the result too good if a case was seen before || 一个案例既在练习又在考试里，算作弊吗 | 为什么出现两组都有的警告
+ml-evaluation/world-changes | after some months the predictions got poor | reality moved on but the model did not || 正确答案变了，模型现在就错了 | 过一段时间要重新测试模型吗
+ml-evaluation/percent-honest | can I believe the percentages the model gives | how do I measure whether its percentages are sensible || 它说 70%，十次里会对七次吗 | 百分比的均方误差是做什么的
+ml-evaluation/two-limits | at which limit is there no false alarm | how do I get the two records for the goal || 门槛在哪里才不会漏掉 | 一次没有误报，一次没有漏掉
+ml-evaluation/few-cases | is a test with three cases reliable | why are there so few cases || 考试只有三个案例，靠得住吗 | 真正的测试用多少个例子

@@ -36,7 +36,7 @@ test('statistics: typed numbers reach the goal, survive a reload, and nonsense i
 });
 test('old addresses open the units, older progress and settings are kept, and the first pages are still there',async({page})=>{
  await page.goto('/settings');await page.evaluate(()=>{const l=(step:number)=>({step,prediction:step>2,observed:step>3,practice:step>4,check:step>4,completed:false});localStorage.setItem('vibelearning.learning-progress.v1',JSON.stringify({version:2,mode:'guided',lessons:{cs:l(0),physics:l(0),mathFunctions:l(0),mathDerivatives:l(3),mathIntegrals:l(0)}}));
-  localStorage.setItem('vibelearning.math.foundations.v1',JSON.stringify({x:4,y:2,u:3,v:1,a:1,b:1,c:0,d:1,p:.5,samples:[1,2,3,4]}));});
+  localStorage.setItem('vibelearning.math.foundations.v1',JSON.stringify({version:1,state:{x:4,y:2,u:3,v:1,a:1,b:1,c:0,d:1,p:.5,samples:[1,2,3,4]}}));});
  await page.goto('/?demo=local&lab=math&topic=math-derivatives');await expect(page).toHaveURL(/\/interactive\/math-derivatives$/);await expect(page.locator(where)).toContainText('Step 3 of 7');
  await openAt(page,'interactive/math-vectors','explore',['intro','predict']);await expect(page.locator('.u-main').getByRole('slider',{name:/^Arrow 1, to the right/})).toHaveValue('4');
  await page.goto('/?demo=local&lab=math&course=math-surfaces&topic=math-surfaces&open=lab');await expect(page.getByTestId('unified-journey')).toBeVisible();

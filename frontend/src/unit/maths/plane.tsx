@@ -33,8 +33,8 @@ export function named<P extends object>(like:P,limits:Partial<Record<keyof P,rea
  const names=Object.keys(lists) as (keyof P)[],read=numbers(Object.fromEntries(Object.entries(like).filter(([k])=>!names.includes(k as keyof P))) as Record<string,number>,limits as Record<string,readonly [number,number]>);
  return (v:unknown):P|null=>{const n=read(v);if(!n)return null;const o=v as P,out={...n} as unknown as P;for(const k of names){if(!lists[k]!.includes(o[k] as string))return null;out[k]=o[k];}return out;};
 }
-/** Settings from the page a unit had before. */
-export function earlier<R>(key:string,read:(raw:unknown)=>R):R|null{try{const raw=localStorage.getItem(key);return raw===null?null:read(JSON.parse(raw));}catch{return null;}}
+/** Settings from the page a unit had before. Most of those pages wrapped them as {version, state}. */
+export function earlier<R>(key:string,read:(raw:unknown)=>R):R|null{try{const raw=localStorage.getItem(key);if(raw===null)return null;const v=JSON.parse(raw) as {version?:unknown;state?:unknown}|null;return read(v&&typeof v==='object'&&Object.keys(v).sort().join()==='state,version'&&v.version===1?v.state:v);}catch{return null;}}
 
 type Height=(x:number,y:number)=>number;
 /** Lines of equal height on a square grid, joined straight inside each cell. */

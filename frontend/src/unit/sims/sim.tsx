@@ -21,7 +21,7 @@ export interface SimSpec<P> extends ExperimentText {
  examples:readonly {id:string;name:Localized;p:P}[];knobs:readonly Knob<P>[];/** Shown at first in the explore step; the rest is behind “More settings”. */
  picture:{label:Localized;ratio?:number;minHeight?:number;maxHeight?:number;legend:(show:ReadonlySet<string>,lab:boolean)=>{id:string;text:Localized;color:string}[]};
  Scene:ComponentType<SceneProps<P>&StageSize>;shows:readonly {id:string;name:Localized;off?:boolean}[];
- /** Length of the playback and how to write a moment of it. */span:(p:P)=>number;frames?:number;pace?:number|((p:P)=>number);when:(t:number,p:P)=>Localized;whole?:boolean;/** A moment worth jumping to. */jump?:(p:P)=>{t:number;name:Localized}|null;
+ /** Length of the playback and how to write a moment of it. */span:(p:P)=>number;frames?:number|((p:P)=>number);pace?:number|((p:P)=>number);when:(t:number,p:P)=>Localized;whole?:boolean;/** A moment worth jumping to. */jump?:(p:P)=>{t:number;name:Localized}|null;
  say:(p:P,t:number)=>Localized;readings:(p:P,t:number)=>Reading[];/** What “Compare” lists. */facts:(p:P)=>Reading[];
  /** Extra controls, such as the editor of the field regions. */Editor?:ComponentType<{p:P;change:(p:P)=>void}>;Graph?:ComponentType<{p:P;t:number;change:(p:P)=>void}>;/** The picture starts at its end, with everything in place; “Play” shows how it came about. */settled?:boolean;/** Points in the picture can be picked. */direct?:boolean;Why:ComponentType;/** A steady picture for the first page. */first:number;/** The list of videos only accepts a complete set of numbers. */videoFacts?:UnitModule['videoFacts'];
  trial:{start:P;knobs:readonly string[];goal:Localized;columns:readonly Localized[];row:(p:P)=>(string|Localized)[];done:(rows:readonly P[])=>boolean;say:(p:P)=>Localized};
@@ -33,7 +33,7 @@ function Knobs<P>({list,p,change}:{list:readonly Knob<P>[];p:P;change:(p:P)=>voi
  return <ControlPanel>{list.map(k=>k.options?<Segmented key={k.id} label={loc(k.name)} options={k.options.map(([id,n])=>({id,label:loc(n)}))} value={k.pick(p)} onPick={v=>change(k.choose(p,v))}/>:<Slider key={k.id} label={loc(k.name)} value={Number(k.get(p).toPrecision(10))} min={k.min} max={k.max} step={k.step} format={{unit:k.unit,digits:4}} onChange={v=>change(k.put(p,v))}/>)}</ControlPanel>;
 }
 function usePlay<P>(spec:SimSpec<P>,p:P,onUse?:()=>void){
- const n=spec.frames??120,rest=spec.settled?n:0,[frame,setFrame]=useState(rest),span=spec.span(p),t=spec.whole?Math.round(span*frame/n):span*frame/n,go=useCallback((f:number)=>{setFrame(f);onUse?.();},[onUse]);
+ const n=typeof spec.frames==='function'?Math.max(1,spec.frames(p)):spec.frames??120,rest=spec.settled?Infinity:0,[at,setFrame]=useState(rest),/** The end stays the end when a setting makes the playback longer. */frame=Math.min(n,at),span=spec.span(p),t=spec.whole?Math.round(span*frame/n):span*frame/n,go=useCallback((f:number)=>{setFrame(spec.settled&&f>=n?Infinity:f);onUse?.();},[onUse,spec,n]);
  return {t,frame,n,go,seek:(at:number)=>go(Math.min(n,Math.ceil(at/span*n-1e-9))),rewind:()=>setFrame(rest)};
 }
 function Picture<P>({spec,text,...scene}:{spec:SimSpec<P>;/** The same in words. */text?:Localized}&SceneProps<P>){
@@ -71,7 +71,7 @@ export function simModule<P extends object>(spec:SimSpec<P>):UnitModule{
   const lab=<LabWorkbench goal={loc(spec.trial.goal)} done={spec.trial.done(l.rows)} bench={<Watch spec={spec} play={shot} p={l.setup} show={shown} kept={null} zoom={1} lab change={spec.Editor||spec.direct?changeLab:undefined}/>}
    controls={<><Knobs list={spec.knobs.filter(k=>spec.trial.knobs.includes(k.id))} p={l.setup} change={changeLab}/>{alert(wrongLab)}{spec.Editor&&<spec.Editor p={l.setup} change={changeLab}/>}</>} readings={<><Readout items={words(spec.readings(l.setup,shot.t))}/><p data-say aria-live="polite">{loc(spec.trial.say(l.setup))}</p></>}
    onRecord={()=>{trial.set({...l,rows:[...l.rows,l.setup].slice(-20)});touch();}} columns={spec.trial.columns.map(loc)} rows={l.rows.map((r,i)=>({id:String(i),cells:spec.trial.row(r).map(c=>isText(c)?loc(c):c)}))} conclusion={l.note} onConclusion={note=>trial.set({...l,note})} history={trial}/>;
-  const first=<Picture spec={spec} p={spec.start} t={spec.first*spec.span(spec.start)} show={shown} kept={null} zoom={1} lab={false}/>,why=<Used onUse={touch} box={box}><Why/></Used>;
+  const first=<Picture spec={spec} p={spec.start} t={spec.whole?Math.round(spec.first*spec.span(spec.start)):spec.first*spec.span(spec.start)} show={shown} kept={null} zoom={1} lab={false}/>,why=<Used onUse={touch} box={box}><Why/></Used>;
   const now=inLab?l.setup:p,at=inLab?shot.t:play.t,facts=Object.fromEntries(spec.readings(now,at).map((r):[string,Scalar]=>[r.id,written(r,loc)]));
   return {view:(s:Step)=>{switch(s.kind){case 'intro':return first;case 'explore':return bench;case 'explain':return why;case 'lab':return lab;default:return null;}},facts,
    explain:s=>{const list=spec.readings(now,at).map(r=>`${loc(r.label)}${lang==='zh-CN'?'：':': '}${written(r,loc)}`).join(lang==='zh-CN'?'；':'; ');return s.kind==='explore'?`${loc(spec.say(p,play.t))} ${list}${lang==='zh-CN'?'。':'.'}`:s.kind==='lab'?`${loc(spec.trial.say(l.setup))} ${list}${lang==='zh-CN'?'。':'.'}`:s.kind==='explain'?spoken(box.current):null;},
