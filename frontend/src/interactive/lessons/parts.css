@@ -8,3 +8,6 @@
 .lp .lp-visual:empty{display:none}
 .lp .lp-summary p,.lp .lp-visual .ip-source,.lp .lp-visual code{color:var(--text)}
 .lp .lp-visual .ip-source{overflow-x:auto;max-width:100%}
+/* Each instruction stands above its own row, so that twelve cycles fit on a phone. */
+.lp .lp-table.ip-pipe{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:1px}.lp .lp-table.ip-pipe caption{text-align:left;font-weight:600}.lp .lp-table.ip-pipe :is(th,td){padding:4px 0;text-align:center;font-size:14px;letter-spacing:-.02em;border:0;overflow-wrap:normal}.lp .lp-table.ip-pipe tbody th{padding-top:8px;text-align:left}
+.lp .lp-table.ip-pipe td[data-stage]{background:var(--surface-2);border-radius:4px}.lp .lp-table.ip-pipe td[data-stage=EX]{background:var(--accent-soft,var(--surface-2))}.lp .lp-table.ip-pipe td[data-stage=stall]{background:none;color:var(--danger)}
