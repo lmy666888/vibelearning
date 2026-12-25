@@ -566,6 +566,114 @@
    "tags": [
     "experiment"
    ]
+  },
+  "pl-evaluation-strategy": {
+   "line": {
+    "en": "See when a function really computes its arguments.",
+    "zh-CN": "看看函数到底什么时候才去计算参数。"
+   },
+   "level": "core",
+   "minutes": 10,
+   "tags": []
+  },
+  "pl-stack-heap": {
+   "line": {
+    "en": "Watch calls come and go while objects stay.",
+    "zh-CN": "看函数调用来了又走，而对象留了下来。"
+   },
+   "level": "core",
+   "minutes": 10,
+   "tags": []
+  },
+  "pl-garbage-collection": {
+   "line": {
+    "en": "Cut references and see which objects get cleaned up.",
+    "zh-CN": "断开引用，看看哪些对象会被清理。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
+  },
+  "pl-dynamic-dispatch": {
+   "line": {
+    "en": "Find out which version of a method really runs.",
+    "zh-CN": "弄清楚到底运行的是哪个版本的方法。"
+   },
+   "level": "core",
+   "minutes": 10,
+   "tags": []
+  },
+  "compilers-lexer": {
+   "line": {
+    "en": "Watch a text being cut into words, one character at a time.",
+    "zh-CN": "看一段文字怎么被逐个字符地切成“词”。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "compilers-parser": {
+   "line": {
+    "en": "Turn a row of numbers and signs into a tree.",
+    "zh-CN": "把一排数字和符号变成一棵树。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "compilers-ir": {
+   "line": {
+    "en": "Break one long formula into tiny steps.",
+    "zh-CN": "把一个长算式拆成一个个小步骤。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "opt-fold-dead-code": {
+   "line": {
+    "en": "Make a program shorter without changing its answer.",
+    "zh-CN": "让程序变短，但结果不变。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
+  },
+  "opt-register-allocation": {
+   "line": {
+    "en": "Fit many values into a few fast places.",
+    "zh-CN": "把很多值放进少数几个快速位置。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "toc-subset-construction": {
+   "line": {
+    "en": "Turn a machine that guesses into one that never has to.",
+    "zh-CN": "把一台会“猜”的机器变成不用猜的机器。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "toc-turing-machine": {
+   "line": {
+    "en": "Run the simplest computer there is.",
+    "zh-CN": "运行一台最简单的计算机。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "toc-halting": {
+   "line": {
+    "en": "Meet a question that no program can answer.",
+    "zh-CN": "认识一个任何程序都回答不了的问题。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

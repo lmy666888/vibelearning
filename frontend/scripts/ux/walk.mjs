@@ -25,8 +25,11 @@ async function lab(page,at,info){
 }
 /** Units on the new page: their steps are read from the unit files, and each is opened as if the ones before it had been done. */
 const DATA=new URL('../../src/unit/units/',import.meta.url),UNITS=Object.fromEntries(readdirSync(DATA).filter(f=>f.endsWith('Data.ts')).map(f=>{const t=readFileSync(new URL(f,DATA),'utf8');return [t.match(/version:1,id:'([^']+)'/)[1],[...t.matchAll(/\{id:'([a-z-]+)',kind:'([a-z]+)'/g)].map(m=>({id:m[1],kind:m[2]}))];}));
+/** Units made from an older lesson have one step of each kind their path asks for. */
+const json=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8')),PATHS=json('../../../shared/path-templates.json'),CARDS=json('../../../shared/catalog-copy.json').units;
+const stepsOf=c=>UNITS[c.id]??PATHS.templates[PATHS.assign.content[c.id]??PATHS.assign.topics[`${c.subject}/${c.topic}`]??PATHS.assign.subjects[c.subject]??PATHS.assign.default].steps.filter(k=>k!=='code').map(k=>({id:k,kind:k}));
 async function unit(page,c,at,info){
- const steps=UNITS[c.id];info.steps=steps.map(s=>s.kind);info.features=['steps','hint','feedback','remedy','free-mode','tutor','about','menu'];
+ const steps=stepsOf(c);info.steps=steps.map(s=>s.kind);info.features=['steps','hint','feedback','remedy','free-mode','tutor','about','menu'];
  const open=async(id,more={})=>{await page.evaluate(([id,s])=>localStorage.setItem('vibelearning.unit-progress.v1',JSON.stringify({v:1,units:{[id]:s}})),[c.id,{at:id,visited:steps.map(s=>s.id),skipped:[],remedied:[],guesses:{},touched:[],finished:[],ladder:{level:0,misses:0,done:false},answers:{},done:false,changed:1,...more}]);await page.reload();await page.locator('.u-card').waitFor();await page.waitForTimeout(400);await settle(page);};
  const tool=n=>page.locator('.u-tool').filter({hasText:n});
  await page.locator('.u-shell').waitFor();
@@ -73,4 +76,4 @@ async function activity(page,at,info){
   if(s===4)await answer('practice');
  }
 }
-export async function walk(page,c,at){const info={};await (UNITS[c.id]?(p,a,f)=>unit(p,c,a,f):c.player==='lesson'?lesson:c.player==='lab'?lab:activity)(page,at,info);return info;}
+export async function walk(page,c,at){const info={};await (CARDS[c.id]?(p,a,f)=>unit(p,c,a,f):c.player==='lesson'?lesson:c.player==='lab'?lab:activity)(page,at,info);return info;}

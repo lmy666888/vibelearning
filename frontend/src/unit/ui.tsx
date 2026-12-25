@@ -2,6 +2,7 @@ import {useEffect,useId,useRef,useState,type KeyboardEvent,type ReactNode} from 
 import {useSay} from '../pages/ui';
 import {formatValue,shuffled,type FormatOptions} from './format';
 import type {Ladder} from './ladder';
+import {rich} from './rich';
 import type {StepKind} from './contract';
 import type {PathState} from './path';
 import type {TutorReply} from './tutor';
@@ -78,8 +79,8 @@ export interface TutorTurn {id:number;question:string;reply:TutorReply}
 /** Questions about the current page. Every answer says where it comes from, and an unsure match asks back instead of guessing. */
 export function AiTutorPanel({suggestions,turns,onPick,onAsk,note}:{suggestions:{id:string;text:string}[];turns:TutorTurn[];onPick:(id:string,text:string)=>void;onAsk:(text:string)=>void;note:string}){
  const {say}=useSay(),[text,setText]=useState(''),id=useId(),from={lesson:say('From this lesson','来自本课讲解'),state:say('Worked out from this page','根据当前页面状态计算'),ai:say('Written by AI','AI 生成')};
- const options=(items:{id:string;text:string}[])=><ul className="u-ask-options">{items.map(s=><li key={s.id}><button className="u-button" onClick={()=>onPick(s.id,s.text)}>{s.text}</button></li>)}</ul>;
- return <div className="u-tutor"><div className="u-turns" role="log">{turns.map(t=><div key={t.id}><p className="u-asked">{t.question}</p>{t.reply.kind==='answer'?<div className="u-reply"><p>{t.reply.text}</p><small>{from[t.reply.source]}</small></div>
+ const options=(items:{id:string;text:string}[])=><ul className="u-ask-options">{items.map(s=><li key={s.id}><button className="u-button" onClick={()=>onPick(s.id,s.text)}>{rich(s.text)}</button></li>)}</ul>;
+ return <div className="u-tutor"><div className="u-turns" role="log">{turns.map(t=><div key={t.id}><p className="u-asked">{t.question}</p>{t.reply.kind==='answer'?<div className="u-reply"><p>{rich(t.reply.text)}</p><small>{from[t.reply.source]}</small></div>
    :t.reply.kind==='candidates'?<div className="u-reply"><p>{say('Did you mean one of these?','你是不是想问：')}</p>{options(t.reply.items.map(i=>({id:i.id,text:i.question})))}</div>
    :<div className="u-reply"><p>{say('This lesson has no answer to that yet. Try one of the questions below, or use other words.','本课还没有这个问题的答案。可以换个说法，或点下面的问题。')}</p></div>}</div>)}</div>
   <section><h3>{say('Questions for this step','这一步常见的问题')}</h3>{options(suggestions)}</section>
@@ -99,7 +100,7 @@ export function Timeline({frame,frames,onFrame,caption,pace=900,count}:{frame:nu
  const {say}=useSay(),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState<'0.5'|'1'|'2'>('1'),last=frames-1,on=playing&&frame<last;
  useEffect(()=>{if(!on)return;const t=setTimeout(()=>onFrame(frame+1),pace/+speed);return()=>clearTimeout(t);},[on,frame,speed,pace,onFrame]);
  return <section className="u-timeline" aria-label={say('Playback','播放')}><p aria-live={on?'off':'polite'}>{caption}</p>
-  <div className="u-row"><button className="u-iconbtn" disabled={!frame} onClick={()=>{setPlaying(false);onFrame(frame-1);}} aria-label={say('Previous moment','上一个动作')}><Icon name="back"/></button><button className="u-button" onClick={()=>{if(frame>=last)onFrame(0);setPlaying(!on);}}><Icon name={on?'pause':'play'}/>{on?say('Pause','暂停'):say('Play','播放')}</button><button className="u-iconbtn" disabled={frame>=last} onClick={()=>{setPlaying(false);onFrame(frame+1);}} aria-label={say('Next moment','下一个动作')}><Icon name="next"/></button>
+  <div className="u-row"><button className="u-iconbtn" disabled={!frame} onClick={()=>{setPlaying(false);onFrame(frame-1);}} aria-label={say('Previous moment','上一个动作')}><Icon name="back"/></button><button className="u-button" data-play onClick={()=>{if(frame>=last)onFrame(0);setPlaying(!on);}}><Icon name={on?'pause':'play'}/>{on?say('Pause','暂停'):say('Play','播放')}</button><button className="u-iconbtn" disabled={frame>=last} onClick={()=>{setPlaying(false);onFrame(frame+1);}} aria-label={say('Next moment','下一个动作')}><Icon name="next"/></button>
    <button className="u-button" onClick={()=>setSpeed(speed==='1'?'2':speed==='2'?'0.5':'1')} aria-label={say(`Speed: ${speed} times`,`速度：${speed} 倍`)}>{speed}×</button><span className="u-count">{count??`${frame+1} / ${frames}`}</span></div>
   <input aria-label={say('Timeline','时间轴')} aria-valuetext={say(`Moment ${frame+1} of ${frames}`,`第 ${frame+1} 个动作，共 ${frames} 个`)} type="range" min={0} max={last} value={frame} onChange={e=>{setPlaying(false);onFrame(Number(e.target.value));}}/></section>;
 }
@@ -111,8 +112,8 @@ export function Goals({items}:{items:string[]}){const {say}=useSay();return <sec
 export function PredictQuestion({prompt,choices:given,value,onPick,result,locked=false}:{prompt:string;choices:{id:string;label:string}[];value:string|null;onPick:(id:string)=>void;result?:'correct'|'wrong'|null;locked?:boolean}){
  const id=useId(),group=useRef<HTMLDivElement>(null),choices=shuffled(given);
  const move=(d:number)=>{const i=choices.findIndex(c=>c.id===value),n=(i+d+choices.length)%choices.length;onPick(choices[n].id);group.current?.querySelectorAll<HTMLElement>('[role=radio]')[n]?.focus();};
- return <div className="u-question"><p id={id} className="u-prompt">{prompt}</p><div role="radiogroup" aria-labelledby={id} ref={group} onKeyDown={e=>{if(locked)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();move(-1);}}}>
-  {choices.map((c,i)=>{const on=c.id===value;return <button key={c.id} role="radio" aria-checked={on} tabIndex={on||!value&&i===0?0:-1} disabled={locked&&!on} data-result={on&&result?result:undefined} onClick={()=>{if(!locked)onPick(c.id);}}><i aria-hidden="true">{on&&result?(result==='correct'?'✓':'✗'):''}</i><span>{c.label}</span></button>;})}
+ return <div className="u-question"><p id={id} className="u-prompt">{rich(prompt)}</p><div role="radiogroup" aria-labelledby={id} ref={group} onKeyDown={e=>{if(locked)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();move(-1);}}}>
+  {choices.map((c,i)=>{const on=c.id===value;return <button key={c.id} role="radio" aria-checked={on} tabIndex={on||!value&&i===0?0:-1} disabled={locked&&!on} data-result={on&&result?result:undefined} onClick={()=>{if(!locked)onPick(c.id);}}><i aria-hidden="true">{on&&result?(result==='correct'?'✓':'✗'):''}</i><span>{rich(c.label)}</span></button>;})}
  </div></div>;
 }
 export function Feedback({tone,title,children}:{tone:'correct'|'wrong'|'note';title:string;children?:ReactNode}){return <section className="u-feedback" data-tone={tone} role="status"><h3><span aria-hidden="true">{tone==='correct'?'✓':tone==='wrong'?'✗':'→'}</span> {title}</h3>{children}</section>;}
@@ -142,7 +143,7 @@ export function Readout({items}:{items:{id:string;label:string;value:number|stri
 /** One hint at a time; the whole solution only after the last one. */
 export function HintLadder({hints,solution,shown,onMore}:{hints:string[];solution:string;/** 1 = the first hint; hints.length+1 = the solution. */shown:number;onMore:()=>void}){
  const {say}=useSay(),full=shown>hints.length;
- return <section className="u-hints" aria-label={say('Hints','提示')} aria-live="polite">{hints.slice(0,shown).map((h,i)=><p key={i}><b>{say(`Hint ${i+1} of ${hints.length}`,`提示 ${i+1} / ${hints.length}`)}</b> {h}</p>)}{full&&<p className="u-solution"><b>{say('Full solution','完整解答')}</b> {solution}</p>}
+ return <section className="u-hints" aria-label={say('Hints','提示')} aria-live="polite">{hints.slice(0,shown).map((h,i)=><p key={i}><b>{say(`Hint ${i+1} of ${hints.length}`,`提示 ${i+1} / ${hints.length}`)}</b> {rich(h)}</p>)}{full&&<p className="u-solution"><b>{say('Full solution','完整解答')}</b> {rich(solution)}</p>}
   {!full&&<button className="u-button" onClick={onMore}>{shown<hints.length?say('Another hint','再给一点提示'):say('Show the full solution','看完整解答')}</button>}</section>;
 }
 export function PracticeLadder({ladder,levels,children}:{ladder:Ladder;levels:string[];children:ReactNode}){
@@ -166,7 +167,7 @@ export function LabWorkbench({goal,done,bench,controls,readings,onRecord,columns
 
 export function Recap({learned,review,again,resources,more}:{learned:string[];review:{when:string;why:string};/** Steps worth another look, with the reason. */again?:{id:string;title:string;why:string;onOpen:()=>void}[];resources?:{title:string;href:string;kind:string}[];more?:ReactNode}){
  const {say}=useSay();
- return <div className="u-summary"><ul className="u-learned">{learned.map(l=><li key={l}>{l}</li>)}</ul>
+ return <div className="u-summary"><ul className="u-learned">{learned.map(l=><li key={l}>{rich(l)}</li>)}</ul>
   <section className="u-review"><h3>{say('Added to your review','已加入复习')}</h3><p><b>{review.when}</b> {review.why}</p></section>
   {again&&again.length>0&&<section><h3>{say('Worth another look','值得再看看')}</h3><ul className="u-again">{again.map(a=><li key={a.id}><button onClick={a.onOpen}><b>{a.title}</b><span>{a.why}</span></button></li>)}</ul></section>}
   {(resources&&resources.length>0||more)&&<details className="u-more"><summary>{say('More on this','延伸资源')}</summary>{resources&&<ul>{resources.map(r=><li key={r.href}><a href={r.href} {...(/^https:/.test(r.href)?{target:'_blank',rel:'noopener noreferrer'}:{})}>{r.title}<small>{r.kind}</small></a></li>)}</ul>}{more}</details>}</div>;

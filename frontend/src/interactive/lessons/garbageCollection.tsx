@@ -35,7 +35,7 @@ function ExploreStage({lang}:StageProps){
  const zh=lang==='zh-CN',[collector,setCollector]=useState<Collector>('mark-sweep'),[cuts,setCuts]=useState<Cut[]>([]);
  const r=useMemo(()=>collect(collector,cuts),[collector,cuts]),toggle=(c:Cut)=>setCuts(x=>x.some(y=>key(y)===key(c))?x.filter(y=>key(y)!==key(c)):[...x,c]);
  const on=(c:Cut)=>cuts.some(y=>key(y)===key(c));
- return <><Visual><Graph spec={r.spec} label={zh?'堆的引用图':'Heap reference graph'} summary={summary(lang,r)}/></Visual>
+ return <><Visual><Graph lang={lang} spec={r.spec} label={zh?'堆的引用图':'Heap reference graph'} summary={summary(lang,r)}/></Visual>
   <Controls label={zh?'回收器与引用':'Collector and references'}>
    <div className="lp-segmented">{(['mark-sweep','refcount'] as const).map(c=><button key={c} aria-pressed={collector===c} onClick={()=>setCollector(c)}>{c==='mark-sweep'?(zh?'标记–清除':'Mark–sweep'):(zh?'引用计数':'Reference counting')}</button>)}</div>
    <p className="lp-detail">{zh?'断开引用（再点一次恢复）：':'Remove a reference (click again to restore):'}</p>
@@ -48,7 +48,7 @@ function GenerationalStage({lang}:StageProps){
  const states=new Map<number,ObjectState>([[A,'old'],...r.promoted.map(n=>[n,'promoted'] as [number,ObjectState]),...r.collected.map(n=>[n,'unreachable'] as [number,ObjectState])]);
  const edges=new Map<string,GraphSpec['edges'][number]['state']>([...r.remembered.map(e=>[`#${e.from}.${e.field}`,'remembered'] as [string,'remembered']),['root:b','cut'],['root:c','cut'],['root:d','cut']]);
  const badges=new Map<number,string>([[A,'old'],...r.promoted.map(n=>[n,'survives → old'] as [number,string]),...r.collected.map(n=>[n,'collected'] as [number,string])]);
- return <><Visual><Graph spec={heapGraphSpec(heap,states,edges,badges)} label={zh?'一次年轻代回收':'A minor collection'} summary={zh?`#${A} 在老年代。年轻代回收只追踪年轻对象：#${r.promoted.join('、#')} 通过记忆集中的引用存活并晋升，#${r.collected.join('、#')} 被回收。`:`#${A} is old. A minor collection traces only young objects: #${r.promoted.join(', #')} survive through the remembered-set reference and are promoted; #${r.collected.join(', #')} are collected.`}/></Visual>
+ return <><Visual><Graph lang={lang} spec={heapGraphSpec(heap,states,edges,badges)} label={zh?'一次年轻代回收':'A minor collection'} summary={zh?`#${A} 在老年代。年轻代回收只追踪年轻对象：#${r.promoted.join('、#')} 通过记忆集中的引用存活并晋升，#${r.collected.join('、#')} 被回收。`:`#${A} is old. A minor collection traces only young objects: #${r.promoted.join(', #')} survive through the remembered-set reference and are promoted; #${r.collected.join(', #')} are collected.`}/></Visual>
   <Controls label={zh?'记忆集':'Remembered set'}><p className="lp-detail">{zh?'虚线橙色边 = 记忆集：老对象指向年轻对象的引用，被当作额外的根。':'Dashed orange edge = remembered set: an old→young reference treated as an extra root.'}</p></Controls></>;
 }
 function ProgramStage({lang}:StageProps){return <Visual><Source code={PROGRAM} label={lang==='zh-CN'?'程序':'Program'}/></Visual>;}
@@ -68,7 +68,7 @@ export const lesson:LessonDef={
    question:{prompt:L('Which of the two objects does reference counting reclaim?','引用计数会回收这两个对象中的哪些？'),choices:predictChoices,answer:ensureChoice(cycle.length===2?'both':cycle.length===1?'one':'neither',predictChoices),
     correct:L('Each object in the cycle is still referenced once by the other, so neither count drops to zero. The cycle leaks.','环里的每个对象都还被对方引用一次，计数都不会降到 0，于是整个环泄漏了。'),
     hint:L('After the variables disappear, how many references point at each object?','变量消失后，每个对象还有几个引用指向它？'),
-    wrong:{both:fb(L('That is what a tracing collector (mark–sweep) does.','那是追踪式回收器（标记–清除）的结果。'),L('Reference counting frees an object only when its count reaches 0; inside a cycle it never does.','引用计数只在计数降到 0 时才释放对象，而环里的计数永远不会降到 0。'),L('Try it in the explore step with “Reference counting” selected.','在探索步骤里选“引用计数”试一试。')),
+    wrong:{both:fb(L('That is what a tracing collector (mark–sweep) does.','那是追踪式回收器（标记–清除）的结果。'),L('Reference counting frees an object only when its count reaches 0; inside a cycle it never does.','引用计数只在计数降到 0 时才释放对象，而环里的计数永远不会降到 0。'),L('In the next step, choose “Reference counting” and try it.','到下一步选“引用计数”试一试。')),
      one:fb(L('The cycle is symmetric.','这个环是对称的。'),L('Both objects keep a count of 1 from each other.','两个对象都因为对方而保持计数 1。'),L('Count incoming arrows for each object.','数一数每个对象有几条指向它的箭头。'))}}},
   {id:'explore',kind:'explore',title:L('Cut references','断开引用'),Stage:ExploreStage,
    body:L('Click a variable to take it off the stack, or a field to set it to null. Switch between collectors.\n\nMark–sweep marks everything reachable from the stack and sweeps the rest. Reference counting frees an object when its count drops to zero.','点击变量把它从栈上移除，或点击字段把它设为 null，并在两种回收器之间切换。\n\n标记–清除从栈出发标记所有可达对象，再清除其余的。引用计数在计数降到 0 时释放对象。')},

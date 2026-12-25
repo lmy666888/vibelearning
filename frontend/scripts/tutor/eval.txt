@@ -61,5 +61,113 @@ line-robot/offset | why does it end up next to the line | why is there still som
 line-robot/find-pull | how can I find the wheel pull | what value should I enter for the pull || 怎么算出轮子的偏转 | 轮子偏转该填什么
 line-robot/order | what order should I set P, I and D in | how do I tune it well || P、I、D 按什么顺序调 | 怎么调才好
 line-robot/two-speeds | why test it at two speeds | why does it fail when it is faster || 为什么要测两种速度 | 为什么更快的时候就失败了
+pl-evaluation-strategy/what-is-argument | what exactly is an argument here | what is x in this function || 参数到底指什么 | 括号里写的那个东西叫什么
+pl-evaluation-strategy/what-is-value-call | how does call-by-value work | is Java call-by-value || 传值调用怎么工作 | Java 用的是传值吗
+pl-evaluation-strategy/what-is-name-call | how does call-by-name work | why does by name repeat the sum || 传名调用怎么工作 | 传名为什么要重复算
+pl-evaluation-strategy/same-answer | will I ever get a different result | why do all three rows show the same result || 会不会算出不一样的结果 | 三种做法为什么答案都一样
+pl-evaluation-strategy/read-the-table | I do not understand the table | what does the cache hits column tell me || 我看不懂这张表 | 缓存命中那一列说明什么
+pl-evaluation-strategy/what-is-thunk | what is that thunk thing | who creates the thunk || 这个 thunk 到底是什么 | thunk 里面装的是什么
+pl-evaluation-strategy/need-vs-name | how is call-by-need different | what is the difference between the last two || 传需求和传名差在哪里 | 后面两种做法有什么不一样
+pl-evaluation-strategy/why-not-always-need | why don't all languages do it the lazy way | what does call-by-need cost || 既然传需求这么好为什么不都用它 | 传需求有什么代价
+pl-evaluation-strategy/unused-argument | is b ever computed | what if the function ignores an argument || b 到底算没算 | 函数不用某个参数会怎么样
+pl-stack-heap/what-is-stack | can you explain what the stack is | how does the stack work || 栈到底是什么东西 | 栈是怎么工作的
+pl-stack-heap/what-is-heap-memory | can you explain what the heap is | is this heap a tree || 堆到底是什么东西 | 这里的堆是一棵树吗
+pl-stack-heap/what-is-frame | what are these frames | where is v stored || 这些帧是什么 | v 存在哪里
+pl-stack-heap/what-is-reference | what is #1 | what does a reference store || #1 指的是什么 | 引用里存的是什么
+pl-stack-heap/what-is-new | what does the word new do | when does the object appear || new 这个词有什么用 | 对象是什么时候出现的
+pl-stack-heap/what-is-escape | what does it mean that an object escapes | why do objects escape || 对象逃逸是怎么回事 | 对象为什么会逃逸
+pl-stack-heap/what-is-dangling | what does dangling mean | why is the pointer bug in C so bad || 悬垂是什么意思 | C 里的那个指针错误是怎么回事
+pl-stack-heap/who-cleans-heap | who frees the objects | when does the heap get cleaned || 对象由谁来释放 | 堆什么时候被清理
+pl-stack-heap/how-deep | how deep can the stack get | what if I recurse for ever || 栈最多能有多深 | 一直递归下去会发生什么
+pl-garbage-collection/what-is-garbage | what is garbage in a program | how do I know an object is garbage || 程序里的垃圾指什么 | 怎么判断一个对象是垃圾
+pl-garbage-collection/leaves-scope | what happens when a goes out of scope | explain out of scope || a 离开作用域之后会怎样 | 讲一下离开作用域
+pl-garbage-collection/what-is-counting | how are references counted | what does rc stand for || 引用是怎么数的 | rc 代表什么
+pl-garbage-collection/what-is-mark-sweep | what are the steps of mark-sweep | how does it mark objects || 标记清除分哪几步 | 它是怎么做标记的
+pl-garbage-collection/why-leak | why does a cycle leak | why can't counting free the ring || 环为什么会漏掉 | 计数为什么释放不了环
+pl-garbage-collection/which-is-better | which of the two should I use | is reference counting better than tracing || 两种里面我该用哪个 | 引用计数比追踪好吗
+pl-garbage-collection/what-is-generation | what does generational mean | why look at young objects first || 分代回收是怎么回事 | 为什么先看年轻的对象
+pl-garbage-collection/what-is-remembered-set | what does the remembered set do | what is the orange edge for || 记忆集有什么用 | 橙色的线是干什么的
+pl-garbage-collection/why-in-that-order | why does freeing d also free c | in which order are they freed || 为什么 d 释放了 c 也跟着释放 | 释放的先后顺序是怎样的
+pl-dynamic-dispatch/what-is-class | can you explain what a class is | what is an object of a class || 类到底是什么 | 对象是怎么从类来的
+pl-dynamic-dispatch/what-is-method | what are methods | how is a method different from a function || 方法到底是什么 | 方法和函数有什么不同
+pl-dynamic-dispatch/what-is-extends | what does Square extends Rect mean | what does a class inherit || Square extends Rect 表示什么 | 子类会继承什么
+pl-dynamic-dispatch/what-is-this | what does the word this mean | what is this inside describe || this 这个词是什么意思 | describe 里面的 this 是谁
+pl-dynamic-dispatch/how-lookup-works | how does it find the right method | what happens if the class has no such method || 它怎么找到对的方法 | 这个类里没有这个方法怎么办
+pl-dynamic-dispatch/what-is-vtable | what is that method table | what is a vtable good for || 这张方法表是什么 | 虚表是干什么用的
+pl-dynamic-dispatch/what-is-override | what does it mean to override a method | what if a subclass has its own version || 覆盖一个方法是什么意思 | 子类写了自己的版本会怎样
+pl-dynamic-dispatch/what-is-static | what does static dispatch mean | is the choice made at compile time || 什么叫静态分派 | 是编译的时候就决定的吗
+pl-dynamic-dispatch/why-not-down | why doesn't it look in Square | does the lookup ever go to a child class || 为什么不去 Square 里找 | 查找会不会往子类走
+compilers-lexer/what-is-token | what are tokens | is a space a token or what is one || 什么叫一个记号 | 哪些东西算记号
+compilers-lexer/what-is-lexer | what is the job of the lexer | what is a lexer good for || 词法分析器的任务是什么 | 要词法分析器干什么
+compilers-lexer/read-pattern | how do I read \d+ | what do these pattern signs mean || \d+ 怎么读 | 模式里的这些符号是什么意思
+compilers-lexer/why-longest | why does the longest match win | why isn't if taken right away || 为什么最长的获胜 | 为什么不马上取 if
+compilers-lexer/when-emit | when is a token finished | how does the lexer know when to stop || 什么时候才算读完一个记号 | 词法分析器怎么知道该停了
+compilers-lexer/why-go-back | why does the lexer go back | what is the problem with 3.x || 词法分析器为什么要退回 | 3.x 有什么问题
+compilers-lexer/what-is-automaton | what is this automaton | why do some circles have two rings || 这个自动机是什么 | 为什么有的圆圈是双圈
+compilers-lexer/keyword-first | why must keywords come first | what happens if two rules match the same length || 关键字为什么要放前面 | 两条规则匹配一样长怎么办
+compilers-lexer/spaces | what does the lexer do with spaces | are blanks ignored || 词法分析器怎么对待空格 | 空格会被忽略吗
+compilers-parser/what-is-grammar | what is this grammar | how do I read expr → term || 这份文法是什么 | expr → term 怎么读
+compilers-parser/what-is-parser | what is the job of a parser | what does parsing produce || 语法分析器的任务是什么 | 解析之后得到什么
+compilers-parser/what-is-syntax-tree | what does this tree show | which part of the tree is computed first || 这棵树表示什么 | 树上哪部分先算
+compilers-parser/what-is-recursive-descent | what is recursive about it | why do the functions call each other || 哪里用到了递归 | 这些函数为什么互相调用
+compilers-parser/next-token | how does the parser choose what to do | why does it only look at one token || 分析器怎么选择下一步 | 为什么只看一个记号
+compilers-parser/brackets | what happens with brackets | how does ( ) change the result || 遇到括号会怎样 | 加了括号结果为什么变了
+compilers-parser/why-multiply-first | why is multiplication done first | how does it know that * comes before + || 为什么先做乘法 | 它怎么知道 * 比 + 先算
+compilers-parser/what-is-associativity | what does associativity mean | why is 8 - 3 - 2 not 7 || 结合性是什么意思 | 8 - 3 - 2 为什么不是 7
+compilers-parser/left-recursion | why can't a rule begin with itself | what goes wrong with expr → expr - term || 规则为什么不能用自己开头 | 写成 expr → expr - term 会出什么问题
+compilers-ir/what-is-tac | what is three-address code good for | what does an instruction look like || 三地址码长什么样 | 三地址码有什么用
+compilers-ir/what-is-ir | what is the intermediate form | why have an intermediate language || 中间形式指的是什么 | 为什么要有中间语言
+compilers-ir/what-is-temporary | what are t1 and t2 | why does the compiler make up names || t1 和 t2 是什么 | 编译器为什么要自己起名字
+compilers-ir/why-one-operator | why is there only one operation in each line | why can't it do the formula at once || 为什么一行只做一个运算 | 为什么不能一次把式子算完
+compilers-ir/value-column | what does the last column mean | what is written in value written || 最后一列是什么意思 | 写入的值那列写的是什么
+compilers-ir/same-twice | why does it calculate a + b two times | isn't computing it again a waste || 为什么 a + b 要算两遍 | 再算一次不是浪费吗
+compilers-ir/which-order | how does it decide the order | why does the left side come first || 顺序是怎么决定的 | 为什么先算左边
+compilers-ir/why-many-languages | why is one form for all languages useful | what is good about being independent of the machine || 所有语言共用一种形式有什么用 | 不依赖机器有什么好处
+compilers-ir/copy-needed | do I need an instruction to read a | why no step for a single variable || 读取 a 需要一条指令吗 | 单个变量为什么没有步骤
+opt-fold-dead-code/what-is-optimization | what does it mean to optimize a program | what is the goal of optimizing || 优化一个程序是什么意思 | 优化的目的是什么
+opt-fold-dead-code/what-is-pass | what are passes | what is one pass || 一遍一遍的是什么 | 这里说的遍指什么
+opt-fold-dead-code/what-is-folding | how does constant folding work | why does 4 * 2 become 8 || 常量折叠怎么做 | 4 * 2 为什么变成 8
+opt-fold-dead-code/what-is-copy-propagation | what is propagating a copy | why is z replaced || 传播复制是什么意思 | z 为什么被换掉了
+opt-fold-dead-code/what-is-reuse | what is reusing equal values | how does it notice the same calculation || 复用相同的值是什么意思 | 它怎么发现同样的计算
+opt-fold-dead-code/is-it-safe | is the answer still correct | could the result change || 结果还正确吗 | 结果会不会被改变
+opt-fold-dead-code/what-is-dead-code | what does dead mean for code | how can code be dead || 代码怎么会是死的 | 死代码指的是什么
+opt-fold-dead-code/why-backwards-dead | why does dead code removal go from the end | why walk backwards || 删除死代码为什么从后面开始 | 为什么要倒着走
+opt-fold-dead-code/does-order-matter | does it matter which pass comes first | why not remove dead code first || 先做哪一遍有区别吗 | 为什么不先删除死代码
+opt-register-allocation/what-is-cpu-register | what are these registers | how many registers does a processor have || 寄存器到底是什么 | 处理器有多少个寄存器
+opt-register-allocation/why-not-memory | why not store all variables in memory | how slow is memory || 为什么不把变量都放内存 | 内存有多慢
+opt-register-allocation/what-is-live | what does it mean that a variable is live | what is in the live column || 变量活跃是什么意思 | 活跃变量那一列是什么
+opt-register-allocation/what-is-the-graph | what does the graph show | why is there a line between a and b || 这张图表示什么 | a 和 b 之间为什么有线
+opt-register-allocation/what-is-colouring | what do the colours mean | why is it called colouring || 这些颜色是什么意思 | 为什么叫着色
+opt-register-allocation/why-set-aside | why is a variable put aside | why does it take variables away first || 为什么把变量先放一边 | 为什么要先拿走变量
+opt-register-allocation/what-is-spill | what does spill mean | what if there are not enough registers || 溢出是什么意思 | 寄存器不够怎么办
+opt-register-allocation/is-it-optimal | is this the best possible solution | does the method always find the fewest || 这是最好的方案吗 | 这个方法一定能用最少的寄存器吗
+opt-register-allocation/why-from-the-end | why is live computed backwards | why begin with the last line || 活跃变量为什么倒着算 | 为什么从最后一行往上算
+toc-subset-construction/what-is-nfa | what is a nondeterministic automaton | what makes it an NFA || 非确定自动机是什么 | NFA 有什么特点
+toc-subset-construction/what-is-dfa | what is a DFA in simple words | how does a DFA differ from an NFA || 用简单的话说 DFA 是什么 | DFA 和 NFA 哪里不同
+toc-subset-construction/what-is-language | what is the language of this machine | which words are accepted || 这台机器的语言是什么 | 哪些词会被接受
+toc-subset-construction/how-guess | how can it guess correctly | does the machine choose at random || 它怎么能猜对 | 机器是随机选的吗
+toc-subset-construction/read-dfa-table | I can't read this table | what does a row of the table mean || 我看不懂这个表格 | 表里的一行代表什么
+toc-subset-construction/why-table-grows | why does the table get so big | why twice as many rows each time || 表格为什么变得这么大 | 为什么每次行数都翻倍
+toc-subset-construction/what-is-subset-construction | how does the subset construction work | how do you turn an NFA into a DFA || 子集构造怎么做 | 怎么把 NFA 变成 DFA
+toc-subset-construction/when-use-which | which one do programs use | where would I use an NFA || 程序里用的是哪一种 | NFA 用在什么地方
+toc-subset-construction/more-power | is an NFA more powerful | can a DFA do everything an NFA can || NFA 是不是更厉害 | NFA 能做的 DFA 都能做吗
+toc-turing-machine/what-is-turing-machine | what is this machine | what does a Turing machine consist of || 这台机器是什么 | 图灵机由什么组成
+toc-turing-machine/who-was-turing | who came up with this machine | tell me about Alan Turing || 是谁想出这台机器的 | 介绍一下艾伦·图灵
+toc-turing-machine/read-a-rule | how does a rule work | how do I read the rule table || 一条规则是怎么起作用的 | 规则表怎么看
+toc-turing-machine/what-is-x-and-y | why are there X and Y on the tape | what do X and Y stand for || 纸带上为什么有 X 和 Y | X 和 Y 代表什么
+toc-turing-machine/when-does-it-stop | when does the machine halt | how do I know it accepted || 机器什么时候停机 | 怎么知道它接受了
+toc-turing-machine/what-is-empty-cell | what is the ␣ symbol | is the tape endless || ␣ 这个符号是什么 | 纸带是无限长的吗
+toc-turing-machine/why-reject | why does aab fail | why is the word not accepted || aab 为什么不行 | 这个词为什么没有被接受
+toc-turing-machine/really-everything | can such a simple machine do everything | is there something it can't compute || 这么简单的机器什么都能算吗 | 有什么是它算不了的
+toc-turing-machine/why-so-slow | why does it take so many steps | why is this machine slow || 为什么要这么多步 | 这台机器为什么慢
+toc-halting/what-is-halting | what does the halting problem say | what is the halting question about || 停机问题说的是什么 | 停机问题在问什么
+toc-halting/what-is-endless-loop | what does it mean that a program loops | why can a program run for ever || 程序循环是什么意思 | 程序为什么会一直运行
+toc-halting/why-not-wait | can't we simply wait longer | how many steps would be enough || 多等一会儿不就行了吗 | 运行多少步才够
+toc-halting/what-is-beaver | what are busy beavers | why is it called a beaver || 忙碌的海狸指什么 | 为什么用海狸这个名字
+toc-halting/what-does-the-slider-do | what is the slider for | what does the maximum number of steps do || 这个滑块有什么用 | 最多运行的步数是什么
+toc-halting/read-diagonal-table | I don't understand the table with halts and loops | why are some entries in brackets || 写着停机和循环的表我看不懂 | 为什么有些格子带方括号
+toc-halting/what-is-d | what is this program D | why does D do the opposite || 程序 D 是什么 | D 为什么要做相反的事
+toc-halting/program-as-input | how does a program get itself as input | can a program run on its own text || 程序怎么把自己当输入 | 程序能处理自己的代码吗
+toc-halting/why-no-row | why is D missing from the table | why does D prove that no tester exists || D 为什么不在表里 | 为什么有了 D 就说明判定器不存在
 */what-happened | what am I seeing right now | explain what happened in this step || 我现在看到的是什么 | 解释一下这一步发生的事
 none | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡

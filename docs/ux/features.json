@@ -1883,6 +1883,37 @@
    ]
   },
   {
+   "id": "le-keys",
+   "generation": "M6、C1 · 交互课",
+   "name": "键盘快捷键：← → 换步，空格播放，H 提示，R 重做",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "shell"
+   ],
+   "component": "UnitPlayer（player/keys.ts）",
+   "sources": [
+    "src/interactive/player/LessonPlayer.tsx"
+   ]
+  },
+  {
+   "id": "le-next-review",
+   "generation": "M6、C1 · 交互课",
+   "name": "复习时答对后，直接去下一项到期的复习",
+   "units": [
+    "ui:lesson-player"
+   ],
+   "place": [
+    "practice",
+    "review"
+   ],
+   "component": "NextReview",
+   "sources": [
+    "src/review/NextReview.tsx"
+   ]
+  },
+  {
    "id": "la-predict",
    "generation": "M6、C1 · 实验台",
    "name": "实验前先猜想",

@@ -9,14 +9,13 @@ const test=base.extend<{clean:void}>({clean:[async({context},use)=>{
  await use();
  expect(api).toEqual([]);expect(errors).toEqual([]);
 },{auto:true}]});
-const main=(page:Page)=>page.locator('main').first();
 
 test('a new visitor finds a lesson in the catalog and finishes it @smoke',async({page})=>{
  await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Learn by trying things out');
  await page.getByRole('button',{name:'Skip guide'}).click();
  await expect(page.getByTestId('static-notice')).toHaveText(/static demo: learning records are kept only in this browser/);
  await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Catalog',exact:true}).click();
- await page.locator('main a[href="/catalog/cs"]').click();await page.getByTestId('content-pl-stack-heap').getByRole('link').click();
+ await page.locator('main a[href="/catalog/cs"]').click();await page.getByTestId('content-os-scheduling').getByRole('link').click();
  await expect(page.locator('main.lp')).toBeVisible();
  for(let i=0;i<12&&!await page.getByTestId('lesson-summary').isVisible();i++){
   if(await page.locator('fieldset.lp-question').isVisible())await answerUntilRight(page);
@@ -50,8 +49,7 @@ test('Python practice runs in its isolated frame and is compared in the browser 
 
 test('answers build a local review queue, and My learning shows the time spent',async({page})=>{
  await page.clock.install({time:Date.parse('2026-12-01T10:00:00Z')});
- await page.goto('/interactive/pl-evaluation-strategy');await expect(page.locator('main.lp')).toBeVisible();
- await answerUntilRight(page);
+ await page.goto('/interactive/pl-evaluation-strategy?review=1');await answerUntilRight(page);
  await page.clock.pauseAt(Date.parse('2026-12-01T10:01:00Z'));
  for(let s=0;s<60;s+=10){await page.keyboard.press('Shift');await page.clock.fastForward(10_000);}
  await page.clock.resume();
@@ -65,8 +63,8 @@ test('answers build a local review queue, and My learning shows the time spent',
 
 test('deep links survive a reload, old links redirect, missing files are 404 @smoke',async({page,request})=>{
  for(const path of ['/interactive/pl-stack-heap','/experiment/digital-logic','/catalog','/settings']){
-  await page.goto(path);await expect(main(page).getByRole('heading',{level:1})).toBeVisible();
-  await page.reload();await expect(main(page).getByRole('heading',{level:1})).toBeVisible();expect(new URL(page.url()).pathname).toBe(path);
+  await page.goto(path);await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await page.reload();await expect(page.getByRole('heading',{level:1})).toBeVisible();expect(new URL(page.url()).pathname).toBe(path);
  }
  await page.goto('/?view=my-learning');await expect(page).toHaveURL(/\/me$/);
  await page.goto('/?demo=local&lab=math&topic=math-derivatives');await expect(page.locator('#demo-main')).toBeVisible();

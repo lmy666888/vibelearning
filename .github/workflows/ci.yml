@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, feat/m6-interactive-platform, feat/c1-stem-curriculum, feat/c1-1-computer-science, feat/c1-2-physics, feat/c1-3-math-electronics, feat/c1-4-chem-bio-materials, feat/c1-5-engineering, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
+    branches: [main, feat/unified-learning, feat/m6-interactive-platform, feat/c1-stem-curriculum, feat/c1-1-computer-science, feat/c1-2-physics, feat/c1-3-math-electronics, feat/c1-4-chem-bio-materials, feat/c1-5-engineering, feat/ai-guardrails-usage-governance, feat/double-slit-interference, feat/kepler-orbital-mechanics]
   push:
     branches: [main, feat/m7-launch-generative, feat/static-demo, feat/unified-learning]
 

@@ -1,18 +1,17 @@
 import {test,expect,type Page} from '@playwright/test';
-import {answerUntilRight} from './support/lesson';
+import {answerUntilRight,questionOn} from './support/lesson';
 
 // M6.5 learning loop without an account: the same explainable model runs in the browser.
 const T0=Date.parse('2026-12-01T10:00:00+08:00'),DAY=86_400_000;
 test.use({timezoneId:'Asia/Shanghai',locale:'en-US'});
-const lesson=(page:Page)=>page.locator('main.lp');
 const PUNITIVE=/streak (is )?(broken|lost)|you failed|don.t give up|lazy|shame|you forgot/i;
 
 test('persona 5: a learner returns after a week to continue and review, without guilt',async({page})=>{
  await page.clock.install({time:T0});
  // Week 0: predict in one lesson, practise in another (via the review entry point).
- await page.goto('/interactive/pl-evaluation-strategy');await expect(lesson(page)).toBeVisible();
+ await page.goto('/interactive/os-scheduling');
  expect(await answerUntilRight(page)).toBeGreaterThan(1);
- await page.goto('/interactive/pl-stack-heap?review=1');await expect(lesson(page).locator('fieldset.lp-question')).toBeVisible();
+ await page.goto('/interactive/pl-stack-heap?review=1');await expect(questionOn(page)).toBeVisible();
  await answerUntilRight(page);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('vibelearning.learning-evidence.v1:anonymous')??'[]').map((e:{eventType:string})=>e.eventType))).toEqual(expect.arrayContaining(['prediction_made','answer_submitted']));
  expect(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('vibelearning.loop-outbox')))).toEqual([]); // anonymous facts are never queued for upload
@@ -40,7 +39,7 @@ test('persona 5: a learner returns after a week to continue and review, without 
  await stack.getByRole('link',{name:'Practise now'}).click();
  await expect(page).toHaveURL(/\/interactive\/pl-stack-heap\?review=1$/);
  await answerUntilRight(page);
- await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Review',exact:true}).click();
+ await page.getByTestId('next-review').getByRole('link',{name:'Back to the review page'}).click();
  const concept=page.locator('[data-testid=review-concepts] tr',{hasText:'Stack vs heap'});
  await expect(concept).toBeVisible();
  const after=parseInt(await concept.locator('td').nth(1).innerText(),10); // "Recall now" (the row header is a th)

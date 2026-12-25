@@ -18,7 +18,8 @@ describe('legacy link compatibility',()=>{
   expect(contentRedirect('interactive','bst')).toEqual({href:'/?demo=local&lab=cs&course=bst&topic=bst'});
   expect(contentRedirect('experiment','acid-base-titration')).toEqual({lab:'acid-base-titration'});
   expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({lab:'rc-circuit-basics'});
-  expect(contentRedirect('interactive','pl-stack-heap')).toEqual({lesson:'pl-stack-heap'});
+  expect(contentRedirect('interactive','par-race')).toEqual({lesson:'par-race'});
+  expect(contentRedirect('interactive','pl-stack-heap')).toEqual({unit:'pl-stack-heap'});
   expect(contentRedirect('interactive','kepler-orbital-mechanics')).toBeNull();
   expect(contentRedirect('experiment','nope')).toBeNull();
  });

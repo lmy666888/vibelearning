@@ -24,7 +24,7 @@ function VTable({cls,highlight,lang}:{cls:string;highlight?:string;lang:StagePro
 }
 function ExploreStage({frame,lang}:StageProps){
  const zh=lang==='zh-CN',d=result.dispatches[Math.min(frame,result.dispatches.length-1)];
- return <><Visual><Graph spec={classGraphSpec(result.program.classes,d.checked,d.found)} label={zh?'类层次结构':'Class hierarchy'} summary={zh?`查找 ${d.receiver}.${d.method}：依次检查 ${d.checked.join(' → ')}，在 ${d.found} 找到。`:`Lookup ${d.receiver}.${d.method}: checked ${d.checked.join(' → ')}, found in ${d.found}.`}/><VTable cls={d.receiver} highlight={d.method} lang={lang}/></Visual>
+ return <><Visual><Graph lang={lang} spec={classGraphSpec(result.program.classes,d.checked,d.found)} label={zh?'类层次结构':'Class hierarchy'} summary={zh?`查找 ${d.receiver}.${d.method}：依次检查 ${d.checked.join(' → ')}，在 ${d.found} 找到。`:`Lookup ${d.receiver}.${d.method}: checked ${d.checked.join(' → ')}, found in ${d.found}.`}/><VTable cls={d.receiver} highlight={d.method} lang={lang}/></Visual>
   <Controls label={zh?'方法查找':'Method lookup'}><p className="lp-detail" data-testid="dispatch-step"><code>{`this : ${d.receiver}`}</code> · <code>{`${d.method}()`}</code></p>
    <ol className="lp-detail">{d.checked.map(c=><li key={c}>{c===d.found?(zh?`${c}：找到 ✓`:`${c}: found ✓`):(zh?`${c}：没有定义，去父类找`:`${c}: not defined, go to parent`)}</li>)}</ol></Controls></>;
 }

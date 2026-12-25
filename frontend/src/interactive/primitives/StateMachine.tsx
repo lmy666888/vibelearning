@@ -1,5 +1,5 @@
 import {arr,bool,checkShape,int,obj,str} from './schema';
-import {Figure,Invalid,sayer,useValid,type PrimitiveProps} from './kit';
+import {Figure,Invalid,sayer,useValid,useWidth,type PrimitiveProps} from './kit';
 import type {Lang} from '../player/types';
 
 /** `current` is a set, so the same drawing serves deterministic and nondeterministic machines. */
@@ -17,26 +17,26 @@ export function summarizeMachine(s:StateMachineSpec,lang:Lang){
 }
 const RAD=24;
 /** States on an ellipse: a straight chord can never run through a third state. */
-export function layoutMachine(s:StateMachineSpec){
- const n=s.states.length,rx=n===1?0:Math.max(110,n*30),ry=n<3?0:Math.max(80,n*19),cx=rx+90,cy=ry+90,pos=new Map(s.states.map((x,i)=>{const a=Math.PI+2*Math.PI*i/n;return [x.id,{x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),a}];}));
- return {pos,width:2*cx,height:2*cy};
+export function layoutMachine(s:StateMachineSpec,room=Infinity){
+ const n=s.states.length,rx=n===1?0:Math.min(Math.max(110,n*30),Math.max(84,(room-126)/2)),ry=n<3?0:Math.max(80,n*19),cx=rx+90,cy=ry+90,pos=new Map(s.states.map((x,i)=>{const a=Math.PI+2*Math.PI*i/n;return [x.id,{x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),a}];}));
+ return {pos,width:cx+rx+36,height:2*cy};
 }
 export function StateMachine({spec:raw,lang,label}:PrimitiveProps<StateMachineSpec>){
- const {spec,error}=useValid(checkStateMachine,raw),say=sayer(lang);if(!spec)return <Invalid error={error}/>;
- const {pos,width,height}=layoutMachine(spec),text=summarizeMachine(spec,lang),name=(id:string)=>spec.states.find(x=>x.id===id)!.label;
+ const {spec,error}=useValid(checkStateMachine,raw),say=sayer(lang),{ref,width:room}=useWidth(560,760);if(!spec)return <Invalid error={error}/>;
+ const {pos,width,height}=layoutMachine(spec,room),text=summarizeMachine(spec,lang),name=(id:string)=>spec.states.find(x=>x.id===id)!.label;
  // Parallel transitions share one arrow with a combined label.
  const edges=new Map<string,{from:string;to:string;labels:string[];hot:boolean}>();spec.transitions.forEach((t,i)=>{const k=JSON.stringify([t.from,t.to]),e=edges.get(k)??{from:t.from,to:t.to,labels:[],hot:false};e.labels.push(t.label);e.hot||=i===spec.taken;edges.set(k,e);});
  const start=pos.get(spec.start)!;
  return <Figure label={label} summary={text} className="ip-machine">
   {spec.tape&&<ol className="ip-tape" aria-label={say('Input','输入')}>{spec.tape.symbols.map((x,i)=><li key={i} aria-current={i===spec.tape!.head?'true':undefined} data-read={i<spec.tape!.head}>{x}</li>)}</ol>}
-  <div className="ip-scroll" tabIndex={0} role="region" aria-label={label}><svg width={width} height={height} role="img" aria-label={text}>
+  <div className="ip-scroll" tabIndex={0} role="region" aria-label={label} ref={ref}><svg width={width} height={height} role="img" aria-label={text}>
    <defs><marker id="ip-sm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
    <path className="ip-sm-edge" d={`M${start.x-62},${start.y}H${start.x-RAD-3}`} markerEnd="url(#ip-sm-arrow)"/><text className="ip-sm-start" x={start.x-64} y={start.y-7}>{say('start','起始')}</text>
-   {[...edges.values()].map(e=>{const a=pos.get(e.from)!,b=pos.get(e.to)!;let d:string,lx:number,ly:number;
+   {[...edges.values()].map(e=>{const a=pos.get(e.from)!,b=pos.get(e.to)!;let d:string,lx:number,ly:number,anchor:'start'|'middle'|'end'='middle';
     if(e.from===e.to){const up=a.y<=height/2,s=up?-1:1;d=`M${a.x-10},${a.y+s*(RAD-2)}C${a.x-32},${a.y+s*66} ${a.x+32},${a.y+s*66} ${a.x+10},${a.y+s*(RAD+1)}`;lx=a.x;ly=a.y+s*62+(up?0:8);}
     else{const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy),bend=edges.has(JSON.stringify([e.to,e.from]))?26:0,mx=(a.x+b.x)/2-dy/l*bend,my=(a.y+b.y)/2+dx/l*bend,edge=(p:{x:number;y:number},gap:number)=>{const k=Math.hypot(mx-p.x,my-p.y);return `${p.x+(mx-p.x)/k*gap},${p.y+(my-p.y)/k*gap}`;};
-     d=`M${edge(a,RAD)}Q${mx},${my} ${edge(b,RAD+3)}`;lx=(a.x+b.x)/4+mx/2-dy/l*11;ly=(a.y+b.y)/4+my/2+dx/l*11+4;}
-    return <g key={`${e.from} ${e.to}`} className="ip-sm-edge" data-hot={e.hot}><path d={d} markerEnd="url(#ip-sm-arrow)"/><text x={lx} y={ly} textAnchor="middle">{e.labels.join(', ')}</text></g>;})}
+     d=`M${edge(a,RAD)}Q${mx},${my} ${edge(b,RAD+3)}`;lx=(a.x+b.x)/4+mx/2-dy/l*11;ly=(a.y+b.y)/4+my/2+dx/l*11+4;if(Math.abs(dy/l)>.35){anchor=dy>0?'end':'start';lx+=dy/l*5;}}
+    return <g key={`${e.from} ${e.to}`} className="ip-sm-edge" data-hot={e.hot}><path d={d} markerEnd="url(#ip-sm-arrow)"/><text x={lx} y={ly} textAnchor={anchor}>{e.labels.join(', ')}</text></g>;})}
    {spec.states.map(x=>{const p=pos.get(x.id)!;return <g key={x.id} className="ip-sm-state" data-current={spec.current.includes(x.id)}><circle cx={p.x} cy={p.y} r={RAD}/>{x.accepting&&<circle cx={p.x} cy={p.y} r={RAD-5} className="ip-sm-ring"/>}<text x={p.x} y={p.y+5} textAnchor="middle">{x.label}</text></g>;})}
   </svg></div>
   <details className="ip-data"><summary>{say('Transition list','转移列表')}</summary><ul>{spec.transitions.map((t,i)=><li key={i}>{`${name(t.from)} —${t.label}→ ${name(t.to)}`}</li>)}</ul></details>
