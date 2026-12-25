@@ -14,19 +14,19 @@ import './labs.css';
 
 /** What an experiment still needs to become a unit. Its engine, bench, table and checks are used as they are. */
 export interface LabSpec extends ExperimentText {
- goal:Localized;/** Choices of the first guess, as the experiment names them. */values:Record<string,string|number>;/** Plainer words for a check. */words?:Record<string,{label:Localized;detail?:Localized}>;
+ goal:Localized;/** Choices of the first guess, as the experiment names them. */values:Record<string,string|number>;/** The first guess belongs to this state only, if the experiment has several tasks. */guessFits?:(state:unknown)=>boolean;/** Plainer words for a check. */words?:Record<string,{label:Localized;detail?:Localized}>;
  Intro:ComponentType;Look:ComponentType;Why:ComponentType;
 }
 interface Now {facts:Record<string,Scalar>;text:Localized}
-interface Place {guess?:string|number;spec:Pick<LabSpec,'goal'|'words'>;onNow:(n:Now)=>void;touch:()=>void}
+interface Place {guess?:string|number;spec:Pick<LabSpec,'goal'|'words'|'guessFits'>;onNow:(n:Now)=>void;touch:()=>void}
 const PlaceContext=createContext<Place|null>(null);
 
 /** Goal, bench, controls and records: the frame that the unit page gives to every bench. */
 function Shell({def,api,apparatus,bench,instruments,notebook,steps,extraActions}:BenchProps<unknown,unknown>){
- const {say,loc}=useSay(),{guess,spec,onNow,touch}=useContext(PlaceContext)!,{dispatch,state,checks}=api,done=checks.every(c=>c.passed),fresh=!api.run.actions.length,{rows,columns,caption}=notebook.table,count=rows.length;
+ const {say,loc}=useSay(),{guess,spec,onNow,touch}=useContext(PlaceContext)!,{dispatch,state,checks}=api,done=checks.every(c=>c.passed),fresh=!api.run.actions.length&&(spec.guessFits?.(state)??true),{rows,columns,caption}=notebook.table,count=rows.length;
  // The guess from the start of the unit counts as the prediction of this experiment.
  useEffect(()=>{if(fresh&&guess!==undefined)dispatch({type:'predict',value:guess});},[fresh,guess,dispatch]);
- useEffect(()=>{if(count)touch();},[count,touch]);
+ const tried=count>0||checks.some(c=>c.passed&&c.id!=='hypothesis');useEffect(()=>{if(tried)touch();},[tried,touch]);
  const last=api.run.cursor?api.run.actions[api.run.cursor-1]:null;
  useEffect(()=>onNow(sayNow(def as AnyExperiment,state,last,checks.find(c=>!c.passed&&c.id!=='hypothesis')?.detail)),[onNow,def,state,last,checks]);
  const ask=<div className="u-stack"><p>{loc(notebook.hypothesisPrompt)}</p>{notebook.hypothesisControl}</div>;

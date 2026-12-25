@@ -2,8 +2,8 @@ import {expect,test,type Page} from '@playwright/test';
 import {smokeExperiment,smokeLesson} from './support/contentSmoke';
 
 // The generated smoke tests use these helpers; run them on published content so they cannot rot.
-smokeLesson('ct-damping');
-smokeExperiment('rc-circuit-basics');
+smokeLesson('ch-balance');
+smokeExperiment('enzyme-inhibitor');
 
 test('catalog search understands both languages, abbreviations and synonyms',async({page})=>{
  await page.goto('/catalog');const box=page.getByRole('searchbox',{name:'Search'}),topics=page.getByRole('region',{name:'Topics'});
@@ -31,7 +31,7 @@ test('learning paths say plainly what has content today',async({page})=>{
 // Everything published is reviewed today; the pending label is covered by src/pages/ReviewStatus.test.tsx.
 test('the review state of explanations is shown on lessons and experiments, and a card says so when it is missing',async({page})=>{
  await page.goto('/catalog/electronics');await expect(page.getByTestId('content-rc-circuit-basics')).not.toContainText('not reviewed');
- for(const p of ['/interactive/ct-damping','/experiment/rc-circuit-basics']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
+ for(const p of ['/interactive/ch-balance','/experiment/enzyme-inhibitor']){await page.goto(p);await expect(page.locator('[data-review=reviewed]')).toContainText('Text reviewed');}
 });
 
 const gallery=async(page:Page,query='')=>{await page.goto(`/gallery.html${query}`);await expect(page.getByTestId('ConceptMap')).toBeVisible();};

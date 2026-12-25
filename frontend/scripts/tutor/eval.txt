@@ -1217,3 +1217,129 @@ ml-evaluation/world-changes | after some months the predictions got poor | reali
 ml-evaluation/percent-honest | can I believe the percentages the model gives | how do I measure whether its percentages are sensible || 它说 70%，十次里会对七次吗 | 百分比的均方误差是做什么的
 ml-evaluation/two-limits | at which limit is there no false alarm | how do I get the two records for the goal || 门槛在哪里才不会漏掉 | 一次没有误报，一次没有漏掉
 ml-evaluation/few-cases | is a test with three cases reliable | why are there so few cases || 考试只有三个案例，靠得住吗 | 真正的测试用多少个例子
+ss-convolution/what-is-convolution | convolution is new to me, where does the output come from | what am I adding here and why || 第一次听说卷积，输出是怎么得出来的 | 我在这里把哪些东西加起来
+ss-convolution/impulse-response | what do you call the answer of a hall to one short bang | with a single click I know the hall, how so || 大厅对一声短响的回答叫什么 | 凭一声咔嗒就了解大厅，怎么做到的
+ss-convolution/why-flipped | the dots of h run from right to left, why | is it a mistake that h is drawn backwards || h 的点从右往左走，为什么 | h 画反了，是不是画错了
+ss-convolution/why-triangle | the sensor turns my square pulse into a pointed one | why isn't the output flat on top || 传感器把方脉冲变成了尖的 | 输出顶上为什么不是平的
+ss-convolution/linear-system | does this rule also hold for a loudspeaker at full volume | which property must a system have for this || 音量开到最大的喇叭也遵守这条规则吗 | 系统要有什么性质才行
+ss-convolution/lengths-add | the word lasts 2 seconds, how long do I hear it in the church | why three seconds in total || 一个词 2 秒，在教堂里听到多久 | 总共为什么是三秒
+ss-convolution/blurred-photo | is a photo that is out of focus also convolution | do image programs use this || 失焦的照片也是卷积吗 | 图像软件会用到这个吗
+ss-convolution/not-multiply | why can't I multiply x and h directly | there is a plus in the formula line, why || 为什么不能把 x 和 h 直接相乘 | 算式那行为什么出现加号
+ss-harmonics/what-is-harmonic | what are overtones exactly | 100 Hz is the lowest wave, what are the others called || 泛音究竟是什么 | 100 Hz 是最低的波，其他的叫什么
+ss-harmonics/what-is-spectrum | I don't know how to interpret the diagram underneath the wave | each bar stands for what || 下面那张图怎么读 | 每根柱子代表什么
+ss-harmonics/gibbs | I set 40 waves and the peak at the edge is still there | who discovered this 9 % overshoot || 我设了 40 个波，边上的尖还在 | 这种过冲有名字吗
+ss-harmonics/is-it-still-right | the peak stays, so does the sum still approach the square | with endless waves, would it be exact || 尖峰还在，和还算趋近方波吗 | 用无穷多个波会完全一样吗
+ss-harmonics/why-odd-only | I only see bars at 100, 300 and 500 | what cancels the even ones || 我只看到 100、300、500 的柱子 | 偶数次的被什么抵消了
+ss-harmonics/jumps-need-many | three waves are enough for the triangle but not for the square | what makes a jump so expensive || 三角波三个波就够，方波却不够 | 跳变为什么这么费波
+ss-harmonics/ripples-in-pictures | there are waves around the letters in my JPEG | does this overshoot matter in practice || 我的 JPEG 里字的周围有波纹 | 这种过冲在实际中有影响吗
+ss-harmonics/sound-colour | a flute and a violin play the same note, what differs | what does timbre depend on || 长笛和小提琴拉同一个音，差在哪 | 音色取决于什么
+ss-sampling/what-is-aliasing | I sampled a high tone and got a low one | aliasing, I have heard the word but never understood it || 我采样了一个高音却得到低音 | 混叠这个词指什么
+ss-sampling/nyquist | is there a minimum sampling rate for a tone | which tones fit under a rate of 8000 || 一个音最低要多大的采样率 | 采样率 8000 时哪些音没问题
+ss-sampling/compute-false-tone | which tone do I get for 800 Hz at a rate of 1000 | how do you work out the wrong frequency || 采样率 1000、音 800 Hz，会得到哪个音 | 错误的频率怎么推算
+ss-sampling/repair-later | I have a recording with false tones, can software clean it | why is it too late after the sampling || 录音里有假音，软件能清掉吗 | 采样之后为什么就太晚了
+ss-sampling/wheels-backwards | on television the propeller turns slowly backwards | why does a car wheel stand still on video || 电视上螺旋桨慢慢往回转 | 视频里车轮为什么像停着
+ss-sampling/two-curves | what is the dashed line in this picture | which one is what the device believes || 图里的虚线是什么 | 哪条是设备以为的音
+ss-sampling/more-is-better | would music sound better at 192 kHz | is it worth sampling faster than a CD || 192 kHz 的音乐会更好听吗 | 比 CD 采得更快有意义吗
+ss-sampling/exactly-at-limit | rate 1000, tone 500, and I only see zeros | each period gets precisely two dots, does that suffice || 采样率 1000、音 500，只看到零 | 每个周期正好两个点够吗
+ss-filters/what-is-cutoff | does the filter block everything from the cutoff on | at which point do we speak of the cutoff || 从截止频率开始就全挡住了吗 | 滤波器的截止频率是怎样定义的
+ss-filters/what-is-decibel | the table says −20 dB, how much is that | why do engineers use dB || 表里写着 −20 dB，那是多少 | 工程师为什么用 dB
+ss-filters/why-capacitor | fast signals do not get past the capacitor, why | what part does R play together with C || 电容为什么会吞掉快信号 | R 和 C 一起起什么作用
+ss-filters/low-high-pass | I need to remove a hum of 50 Hz, low-pass or high-pass | can the same two parts also make a high-pass || 要去掉 50 Hz 的嗡嗡声，用低通还是高通 | 怎样把低通变成高通
+ss-filters/why-lag | at the cutoff the output is 45 degrees behind | why does the output wave arrive late || 截止处输出落后 45 度 | 输出的波为什么晚到
+ss-filters/steeper-filter | one RC stage is too gentle for my noise | there is still too much noise left, what can I add || 一级 RC 对我的噪声太弱 | 噪声剩得还是太多，有什么办法
+ss-filters/square-becomes-round | my digital pulses look like shark fins | I sent a square wave through the low-pass and hardly recognise it || 我的数字脉冲像鲨鱼鳍 | 让方波经过低通，出来是什么形状
+ss-filters/nothing-left | is 5 % of the noise still there after the filter | can a filter make the output exactly zero || 滤波后噪声还剩 5% 吗 | 滤波器能让输出正好为零吗
+ct-damping/what-is-zeta | what does a ζ of 0.7 mean for my door | the first slider is called damping, damping of what || ζ 等于 0.7 对门来说意味着什么 | 第一个滑块叫阻尼，是什么的阻尼
+ct-damping/three-kinds | does my door creep or swing, what are the terms | my book calls the door overdamped, why || 我的门是慢爬还是摆动，术语叫什么 | 过阻尼是什么意思
+ct-damping/strong-damper | I chose the strongest damper and the door takes for ever | why is honey a bad damper || 我选了最强的阻尼，门却关得特别慢 | 用蜂蜜当阻尼为什么不好
+ct-damping/settling-time | when do you count the door as settled | what is the narrow band around the end position || 什么时候算门已经停稳 | 终点附近的窄带是什么
+ct-damping/natural-frequency | what does the slider for ω do to the door | how is ω related to spring and mass || ω 滑块对门有什么作用 | ω 和弹簧、质量有什么关系
+ct-damping/why-square-root | how much stiffer for a door that closes three times as fast | why does ω grow only with the root of the stiffness || 门要快三倍，弹簧得硬多少 | ω 为什么只随刚度的平方根增长
+ct-damping/car-suspension | what happens in a car with bad shock absorbers | does a door closer use the same idea || 减振器坏了的汽车会怎样 | 闭门器用的是同样的原理吗
+ct-damping/allow-overshoot | the best value is about 0.7, I would have expected 1 | is it bad when the door swings past a little || 为什么推荐 0.7 而不是 1 | 门稍微摆过头不好吗
+ct-pid/what-is-pid | what do proportional, integral and derivative mean | what is the job of a controller in an oven || 比例、积分、微分是什么意思 | 烤箱里的控制器负责什么
+ct-pid/why-gap | I only use P and it settles at 91 degrees | why is a gap left with P || 我只用 P，结果停在 91 度 | 用 P 为什么会剩一个差距
+ct-pid/what-does-i | what does I do about the missing degrees | with the integral it ends precisely at 100 degrees, how does it do that || I 对差的那几度做了什么 | 积分为什么能让它正好到 100
+ct-pid/what-does-d | would the oven do just as well without the derivative | how does the controller know that it must brake || 没有微分部分，烤箱会差在哪里 | 控制器怎么知道该刹车了
+ct-pid/windup | the oven goes far above the target after a long warm-up | why should I switch on the protection at the heater limit || 长时间预热后烤箱远远超过目标 | 为什么要打开那个防止累积过多的开关
+ct-pid/how-to-tune | is there a recipe for setting P, I and D | what do I change if it keeps swinging || 设置 P、I、D 有步骤吗 | 如果一直摆，该改哪个
+ct-pid/on-off-control | a cheap oven only has a thermostat, is that worse | why isn't switching on and off enough || 便宜的烤箱只有恒温器，会更差吗 | 光靠开和关为什么不够
+ct-pid/bigger-is-better | I turned P up to the maximum and now it swings | shouldn't a stronger reaction be better || 我把 P 开到最大，结果开始摆了 | 反应更强不是更好吗
+ct-root-locus/what-is-pole | how do I read a pole at −1 ± 2i | what are poles in control engineering || −1 ± 2i 处的极点怎么解读 | 控制工程里的极点指什么
+ct-root-locus/what-is-gain | what exactly am I turning up with this slider | is the gain how strongly the loop reacts || 这个滑块调大的究竟是什么 | 增益就是回路反应的强弱吗
+ct-root-locus/why-unstable | above K = 6 it swings more and more, why | why is a delay dangerous in a loop || K 大于 6 就越摆越大，为什么 | 回路里的滞后为什么危险
+ct-root-locus/what-is-root-locus | what do the coloured paths in the plane tell me | why draw the poles for every K || 平面上的彩色路径说明什么 | 为什么要把每个 K 的极点都画出来
+ct-root-locus/border | why do the poles have to stay on the left | what does the vertical line separate || 极点为什么必须待在左边 | 那条竖线把什么分开
+ct-root-locus/poles-meet | what happens at the point where two poles touch | why does the system start to oscillate after they meet || 两个极点碰到的那一点发生了什么 | 它们相遇后系统为什么开始振荡
+ct-root-locus/find-limit | how can I compute the largest stable gain | why do you insert iω || 怎样求出最大的稳定增益 | 为什么要代入 iω
+ct-root-locus/stable-is-good | K = 5.9 is below 6, is it a good setting | how much margin is sensible || K = 5.9 小于 6，这样设置好吗 | 留多少裕度才合理
+sd-diode/n-and-p | what is a hole in p-type silicon | which atoms are put into silicon and why || p 型硅里的空穴是什么东西 | 往硅里加哪些原子，为什么
+sd-diode/barrier-origin | what stops the electrons at the border of n and p | who creates the field in the junction || 电子在 n 和 p 的边界被什么挡住 | 结里的电场是谁造成的
+sd-diode/empty-zone | why does the zone without carriers grow with reverse voltage | what is the width in the second picture || 加反向电压时没有载流子的区域为什么变大 | 第二张图里的宽度是什么
+sd-diode/why-exponential | a bit more voltage, ten times the current, why | above half a volt the diode curve shoots up, why || 电压多一点，电流就十倍，为什么 | 二极管的曲线为什么这么陡
+sd-diode/zero-point-seven | does a diode really need 0.7 V before it conducts | why is the drop always around 0.7 V || 二极管真的要 0.7 V 才导通吗 | 压降为什么总在 0.7 V 左右
+sd-diode/led | why do some diodes shine and others not | what decides the colour of an LED || 为什么有的二极管发光，有的不发 | LED 的颜色由什么决定
+sd-diode/what-for | why is there a diode in a phone charger | what can I do with a part that lets current through one way || 手机充电器里为什么有二极管 | 只让电流单向通过的元件能做什么
+sd-diode/log-scale | how do I read an axis with powers of ten | the bend at 0.7 V disappears on the other scale || 十的幂次的轴怎么看 | 换个刻度，0.7 V 的拐弯就不见了
+sd-mosfet/gate-source-drain | through which terminal do the electrons leave | what do the letters S, G and D stand for || 电子从哪个端子出去 | 字母 S、G、D 代表什么
+sd-mosfet/what-is-threshold | nothing flows at a gate voltage of 0.5 V, why | how high must the gate voltage be at least || 栅压 0.5 V 时没有电流，为什么 | 栅压至少要多高
+sd-mosfet/what-is-channel | what appears under the gate when I raise the voltage | is there really a layer of electrons under the gate || 升高电压时栅极下面出现了什么 | 那层电子有多厚
+sd-mosfet/pinch-off | the channel no longer reaches the drain, how can that work | towards high drain voltages the curve becomes level, why || 沟道够不到漏极了，怎么还能工作 | 高电压时曲线为什么是平的
+sd-mosfet/more-drain-voltage | the drain voltage goes from 5 to 10 V, does the current double too | where does the extra drain voltage end up || 漏极电压从 5 到 10 V，电流也加倍吗 | 多出来的漏极电压落在哪里
+sd-mosfet/why-square | gate from 3 to 5 V gives four times the current, why | which two effects are multiplied here || 栅压从 3 到 5 V，电流变成四倍，为什么 | 这里是哪两个效果相乘
+sd-mosfet/gate-current | is the gate connected to the silicon | does the control terminal draw current || 栅极和硅是连着的吗 | 控制端会吸电流吗
+sd-mosfet/switch-or-amplifier | does a radio use the transistor differently from a computer | what are the three regions of the curve good for || 晶体管在计算机里和收音机里分别怎么用 | 曲线的三个区各有什么用
+sd-inverter/what-is-cmos | how do two transistors make a NOT gate | what is special about a pair of n and p transistors || 两个晶体管怎么组成非门 | n 和 p 晶体管配成一对有什么特别
+sd-inverter/no-current-at-rest | the output is 1 and yet no current flows, how is that possible | does a chip need power just to hold its bits || 输出是 1 却没有电流，怎么可能 | 芯片只是保持数据也要耗电吗
+sd-inverter/where-does-heat-come | my processor gets hot when it works, what heats it | what costs energy when a gate switches || 处理器一工作就发烫，是什么在加热 | 门切换时能量花在哪里
+sd-inverter/why-half | the supply gives C V² but the wire stores only half | would a smaller resistance waste less || 电源给出 C·V²，导线却只存一半 | 电阻小一点浪费会更少吗
+sd-inverter/lower-voltage | why is a chip with a lower voltage slower | half the voltage, how much energy is saved || 电压低的芯片为什么慢 | 电压减半能省多少能量
+sd-inverter/steep-middle | what goes on in the inverter at half the supply voltage | why does the output flip so abruptly || 电源电压一半时反相器里发生了什么 | 输出为什么翻转得这么突然
+sd-inverter/leakage | my phone is idle and still gets empty, why | is a transistor ever completely off || 手机闲着也会没电，为什么 | 晶体管能完全关断吗
+sd-inverter/clean-signals | the input is 0.2 V instead of 0, is the output still clean | why does a computer make so few errors || 输入是 0.2 V 而不是 0，输出还干净吗 | 计算机为什么很少出错
+dl-state-machines/what-is-state | what does the circle S2 stand for | does the machine store all bits it has seen || 圆圈 S2 代表什么 | 机器会存下见过的所有位吗
+dl-state-machines/what-do-arrows | there is a number at every arrow, what does it say | what does the ring with two lines mean || 每条箭头上都有个数字，说明什么 | 两圈线的圆是什么意思
+dl-state-machines/why-not-restart | in 10101 the pattern is found twice, how | why does the machine that forgets miss something || 10101 里怎么能找到两次 | 会忘记的机器为什么会漏掉
+dl-state-machines/what-is-clock | does the state change as soon as the input changes | why does everything wait for the clock edge || 输入一变状态就跟着变吗 | 时钟沿有什么用
+dl-state-machines/states-to-flip-flops | given the states, how many flip-flops do I have to build in | are three flip-flops enough for eight states || 触发器的数目怎么算 | 三个触发器够八个状态用吗
+dl-state-machines/moore-mealy | what kind of machine reacts one tick earlier | what decides about the lamp in your drawing, the state alone or the input too || 哪种机器能早一拍反应 | 灯取决于状态还是输入
+dl-state-machines/design-my-own | how would I start with the pattern 1101 | how do I decide the next state for each bit || 模式 1101 该从哪里开始设计 | 每一位的下一个状态怎么定
+dl-state-machines/where-used | do traffic lights and lifts work with states | what are such machines good for in real life || 红绿灯里有状态机吗 | 这种机器在现实中有什么用处
+rc-circuit-basics/volt-ampere-ohm | is voltage the push and current the flow | what is measured in ohms || 电压是推力、电流是流量吗 | 什么东西用欧姆来量
+rc-circuit-basics/ohms-law | 9 V at 1 kΩ gives 9 mA, how do you know | what happens to the current if the resistance is ten times larger || 9 V 加在 1 kΩ 上是 9 mA，怎么知道的 | 电阻变成十倍，电流会怎样
+rc-circuit-basics/current-used-up | is there less current behind the resistor than in front of it | what does the resistor use up then || 电阻后面的电流比前面小吗 | 那电阻到底消耗了什么
+rc-circuit-basics/voltage-divider | how do I get 6 V from a 9 V battery | why does the larger resistor take more of the voltage || 怎样用 9 V 的电池得到 6 V 的电压 | 大电阻为什么占去更多电压
+rc-circuit-basics/time-constant | after which time has the capacitor reached 63 % | charging starts quickly and then crawls, how come || 电容过多久达到 63% | 电容一开始充得快，后来就慢了，怎么回事
+rc-circuit-basics/what-is-capacitor | what is a capacitor good for in a circuit | what happens to the charge on the plates || 电路里的电容有什么用处 | 极板上的电荷会怎样
+rc-circuit-basics/how-to-wire | how do I change the value of a resistor | I tapped the board but no part appears || 电阻的数值怎么改 | 我点了电路板，可元件没出来
+rc-circuit-basics/no-current | everything is in place and the current is still 0 | does the loop have to be closed || 东西都放好了，电流还是 0 | 回路必须闭合吗
+rc-circuit-basics/use-voltmeter | the voltmeter shows no number | what is the red lead for || 电压表没有显示数字 | 红表笔是干什么用的
+rc-circuit-basics/short-circuit | why can't I connect the battery with just a wire | could a short circuit set something on fire || 为什么不能只用一根导线接电池 | 短路很危险吗
+oscilloscope-rc-filter/what-is-oscilloscope | which of the two lines is channel 2 | what is the signal generator for || 两条线里哪条是通道 2 | 信号发生器是用来干什么的
+oscilloscope-rc-filter/output-smaller | at 10 kHz there is hardly any output | why do fast signals lose their height || 10 kHz 时几乎没有输出 | 快的信号为什么会变矮
+oscilloscope-rc-filter/doubling-r | I take 20 kΩ instead of 10 kΩ, where is the cutoff now | what is the effect on the filter if I take a larger resistor || 把 10 kΩ 换成 20 kΩ，截止频率到哪了 | 更大的电阻对滤波器有什么影响
+oscilloscope-rc-filter/formula-cutoff | what do I type into my calculator for the cutoff | does the C in the formula have to be in farads || 截止频率在计算器上怎么按 | 公式里的 C 必须用法拉吗
+oscilloscope-rc-filter/why-071 | I expected to look for one half, not for 0.71 | what does it tell me when the output is 0.71 of the input || 我还以为要找一半的地方，怎么是 0.71 | 输出是输入的 0.71 倍说明什么
+oscilloscope-rc-filter/which-frequencies | how many readings do I need at least | should I measure far above and far below the cutoff || 测三个频率够不够 | 要在截止频率的上下很远处都测吗
+oscilloscope-rc-filter/get-c | what is the value of the mystery capacitor | I know R and the cutoff, how do I get the nanofarads || 神秘电容的数值是多少 | 知道 R 和截止频率，怎么得到纳法数
+oscilloscope-rc-filter/clean-signal | how do I pass the test with the disturbance | the signal must stay above 90 %, which cutoff fits || 带干扰的测试怎么才能通过 | 信号要保持 90% 以上，截止频率选多少
+oscilloscope-rc-filter/why-only-sine | why does the record button want a sine | does a square wave change its shape in the filter || 记录按钮为什么要求正弦波 | 方波经过滤波器会改变形状吗
+cart-pole-pid/why-push-towards | the rod leans right, why does the motor push right | wouldn't it be better to push the other way || 杆向右倾，电机为什么向右推 | 往反方向推不是更好吗
+cart-pole-pid/inverted-pendulum | what do a broom on my hand and this cart have in common | why is a standing rod unstable || 手掌上的扫帚和这辆小车有什么共同点 | 立着的杆为什么不稳定
+cart-pole-pid/p-swings | with P alone it goes back and forth all the time | why does P overshoot || 只用 P 它一直来来回回 | P 为什么会冲过头
+cart-pole-pid/d-brakes | what does the D slider change about the swinging | why does it help to know the speed of the rod || D 滑块对摆动有什么改变 | 知道杆的速度为什么有帮助
+cart-pole-pid/i-centres | the rod stands but the cart is 20 cm off the middle | why is I needed against the cable || 杆立住了，小车却偏了 20 cm | 对付电缆为什么需要 I
+cart-pole-pid/where-to-start | can you suggest settings that keep the rod up | how large should D be at the beginning || 能推荐让杆立住的设置吗 | 一开始 D 该多大
+cart-pole-pid/end-of-track | the rod is upright but the cart rolls off to the end | why was my run stopped after 4 s || 杆是直的，可小车一直滚到尽头 | 我的运行为什么 4 秒就停了
+cart-pole-pid/largest-tilt | up to which angle can my controller save the rod | how close must success and failure be || 我的控制器最多能救回多大的角度 | 成功和失败要相差多近
+cart-pole-pid/motor-limit | is 20 N the most the motor can give | why can no setting save the rod at 60 degrees || 电机最多只能给 20 N 吗 | 60 度时为什么什么设置都救不了
+fsm-code-lock/what-is-detector | what must my machine do with the digits | when exactly is the lamp supposed to be on || 我的机器要对数字做什么 | 灯究竟应该什么时候亮
+fsm-code-lock/why-five | why is four states one too few | does every four-digit code need five states || 四个状态为什么少一个 | 每个四位密码都需要五个状态吗
+fsm-code-lock/three-ones-example | after 1 1 the next digit is again 1, why no change | why does the arrow at 11 point back to 11 || 1 1 之后又来一个 1，为什么没变化 | 11 的箭头为什么又指回 11
+fsm-code-lock/longest-ending | to which state do I go after a wrong digit | how do I find the ending that is still useful || 输错一位之后该去哪个状态 | 怎样找到仍然有用的结尾
+fsm-code-lock/back-to-start | I reset after every wrong digit, is that a mistake | why does my lock miss a code after a typing error || 每次输错我都复位，这样错了吗 | 输错之后我的锁为什么漏掉了密码
+fsm-code-lock/use-table | what do I choose under 0 → and 1 → | what is the button in the last column for || “0 →”和“1 →”下面选什么 | 最后一列的按钮是干什么的
+fsm-code-lock/failing-input | the bench shows me a sequence that fails, what now | how can the shortest failing input help me || 测试台给出一串出错的数字，接下来呢 | 最短的出错输入对我有什么帮助
+fsm-code-lock/one-too-many | my lock works but has six states | two of my states might be equal, how do I check that || 我的锁能用，但有六个状态 | 怎么看出两个状态其实一样
+fsm-code-lock/cannot-remove | I want to delete state B but it does not work | why does the start state have to stay || 我想删掉状态 B，可是不行 | 起始状态为什么必须保留
+fsm-code-lock/all-inputs | how can the bench know that no sequence fools my lock | does it really try out every sequence || 测试台怎么知道没有数字串能骗过我的锁 | 它真的把每个数字串都试一遍吗

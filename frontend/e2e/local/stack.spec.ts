@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import {openAt} from '../support/unit';
 import {answerUntilRight} from '../support/lesson';
 /** Every response must come from this computer, and no page may trip its security policy. */
 function watch(page:Page,base:string){const bad:string[]=[],host=new URL(base).host;
@@ -8,7 +9,7 @@ function watch(page:Page,base:string){const bad:string[]=[],host=new URL(base).h
 test('pages load, and a circuit reading is computed',async({page,baseURL})=>{
  const bad=watch(page,baseURL!);
  for(const p of ['/','/catalog','/interactive/pl-stack-heap','/experiment/acid-base-titration','/?lab=physics&open=lab','/?lab=cs&open=lab']){await page.goto(p);await expect(page.locator('h1').first()).toBeVisible();}
- await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.getByTestId('volt-reading')).toHaveText('0.00 V');expect(bad).toEqual([]);
+ await openAt(page,'experiment/rc-circuit-basics','lab',['intro','predict','explore','explain']);await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.getByTestId('volt-reading')).toHaveText('0.00 V');expect(bad).toEqual([]);
 });
 test('sign in with the local learner; an answer reaches the review page through the database and ETL',async({page,baseURL})=>{
  const bad=watch(page,baseURL!);

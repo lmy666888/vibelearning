@@ -18,8 +18,8 @@ describe('legacy link compatibility',()=>{
   expect(contentRedirect('experiment','kepler-orbital-mechanics')).toEqual({unit:'kepler-orbital-mechanics'});
   expect(contentRedirect('interactive','math-surfaces')).toEqual({unit:'math-surfaces'});
   expect(contentRedirect('experiment','acid-base-titration')).toEqual({lab:'acid-base-titration'});
-  expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({lab:'rc-circuit-basics'});
-  expect(contentRedirect('interactive','ct-damping')).toEqual({lesson:'ct-damping'});
+  expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({unit:'rc-circuit-basics'});
+  expect(contentRedirect('interactive','ct-damping')).toEqual({unit:'ct-damping'});
   expect(contentRedirect('interactive','la-order')).toEqual({unit:'la-order'});
   expect(contentRedirect('interactive','ed-dipole')).toEqual({unit:'ed-dipole'});
   expect(contentRedirect('interactive','pl-stack-heap')).toEqual({unit:'pl-stack-heap'});

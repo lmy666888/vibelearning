@@ -17,7 +17,7 @@ export async function tinker(page:Page){
   ()=>page.locator('.u-main .u-button').first().click({timeout:800}),
   // A bench: some only take a reading after another colour was chosen.
   ()=>page.locator('.u-bench').getByRole('button',{name:'577 nm'}).click({timeout:400}),
-  ()=>page.locator('.u-bench').getByRole('button',{name:/^(Record|\+5 s$|\+10 µm$|Send|Fire|Run$)/}).last().click({timeout:800}),
+  ()=>page.locator('.u-bench').getByRole('button',{name:/^(Record|\+5 s$|\+10 µm$|Send|Fire|Run$|Run for|Compare with)/}).last().click({timeout:800}),
  ];
  for(const t of tries){await t().catch(()=>{});if(await next.isEnabled())return;}
 }

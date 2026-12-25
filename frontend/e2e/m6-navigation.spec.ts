@@ -40,7 +40,7 @@ test('catalog filters live in the URL',async({page})=>{
 test('legacy and new content links resolve without breaking old URLs',async({page})=>{
  await page.goto('/?view=my-learning');await expect(page).toHaveURL(/\/me$/);await expect(page.getByRole('heading',{name:'My Learning'})).toBeVisible();
  await page.goto('/interactive/math-surfaces');await expect(page.locator('.u-card')).toBeVisible();await expect(page).toHaveURL(/\/interactive\/math-surfaces$/);
- await page.goto('/experiment/rc-circuit-basics');await expect(page.getByRole('heading',{level:1})).toHaveText('DC and RC circuits');
+ await page.goto('/experiment/rc-circuit-basics');await expect(page.locator('.u-title')).toContainText('DC and RC circuits');
  await page.goto('/experiment/bst');await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
  await page.goto('/?lab=cs&open=lab');await expect(page.locator('.u-nav').getByRole('link')).toHaveCount(4);
  await page.goBack();await expect(page).toHaveURL(/\/experiment\/bst$/);
