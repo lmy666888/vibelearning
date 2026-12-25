@@ -9,7 +9,7 @@ const PUNITIVE=/streak (is )?(broken|lost)|you failed|don.t give up|lazy|shame|y
 test('persona 5: a learner returns after a week to continue and review, without guilt',async({page})=>{
  await page.clock.install({time:T0});
  // Week 0: predict in one lesson, practise in another (via the review entry point).
- await page.goto('/interactive/ct-damping');
+ await page.goto('/interactive/ch-balance');
  expect(await answerUntilRight(page)).toBeGreaterThan(1);
  await page.goto('/interactive/pl-stack-heap?review=1');await expect(questionOn(page)).toBeVisible();
  await answerUntilRight(page);

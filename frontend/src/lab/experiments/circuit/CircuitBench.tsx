@@ -59,11 +59,11 @@ function Board({s,view,tool,selected,select,dispatch}:{s:CircuitState;view:{v:re
   {EDGES.map(e=>{const p=byEdge.get(e),[a,b]=ends(e).map(xy);return <g key={e} className="cir-edge" data-edge={e} data-part={p?.type} data-selected={selected===e||undefined} data-closed={p?.type==='switch'?String(!!p.closed):undefined}
    {...(probing?{'aria-hidden':true}:{role:'button',tabIndex:focusEdge===e?0:-1,'aria-label':edgeLabel(e),'aria-pressed':selected===e})}
    onFocus={()=>setFocusEdge(e)} onClick={()=>{if(!probing)activate(e);}} onKeyDown={k=>edgeKey(k,e)}>
-   <rect className="cir-hit" x={Math.min(a.x,b.x)-(a.x===b.x?17:0)} y={Math.min(a.y,b.y)-(a.y===b.y?17:0)} width={a.x===b.x?34:b.x-a.x} height={a.y===b.y?34:b.y-a.y}/>{p?<Symbol p={p}/>:<line className="cir-ghost" x1={a.x} y1={a.y} x2={b.x} y2={b.y}/>}</g>;})}
+   <rect className="cir-hit" x={Math.min(a.x,b.x)-(a.x===b.x?17:0)} y={Math.min(a.y,b.y)-(a.y===b.y?17:0)} width={a.x===b.x?34:b.x-a.x} height={a.y===b.y?34:b.y-a.y}/><path className="cir-reach" d={a.x===b.x?`M${a.x} ${a.y}l${PITCH/2} ${PITCH/2}L${b.x} ${b.y}l${-PITCH/2} ${-PITCH/2}Z`:`M${a.x} ${a.y}l${PITCH/2} ${-PITCH/2}L${b.x} ${b.y}l${-PITCH/2} ${PITCH/2}Z`}/>{p?<Symbol p={p}/>:<line className="cir-ghost" x1={a.x} y1={a.y} x2={b.x} y2={b.y}/>}</g>;})}
   {view&&s.parts.map(p=><Current key={p.id} p={p} i={view.i[p.id]??0}/>)}
   {s.parts.filter(p=>p.type!=='wire'&&p.type!=='switch').map(p=>{const m=mid(p.edge);return <text key={p.id} className="cir-label" x={m.vertical?m.x+26:m.x} y={m.vertical?m.y+5:m.y-26} textAnchor={m.vertical?'start':'middle'}>{partValue(p)}</text>;})}
   {DOTS.map(n=>{const q=xy(n);return <g key={n} className="cir-dot" data-dot={n} {...(probing?{role:'button',tabIndex:focusDot===n?0:-1,'aria-label':say(`Dot ${dotName(n)}`,`点 ${dotName(n)}`)}:{'aria-hidden':true})}
-   onFocus={()=>setFocusDot(n)} onClick={()=>{if(probing)dispatch({type:'probe',lead:tool,node:n});}} onKeyDown={k=>{if(probing)dotKey(k,n);}}>{probing&&<circle className="cir-hit" cx={q.x} cy={q.y} r="22"/>}<circle cx={q.x} cy={q.y} r="4.5"/></g>;})}
+   onFocus={()=>setFocusDot(n)} onClick={()=>{if(probing)dispatch({type:'probe',lead:tool,node:n});}} onKeyDown={k=>{if(probing)dotKey(k,n);}}>{probing&&<><circle className="cir-reach" cx={q.x} cy={q.y} r={PITCH/2-3}/><circle className="cir-hit" cx={q.x} cy={q.y} r="22"/></>}<circle cx={q.x} cy={q.y} r="4.5"/></g>;})}
   {([['red',s.red],['black',s.black]] as const).map(([lead,n])=>n===null?null:<g key={lead} className="cir-probe" data-lead={lead} data-node={n} aria-hidden="true" transform={`translate(${xy(n).x} ${xy(n).y})`}><path d={lead==='red'?'M0 0L14 -26':'M0 0L-14 -26'}/><circle cx={lead==='red'?16:-16} cy="-32" r="10"/><text x={lead==='red'?16:-16} y="-28" textAnchor="middle">{lead==='red'?'+':'−'}</text></g>)}
  </svg>;
 }
@@ -72,7 +72,7 @@ const DOTS=Array.from({length:NODES},(_,n)=>n);
 function Scope({s,log,cursor}:{s:CircuitState;log:LogPoint[];cursor:number|null}){
  const {say}=useSay(),pts=s.red===null||s.black===null?[]:log.map(p=>({t:p.t,v:p.v[s.red!]-p.v[s.black!]}));
  const tMax=Math.max(1,s.t),hi=Math.max(1,...pts.map(p=>p.v)),lo=Math.min(0,...pts.map(p=>p.v)),top=Math.ceil(hi/3)*3,bottom=Math.floor(lo/3)*3;
- const w=480,h=220,l=34,b=26,x=(t:number)=>l+t/tMax*(w-l-10),y=(v:number)=>10+(top-v)/(top-bottom)*(h-b-10);
+ const w=480,h=230,l=42,b=32,x=(t:number)=>l+t/tMax*(w-l-10),y=(v:number)=>16+(top-v)/(top-bottom)*(h-b-16);
  const label=pts.length>1?say(`Oscilloscope: ${pts[0].v.toFixed(2)} V to ${pts.at(-1)!.v.toFixed(2)} V over ${s.t} s.`,`示波器：${s.t} s 内从 ${pts[0].v.toFixed(2)} V 变到 ${pts.at(-1)!.v.toFixed(2)} V。`):say('Oscilloscope: no trace yet.','示波器：还没有曲线。');
  return <figure style={{margin:0}}><svg className="lab-chart" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} data-testid="scope">
   {Array.from({length:(top-bottom)/3+1},(_,k)=>bottom+3*k).map(v=><g key={v}><line className="grid" x1={l} x2={w-10} y1={y(v)} y2={y(v)}/><text x={l-6} y={y(v)+4} textAnchor="end">{v}</text></g>)}
@@ -107,7 +107,7 @@ function TaskBench({task}:{task:TaskId}){
  return <LabBench def={circuit} api={api} steps={api.run.actions.slice(0,api.run.cursor).filter(a=>a.type!=='probe').map(a=>circuit.describe(a))} lead={info.goal}
   extraActions={<button onClick={()=>{setSelected(null);setGuess('');setTau('');setScan(null);api.restart({task});}}>{say('Start over','重新开始')}</button>}
   apparatus={<>
-   <nav aria-label={say('Tasks','任务')}><ol className="lab-levels">{TASKS.map((t,k)=><li key={t.id}><button aria-current={t.id===task?'step':undefined} onClick={()=>setParams(k?{task:t.id}:{},{preventScrollReset:true})}><span aria-hidden="true">{k+1}</span>{loc(t.name)}</button></li>)}</ol></nav>
+   <nav aria-label={say('Tasks','任务')}><ol className="lab-levels">{TASKS.map((t,k)=><li key={t.id}><button aria-current={t.id===task?'step':undefined} onClick={()=>setParams(p=>{const n=new URLSearchParams(p);if(k)n.set('task',t.id);else n.delete('task');return n;},{preventScrollReset:true})}><span aria-hidden="true">{k+1}</span>{loc(t.name)}</button></li>)}</ol></nav>
    <div className="lab-field"><span id="cir-tools">{say('Tool','工具')}</span><div className="lab-row" role="group" aria-labelledby="cir-tools">{tools.map(([id,name])=><button key={id} aria-pressed={tool===id} onClick={()=>setTool(id)}>{name}</button>)}</div></div>
    {part?<div className="lab-field" data-testid="part-inspector"><span>{say('Selected','已选中')}</span><strong>{loc(PART_NAMES[part.type])}</strong>
      {part.type in VALUES&&<label className="lab-row">{say('Value','数值')}<select value={part.value} onChange={e=>dispatch({type:'value',edge:part.edge,value:Number(e.target.value)})}>{VALUES[part.type as keyof typeof VALUES].map(v=><option key={v} value={v}>{partValue({type:part.type,value:v})}</option>)}</select></label>}

@@ -77,7 +77,7 @@
 .lab-wave text{font-size:11px}
 .lab-bus-value{fill:var(--accent);font-size:13px;font-family:var(--font-mono,ui-monospace,monospace);pointer-events:none}
 /* Circuit board */
-.cir-board{touch-action:manipulation}.cir-edge{cursor:pointer;outline:none}.cir-hit{stroke:transparent;fill:transparent;stroke-width:0}
+.cir-board{touch-action:manipulation}.cir-edge{cursor:pointer;outline:none}.cir-hit,.cir-reach{stroke:transparent;fill:transparent;stroke-width:0}.cir-board:not([data-tool=red]):not([data-tool=black]) .cir-dot{pointer-events:none}
 .cir-ghost{stroke:var(--border);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
 .cir-board:not([data-tool=select]):not([data-tool=red]):not([data-tool=black]) .cir-edge:hover .cir-ghost,.cir-edge:focus-visible .cir-ghost{stroke:var(--accent);stroke-dasharray:none;stroke-width:4}
 .cir-symbol{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.cir-symbol circle{fill:var(--bg)}

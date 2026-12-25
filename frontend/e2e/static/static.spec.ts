@@ -15,7 +15,7 @@ test('a new visitor finds a lesson in the catalog and finishes it @smoke',async(
  await page.getByRole('button',{name:'Skip guide'}).click();
  await expect(page.getByTestId('static-notice')).toHaveText(/static demo: learning records are kept only in this browser/);
  await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Catalog',exact:true}).click();
- await page.locator('main a[href="/catalog/electronics"]').click();await page.getByTestId('content-ct-damping').getByRole('link').click();
+ await page.locator('main a[href="/catalog/chemistry"]').click();await page.getByTestId('content-ch-balance').getByRole('link').click();
  await expect(page.locator('main.lp')).toBeVisible();
  for(let i=0;i<12&&!await page.getByTestId('lesson-summary').isVisible();i++){
   if(await page.locator('fieldset.lp-question').isVisible())await answerUntilRight(page);

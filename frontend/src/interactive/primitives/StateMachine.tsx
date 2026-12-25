@@ -10,7 +10,7 @@ export const checkStateMachine=(s:StateMachineSpec)=>checkShape('state-machine',
  ...v.transitions.flatMap((t,i)=>ids.has(t.from)&&ids.has(t.to)?[]:[`$.transitions[${i}]: unknown state`]),...(v.taken===null||v.taken>=0&&v.taken<v.transitions.length?[]:['$.taken: no such transition']),...(v.tape&&v.tape.head>v.tape.symbols.length?['$.tape.head: outside the tape']:[])];});
 export function summarizeMachine(s:StateMachineSpec,lang:Lang){
  const say=sayer(lang),name=(id:string)=>s.states.find(x=>x.id===id)!.label,sep=say(', ','、'),acc=s.states.filter(x=>x.accepting),t=s.taken===null?null:s.transitions[s.taken];
- return [say(`${s.states.length} states, start ${name(s.start)}, accepting: ${acc.map(x=>x.label).join(sep)||'none'}.`,`${s.states.length} 个状态，起始 ${name(s.start)}，接受状态：${acc.map(x=>x.label).join(sep)||'无'}。`),
+ return [say(`${s.states.length} state${s.states.length===1?'':'s'}, start ${name(s.start)}, accepting: ${acc.map(x=>x.label).join(sep)||'none'}.`,`${s.states.length} 个状态，起始 ${name(s.start)}，接受状态：${acc.map(x=>x.label).join(sep)||'无'}。`),
   s.current.length?say(`Now in ${s.current.map(name).join(sep)}${s.current.some(c=>acc.some(a=>a.id===c))?' (accepting)':''}.`,`当前在 ${s.current.map(name).join(sep)}${s.current.some(c=>acc.some(a=>a.id===c))?'（接受）':''}。`):say('No active state.','没有活动状态。'),
   ...(t?[say(`Last move: ${name(t.from)} to ${name(t.to)} on ${t.label}.`,`上一步：读入 ${t.label}，从 ${name(t.from)} 到 ${name(t.to)}。`)]:[]),
   ...(s.tape?[s.tape.head>=0&&s.tape.head<s.tape.symbols.length?say(`Reading “${s.tape.symbols[s.tape.head]}”, symbol ${s.tape.head+1} of ${s.tape.symbols.length}.`,`正在读第 ${s.tape.head+1} 个符号“${s.tape.symbols[s.tape.head]}”，共 ${s.tape.symbols.length} 个。`):say('Input finished.','输入已读完。')]:[])].join(lang==='zh-CN'?'':' ');
@@ -35,7 +35,9 @@ export function StateMachine({spec:raw,lang,label}:PrimitiveProps<StateMachineSp
    {[...edges.values()].map(e=>{const a=pos.get(e.from)!,b=pos.get(e.to)!;let d:string,lx:number,ly:number,anchor:'start'|'middle'|'end'='middle';
     if(e.from===e.to){const up=a.y<=height/2,s=up?-1:1;d=`M${a.x-10},${a.y+s*(RAD-2)}C${a.x-32},${a.y+s*66} ${a.x+32},${a.y+s*66} ${a.x+10},${a.y+s*(RAD+1)}`;lx=a.x;ly=a.y+s*62+(up?0:8);}
     else{const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy),bend=edges.has(JSON.stringify([e.to,e.from]))?26:0,mx=(a.x+b.x)/2-dy/l*bend,my=(a.y+b.y)/2+dx/l*bend,edge=(p:{x:number;y:number},gap:number)=>{const k=Math.hypot(mx-p.x,my-p.y);return `${p.x+(mx-p.x)/k*gap},${p.y+(my-p.y)/k*gap}`;};
-     d=`M${edge(a,RAD)}Q${mx},${my} ${edge(b,RAD+3)}`;lx=(a.x+b.x)/4+mx/2-dy/l*11;ly=(a.y+b.y)/4+my/2+dx/l*11+4;if(Math.abs(dy/l)>.35){anchor=dy>0?'end':'start';lx+=dy/l*5;}}
+     d=`M${edge(a,RAD)}Q${mx},${my} ${edge(b,RAD+3)}`;lx=(a.x+b.x)/4+mx/2-dy/l*11;ly=(a.y+b.y)/4+my/2+dx/l*11+4;if(Math.abs(dy/l)>.35){anchor=dy>0?'end':'start';lx+=dy/l*5;}
+     // Chords through the middle would put their labels on top of each other; move them towards their start.
+     if(!bend&&Math.hypot(mx-(width+54)/2,my-height/2)<8){lx-=dx*.2;ly-=dy*.2;}}
     return <g key={`${e.from} ${e.to}`} className="ip-sm-edge" data-hot={e.hot}><path d={d} markerEnd="url(#ip-sm-arrow)"/><text x={lx} y={ly} textAnchor={anchor}>{e.labels.join(', ')}</text></g>;})}
    {spec.states.map(x=>{const p=pos.get(x.id)!;return <g key={x.id} className="ip-sm-state" data-current={spec.current.includes(x.id)}><circle cx={p.x} cy={p.y} r={RAD}/>{x.accepting&&<circle cx={p.x} cy={p.y} r={RAD-5} className="ip-sm-ring"/>}<text x={p.x} y={p.y+5} textAnchor="middle">{x.label}</text></g>;})}
   </svg></div>

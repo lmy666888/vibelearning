@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import {openAt} from './support/unit';
 const ready=async(page:Page)=>{await expect(page.getByRole('heading',{level:1})).toBeVisible();await page.waitForTimeout(300);};
 // Portfolio/report screenshots. Run: npx playwright test e2e/m6-screenshots.spec.ts --project=chromium
 test.skip(!(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env.M6_SCREENSHOTS,'set M6_SCREENSHOTS=1 to regenerate docs/screenshots/m6');
@@ -110,12 +111,12 @@ test('M6.5 review loop (local)',async({page})=>{
 test('M6.6 circuit, home, light theme',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});await page.goto('/');await expect(page.getByTestId('first-units')).toBeVisible();await page.waitForTimeout(500);
  await page.screenshot({path:out+'m66-home.png',fullPage:true});
- await page.goto('/experiment/rc-circuit-basics?task=rc');await page.getByLabel('Prediction (s)').fill('1');await page.getByRole('button',{name:'Record prediction'}).click();
+ await openAt(page,'experiment/rc-circuit-basics','lab',['intro','predict','explore','explain']);await page.goto('/experiment/rc-circuit-basics?task=rc');await page.getByLabel('Prediction (s)').fill('1');await page.getByRole('button',{name:'Record prediction'}).click();
  await page.locator('[data-part=switch]').click();await page.getByRole('button',{name:'+2 s',exact:true}).click();await expect(page.getByTestId('sim-time')).toHaveText('t = 2.00 s');await page.waitForTimeout(300);
  await page.screenshot({path:out+'m66-circuit-rc.png'});
- await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>localStorage.setItem('vibelearning.language.v1','zh-CN'));await page.goto('/experiment/rc-circuit-basics?task=rc');await expect(page.locator('.u-card')).toBeVisible();await page.waitForTimeout(500);
  await page.screenshot({path:out+'m66-circuit-zh-mobile.png',fullPage:true});
- await page.goto('/experiment/digital-logic-adder');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);await page.screenshot({path:out+'m66-logic-zh-mobile.png'});
+ await page.goto('/experiment/digital-logic-adder');await expect(page.locator('.u-card')).toBeVisible();await page.waitForTimeout(500);await page.screenshot({path:out+'m66-logic-zh-mobile.png'});
  await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>{localStorage.setItem('vibelearning.language.v1','en');const k='vibelearning.preferences.v1';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)??'{"version":1}'),onboarded:true,theme:'light'}));});
  await page.goto('/experiment/acid-base-titration');await expect(page.locator('main.lab')).toBeVisible();await page.waitForTimeout(500);await page.screenshot({path:out+'m66-titration-light.png'});
 });
