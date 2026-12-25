@@ -908,6 +908,172 @@
    "level": "advanced",
    "minutes": 12,
    "tags": []
+  },
+  "reverse-linked-list": {
+   "line": {
+    "en": "Turn a chain of boxes round without losing one.",
+    "zh-CN": "把一串相连的方框掉头，一个也不丢。"
+   },
+   "level": "intro",
+   "minutes": 14,
+   "tags": [
+    "code"
+   ]
+  },
+  "binary-tree-traversal": {
+   "line": {
+    "en": "Visit every node of a tree, in three different orders.",
+    "zh-CN": "走遍一棵树的每个节点，有三种顺序。"
+   },
+   "level": "intro",
+   "minutes": 16,
+   "tags": [
+    "code"
+   ]
+  },
+  "bst": {
+   "line": {
+    "en": "Store numbers so that each step rules out a whole branch.",
+    "zh-CN": "这样存放数字，每走一步就能排除一整枝。"
+   },
+   "level": "intro",
+   "minutes": 14,
+   "tags": []
+  },
+  "hash-table": {
+   "line": {
+    "en": "Work out where something lies instead of searching for it.",
+    "zh-CN": "不用找，直接算出东西放在哪里。"
+   },
+   "level": "intro",
+   "minutes": 13,
+   "tags": []
+  },
+  "binary-search": {
+   "line": {
+    "en": "Find a number in a sorted list in a few looks.",
+    "zh-CN": "在排好序的数里，看几眼就能找到。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "quick-sort": {
+   "line": {
+    "en": "Sort by splitting: small ones left, large ones right.",
+    "zh-CN": "边分边排：小的放左边，大的放右边。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "heap-sort": {
+   "line": {
+    "en": "Sort by taking the largest number off the top again and again.",
+    "zh-CN": "一次次从最上面拿走最大的数，就排好了。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "computer-hardware": {
+   "line": {
+    "en": "Follow one number from the drive to the calculator.",
+    "zh-CN": "跟着一个数，从硬盘走到计算器。"
+   },
+   "level": "intro",
+   "minutes": 11,
+   "tags": []
+  },
+  "cpu-gpu-transfer": {
+   "line": {
+    "en": "Why the graphics card is fast, and when it is not worth it.",
+    "zh-CN": "显卡为什么快，什么时候又不划算。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "system-call": {
+   "line": {
+    "en": "How a program asks the operating system for a file.",
+    "zh-CN": "程序怎样请操作系统帮它读文件。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "virtual-memory": {
+   "line": {
+    "en": "Every program believes it has the memory to itself.",
+    "zh-CN": "每个程序都以为内存归自己一个。"
+   },
+   "level": "core",
+   "minutes": 14,
+   "tags": []
+  },
+  "process-threads": {
+   "line": {
+    "en": "Several jobs at once: who shares what, and who has to wait.",
+    "zh-CN": "同时做几件事：谁和谁共用，谁要等。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "boot-sequence": {
+   "line": {
+    "en": "From the power button to the first app, in ten steps.",
+    "zh-CN": "从按下电源到打开应用，一共十步。"
+   },
+   "level": "intro",
+   "minutes": 11,
+   "tags": []
+  },
+  "raft-fault-injection": {
+   "line": {
+    "en": "Five computers keep one list, even when some of them fail.",
+    "zh-CN": "五台计算机共同维护一份列表，坏了几台也不乱。"
+   },
+   "level": "advanced",
+   "minutes": 20,
+   "tags": []
+  },
+  "cpp-call": {
+   "line": {
+    "en": "What a function creates, and when it disappears.",
+    "zh-CN": "函数造了什么，又在什么时候消失。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "cpp-allocation": {
+   "line": {
+    "en": "Give every object an owner, and nothing is forgotten.",
+    "zh-CN": "每个对象都有主人，就不会忘记清理。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "java-method": {
+   "line": {
+    "en": "Class file, Java machine, stack and heap, in the right order.",
+    "zh-CN": "类文件、Java 虚拟机、栈和堆，一步一步来。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "java-allocation": {
+   "line": {
+    "en": "An object may go when no name leads to it any more.",
+    "zh-CN": "没有名字再指向一个对象，它就可以被清理。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

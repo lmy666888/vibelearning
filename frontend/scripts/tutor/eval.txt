@@ -404,4 +404,163 @@ alg-random-min-cut/multiply-failures | why are the failure chances multiplied | 
 alg-random-min-cut/the-guarantee | what does the guaranteed chance mean | why is this network better than the guarantee || 保证的概率是什么意思 | 这个网络为什么比保证的好
 alg-random-min-cut/fixed-seed | are the random choices really random | why does the same run always give the same result || 随机选择真的随机吗 | 同一次运行为什么总得到同样的结果
 */what-happened | what am I seeing right now | explain what happened in this step || 我现在看到的是什么 | 解释一下这一步发生的事
-none | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡
+none | how do I tie a tie | who won the football match | is coffee bad for me | what is the highest mountain | translate hello into Spanish | how do I train my dog | which car should I buy | when is Easter | why is the sky blue | do you have feelings | how do I lose weight | recommend a book | my phone is broken | how do planes fly | what does this shirt cost | who painted the Mona Lisa | where can I park | how many legs does a spider have | what should I wear today | how do I get rid of a cold | is it raining in London | tell me a story | how long does an egg need | who invented the telephone | I am bored || 领带怎么打 | 昨天的球赛谁赢了 | 喝咖啡对身体不好吗 | 最高的山是哪座 | “你好”用西班牙语怎么说 | 怎么训练小狗 | 买什么车好 | 复活节是哪天 | 天为什么是蓝的 | 你有感情吗 | 怎么减肥 | 推荐一本书 | 我的手机坏了 | 飞机怎么飞起来的 | 这件衬衫多少钱 | 蒙娜丽莎是谁画的 | 哪里可以停车 | 蜘蛛有几条腿 | 今天穿什么 | 感冒了怎么办 | 伦敦下雨了吗 | 讲个故事 | 鸡蛋要煮多久 | 电话是谁发明的 | 我好无聊
+reverse-linked-list/what-is-linked-list | could you explain the word linked list | why is it called linked || 能讲一下“链表”这个词吗 | 为什么说它是“链”起来的
+reverse-linked-list/list-vs-array | when should I take an array instead | why can't I go directly to box 3 || 什么时候该用数组 | 为什么不能直接去第 3 个方框
+reverse-linked-list/what-is-pointer | what does the arrow between two boxes mean | does next contain the number or the place || 两个方框之间的箭头表示什么 | next 里放的是数还是位置
+reverse-linked-list/prev-curr-next | what is curr standing on | why isn't one name enough || curr 站在哪个方框上 | 只用一个名字为什么不够
+reverse-linked-list/why-remember | is saving the next box really necessary | how did the end of my list get lost || 真的有必要保存下一个方框吗 | 我的链表后半截怎么丢了
+reverse-linked-list/numbers-move | do the boxes switch their positions | does anything besides the arrows change || 方框的位置有调换吗 | 除了箭头还有别的变化吗
+reverse-linked-list/how-long | does it take twice as long for twice the boxes | what is the complexity of this || 方框多一倍时间也多一倍吗 | 这个算法的复杂度
+reverse-linked-list/empty-list | must I treat the empty list separately | what if there is nothing in the list || 空链表要另外处理吗 | 链表里什么也没有会怎样
+reverse-linked-list/where-used | in which software do linked lists appear | what's the benefit of knowing this || 哪些软件里有链表 | 懂这个有什么好处
+binary-tree-traversal/what-is-tree | what does binary stand for | what is the node at the very top called || “二叉”指的是什么 | 最顶上的那个节点叫什么
+binary-tree-traversal/what-is-traversal | what does it mean to walk through the tree | is each node visited exactly once || 走遍这棵树是指什么 | 每个节点正好走一次吗
+binary-tree-traversal/three-orders | what makes postorder different | is there a trick to remember the orders || 后序特别在哪里 | 这几种顺序有什么记忆窍门
+binary-tree-traversal/what-is-recursion | why does the function use itself | is recursion the same as a loop || 函数为什么要用到自己 | 递归是不是就是循环
+binary-tree-traversal/when-stop | when does it go back to the parent | why does it visit an empty spot || 它什么时候回到上面的节点 | 空的地方为什么也要去
+binary-tree-traversal/who-waits | what are the names in the waiting list | why does the stack get longer going down || 等待的那几个是谁 | 往下走时栈为什么变长
+binary-tree-traversal/inorder-sorted | did inorder sort my numbers | why does it say 1 2 3 4 5 6 7 || 中序替我把数排好了吗 | 为什么得到 1 2 3 4 5 6 7
+binary-tree-traversal/write-a-tree | which format do you want for the tree | why is my tree not accepted || 树要按什么格式写 | 我写的树为什么通不过
+binary-tree-traversal/where-used | when is preorder the right choice | where do such walks occur in practice || 什么时候该选前序 | 实际中哪里会这样遍历
+bst/what-is-bst | what rule must every node obey here | what is the difference to an ordinary tree || 这里每个节点要遵守什么规则 | 和普通的树有什么差别
+bst/how-insert | explain how a new number gets in | why does inserting begin at the root || 说说新的数怎么放进去 | 插入为什么从根开始
+bst/how-search | what are the steps to find a value | what happens when I search for 99 || 找一个值分哪几步 | 我找 99 会发生什么
+bst/why-fast | why do so few comparisons suffice | how much time does the tree save || 为什么比较几次就够了 | 用树能省多少时间
+bst/why-line | what happens if I insert 1 2 3 4 5 | when does this tree get slow || 依次放 1 2 3 4 5 会怎样 | 这种树什么时候会慢
+bst/how-balance | what is meant by a balanced tree | do databases use trees that rearrange || 平衡的树是指什么 | 数据库用的树会自动调整吗
+bst/bst-vs-heap | why isn't the smallest number at the top | when is a heap the better choice || 最小的数怎么不在顶上 | 什么时候用堆更好
+bst/duplicates | can the tree hold two equal numbers | my repeated number was ignored || 树里能放两个相等的数吗 | 我重复的那个数被忽略了
+bst/read-in-order | how do I list the content sorted | how do I find the minimum || 怎么把内容按顺序列出 | 怎么找到最小值
+hash-table/what-is-hash-table | could you describe a hash table | what does a hash function do || 介绍一下哈希表 | 哈希函数是做什么的
+hash-table/why-remainder | what is this % sign | why exactly 17 || 这个 % 是什么 | 为什么偏偏是 17
+hash-table/what-is-collision | what if the place is already taken | does the second number push the first one out || 位置已经被占了怎么办 | 后来的数会把先来的挤走吗
+hash-table/how-find | how does the lookup proceed step by step | why does it go on to the next slot when searching || 查找一步步是怎么走的 | 查找时为什么还要看下一格
+hash-table/always-one-step | is a hash table fast in every case | what does O(1) mean here || 哈希表在任何情况下都快吗 | 这里的 O(1) 是什么意思
+hash-table/table-full | what happens at the 18th number | how full should such a table be || 放第 18 个数会怎样 | 这种表放到多满合适
+hash-table/words-as-keys | can the key be a name | how do letters turn into a slot || 键能不能是名字 | 字母怎么变成格子号
+hash-table/hash-vs-tree | what can a tree do that this can't | how do I get all numbers between 10 and 20 || 树能做到而它做不到的是什么 | 怎么取出 10 到 20 之间的数
+hash-table/negative | where do numbers below zero go | which slot is right for -1 || 小于零的数放哪里 | -1 该放哪一格
+binary-search/what-is-binary-search | give me a short explanation of binary search | what is halved here || 简单解释一下二分查找 | 这里是把什么减半
+binary-search/must-be-sorted | why did you put my numbers in order | is sorting a requirement || 你为什么把我的数排了序 | 一定要先有序吗
+binary-search/lo-hi-mid | what is mid | how do lo and hi move || mid 是什么 | lo 和 hi 是怎么移动的
+binary-search/even-count | what if there's no number exactly in the middle | does it round up or down || 正中间没有数怎么办 | 是向上还是向下取整
+binary-search/not-found | why do I get -1 | what if my number doesn't exist || 为什么结果是 -1 | 我要的数不存在会怎样
+binary-search/how-many-looks | how fast is this for a million | what does log n mean || 一百万个的时候有多快 | log n 怎么理解
+binary-search/sorting-costs | when does it pay to sort first | is plain searching sometimes better || 什么时候先排序才划算 | 有时候直接找是不是更好
+binary-search/first-of-equal | what about repeated values | does it return the first match || 有重复值怎么办 | 返回的是第一个匹配的吗
+binary-search/where-used | what are typical uses | give a real case for binary search || 典型的用途有哪些 | 举一个二分查找的实际例子
+quick-sort/what-is-quick-sort | what are the main steps of quick sort | how does splitting lead to a sorted list || 快速排序的主要步骤 | 为什么分来分去就排好了
+quick-sort/what-is-pivot | what is a pivot | could the first number be the divider || 什么叫基准 | 能用第一个数来分吗
+quick-sort/i-and-j | what is j doing | what do the two letters show || j 在做什么 | 两个字母表示什么
+quick-sort/swap-with-itself | why did nothing move just now | why is it swapping one number with itself || 刚才怎么什么都没动 | 为什么一个数和自己交换
+quick-sort/when-slow | when does quick sort perform badly | what is the worst possible input || 快速排序什么时候表现差 | 最坏的输入是什么
+quick-sort/sorted-is-easy | does it recognise a sorted list | why does it work so hard on 1 2 3 4 || 它能认出排好的列表吗 | 1 2 3 4 为什么还排得这么费劲
+quick-sort/how-avoid | would a random divider help | how can the slow case be prevented || 随机选分界的数有用吗 | 怎么防止出现慢的情况
+quick-sort/how-fast | how quick is quick sort | what is its average running time || 快速排序到底有多快 | 它的平均时间是多少
+quick-sort/extra-space | does it create new lists | how much memory is required || 它会新建列表吗 | 要占用多少内存
+heap-sort/what-is-heap-sort | explain this sorting method in a few words | why does taking the top sort the list || 用几句话解释这种排序 | 为什么拿走最上面的就能排好
+heap-sort/what-is-max-heap | describe a max heap to me | is a heap already in order || 什么是最大堆 | 堆本身就有序吗
+heap-sort/max-or-min | why not use a min heap for this | how would I sort in descending order || 为什么不用最小堆来做 | 怎样从大到小排
+heap-sort/where-below | what is the formula for the children | how does position 1 relate to 3 and 4 || 下面两个数的公式是什么 | 位置 1 和 3、4 是什么关系
+heap-sort/sift-down | why must the new top sink | when does the sinking end || 新换上来的数为什么要下沉 | 下沉到什么时候结束
+heap-sort/green-numbers | what does the green colour tell me | why is the tree one smaller each round || 绿色说明了什么 | 为什么每一轮树都少一个
+heap-sort/heap-vs-quick | what are the advantages compared to quick sort | which sort is faster in practice || 和快速排序比有什么优点 | 实际用起来哪种排序更快
+heap-sort/how-fast | what's the running time of heap sort | is it always equally fast || 堆排序的时间复杂度 | 它每次都一样快吗
+heap-sort/equal-numbers | is this sort stable | what about duplicates in my list || 这种排序稳定吗 | 我的列表里有重复的数怎么办
+computer-hardware/what-is-cache | what is a cache good for | how big is the cache usually || 缓存有什么好处 | 缓存一般有多大
+computer-hardware/what-is-register | what does register mean | how does a register differ from the cache || 寄存器是指什么 | 寄存器跟缓存差在哪
+computer-hardware/ram-vs-ssd | what is the difference between RAM and SSD | why is my unsaved text gone after a crash || 内存和 SSD 差在哪 | 死机后没保存的文字为什么没了
+computer-hardware/why-not-direct | why does the number take such a long way | what if there were no main memory || 这个数为什么要绕这么远 | 要是没有内存呢
+computer-hardware/what-is-cpu | what does CPU mean | how does a processor work || CPU 是什么意思 | 处理器是怎么工作的
+computer-hardware/is-it-moved | does the number leave the drive | how many copies exist in the end || 这个数会离开硬盘吗 | 最后一共有几份
+computer-hardware/copy-too-old | what if a copy is out of date | will 43 be written to the drive || 副本过时了怎么办 | 43 会写到硬盘上吗
+computer-hardware/buy-what | does a new SSD make my PC faster | which part should I replace first || 换新的 SSD 电脑会变快吗 | 应该先换哪个部件
+cpu-gpu-transfer/what-is-gpu | explain the difference between CPU and GPU | who needs a graphics card || 讲讲 CPU 和 GPU 的不同 | 什么人需要显卡
+cpu-gpu-transfer/why-gpu-fast | where does the speed of the GPU come from | how many cores has a graphics card || GPU 的速度是哪来的 | 显卡有几个核心
+cpu-gpu-transfer/what-is-vram | what is VRAM for | how much graphics memory is enough || 显存是干什么用的 | 多大显存够用
+cpu-gpu-transfer/why-copy | why is the data copied twice | what travels through PCIe || 数据为什么要复制两次 | PCIe 里走的是什么
+cpu-gpu-transfer/why-wait | what does the waiting step mean | what if I read too early || 等待那一步是什么意思 | 读早了会怎样
+cpu-gpu-transfer/always-faster | is a GPU always the better choice | can the graphics card be slower || GPU 总是更好的选择吗 | 显卡有可能更慢吗
+cpu-gpu-transfer/shared-memory | what about chips with CPU and GPU together | does a phone copy the data as well || CPU 和 GPU 在一起的芯片呢 | 手机上也要复制数据吗
+cpu-gpu-transfer/ai-use | why does AI run on graphics cards | what is calculated in a neural network || AI 为什么在显卡上跑 | 神经网络里算的是什么
+system-call/what-is-syscall | what is meant by system call | which requests can a program make || 系统调用指的是什么 | 程序能提哪些请求
+system-call/what-is-kernel | what does kernel mean | is the kernel the whole operating system || kernel 是什么意思 | 内核就是整个操作系统吗
+system-call/user-kernel-mode | what is kernel mode | what may ordinary programs not do || 什么是内核态 | 普通程序不能做哪些事
+system-call/why-check | why does the system check the address | what is the buffer for || 系统为什么检查地址 | 缓冲区是干什么的
+system-call/kernel-is-safe | does kernel mode allow everything | why does a wrong address stay wrong || 到了内核态就全都允许吗 | 错的地址为什么还是错的
+system-call/page-cache | why isn't the drive used the second time | how long do files stay in memory || 第二次为什么不用硬盘 | 文件会在内存里留多久
+system-call/cost | how long does one system call take | why do programs read big blocks || 一次系统调用要多久 | 程序为什么读大块
+system-call/error-code | what is the meaning of -1 | how do I find out what went wrong || -1 代表什么 | 怎么查出哪里出错
+virtual-memory/what-is-virtual | explain virtual memory simply | why have addresses that aren't real || 简单解释虚拟内存 | 为什么要用不真实的地址
+virtual-memory/what-is-page | what is meant by a page here | why does a page have 4096 places || 这里说的“页”是什么 | 一页为什么是 4096
+virtual-memory/how-calculate | how do I get from page and offset to the address | which part of the address is replaced || 怎么由页号和位置得到地址 | 地址里哪一部分会换掉
+virtual-memory/what-is-tlb | what does the TLB do | how does remembering translations help || TLB 有什么作用 | 记住翻译有什么好处
+virtual-memory/miss-is-fault | is a TLB miss an error | what's the difference between miss and page fault || TLB 没命中算错误吗 | 未命中和缺页是一回事吗
+virtual-memory/what-is-page-fault | explain the term page fault | does the program notice that a page was fetched || 什么是缺页 | 取回一页时程序会察觉吗
+virtual-memory/why-protected | why is writing forbidden here | who sets the rights of a page || 这里为什么禁止写 | 页的权限是谁定的
+virtual-memory/more-than-ram | what happens when memory runs out | how can programs need more than there is || 内存用光了会怎样 | 程序怎么能用比实际还多的内存
+virtual-memory/two-programs | how is my program protected from others | does each program have a table of its own || 我的程序怎么不受别人影响 | 每个程序都有自己的一张表吗
+process-threads/what-is-process | could you define process | does opening a program twice give two processes || 进程的定义是什么 | 程序开两次是两个进程吗
+process-threads/what-is-thread | please explain thread | why would a program want more than one thread || 请解释“线程” | 程序为什么要不止一个线程
+process-threads/what-shared | which things do A and B have in common | is the stack shared between threads || A 和 B 有哪些共同的东西 | 栈是线程之间共用的吗
+process-threads/what-is-switch | what happens during a context switch | how does A continue later || 上下文切换时发生了什么 | A 后来怎么接着做
+process-threads/really-same-time | is it true parallel work | how can one core handle several threads || 这是真正的并行吗 | 一个核心怎么应付好几个线程
+process-threads/what-is-lock | what is the lock good for | what if a thread forgets to unlock || 锁有什么用处 | 线程忘了开锁会怎样
+process-threads/lost-update | how can one of the additions disappear | what is meant by race condition || 其中一次加法怎么会消失 | 竞态条件指什么
+process-threads/when-which | what are the pros and cons of threads | when is a separate process safer || 线程有什么优缺点 | 什么时候单独的进程更安全
+process-threads/talk-to-q | why can't Q see the number in P | how do two processes communicate || Q 为什么看不到 P 的数 | 两个进程怎么交流
+boot-sequence/what-is-booting | what happens when the computer starts | why does booting take time || 电脑启动时发生什么 | 启动为什么要花时间
+boot-sequence/what-is-uefi | what does UEFI stand for | is UEFI the same as BIOS || UEFI 是什么的缩写 | UEFI 和 BIOS 一样吗
+boot-sequence/what-is-loader | what is the boot loader for | who fetches the operating system || 引导程序是干什么的 | 是谁去取操作系统
+boot-sequence/os-in-chip | is the operating system stored in a chip | is the system part of the machine || 操作系统存在芯片里吗 | 系统是机器的一部分吗
+boot-sequence/why-each-time | why must the system be loaded at every start | what's different when waking from sleep || 为什么每次开机都得载入系统 | 从睡眠唤醒有什么不同
+boot-sequence/first-program | what is systemd | which ordinary program runs first || systemd 是什么 | 哪个普通程序最先运行
+boot-sequence/what-are-drivers | what is a driver good for | why does new hardware need a driver || 驱动有什么用 | 新硬件为什么要装驱动
+boot-sequence/secure-boot | what does secure boot check | could a virus run before the system || 安全启动会检查什么 | 病毒能赶在系统之前运行吗
+boot-sequence/does-not-start | what can I do if my computer doesn't boot | it says no operating system found || 电脑启动不了我能做什么 | 它提示找不到操作系统
+cpp-call/what-is-stack | tell me about the stack | what happens to the frame after the call || 栈是什么东西 | 调用之后栈帧会怎样
+cpp-call/what-is-reference | what does Box& mean | how does a reference differ from a pointer || Box& 是什么意思 | 引用和指针差在哪
+cpp-call/alias-cleaned-twice | is the destructor called for alias too | one object or two || alias 也会调用析构函数吗 | 到底是一个对象还是两个
+cpp-call/what-is-destructor | what does the destructor do | do I need to delete box myself || 析构函数做什么用 | box 要我自己删吗
+cpp-call/dangling | why does the compiler complain about returning a reference | is box still valid after f || 返回引用编译器为什么报警 | f 之后 box 还有效吗
+cpp-call/early-return | is everything cleaned up when an exception is thrown | what if I return before the end || 抛异常时也都清理吗 | 没到最后就 return 会怎样
+cpp-call/stack-or-heap | when should I use the heap instead | can a large array overflow the stack || 什么时候该改用堆 | 大数组会把栈撑满吗
+cpp-call/java-difference | what's different from Java | does Java clean up at the bracket too || 和 Java 有什么差别 | Java 也在括号处清理吗
+cpp-allocation/what-is-heap | what does heap mean in memory | why put the object on the heap || 内存里的堆是什么意思 | 为什么把对象放到堆上
+cpp-allocation/what-is-unique-ptr | what does unique_ptr do | why unique || unique_ptr 做什么用 | 为什么叫“唯一”
+cpp-allocation/what-is-raii | what do the letters RAII mean | can locks be handled by RAII || RAII 这几个字母是什么意思 | 锁也能用 RAII 管吗
+cpp-allocation/what-is-leak | what is meant by a memory leak | what if I use new without delete || 内存泄漏指什么 | 用了 new 不写 delete 会怎样
+cpp-allocation/double-delete | can one object be freed twice | why may there be only a single owner || 一个对象能释放两次吗 | 为什么只许有一个主人
+cpp-allocation/alias-is-owner | does a reference own something | who is in charge of the object || 引用算不算拥有 | 这个对象归谁管
+cpp-allocation/hand-over | how can ownership be passed on | what is left in p after a move || 所有权怎么交给别人 | move 之后 p 里还有什么
+cpp-allocation/several-owners | when is shared_ptr the right one | how are owners counted || 什么时候该用 shared_ptr | 主人的数量怎么数
+cpp-allocation/garbage-in-cpp | is there garbage collection in C++ | when exactly is memory freed in C++ || C++ 里有垃圾回收吗 | C++ 到底什么时候释放内存
+java-method/what-is-jvm | what does JVM mean | why isn't Java run directly by the processor || JVM 是什么意思 | Java 为什么不直接由处理器执行
+java-method/what-is-bytecode | can you define bytecode | what is inside the class file || 什么是字节码 | class 文件里装的是什么
+java-method/class-loading | what does loading a class mean | why is the bytecode verified || 载入一个类是什么意思 | 字节码为什么要验证
+java-method/stack-vs-heap | which data is on the heap | is the variable A on the stack || 哪些数据在堆上 | 变量 A 在栈上吗
+java-method/assign-copies | is an object duplicated by the equals sign | how can I get an independent copy || 等号会把对象复制一份吗 | 怎么得到独立的一份
+java-method/what-is-null | what is null | why do I get a NullPointerException || 什么是 null | 为什么报 NullPointerException
+java-method/java-slow | is Java slow | what does the JIT do || Java 慢吗 | JIT 是干什么的
+java-method/pass-object | what is passed when I call a method with an object | is Java pass by reference || 用对象调用方法时传的是什么 | Java 是引用传递吗
+java-allocation/when-cleared | when will the object be removed | can I force the clean-up || 对象什么时候会被移走 | 能强制清理吗
+java-allocation/what-is-gc | explain garbage collection please | how does Java find unused objects || 什么是垃圾回收 | Java 怎么找出没用的对象
+java-allocation/null-deletes | does null remove the object from memory | A is null but the object is still there || null 会把对象从内存去掉吗 | A 是 null 了对象却还在
+java-allocation/what-is-root | what is a root | what does it mean that an object is reachable || 什么东西算“根” | 对象“可达”是什么意思
+java-allocation/circle | can objects that point to each other be cleared | what is wrong with counting references || 互相指向的对象能被清理吗 | 引用计数有什么问题
+java-allocation/java-leak | can a Java program leak memory | why did I get an OutOfMemoryError || Java 程序也会泄漏内存吗 | 为什么出现 OutOfMemoryError
+java-allocation/need-null | is setting variables to null recommended | is it useful to clear B by hand || 推荐把变量设成 null 吗 | 手动清空 B 有用吗
+java-allocation/gc-pause | does garbage collection slow my program | why does the game hang for a moment || 垃圾回收会拖慢我的程序吗 | 游戏为什么会顿一下
+java-allocation/compare-cpp | how does C++ solve this compared to Java | is garbage collection safer than owners || 和 Java 比，C++ 是怎么做的 | 垃圾回收比主人更安全吗
+raft-fault-injection/what-is-raft | what does consensus mean | explain the idea of Raft || 共识是什么意思 | 讲讲 Raft 的想法
+raft-fault-injection/where-used | where can I find Raft in real life | is Raft used by databases || 现实中哪里有 Raft | 数据库用 Raft 吗
+raft-fault-injection/election | how does somebody become leader | why do the nodes wait different times || 怎样才能成为主节点 | 节点等的时间为什么不一样
+raft-fault-injection/what-is-term | what does term 2 mean | when does the term increase || 任期 2 是什么意思 | 任期什么时候增加
+raft-fault-injection/what-is-commit | how should I understand that an entry counts | when is an entry committed || 数据“生效”指的是什么 | 一条数据什么时候算提交
+raft-fault-injection/why-majority | why do we need three of five | what is the point of a majority || 为什么五个里要三个 | 要多数有什么意义
+raft-fault-injection/why-stop | why doesn't the group work with two nodes | is it bad that it stops || 只有两个节点为什么不工作 | 它停下来不是坏事吗
+raft-fault-injection/split-brain | what if the network breaks in two | can both halves have their own leader || 网络断成两截怎么办 | 两半能各有各的主节点吗
+raft-fault-injection/how-split | how can I separate the nodes | what are side A and side B || 怎样把节点隔开 | A 边和 B 边是什么
+raft-fault-injection/refused | why does this node not take my entry | which node accepts data || 这个节点为什么不收数据 | 哪个节点接收数据
+raft-fault-injection/lists-agree | how do the lists become equal | what about the entry of the old leader || 列表是怎么变一样的 | 原来主节点的那条数据怎么办

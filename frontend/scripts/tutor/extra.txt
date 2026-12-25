@@ -223,3 +223,162 @@ alg-random-min-cut/how-sure | is it ever one hundred percent | how reliable is i
 alg-random-min-cut/multiply-failures | explain the formula with the power | how do chances combine | what is the chance that all runs fail | why take a power | two tries at 10 percent make 20 percent, don't they | how is the chance after several runs worked out | why start with the failures || 解释带乘方的公式 | 概率怎么合并 | 全部失败的概率是多少 | 为什么要用乘方 | 两次 10% 不就是 20% 吗 | 多次之后的概率怎么算
 alg-random-min-cut/the-guarantee | explain the lower curve | what does 6.7 percent mean | why is the measured curve higher | why is one curve below the other | what is promised in theory | which network is the worst | what does at least mean here || 解释较低的曲线 | 6.7% 是什么意思 | 测得的曲线为什么更高 | 为什么一条曲线在另一条下面 | 理论上保证了什么 | 这里的“至少”是什么意思
 alg-random-min-cut/fixed-seed | why are the results always the same | can I get other random numbers | what does fixed seed mean | why does run 5 always look alike | is the computer cheating with chance | why is it repeatable | real chance or not || 结果为什么总是一样 | 能换别的随机数吗 | 固定的种子是什么意思 | 第 5 次运行为什么总是一样 | 电脑的随机是假的吗 | 为什么可以重复
+reverse-linked-list/what-is-linked-list | define linked list | boxes joined by arrows | what does a list node hold | chain of nodes meaning | what am I supposed to picture when you say list | how do these boxes hang together || 链表的定义 | 用箭头连起来的方框 | 节点里存什么 | 这条链是什么 | 说的“链表”该怎么想象 | 这些方框是怎么连在一起的
+reverse-linked-list/list-vs-array | array versus list | can I jump straight to the third one | is a Python list a linked list | inserting in the middle || 数组和链表比一比 | 能直接跳到第三个吗 | Python 的列表是链表吗 | 在中间插入
+reverse-linked-list/what-is-pointer | meaning of the arrow | is the arrow an address | what is stored in next | pointer or reference || 箭头是什么意思 | 箭头就是地址吗 | next 里存的是什么 | 指针的意思
+reverse-linked-list/prev-curr-next | role of the three variables | where does prev point | how do the names move | is two variables enough || 三个变量的作用 | prev 指向哪里 | 三个名字怎么移动 | 用两个变量行不行
+reverse-linked-list/why-remember | why save the next one first | the rest of the list is gone | must nextNode come first | I lost my list | what goes wrong if I turn the arrow first | why not change the arrow immediately || 为什么先保存下一个 | 后面的链表不见了 | 必须先存 nextNode 吗 | 链表断了 | 先转箭头会出什么问题 | 为什么不能马上改箭头
+reverse-linked-list/numbers-move | is anything moved in memory | does it build a second list | do nodes swap contents | only the links change | are values copied into another list | does 4 move to the front || 内存里有东西搬动吗 | 会建第二个链表吗 | 节点内容会互换吗 | 只改连接吗 | 值会抄到另一个链表吗 | 4 会搬到最前面吗
+reverse-linked-list/how-long | time needed | big O of reversing | memory needed | a list with a million boxes || 需要的时间 | 反转的大 O | 占多少内存 | 一百万个方框
+reverse-linked-list/empty-list | list without boxes | only one number | when is it finished | curr is null | works with a single box? | a list of length one or zero || 没有方框的链表 | 只有一个数 | 什么时候结束 | curr 是空的 | 只有一个方框也可以吗 | 长度是 0 或 1 的链表
+reverse-linked-list/where-used | practical use | who uses linked lists | example from daily life | is it useful at work | do programmers ever need it | what is this knowledge good for later || 实际用途 | 谁在用链表 | 生活里的例子 | 工作中有用吗 | 写程序真的需要它吗 | 学会以后有什么用
+binary-tree-traversal/what-is-tree | define binary tree | left and right child | how many children may a node have | the topmost node || 二叉树的定义 | 左孩子和右孩子 | 一个节点能有几个孩子 | 最上面的节点
+binary-tree-traversal/what-is-traversal | meaning of traverse | visit each node once | what are we doing with the tree | purpose of the walk | must every node be looked at | what is the task here || 遍历的意思 | 每个节点走一次 | 我们在对树做什么 | 走一遍的目的 | 一定要走过所有节点吗 | 这里要完成什么
+binary-tree-traversal/three-orders | preorder versus postorder | when is the node written down | node before or after its sides | names of the orders || 前序和后序的区别 | 什么时候写下节点 | 自己在两边之前还是之后 | 三种顺序的名字
+binary-tree-traversal/what-is-recursion | a function inside itself | recursion meaning | does it loop forever | solve a smaller tree | why does visit appear inside visit | how can something be defined by itself || 函数里又调用自己 | 递归的意思 | 会不会无限循环 | 先解决小一点的树 | 为什么 visit 里又有 visit | 自己怎么能用自己
+binary-tree-traversal/when-stop | going back up | empty child | nothing below this node | why does it return || 往回走 | 空孩子 | 这个节点下面什么都没有 | 为什么返回
+binary-tree-traversal/who-waits | meaning of the waiting list | call stack in this picture | nodes on hold | stack of calls | the pile next to the tree | why is 4 still in the list || 等待列表是什么意思 | 图里的调用栈 | 暂停的节点 | 一层层的调用 | 树旁边那一堆 | 4 怎么还在里面
+binary-tree-traversal/inorder-sorted | the output is in order | sorted by accident? | inorder gives sorted numbers | is it a search tree || 结果是有序的 | 是碰巧排好的吗 | 中序得到有序的数 | 这是搜索树吗
+binary-tree-traversal/write-a-tree | input format | how to enter numbers | dash in the input | my input is not accepted | how do I skip a place when typing | how do I put in my numbers || 输入格式 | 数字怎么填 | 输入里的横线 | 我的输入不行 | 输入时怎么空一个位置 | 我的数怎么填进去
+binary-tree-traversal/where-used | practical use | deleting a folder | which order for copying | when would I need this | which programs do this | reason to learn the orders || 实际用途 | 删除文件夹 | 复制用哪种顺序 | 什么时候会用到 | 哪些程序会这样做 | 学这几种顺序的理由
+bst/what-is-bst | define search tree | smaller left larger right | meaning of BST | rule for left and right | on which side are the larger numbers | how are the numbers arranged || 搜索树的定义 | 左小右大 | BST 的意思 | 左右的规则 | 更大的数在哪一侧 | 数是怎么摆放的
+bst/how-insert | add a number | where will my number hang | placing a new value | does the tree get rearranged | do existing nodes stay where they are | what happens to the others when one is added || 加一个数 | 我的数会挂在哪 | 放入新的值 | 树会重新排吗 | 原来的节点会留在原处吗 | 加入一个，其他的会怎样
+bst/how-search | look up a number | searching for something absent | which way to go | end of the search || 查一个数 | 找一个不存在的数 | 该往哪边走 | 查找结束
+bst/why-fast | half is ruled out | speed of a lookup | compare with a plain list | log n steps || 排除一半 | 查找速度 | 和普通列表比 | log n 步
+bst/why-line | sorted input | the tree is only a chain | slowest shape | tree leaning to one side | why is an ordered input bad | the tree became very deep || 从小到大输入 | 树变成一条链 | 最慢的形状 | 树往一边歪 | 为什么有序的输入不好 | 树变得特别深
+bst/how-balance | AVL | red-black | keep the tree flat | rebalancing | how do I avoid a deep tree | stop it from becoming a line || AVL | 红黑 | 让树保持矮 | 重新平衡 | 怎样避免树太深 | 别让它变成一条线
+bst/bst-vs-heap | heap versus BST | is the smallest at the top | tree or heap for the minimum | are heap and search tree related || 堆和搜索树比较 | 最小的在顶上吗 | 找最小值用哪个 | 堆和搜索树有关系吗
+bst/duplicates | same number again | equal keys | entering 8 twice | repeated value | only one node for the same number | where is my second 8 || 又来一个同样的数 | 相等的键 | 输入两次 8 | 重复的值 | 同样的数只有一个节点 | 我的第二个 8 呢
+bst/read-in-order | list everything sorted | smallest and largest | print in ascending order | sorting with the tree | where is the maximum | output from small to large || 按顺序全列出来 | 最小和最大 | 升序输出 | 用这棵树排序 | 最大值在哪 | 从小到大输出
+hash-table/what-is-hash-table | define hash table | dictionary | hash function meaning | row of slots | what is the point of the slots | purpose of this table || 哈希表的定义 | 字典 | 哈希函数的意思 | 一排格子 | 这些格子有什么用 | 这张表的用途
+hash-table/why-remainder | modulo 17 | formula for the slot | remainder after division | number to slot | how did this number get its slot | calculate slot 3 from 20 || 对 17 取模 | 格子的公式 | 除法的余数 | 数怎么变成格子 | 这个数的格子是怎么来的 | 由 20 算出格子 3
+hash-table/what-is-collision | slot already occupied | clash of two numbers | next free slot | linear probing meaning || 格子已经有数了 | 两个数撞到一起 | 下一个空格子 | 线性探测的意思
+hash-table/how-find | looking up a number | not in its own place | when to give up searching | empty slot means what | how can it return to a stored number | finding 37 again || 查一个数 | 不在自己的位置上 | 什么时候放弃查找 | 空格子说明什么 | 怎么找回存进去的数 | 再次找到 37
+hash-table/always-one-step | constant time | worst case of a hash table | is it guaranteed fast | slow lookups | is one look always enough | when does finding take long || 常数时间 | 哈希表的最坏情况 | 保证很快吗 | 查找变慢 | 看一次总是够吗 | 什么时候要找很久
+hash-table/table-full | no slot left | load factor | make the table bigger | more than 17 numbers | more numbers than slots | does it get bigger || 没有空格子了 | 负载因子 | 把表变大 | 超过 17 个数 | 数多过格子 | 它会变大吗
+hash-table/words-as-keys | strings as keys | names instead of numbers | hashing a word | text keys | search by name | give a slot to a word || 字符串当键 | 用名字代替数字 | 给单词算哈希 | 文字键 | 按名字找 | 给一个词分配格子
+hash-table/hash-vs-tree | tree versus table | sorted order in a table | next larger number | range of numbers || 树和表比较 | 表里有顺序吗 | 下一个更大的数 | 一段范围里的数
+hash-table/negative | minus numbers | remainder below zero | slot of −1 | negative key | store −5 | is a minus sign allowed || 负的数 | 余数小于零 | −1 的格子 | 负的键 | 存 −5 | 可以有负号吗
+binary-search/what-is-binary-search | define binary search | halving method | open in the middle | idea of the search || 二分查找的定义 | 折半的办法 | 从中间翻开 | 这种查找的思路
+binary-search/must-be-sorted | unsorted input | random order | sorted is required | why is my list rearranged || 没排序的输入 | 随机的顺序 | 必须有序 | 我的列表为什么被重新排了
+binary-search/lo-hi-mid | meaning of lo and hi | the letters below the numbers | borders of the search | middle index | the marks below the row | what do the three markers show || lo 和 hi 的意思 | 数字下面的字母 | 查找的边界 | 中间的下标 | 一排数下面的记号 | 三个标记表示什么
+binary-search/even-count | even number of values | rounding | left or right middle | no real middle || 偶数个值 | 取整 | 左中间还是右中间 | 没有正中间
+binary-search/not-found | number missing | returns −1 | when does it end without success | absent value || 找不到 | 返回 −1 | 没找到时什么时候结束 | 不存在的值
+binary-search/how-many-looks | log n | steps for a million | how quick is it | number of comparisons | list twice as long | why only one more step || log n | 一百万个要几步 | 它有多快 | 比较的次数 | 列表长一倍 | 为什么只多一步
+binary-search/sorting-costs | sort before searching | only one search | is it worth the effort | linear search instead || 先排序再查找 | 只查一次 | 划不划算 | 用顺序查找代替
+binary-search/first-of-equal | duplicates | same value several times | first occurrence | leftmost match | several equal numbers, which place | three times the same number || 重复 | 同一个值好几次 | 第一次出现 | 最左边的那个 | 好几个相同的数，是哪个位置 | 同一个数出现三次
+binary-search/where-used | practical use | dictionary | finding a bug by halving | examples | is this used in apps | everyday example || 实际用途 | 词典 | 用折半找 bug | 例子 | 应用里会用到吗 | 日常的例子
+quick-sort/what-is-quick-sort | define quick sort | small left big right | outline of the method | sorting by splitting || 快速排序的定义 | 小的左大的右 | 方法概要 | 靠分开来排序
+quick-sort/what-is-pivot | dividing number | pivot meaning | the number it compares with | choice of the pivot | why this number and not another | what is special about the last number || 用来分的数 | 基准的意思 | 拿来比较的那个数 | 基准的选择 | 为什么是这个数不是别的 | 最后一个数有什么特别
+quick-sort/i-and-j | letters i and j | index i | which one moves | pointers under the list || 字母 i 和 j | 下标 i | 哪个会动 | 列表下面的指针
+quick-sort/swap-with-itself | pointless swap | swapped with itself | nothing changed | same place twice || 多余的交换 | 和自己换 | 没有变化 | 同一个位置
+quick-sort/when-slow | worst case | n squared | uneven split | one side empty | most comparisons | which input is the worst || 最坏情况 | n 平方 | 分得不匀 | 一边是空的 | 比较最多的情况 | 哪种输入最糟
+quick-sort/sorted-is-easy | already in order | sorted list as input | does it notice | done immediately? || 已经有序 | 输入排好的列表 | 它看得出来吗 | 马上就完吗
+quick-sort/how-avoid | random pivot | median of three | improve it | better choice of divider | how do real libraries pick it | reduce the risk of a bad split || 随机基准 | 三数取中 | 改进 | 更好的分界数 | 真实的库怎么选 | 减少分得不好的风险
+quick-sort/how-fast | n log n | typical speed | a million numbers | average running time || n log n | 通常的速度 | 一百万个数 | 平均时间
+quick-sort/extra-space | memory use | in place | second array | copies of the list | does it stay within the list | additional storage || 内存占用 | 原地 | 第二个数组 | 列表的副本 | 一直在同一个列表里吗 | 额外的存储
+heap-sort/what-is-heap-sort | define heap sort | outline of heap sort | build then take | how it sorts | which step comes first | the two parts of the method || 堆排序的定义 | 堆排序概要 | 先建堆再取 | 怎么排的 | 第一步是什么 | 这个方法的两部分
+heap-sort/what-is-max-heap | max heap rule | tree on top of a list | largest above | meaning of heap | why do I see a tree | condition for a heap || 最大堆的规则 | 列表画成的树 | 大的在上 | 堆的意思 | 为什么会看到一棵树 | 成为堆的条件
+heap-sort/max-or-min | min heap instead | smallest first | descending order | why is it the largest || 换成最小堆 | 先放最小的 | 降序 | 为什么是最大的
+heap-sort/where-below | 2k plus 1 | child positions | parent index | list as a tree || 2k 加 1 | 孩子的位置 | 父节点下标 | 列表当成树
+heap-sort/sift-down | number sinks | small number at the top | swap with the larger child | after the exchange | with whom does it trade places | larger one of the two below || 数往下沉 | 顶上是小的数 | 和较大的孩子交换 | 交换之后 | 它和谁换位置 | 下面两个里较大的
+heap-sort/green-numbers | meaning of green | finished part | shrinking heap | numbers at the end || 绿色的意思 | 完成的部分 | 堆变短了 | 末尾的数
+heap-sort/heap-vs-quick | heap versus quick | which sort to choose | advantage over quick sort | best sorting algorithm || 堆排序对快速排序 | 选哪种排序 | 比快速排序好在哪 | 最好的排序算法
+heap-sort/how-fast | n log n | number of levels | time for a million | worst case time | is the starting order important for speed | effort for n numbers || n log n | 层数 | 一百万个的时间 | 最坏时间 | 起始顺序对速度重要吗 | n 个数的工作量
+heap-sort/equal-numbers | stable sorting | duplicates | same age | equal values change places || 稳定排序 | 重复的值 | 同样的年龄 | 相等的值换位置
+computer-hardware/what-is-cache | cache meaning | purpose of the cache | small fast memory | is the cache inside the CPU || 缓存的意思 | 缓存的作用 | 小而快的存储 | 缓存在 CPU 里吗
+computer-hardware/what-is-register | register meaning | place for one number | number of registers | closest to the calculator || 寄存器的意思 | 放一个数的地方 | 寄存器数量 | 离计算器最近
+computer-hardware/ram-vs-ssd | RAM or SSD | memory versus storage | unsaved work is lost | which one forgets | gigabytes of RAM and of storage | what survives a power failure || 内存还是硬盘 | 内存对存储 | 没保存的丢了 | 哪个会忘 | 内存的 GB 和硬盘的 GB | 停电后什么还在
+computer-hardware/why-not-direct | read straight from the drive | skip main memory | drive too slow | need for stops || 直接从硬盘读 | 跳过内存 | 硬盘太慢 | 为什么要中转
+computer-hardware/what-is-cpu | processor meaning | brain of the computer | billions of steps | instructions | operations per second | what the processor is there for || 处理器的意思 | 电脑的大脑 | 几十亿步 | 指令 | 每秒多少次操作 | 处理器是干什么的
+computer-hardware/is-it-moved | moved or copied | copies left behind | is the original gone | several values shown | same number in several places | does the drive still have it || 搬走还是复制 | 留下的副本 | 原来的没了吗 | 显示好几个值 | 同一个数在好几处 | 硬盘里还有它吗
+computer-hardware/copy-too-old | outdated copy | write back | two different values | saving the result | cache and memory disagree | which value is valid || 过期的副本 | 写回 | 两个值不一样 | 保存结果 | 缓存和内存不一致 | 哪个值有效
+computer-hardware/buy-what | upgrade my computer | more RAM | faster computer | slow laptop || 升级电脑 | 加内存 | 让电脑快一点 | 笔记本很慢
+cpu-gpu-transfer/what-is-gpu | GPU meaning | graphics card | CPU versus GPU | do I need one for games || GPU 的意思 | 显卡 | CPU 对 GPU | 玩游戏要不要
+cpu-gpu-transfer/why-gpu-fast | thousands of cores | reason for the speed | many at once | parallel calculators | why better than the processor for pictures | reason it wins against the CPU || 几千个核心 | 快的原因 | 同时算很多 | 并行的计算器 | 为什么算图比处理器强 | 它赢过 CPU 的原因
+cpu-gpu-transfer/what-is-vram | VRAM meaning | memory of the card | how many gigabytes of VRAM | VRAM full || 显存的意思 | 显卡的内存 | 显存要多少 GB | 显存不够
+cpu-gpu-transfer/why-copy | two separate memories | PCIe | data through the slot | copy to the card || 两块分开的内存 | PCIe | 数据经过插槽 | 复制到显卡
+cpu-gpu-transfer/why-wait | waiting for the card | synchronise | old value read | step without calculation || 等显卡 | 同步 | 读到旧值 | 没有计算的一步
+cpu-gpu-transfer/always-faster | GPU slower than CPU | small job | is it worth the trip | use the GPU for everything | move everything to the card | all calculations on the GPU || GPU 比 CPU 慢 | 小任务 | 跑一趟值不值 | 什么都用 GPU | 全都搬到显卡上 | 所有计算都用 GPU
+cpu-gpu-transfer/shared-memory | integrated graphics | laptop | phone GPU | unified memory | Mac with one chip | computer without a separate card || 集成显卡 | 笔记本 | 手机 GPU | 统一内存 | 只有一块芯片的 Mac | 没有独立显卡的电脑
+cpu-gpu-transfer/ai-use | AI models | neural networks | training on GPUs | chatbots | language models and graphics cards | why AI companies buy GPUs || AI 模型 | 神经网络 | 用 GPU 训练 | 聊天机器人 | 语言模型和显卡 | AI 公司为什么买 GPU
+system-call/what-is-syscall | syscall meaning | ask the operating system | example of a request | reading a file || 系统调用的意思 | 请操作系统帮忙 | 请求的例子 | 读文件
+system-call/what-is-kernel | kernel meaning | core of the system | kernel is software? | manager of all programs | can I touch the kernel | is it hardware or software || 内核的意思 | 系统的核心 | 内核是软件吗 | 管理所有程序的 | 内核摸得着吗 | 是硬件还是软件
+system-call/user-kernel-mode | two modes | privileged mode | changing the mode | forbidden instructions || 两种状态 | 特权状态 | 状态切换 | 禁止的指令
+system-call/why-check | purpose of the check | buffer address | permission to read | validation | what does step 3 test | which things are looked at before copying || 检查的目的 | 缓冲区地址 | 读的权限 | 验证 | 第 3 步检查什么 | 复制前要看哪些
+system-call/kernel-is-safe | kernel may do anything | get around permissions | wrong address in kernel mode | read secret files | can the rules be tricked | has all rights but still says no || 内核什么都能做 | 绕过权限 | 内核态里的错误地址 | 读机密文件 | 能骗过规则吗 | 有全部权限却还是不行
+system-call/page-cache | file copy in RAM | second read is quick | no drive needed | cached file || 内存里的文件副本 | 第二次读很快 | 不用硬盘 | 缓存的文件
+system-call/cost | price of a system call | overhead | byte by byte | slow requests || 系统调用的代价 | 开销 | 一个字节一个字节 | 请求很慢
+system-call/error-code | minus one | returned an error | handle errors | request failed | what to do after a refusal | my request was turned down || 负一 | 返回错误 | 处理错误 | 请求失败 | 被拒绝以后怎么办 | 我的请求没通过
+virtual-memory/what-is-virtual | virtual memory meaning | fake addresses | own address space | purpose of virtual memory || 虚拟内存的意思 | 假的地址 | 自己的地址空间 | 虚拟内存的用途
+virtual-memory/what-is-page | page meaning | 4096 places | frame and page | place within the page || 页的意思 | 4096 个位置 | 页框和页 | 页内位置
+virtual-memory/how-calculate | formula for the address | divide by 4096 | translate 8234 | page times size plus offset | where does this large number come from | step by step to the real address || 地址的公式 | 除以 4096 | 翻译 8234 | 页框乘大小加偏移 | 这个大数是哪来的 | 一步步算到真实地址
+virtual-memory/what-is-tlb | TLB meaning | remembered translations | small address memory | shortcut for addresses | why not read the page table each time | remembers the latest pages || TLB 的意思 | 记住的翻译 | 存地址的小存储器 | 地址的捷径 | 为什么不每次查页表 | 记住最近的页
+virtual-memory/miss-is-fault | TLB miss | not an error | miss versus page fault | no translation stored | does a missing translation stop anything | is a miss something bad || TLB 未命中 | 不是错误 | 未命中和缺页 | 没存翻译 | 缺翻译会停下来吗 | 未命中是坏事吗
+virtual-memory/what-is-page-fault | page fault meaning | fetch from the drive | page is missing | program interrupted | who fetches it | what does the system do about a missing page || 缺页的意思 | 从硬盘取回 | 页不见了 | 程序被打断 | 谁去取 | 缺了一页系统怎么办
+virtual-memory/why-protected | read-only page | write refused | segmentation fault | rights of a page | segfault | access denied || 只读的页 | 不让写 | 段错误 | 页的权限 | segfault | 访问被拒绝
+virtual-memory/more-than-ram | memory is full | swap file | too many programs | bigger than RAM || 内存满了 | 交换文件 | 程序太多 | 比内存还大
+virtual-memory/two-programs | separate programs | same address twice | spy on another program | own page table || 分开的程序 | 同一个地址两次 | 偷看别的程序 | 自己的页表
+process-threads/what-is-process | process meaning | running program | open twice | own memory || 进程的意思 | 运行中的程序 | 打开两次 | 自己的内存
+process-threads/what-is-thread | thread meaning | process versus thread | several threads | line of work | who are A and B | is A a program || 线程的意思 | 进程对线程 | 多个线程 | 工作线 | A 和 B 是谁 | A 是一个程序吗
+process-threads/what-shared | shared memory of threads | own stack | common data | private to a thread | can B read what A wrote | visible to both threads || 线程的共用内存 | 自己的栈 | 共同的数据 | 线程私有 | B 能读到 A 写的吗 | 两个线程都看得到的
+process-threads/what-is-switch | context switch | pause a thread | saved registers | scheduler | who stops A | why must A take a break || 上下文切换 | 暂停线程 | 保存的寄存器 | 调度 | 谁让 A 停 | A 为什么要休息
+process-threads/really-same-time | simultaneous | one core only | taking turns | parallel or not | at once or one after the other | do they run side by side || 同时 | 只有一个核心 | 轮流 | 是不是并行 | 一起还是一个接一个 | 它们并排运行吗
+process-threads/what-is-lock | lock meaning | mutex | wait for the lock | open and close || 锁的意思 | 互斥 | 等锁 | 开锁和上锁
+process-threads/lost-update | race condition | 43 instead of 44 | overwritten result | lost plus one || 竞态 | 43 而不是 44 | 结果被覆盖 | 丢掉的加一
+process-threads/when-which | process or thread | browser tabs | safer choice | what should I use || 用进程还是线程 | 浏览器标签页 | 更安全的选择 | 我该用哪个
+process-threads/talk-to-q | programs exchange data | message between programs | share memory on purpose | Q and P || 程序交换数据 | 程序之间发消息 | 特意共用内存 | Q 和 P
+boot-sequence/what-is-booting | boot meaning | start of a computer | after pressing power | stages of starting | the first seconds | what is it doing while I wait || 启动的意思 | 电脑开机 | 按下电源以后 | 开机的阶段 | 最初几秒 | 我等的时候它在做什么
+boot-sequence/what-is-uefi | UEFI meaning | BIOS | firmware chip | first program on the board || UEFI 的意思 | BIOS | 固件芯片 | 主板上的第一个程序
+boot-sequence/what-is-loader | boot loader meaning | two systems on one computer | GRUB | who loads the system | pick a system at the start | menu with Windows and Linux || 引导程序的意思 | 双系统 | GRUB | 谁载入系统 | 开机时选系统 | 有 Windows 和 Linux 的菜单
+boot-sequence/os-in-chip | system built in | operating system is hardware? | exchange Windows for Linux | place of the system || 系统是内置的 | 操作系统是硬件吗 | 把 Windows 换成 Linux | 系统的位置
+boot-sequence/why-each-time | load again every time | standby | sleep mode | memory empty after power off || 每次都重新载入 | 待机 | 睡眠 | 断电后内存空了
+boot-sequence/first-program | init | systemd | process 1 | first normal program | what comes right after the kernel | who shows the login || init | systemd | 1 号进程 | 第一个普通程序 | 内核之后紧接着是什么 | 谁显示登录界面
+boot-sequence/what-are-drivers | driver meaning | devices prepared | screen and network | printer driver | how does the system know my devices | using the screen and keyboard || 驱动的意思 | 准备设备 | 屏幕和网络 | 打印机驱动 | 系统怎么认识我的设备 | 使用屏幕和键盘
+boot-sequence/secure-boot | secure boot meaning | signature check | virus before the system | trusted loader | protection against malware at the start | block unknown loaders || 安全启动的意思 | 检查签名 | 系统之前的病毒 | 可信的引导程序 | 开机时防恶意软件 | 拦住不明的引导程序
+boot-sequence/does-not-start | black screen | stuck at the logo | computer will not boot | find the fault || 黑屏 | 卡在标志 | 电脑开不了机 | 找出故障
+cpp-call/what-is-stack | stack meaning | stack frame | place of local variables | memory for calls || 栈的意思 | 栈帧 | 局部变量的位置 | 调用用的内存
+cpp-call/what-is-reference | ampersand | second name | reference versus pointer | Box& | the & sign | why is there an & || & 符号 | 第二个名字 | 引用对指针 | Box& | & 这个符号 | 为什么有个 &
+cpp-call/alias-cleaned-twice | cleaned twice | two names one object | destructor count | alias at the end || 清理两次 | 两个名字一个对象 | 析构次数 | 最后的 alias
+cpp-call/what-is-destructor | destructor meaning | automatic clean-up | closing bracket | cleaned up means | end of the block | what does the bracket trigger || 析构函数的意思 | 自动清理 | 右大括号 | 清理的意思 | 代码块结束 | 括号触发了什么
+cpp-call/dangling | dangling reference | return a local variable | reference to nothing | use it after the call || 悬空引用 | 返回局部变量 | 指向空处的引用 | 调用后再用
+cpp-call/early-return | return early | exception | error inside the function | leaving the function sooner || 提前返回 | 异常 | 函数里出错 | 提前离开函数
+cpp-call/stack-or-heap | stack or heap | object should live longer | stack overflow | big arrays | keep something after the function | how much fits on the stack || 栈还是堆 | 对象要活得更久 | 栈溢出 | 很大的数组 | 函数结束后还要留着 | 栈能放多少
+cpp-call/java-difference | Java version | same thing in Java | C++ versus Java | clean-up in Java || Java 的写法 | Java 里同样的事 | C++ 对 Java | Java 的清理
+cpp-allocation/what-is-heap | heap meaning | stack versus heap | heap memory | not the sorting heap || 堆的意思 | 栈对堆 | 堆内存 | 不是排序的堆
+cpp-allocation/what-is-unique-ptr | unique_ptr meaning | smart pointer | make_unique | copying a unique_ptr | what does p stand for | why not a plain pointer || unique_ptr 的意思 | 智能指针 | make_unique | 复制 unique_ptr | p 代表什么 | 为什么不用普通的指针
+cpp-allocation/what-is-raii | RAII meaning | clean-up tied to a variable | closing files automatically | principle | why let a variable do the clean-up | the thought behind it || RAII 的意思 | 清理绑在变量上 | 自动关文件 | 这个原则 | 为什么让变量负责清理 | 背后的想法
+cpp-allocation/what-is-leak | memory leak | forgot delete | memory keeps growing | lost object | delete is never called | is missing delete bad || 内存泄漏 | 忘了 delete | 内存一直涨 | 丢失的对象 | 从来没有 delete | 没有 delete 不好吗
+cpp-allocation/double-delete | delete twice | double free | two owners | crash on delete || delete 两次 | 重复释放 | 两个主人 | delete 时崩溃
+cpp-allocation/alias-is-owner | who owns it | borrowed pointer | raw pointer | reference as owner | who has to tidy up | p or alias || 谁是主人 | 借来的指针 | 普通指针 | 引用当主人 | 该由谁收拾 | p 还是 alias
+cpp-allocation/hand-over | std::move | transfer ownership | give the object away | return a unique_ptr || std::move | 转移所有权 | 把对象交出去 | 返回 unique_ptr
+cpp-allocation/several-owners | shared_ptr | counting owners | two parts need it | shared ownership | pointer with a counter | used in two places || shared_ptr | 数主人 | 两个地方要用 | 共同拥有 | 带计数的指针 | 在两个地方使用
+cpp-allocation/garbage-in-cpp | garbage collection in C++ | automatic memory | compared to Java | no collector || C++ 的垃圾回收 | 自动管理内存 | 和 Java 比 | 没有回收器
+java-method/what-is-jvm | JVM meaning | Java machine | runs on every system | virtual machine || JVM 的意思 | Java 虚拟机 | 每种系统都能跑 | 虚拟机
+java-method/what-is-bytecode | bytecode meaning | class file | javac | compiled Java || 字节码的意思 | 类文件 | javac | 编译后的 Java
+java-method/class-loading | loading a class | verification | before main runs | damaged file | what is step 1 about | what happens before the method || 载入类 | 验证 | main 之前 | 损坏的文件 | 第 1 步是干什么 | 方法之前发生什么
+java-method/stack-vs-heap | stack versus heap | place of the object | place of the variable | two memories || 栈对堆 | 对象的位置 | 变量的位置 | 两块内存
+java-method/assign-copies | B equals A | assignment | is it duplicated | changing one changes both || B 等于 A | 赋值 | 会变成两份吗 | 改一个两个都变
+java-method/what-is-null | null meaning | NullPointerException | empty variable | A.value with null || null 的意思 | 空指针异常 | 空的变量 | null 还写 A.value
+java-method/java-slow | JIT | speed of Java | warm-up | slower than C++ | does the extra layer take time | performance || JIT | Java 的速度 | 预热 | 比 C++ 慢 | 多一层会花时间吗 | 性能
+java-method/pass-object | parameters | by value | give an object to a method | method changes my object || 参数 | 按值 | 把对象交给方法 | 方法改了我的对象
+java-allocation/when-cleared | moment of clearing | cleared immediately | eligible | time of removal || 清理的时刻 | 立刻清理 | 具备资格 | 什么时候移除
+java-allocation/what-is-gc | GC meaning | garbage collector | who cleans up | no delete in Java || GC 的意思 | 垃圾回收器 | 谁打扫 | Java 没有 delete
+java-allocation/null-deletes | setting null | A = null | is it deleted now | B still there || 设为 null | A = null | 现在删了吗 | B 还在
+java-allocation/what-is-root | GC root | reachable | which references count | static field | starting point of the search | where does the collector begin || GC 根 | 可达 | 哪些引用算 | 静态字段 | 查找的起点 | 回收器从哪里出发
+java-allocation/circle | circular reference | two objects pointing at each other | reference counting | ring of objects | two that hold on to each other | A leads to B and back || 循环引用 | 两个对象互指 | 引用计数 | 对象围成圈 | 互相拉着的两个 | A 指 B，B 又指 A
+java-allocation/java-leak | leak in Java | OutOfMemoryError | list keeps growing | memory full || Java 泄漏 | OutOfMemoryError | 列表一直变长 | 内存满了
+java-allocation/need-null | write null myself | good habit | help the collector | clear variables by hand | is it my job to clear B | should I do something for the collector || 自己写 null | 好习惯 | 帮助回收器 | 手动清空变量 | 清空 B 是我的事吗 | 我要为回收器做点什么吗
+java-allocation/gc-pause | program stops | GC pause | stuttering game | cost of cleaning | lag | freezing while it cleans || 程序停住 | GC 停顿 | 游戏卡顿 | 清理的代价 | 卡顿 | 清理时卡住
+java-allocation/compare-cpp | Java versus C++ | owner or collector | pros and cons | which language is safer | drawbacks of a collector | which approach is nicer || Java 对 C++ | 主人还是回收器 | 优缺点 | 哪种更安全 | 回收器的缺点 | 哪种做法更好
+raft-fault-injection/what-is-raft | Raft meaning | consensus algorithm | agreement of computers | purpose of Raft || Raft 的意思 | 共识算法 | 计算机达成一致 | Raft 的目的
+raft-fault-injection/where-used | practical use | etcd | Kubernetes | databases with Raft | real companies | who would do this in practice || 实际用途 | etcd | Kubernetes | 用 Raft 的数据库 | 真实的公司 | 实际中谁会这样做
+raft-fault-injection/election | voting | new leader | random waiting time | split vote | picking the next one | why this node of all || 投票 | 新的主节点 | 随机等待 | 票数分散 | 选出下一个 | 为什么偏偏是这个节点
+raft-fault-injection/what-is-term | term number | number went up | round of election | old term | the number next to the leader | why is it 2 now || 任期编号 | 编号变大 | 第几轮选举 | 旧任期 | 主节点旁边的数字 | 现在怎么是 2
+raft-fault-injection/what-is-commit | committed | entry counts | safe entry | written but not valid | is it final | when can I rely on my data || 已提交 | 数据生效 | 安全的数据 | 写下了但没生效 | 算最终的吗 | 什么时候能放心
+raft-fault-injection/why-majority | more than half | three of five | quorum | overlap of two groups || 超过一半 | 五个里三个 | 法定人数 | 两组的重叠
+raft-fault-injection/why-stop | stops with two nodes | keep going without majority | standstill | too few nodes || 两个节点就停了 | 没有多数也继续 | 停住不动 | 节点太少
+raft-fault-injection/split-brain | broken network | two sides | old leader on the small side | two leaders | leader on both sides | the side that may go on || 网络断开 | 两边 | 少数一边的旧主节点 | 两个主节点 | 两边各有一个主节点 | 可以继续的那边
+raft-fault-injection/how-split | other side button | separate nodes | join again | cut the connection || 换边按钮 | 把节点分开 | 重新连上 | 切断连接
+raft-fault-injection/refused | not the leader | entry refused | where to send | send button error || 不是主节点 | 数据被拒 | 发给谁 | 发数据出错
+raft-fault-injection/lists-agree | lists differ | entry vanished | catching up | repair of the lists | why is v2 missing | how do missed entries arrive || 列表不同 | 数据没了 | 赶上进度 | 列表的修复 | v2 为什么不见了 | 错过的数据怎么补
