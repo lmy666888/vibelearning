@@ -19,7 +19,8 @@ describe('legacy link compatibility',()=>{
   expect(contentRedirect('interactive','math-surfaces')).toEqual({href:'/?demo=local&lab=math&course=math-surfaces&topic=math-surfaces'});
   expect(contentRedirect('experiment','acid-base-titration')).toEqual({lab:'acid-base-titration'});
   expect(contentRedirect('experiment','rc-circuit-basics')).toEqual({lab:'rc-circuit-basics'});
-  expect(contentRedirect('interactive','la-order')).toEqual({lesson:'la-order'});
+  expect(contentRedirect('interactive','ct-damping')).toEqual({lesson:'ct-damping'});
+  expect(contentRedirect('interactive','la-order')).toEqual({unit:'la-order'});
   expect(contentRedirect('interactive','ed-dipole')).toEqual({unit:'ed-dipole'});
   expect(contentRedirect('interactive','pl-stack-heap')).toEqual({unit:'pl-stack-heap'});
   expect(contentRedirect('interactive','kepler-orbital-mechanics')).toBeNull();

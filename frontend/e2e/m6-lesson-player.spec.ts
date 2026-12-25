@@ -43,13 +43,13 @@ test('persona 1: a new university visitor finds and completes call-by-value vs c
 });
 
 test('the older lesson player: feedback says what, why and what next; keys move between steps',async({page})=>{
- await page.goto('/interactive/la-order');await question(page).getByRole('button',{name:/^The same picture/}).click();
+ await page.goto('/interactive/ct-damping');await question(page).getByRole('button',{name:/^Weak/}).click();
  const feedback=lesson(page).locator('.lp-feedback');await expect(feedback).toHaveAttribute('data-result','wrong');
  for(const t of ['What went wrong','Why','Try next'])await expect(feedback.getByText(t,{exact:true})).toBeVisible();
- await question(page).getByRole('button',{name:/^Two different pictures/}).click();await expect(feedback).toHaveAttribute('data-result','correct');
- for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await expect(page.getByRole('heading',{level:2})).toHaveText('Variation: a leaning square');
- await page.keyboard.press('h');await expect(page.getByRole('note')).toContainText('base times height');
- await question(page).getByRole('button',{name:/^1(?!\.)/}).click();await expect(feedback).toHaveAttribute('data-result','correct');
+ await question(page).getByRole('button',{name:/^Medium/}).click();await expect(feedback).toHaveAttribute('data-result','correct');
+ for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await expect(page.getByRole('heading',{level:2})).toHaveText('Variation: twice as quick');
+ await page.keyboard.press('h');await expect(page.getByRole('note')).toContainText('By what factor must ω change');
+ await question(page).getByRole('button',{name:/^4 times/}).click();await expect(feedback).toHaveAttribute('data-result','correct');
  await page.getByRole('button',{name:'Continue →'}).click();const summary=page.getByTestId('lesson-summary');
  await expect(summary).toContainText('Lesson complete');await expect(summary).toContainText('2 of 2 questions answered correctly, 1 on the first try');
  await summary.getByRole('button',{name:'Sign in to save progress'}).click();await expect(page.locator('details.account-panel')).toHaveAttribute('open','');
@@ -58,7 +58,7 @@ test('the older lesson player: feedback says what, why and what next; keys move 
 });
 
 test('every Lesson Player lesson loads, and the summary step is reachable by keyboard',async({page})=>{
- for(const id of ['la-order','st-averages','industrial-revolution-timeline']){
+ for(const id of ['ct-damping','ss-harmonics','industrial-revolution-timeline']){
   await page.goto(`/interactive/${id}`);await expect(lesson(page)).toHaveAttribute('data-lesson',id);
   await page.keyboard.press('ArrowRight');await expect(lesson(page).locator('.lp-visual').first()).toBeVisible();
   for(let i=0;i<5;i++)await page.keyboard.press('ArrowRight');

@@ -16,7 +16,7 @@ export const checkPlot2D=(s:Plot2DSpec)=>checkShape('plot-2d',schema,s,v=>[...ax
 export function summarizePlot(s:Plot2DSpec,lang:Lang):string{
  const say=sayer(lang),parts=[say(`${axisTitle(s.y)} against ${axisTitle(s.x)}.`,`横轴为${axisTitle(s.x)}，纵轴为${axisTitle(s.y)}。`)];
  for(const x of s.series){const p=x.points.filter((q):q is [number,number]=>q[1]!==null);if(!p.length)continue;
-  const first=p[0],last=p.at(-1)!,hi=p.reduce((a,b)=>b[1]>a[1]?b:a),lo=p.reduce((a,b)=>b[1]<a[1]?b:a),X=(v:number)=>withUnit(v,s.x.unit,3),
+  const first=p[0],last=p.at(-1)!,hi=p.reduce((a,b)=>b[1]>a[1]?b:a),lo=p.reduce((a,b)=>b[1]<a[1]?b:a),edge=s.x.scale==='log'?0:1e-9*p.reduce((m,q)=>Math.max(m,Math.abs(q[0])),0),X=(v:number)=>withUnit(Math.abs(v)<edge?0:v,s.x.unit,3),
    // On a linear axis a value far below the drawing's own resolution reads as zero, not as 2×10⁻²¹⁸.
    floor=s.y.scale==='log'?0:1e-5*Math.max(Math.abs(hi[1]),Math.abs(lo[1])),Y=(v:number)=>withUnit(Math.abs(v)<floor?0:v,s.y.unit,3);
   parts.push(p.length===1?say(`${x.label}: ${Y(first[1])} at ${X(first[0])}.`,`${x.label}：在 ${X(first[0])} 处为 ${Y(first[1])}。`)
