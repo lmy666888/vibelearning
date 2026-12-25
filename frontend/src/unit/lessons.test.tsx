@@ -18,7 +18,7 @@ afterEach(()=>{cleanup();localStorage.clear();useLanguageStore.getState().setLan
 const store=(id:string,step:number,done=false)=>{const v=JSON.stringify({v:1,lessons:{[id]:{step,done,answers:{}}}});localStorage.setItem(LESSON_PROGRESS_KEY,v);return v;};
 
 describe('units made from lessons',()=>{
- it('cover the first two batches',()=>{expect(ids.length).toBeGreaterThanOrEqual(28);});
+ it('cover the first three batches',()=>{expect(ids.length).toBeGreaterThanOrEqual(38);});
  it.each(ids)('%s: the noted old order is the order the older lesson had',async id=>{
   const usual=['predict','explore','explain','practice'],kinds=(await lessonLoaders[id]()).steps.map(s=>s.kind).slice(0,4);expect(OLD_ORDER[id]??usual).toEqual(kinds);
  });
