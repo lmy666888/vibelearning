@@ -748,3 +748,138 @@ ns-wave-grid/above-one | what happens beyond the limit of 1 | why did everything
 ns-wave-grid/how-many-cells | are ten points per wave sufficient | how do I decide on the resolution || 每个波十个点够用吗 | 分辨率怎么定
 ns-wave-grid/small-error | does such a small error matter at all | why does the delay get bigger and bigger || 这么小的误差有影响吗 | 落后为什么越来越多
 ns-wave-grid/stable-enough | what do I have to test besides stability | does a run without explosion prove anything || 稳定以外我还得检验什么 | 没有爆炸能证明什么吗
+double-pendulum-chaos/what-is-chaos | what is meant by chaotic motion | does chaotic mean without rules || 混沌运动是指什么 | 混沌是没有规律的意思吗
+double-pendulum-chaos/what-is-double | how does this pendulum differ from an ordinary one | what hangs on the first pendulum || 这种摆和普通的摆有什么不一样 | 第一个摆下面挂着什么
+double-pendulum-chaos/what-is-rad | 0.001 rad, how many degrees | why use rad and not degrees || 0.001 rad 是几度 | 为什么用 rad 不用度
+double-pendulum-chaos/why-small-calm | at 15 degrees they never part, why | does a small start angle prevent chaos || 15 度时它们一直不分开，为什么 | 起始角度小就不会混沌吗
+double-pendulum-chaos/read-log | what does 10⁻⁶ on the axis stand for | why is every step on the axis ten times more || 坐标轴上的 10⁻⁶ 代表什么 | 坐标轴每格为什么差十倍
+double-pendulum-chaos/weather | could we ever forecast the weather a month ahead | how is the weather similar to this pendulum || 能提前一个月预报天气吗 | 天气和这个摆有什么相似
+double-pendulum-chaos/which-method | which calculation method do I select | is Runge-Kutta better than Euler || 计算方法该选哪一种 | 龙格库塔比欧拉好吗
+double-pendulum-chaos/energy-error | why should the energy stay constant | what is the energy error for || 能量为什么应该保持不变 | 能量误差是干什么用的
+double-pendulum-chaos/keep-runs | will my runs be deleted | where is the list of runs || 我的运行会被删掉吗 | 运行的列表在哪里
+brewster-glass/what-is-polarized | what makes light polarized | light that swings in one direction only, what is that || 光怎样才算偏振 | 只朝一个方向振动的光是什么
+brewster-glass/s-and-p | is p light parallel or perpendicular | in which direction does s light swing || p 光是平行还是垂直 | s 光朝哪个方向振动
+brewster-glass/angle-from-where | do I measure the angle from the surface | which line is zero degrees || 角度是从表面量的吗 | 哪条线是零度
+brewster-glass/why-p-dark | why does the glass not reflect p light at one angle | what happens to the electrons at the dark angle || 为什么在某个角度玻璃不反射 p 光 | 变暗的角度时电子怎么了
+brewster-glass/what-is-index | is light slower in glass | what does refractive index mean || 光在玻璃里更慢吗 | 折射率是什么意思
+brewster-glass/total-reflection | why can the light not leave the glass | from which angle on is everything reflected || 光为什么离不开玻璃 | 从多大角度起全部反射
+brewster-glass/find-dark-angle | how do I locate the minimum more precisely | how many angles should I measure around the dark spot || 怎么更精确地找到最小的位置 | 变暗的地方周围要测几个角度
+brewster-glass/calculate-n | what do I do with the angle to get the index | is n the tangent of the angle || 得到角度后怎么求折射率 | n 就是角度的正切吗
+brewster-glass/second-way | what do I gain from the measurement inside the glass | why do we need two methods || 从玻璃里面测有什么好处 | 为什么需要两种方法
+orbit-simulation-trust/what-is-step | how does the computer calculate the path piece by piece | what is one step in time || 计算机怎么一段一段算路线 | 时间上的一步是什么
+orbit-simulation-trust/known-fact | how can I be sure which orbit is true | should the planet return to its starting point || 怎么确定哪条轨道是真的 | 行星应该回到出发点吗
+orbit-simulation-trust/euler-spirals | why does Euler make the planet drift outward | what goes wrong with Euler || 欧拉方法为什么让行星往外跑 | 欧拉错在哪里
+orbit-simulation-trust/three-methods | what do Euler, leapfrog and Runge-Kutta do differently | which methods are there || 欧拉、蛙跳、龙格库塔各自怎么做 | 有哪几种方法
+orbit-simulation-trust/what-is-order | what does fourth order tell me | why does the error fall to a quarter || 四阶说明什么 | 误差为什么降到四分之一
+orbit-simulation-trust/more-steps-better | why not always take a million steps | do more steps always help || 为什么不总是用一百万步 | 步数越多就越好吗
+orbit-simulation-trust/budget-test | how do I solve the ten turn task | my ten turns cost more than 8000 || 十圈的任务怎么做 | 我的十圈超过了 8000
+orbit-simulation-trust/long-test | what is best for 200 turns | the energy test over many turns fails || 200 圈用什么最好 | 很多圈的能量检验没过
+orbit-simulation-trust/factor-wrong | I expected 16 but got 9 | why does the factor not match || 我以为是 16，却得到 9 | 倍数为什么对不上
+michelson-interferometer/what-is-fringe | what does the word fringe mean | are the rings the fringes || 条纹这个词是什么意思 | 那些环就是条纹吗
+michelson-interferometer/beam-splitter | what is the job of the tilted glass | what divides the light into two || 倾斜的玻璃起什么作用 | 是什么把光分成两束
+michelson-interferometer/why-twice | why does half a wavelength of movement give a full fringe | why is the light path double the movement || 为什么移动半个波长就过一条条纹 | 光的路程为什么是移动量的两倍
+michelson-interferometer/in-step | why does the light in the middle go out | how can two beams give darkness || 中间的光为什么会灭 | 两束光怎么会变成黑暗
+michelson-interferometer/coherence | why are there only a handful of fringes in white light | why does white light need equal arms || 白光为什么只有几条条纹 | 白光为什么要两臂相等
+michelson-interferometer/gravitational-waves | how did they discover gravitational waves with light | does LIGO work like this || 怎么用光发现引力波 | LIGO 也是这样工作的吗
+michelson-interferometer/calibrate | why should I not trust the scale | what is the helium neon laser for || 为什么不能相信刻度 | 氦氖激光是用来做什么的
+michelson-interferometer/compute-wavelength | how do I get from the number of fringes to the wavelength | what is the formula with N and d || 怎么由条纹数得到波长 | 有 N 和 d 的那个公式是什么
+michelson-interferometer/find-equal | how do I find equal arms with the white lamp | where do I set the mark for equal arms || 怎么用白光找两臂相等处 | 两臂相等的标记设在哪
+heat-rod-fit/what-is-diffusivity | does copper have a high diffusivity | how quickly does heat move in metal || 铜的热扩散率高吗 | 热量在金属里走得多快
+heat-rod-fit/what-is-fit | how does a fit work | why turn the slider until curve and points agree || 拟合是怎么做的 | 为什么要调到曲线和点一致
+heat-rod-fit/several-times | why should the curve fit at 60, 200 and 500 seconds | can one time mislead me || 为什么 60、200、500 秒都要吻合 | 只看一个时间会误导我吗
+heat-rod-fit/why-explode | why do the numbers get larger and larger | why does the explicit way fail || 为什么数字越来越大 | 显式计算为什么会失败
+heat-rod-fit/what-is-r | how is r calculated | is r = 0.6 too large || r 是怎么算的 | r = 0.6 太大了吗
+heat-rod-fit/explicit-implicit | how do both ways of calculating differ | when should I take implicit || 两种计算方式有什么不同 | 什么时候该用隐式
+heat-rod-fit/grid-check | is ten pieces enough | how do I test the grid || 分十段够吗 | 怎么检验网格
+heat-rod-fit/best-value | what is a clever way to find the best alpha | the deviation gets larger again, which way now || 找最好的 α 有什么巧办法 | 偏差又变大了，该往哪边
+heat-rod-fit/is-it-real | do these points come from a real experiment | is the data invented || 这些点来自真实的实验吗 | 数据是编出来的吗
+ising-magnet/what-is-square | what does each small square represent | does violet mean up || 每个小格表示什么 | 紫色表示向上吗
+ising-magnet/temperature-unit | in which unit is the temperature given | is 2.3 kelvin meant || 这里的温度用哪种单位 | 是说 2.3 开尔文吗
+ising-magnet/patches | why do neighbours have the same colour | where do the large patches come from || 相邻的为什么颜色相同 | 那些大片是哪来的
+ising-magnet/what-is-critical | at what temperature is the magnetism gone | why is 2.27 special || 到什么温度磁性就没了 | 2.27 有什么特别
+ising-magnet/why-sudden | why is there such a steep drop | why does it not get weaker bit by bit || 为什么会降得这么陡 | 为什么不是一点点变弱
+ising-magnet/small-lattice | why are my points beside the curve | how would an infinite lattice behave || 我测的点怎么偏离了曲线 | 无限大的晶格会怎样
+ising-magnet/stuck | the lattice stays in two halves, what can I do | how do I start again with all up || 晶格一直是两半，我能做什么 | 怎么重新从全部向上开始
+ising-magnet/what-is-round | what does the button run 50 do | how much happens in a sweep || 运行 50 轮的按钮是做什么的 | 一轮里发生多少事
+ising-magnet/store-bit | how is a bit saved in a magnet | why is a cold magnet good for storing || 比特怎么存在磁铁里 | 冷的磁铁为什么适合储存
+gas-law-syringe/what-is-pressure | what is the meaning of pressure | is 101 kPa normal || 压强的含义是什么 | 101 kPa 正常吗
+gas-law-syringe/closed-syringe | why may no air escape | must the tip be shut || 为什么不能让空气跑出来 | 口一定要堵住吗
+gas-law-syringe/product-constant | why do I get double pressure at half volume | which product stays the same || 为什么一半体积就有两倍压强 | 哪个乘积保持不变
+gas-law-syringe/molecules-hit | how do tiny particles create a push | why is there more pressure when it is hot || 小小的粒子怎么产生推力 | 为什么热的时候压强更大
+gas-law-syringe/absolute-zero | what happens at -273 degrees | what is the lowest temperature there is || 在 -273 度会怎样 | 世界上最低的温度是多少
+gas-law-syringe/real-gas | does air become a liquid before that | is the line true for very cold air || 空气在那之前会变成液体吗 | 很冷的空气也符合这条线吗
+gas-law-syringe/why-wait | how many seconds do I have to wait | why is my first reading too high || 我要等多少秒 | 我第一次的读数为什么偏高
+gas-law-syringe/find-zero | which measurements give me absolute zero | how do I complete the last task with -273 || 哪些测量能得到绝对零度 | 和 -273 有关的最后一项怎么完成
+gas-law-syringe/scatter | why is the second reading slightly different | how good is this sensor || 第二次的读数为什么有点不同 | 这个传感器有多好
+stern-gerlach-chain/what-is-spin | what does spin mean for an atom | is an atom a small magnet || 自旋对原子来说是什么 | 原子是一个小磁铁吗
+stern-gerlach-chain/only-two | why is there no answer between up and down | are there really just two results || 上和下之间为什么没有别的答案 | 真的只有两种结果吗
+stern-gerlach-chain/what-is-angle | what does turning the magnet by 90 degrees do | what is the angle under the box || 磁铁转 90 度有什么作用 | 方框上的角度是什么
+stern-gerlach-chain/fewer-atoms | why do fewer atoms come out at the end | where did 520 atoms go || 最后出来的原子为什么变少 | 那 520 个原子去哪了
+stern-gerlach-chain/why-erased | why does the atom forget its first answer | why is it half and half after the middle magnet || 原子为什么忘记第一个答案 | 过了中间磁铁为什么变成一半一半
+stern-gerlach-chain/formula | what is the rule for the chance at an angle | why half the angle in the cosine || 某个角度的概率是什么规律 | 余弦里为什么是一半的角
+stern-gerlach-chain/chance-varies | why isn't it always the same number | is it luck how many get through || 为什么不总是同一个数 | 通过多少是靠运气吗
+stern-gerlach-chain/four-angles | which pairs of angles do I need | how do I do the last goal with several angles || 我需要哪些角度组合 | 有几个角度的最后一项怎么做
+stern-gerlach-chain/use-of-it | what can people do with spin | does a hospital scanner use this || 人们能用自旋做什么 | 医院的扫描仪用到这个吗
+photoelectric-effect-lab/what-is-photon | what are photons | how big is one portion of light || 光子到底是什么东西 | 一份光有多大
+photoelectric-effect-lab/what-is-tube | what do the two plates in the tube do | how is this experiment built || 管子里的两块板做什么 | 这个实验是怎么搭的
+photoelectric-effect-lab/colour-not-brightness | why can faint blue light do it but not bright yellow | does stronger light help with yellow || 为什么微弱的蓝光行，很亮的黄光不行 | 黄光更强会有用吗
+photoelectric-effect-lab/negative-voltage | what does the voltage do to the electrons | why does the current stop at a negative voltage || 电压对电子有什么作用 | 为什么负电压时电流就停了
+photoelectric-effect-lab/what-is-ev | how large is an electronvolt | is eV energy or voltage || 一电子伏有多大 | eV 是能量还是电压
+photoelectric-effect-lab/work-function | how much energy does it take to leave the metal | why isn't all the energy left for the electron || 离开金属要多少能量 | 为什么电子得不到全部能量
+photoelectric-effect-lab/find-stop | the current must be zero but it isn't | how exactly do I have to set the voltage || 电流要为零，可是不是 | 电压要调得多准
+photoelectric-effect-lab/compute-h | how do I obtain Planck's constant from the slope | which numbers do I divide for h || 怎么由斜率得到普朗克常数 | 求 h 要用哪些数相除
+photoelectric-effect-lab/no-electrons | how do I record the light that frees nothing | what must I do with 577 nm || 什么都打不出的光怎么记录 | 577 nm 要怎么做
+multi-zone-em/what-is-zone | what does each coloured region stand for | why are there arrows inside the box || 每个有颜色的区域代表什么 | 框里面为什么有箭头
+multi-zone-em/stays-higher | why isn't it back at the starting height after both fields | the charge flies on higher than before, how come || 过了两块场为什么没有回到出发的高度 | 电荷飞得比原来高，怎么回事
+multi-zone-em/move-field | how do I put a field in another spot | can I make the box wider || 怎么把场放到另一个位置 | 能把方框变宽吗
+multi-zone-em/speed-changes | why is the charge faster after the field | does a magnetic field change the speed || 过了场以后电荷为什么更快 | 磁场会改变速度吗
+multi-zone-em/add-fields | two fields lie on top of each other, what counts | how do I calculate the total field || 两块场叠在一起时算哪个 | 总的场怎么计算
+multi-zone-em/edge | is there still some field outside the box | are the edges of real fields this sharp || 方框外还有一点场吗 | 真实的场边缘有这么清楚吗
+multi-zone-em/television | what are such fields good for in practice | how does an electron microscope steer electrons || 这样的场实际有什么用 | 电子显微镜怎么控制电子
+multi-zone-em/hit-ring-two | the charge misses the second ring, what do I add | how do I make it come down to ring 2 || 电荷错过了第二个环，要加什么 | 怎么让它降到 2 号环
+multi-zone-em/hit-ring-one | how do I hit the first ring | how strong should field A be for ring 1 || 怎么打中第一个环 | 要过 1 号环，场 A 该多强
+kepler-orbital-mechanics/what-is-au | what does 1 AU equal | what unit is AU || 1 AU 等于多少 | AU 是什么单位
+kepler-orbital-mechanics/why-not-fall | why doesn't gravity pull the planet into the Sun | will the Earth fall into the Sun one day || 引力为什么没有把行星拉进太阳 | 地球有一天会掉进太阳吗
+kepler-orbital-mechanics/what-is-a | what distance is meant when the orbit is an ellipse | how is the mean distance defined || 轨道是椭圆时指的是哪个距离 | 平均距离是怎么定义的
+kepler-orbital-mechanics/what-is-e | what happens to the orbit when I raise e | what does e = 0 look like || 增大 e 时轨道会怎样 | e = 0 是什么样子
+kepler-orbital-mechanics/why-fast-near | why is the speed highest at the nearest point | why does it get slower going outwards || 为什么在最近点速度最大 | 往外走时为什么越来越慢
+kepler-orbital-mechanics/equal-areas | what do the violet and orange areas mean | why are both areas the same size || 紫色和橙色的面积是什么意思 | 两块面积为什么一样大
+kepler-orbital-mechanics/third-law | how can I calculate the length of a year | what does a cubed mean here || 怎么计算一年的长度 | 这里 a 的立方是什么意思
+kepler-orbital-mechanics/star-mass | what changes if I make the star heavier | why is the year shorter around a heavy star || 把恒星变重会有什么变化 | 绕着重的恒星一年为什么更短
+kepler-orbital-mechanics/find-eight | how do I find the planet with 8 years | what is still missing in my experiment || 怎么找到一年是 8 年的行星 | 我的实验还缺什么
+double-slit-interference/what-is-wavelength | what is a light wave's length | which colour has the longest wavelength || 光波的长度是什么 | 哪种颜色波长最长
+double-slit-interference/why-not-two | why do I see many stripes instead of two | how can light go around the edge of a slit || 为什么看到很多条而不是两条 | 光怎么会绕过缝的边缘
+double-slit-interference/dark-lines | why are there black stripes | does the light disappear in the dark places || 为什么有黑色的条 | 光在暗的地方消失了吗
+double-slit-interference/slit-width | what does the slider for the width do | why do some bright lines disappear || 缝宽的滑块有什么作用 | 为什么有些亮线不见了
+double-slit-interference/formula | which formula gives the distance between bright lines | how do I calculate with nm and µm || 哪个公式给出亮线之间的距离 | nm 和 µm 怎么一起算
+double-slit-interference/in-step | why does a longer path make it dark | what does half a wavelength longer mean || 路更长为什么会变暗 | 长半个波长是什么意思
+double-slit-interference/single-dots | why do the dots appear one after another | is it chance where a dot appears || 点为什么一个接一个出现 | 点出现在哪里是偶然的吗
+double-slit-interference/find-five | how do I set the lines to 5 mm with red light | which distance between the slits do I need for the goal || 用红光怎么把间距调到 5 mm | 为了目标两缝要隔多远
+double-slit-interference/not-possible | why am I not allowed to move the screen closer | I get a warning when I widen the slits || 为什么不让我把屏幕移近 | 我加宽缝时出现警告
+momentum-collisions/what-is-momentum | what is meant by the word momentum | does direction matter for momentum || 动量这个词是什么意思 | 动量和方向有关吗
+momentum-collisions/what-is-bouncy | what does the slider bouncy do | what does a value of 1 mean for bouncing || 弹性这个滑块有什么用 | 弹性等于 1 是什么意思
+momentum-collisions/why-a-stops | why does A stand still after the hit | equal masses, and A gives everything to B, why || 撞完以后 A 为什么不动了 | 质量一样，A 为什么把全部给了 B
+momentum-collisions/bars-meaning | what is shown in the chart below the picture | why are some bars longer afterwards || 图下面的图表表示什么 | 有的条后来为什么更长
+momentum-collisions/why-conserved | why is the total momentum the same afterwards | is momentum also kept when they stick || 总动量后来为什么还是一样 | 粘在一起时动量也不变吗
+momentum-collisions/where-energy | what happens to the energy when they stick together | why is there heat || 粘在一起时能量怎么了 | 为什么会有热
+momentum-collisions/center-of-mass | why does the cross move at a constant speed | what is the point between the two discs || 十字为什么匀速移动 | 两个圆盘之间的那个点是什么
+momentum-collisions/find-stop | which value makes A stand still with a heavy B | how do I complete the experiment || B 很重时用什么值能让 A 停住 | 这个实验怎么完成
+momentum-collisions/miss | A and B do not touch each other | why don't they crash || A 和 B 没有碰到 | 它们为什么不撞
+harmonic-motion/what-is-spring-constant | what does the unit newton per metre say | which spring is stiffer, 4 or 16 N/m || 牛每米这个单位说明什么 | 4 和 16 N/m 哪个弹簧更硬
+harmonic-motion/what-is-period | what do you call the time of one swing | from where to where is one swing || 来回一次的时间叫什么 | 一次是从哪里到哪里
+harmonic-motion/why-not-farther | does pulling farther make it slower | why has the amplitude no influence || 拉得更远会变慢吗 | 振幅为什么没有影响
+harmonic-motion/force-and-speed | why is there no force in the middle | at which point is the speed largest || 在中间为什么没有力 | 在哪一点速度最大
+harmonic-motion/formula | what is the formula for the period | why does a heavy block swing more slowly || 周期的公式是什么 | 重的木块为什么动得更慢
+harmonic-motion/energy | is the energy kept | what happens to the energy of the stretched spring || 能量守恒吗 | 拉长的弹簧的能量会怎样
+harmonic-motion/friction | what would friction change | does a spring in real life swing forever || 有摩擦会有什么改变 | 现实里的弹簧会一直动吗
+harmonic-motion/find-two-seconds | what spring gives a clock with 2.00 s | how do I reach the goal with two masses || 什么弹簧能做成 2.00 秒的钟 | 两个质量的目标怎么达到
+harmonic-motion/test-amplitude | how do I check fairly whether the pull matters | which settings must stay the same in the test || 怎么公平地检验拉多远有没有关系 | 检验时哪些设置要保持不变
+lorentz-force-2d/dots-crosses | what is the meaning of the symbols in the background | does a cross mean away from me || 背景里的符号是什么意思 | 叉表示离我而去吗
+lorentz-force-2d/what-is-tesla | how strong is the field of the Earth or a fridge magnet | how much is 10 T in everyday life || 地球或冰箱贴的磁场有多强 | 10 T 在生活中算多大
+lorentz-force-2d/which-way | why does it curve to the right | what decides the direction of the turn || 为什么往右弯 | 转弯的方向由什么决定
+lorentz-force-2d/speed-constant | does the magnetic force change the speed | why is no energy added || 磁场力会改变速度大小吗 | 为什么没有增加能量
+lorentz-force-2d/circle-size | how do I get a smaller circle | what happens to the radius in a strong field || 怎么得到更小的圆 | 磁场强时半径会怎样
+lorentz-force-2d/drift | why does it make loops with an electric field | the circle does not stay in place || 有电场时为什么会绕圈 | 圆不停在原地
+lorentz-force-2d/where-used | what is the practical use of this force | how does an electric motor use this || 这个力有什么实际用途 | 电动机怎么用到它
+lorentz-force-2d/fly-straight | how strong must the electric field be so that it goes straight | which way must the electric field point || 电场要多强它才走直线 | 电场要指向哪边
+lorentz-force-2d/why-two-speeds | why should I record two different speeds | which speed passes the gate || 为什么要记录两个不同的速度 | 哪个速度能通过这道门

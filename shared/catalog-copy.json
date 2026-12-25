@@ -1263,6 +1263,141 @@
    "level": "advanced",
    "minutes": 12,
    "tags": []
+  },
+  "gas-law-syringe": {
+   "line": {
+    "en": "Find the coldest possible temperature with nothing but a syringe.",
+    "zh-CN": "只用一支注射器，找出最低的温度是多少。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "ising-magnet": {
+   "line": {
+    "en": "Heat a magnet and find the point at which it suddenly gives up.",
+    "zh-CN": "加热一块磁铁，找出它突然失去磁性的那一点。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "double-pendulum-chaos": {
+   "line": {
+    "en": "See why some things cannot be predicted for long, even with perfect rules.",
+    "zh-CN": "看看为什么有些事就算规则完全清楚，也没法预测太久。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "brewster-glass": {
+   "line": {
+    "en": "Tell what glass something is made of, just from its reflections.",
+    "zh-CN": "只看反光，就能认出是哪种玻璃。"
+   },
+   "level": "advanced",
+   "minutes": 16,
+   "tags": []
+  },
+  "photoelectric-effect-lab": {
+   "line": {
+    "en": "Measure one of nature’s constants with a lamp and a voltage.",
+    "zh-CN": "用一盏灯和一个电压，测出一个自然常数。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "stern-gerlach-chain": {
+   "line": {
+    "en": "Ask an atom a question and watch how the question changes it.",
+    "zh-CN": "向原子提一个问题，看看提问本身怎样改变它。"
+   },
+   "level": "advanced",
+   "minutes": 16,
+   "tags": []
+  },
+  "orbit-simulation-trust": {
+   "line": {
+    "en": "Learn to catch a simulation that looks right but is wrong.",
+    "zh-CN": "学会识破看起来对、其实错了的模拟。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "heat-rod-fit": {
+   "line": {
+    "en": "Find out what a metal is made of by matching a simulation to it.",
+    "zh-CN": "让模拟和测量吻合，找出金属的特性。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "michelson-interferometer": {
+   "line": {
+    "en": "Measure lengths smaller than a bacterium by counting flashes of light.",
+    "zh-CN": "数一数光的明暗变化，就能测出比细菌还小的长度。"
+   },
+   "level": "advanced",
+   "minutes": 18,
+   "tags": []
+  },
+  "kepler-orbital-mechanics": {
+   "line": {
+    "en": "Find the rule that ties a planet’s year to its distance.",
+    "zh-CN": "找出行星的一年和它的距离之间的规律。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "momentum-collisions": {
+   "line": {
+    "en": "Predict what happens after a crash without knowing the forces.",
+    "zh-CN": "不需要知道撞击力，也能预测碰撞后会怎样。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "harmonic-motion": {
+   "line": {
+    "en": "Find out what sets the beat of everything that swings.",
+    "zh-CN": "弄清楚是什么决定了一切摆动的节奏。"
+   },
+   "level": "core",
+   "minutes": 14,
+   "tags": []
+  },
+  "lorentz-force-2d": {
+   "line": {
+    "en": "Steer a flying charge with magnetic and electric fields.",
+    "zh-CN": "用磁场和电场控制飞行的电荷。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "multi-zone-em": {
+   "line": {
+    "en": "Arrange fields so that a charge flies where you want.",
+    "zh-CN": "摆放几块场，让电荷飞到你想要的地方。"
+   },
+   "level": "core",
+   "minutes": 16,
+   "tags": []
+  },
+  "double-slit-interference": {
+   "line": {
+    "en": "See how light plus light can make darkness.",
+    "zh-CN": "看看光加上光怎样变成黑暗。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
   }
  }
 }

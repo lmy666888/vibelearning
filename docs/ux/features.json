@@ -636,9 +636,10 @@
     "component:PhysicsLab"
    ],
    "place": [
+    "explore",
     "lab"
    ],
-   "component": "LabWorkbench：你的记录",
+   "component": "“更多工具”里的“对比”；LabWorkbench：你的记录",
    "sources": [
     "src/components/simulation/ExperimentComparison.tsx"
    ]
@@ -669,7 +670,7 @@
    "place": [
     "explore"
    ],
-   "component": "ControlPanel：显示",
+   "component": "“更多工具”里的“显示什么”",
    "sources": [
     "src/experiments/components/PhysicsLab.tsx"
    ]
@@ -684,7 +685,7 @@
    "place": [
     "explore"
    ],
-   "component": "模拟适配器的按钮",
+   "component": "图自动适应宽度；“更多工具”里的“放大”（跟随当前位置）",
    "sources": [
     "src/workspace/CanvasHeightHandle.tsx",
     "src/workspace/WorkspaceCanvas.tsx"
@@ -714,9 +715,10 @@
     "component:PhysicsLab"
    ],
    "place": [
+    "explore",
     "lab"
    ],
-   "component": "LabWorkbench + 场区编辑适配器",
+   "component": "场区编辑器：列表、设置和图上拖动；撤销、重做",
    "sources": [
     "src/workspace/RegionEditor.tsx"
    ]
