@@ -1,0 +1,73 @@
+import {useState} from 'react';
+import {unitCircle} from '../../visualModules/models';
+import {readVisualSetup} from '../../visualModules/persistence';
+import {closest,Table} from '../../interactive/lessons/parts';
+import {useSay} from '../../pages/ui';
+import {formatValue} from '../format';
+import {line,Note,range} from '../labs/draw';
+import {guess} from '../labs/experiment';
+import {faq as f,question as q,T} from '../lessons/write';
+import {numbers,simModule,type SceneProps} from '../sims/sim';
+import {ControlPanel,Segmented,type StageSize} from '../ui';
+import {Tag} from './plane';
+
+interface P {a:number}
+const read=numbers<P>({a:45},{a:[0,360]}),at=(deg:number)=>unitCircle(deg*Math.PI/180),v=(x:number)=>formatValue(Math.abs(x)<1e-9?0:x);
+const START:P=(()=>{try{return read({a:readVisualSetup('unit-circle').state.angle});}catch{return null;}})()??{a:45};
+function Scene({p,t,show,kept,zoom,width,height,lab}:SceneProps<P>&StageSize){
+ const {say}=useSay(),r=Math.min(height/2-26,width*.215)*(zoom>1?1.15:1),cx=22+Math.min(height/2-26,width*.215)*1.15,cy=height/2,c=at(t),x=cx+c.x*r,y=cy-c.y*r,x0=cx+r+24,w=width-x0-12,seen=360/zoom,from=zoom>1?Math.max(0,Math.min(360-seen,t-seen/2)):0,X=(d:number)=>x0+(d-from)/seen*w,wave=(fn:(d:number)=>number,end:number)=>line(range(from,Math.max(from,Math.min(end,from+seen)),120).map(d=>[X(d),cy-fn(d)*r] as const)),sin=(d:number)=>at(d).y,cos=(d:number)=>at(d).x,arc=t>=360?`M${cx+r*.28} ${cy}a${r*.28} ${r*.28} 0 1 0 ${-r*.56} 0a${r*.28} ${r*.28} 0 1 0 ${r*.56} 0`:`M${cx+r*.28} ${cy}A${r*.28} ${r*.28} 0 ${t>180?1:0} 0 ${cx+c.x*r*.28} ${cy-c.y*r*.28}`;
+ return <svg width={width} height={height} aria-hidden="true"><path d={`M${cx-r-14} ${cy}H${cx+r+14}M${cx} ${cy-r-14}V${cy+r+14}M${x0} ${cy}H${x0+w}M${x0} ${cy-r-8}V${cy+r+8}`} stroke="var(--border-strong)" fill="none"/>{[90,180,270].filter(d=>d>from&&d<from+seen).map(d=><path key={d} d={`M${X(d)} ${cy-r}V${cy+r}`} stroke="var(--border)"/>)}
+  {lab&&<path d={`M${cx-r-14} ${cy-r/2}H${x0+w}`} stroke="var(--success)" strokeWidth={6} strokeOpacity={.35}/>}<circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--text-muted)" strokeWidth={2}/>
+  {show.has('sin')&&<><path d={wave(sin,360)} fill="none" stroke="var(--border-strong)" strokeWidth={1.5}/><path d={wave(sin,t)} fill="none" stroke="var(--warning)" strokeWidth={3}/></>}{show.has('cos')&&<><path d={wave(cos,360)} fill="none" stroke="var(--border-strong)" strokeWidth={1.5} strokeDasharray="4 4"/><path d={wave(cos,t)} fill="none" stroke="var(--subject-chemistry)" strokeWidth={3}/></>}
+  {kept&&<circle cx={cx+at(kept.a).x*r} cy={cy-at(kept.a).y*r} r={6} fill="none" stroke="var(--text-muted)" strokeWidth={2.5}/>}
+  <path d={arc} fill="none" stroke="var(--success)" strokeWidth={2.5}/><path d={`M${cx} ${cy}L${x} ${y}`} stroke="var(--text)" strokeWidth={2.5}/><path d={`M${cx} ${cy}H${x}`} stroke="var(--subject-chemistry)" strokeWidth={5}/><path d={`M${x} ${cy}V${y}`} stroke="var(--warning)" strokeWidth={5}/>
+  {show.has('link')&&X(t)>=x0&&X(t)<=x0+w&&<path d={`M${x} ${y}H${X(t)}`} stroke="var(--text-muted)" strokeDasharray="3 5"/>}<circle cx={x} cy={y} r={7} fill="var(--accent)" stroke="var(--surface)" strokeWidth={2}/>{show.has('sin')&&X(t)<=x0+w+1&&<circle cx={X(t)} cy={y} r={6} fill="var(--warning)"/>}
+  <Tag x={x0+w-2} y={cy+30} width={width}>{say('angle →','角度 →')}</Tag></svg>;
+}
+const CORNERS=[0,30,45,60,90,120,180,270] as const;
+function Why(){
+ const {say}=useSay(),[a,setA]=useState('30'),c=at(+a);
+ return <><ControlPanel><Segmented label={say('Angle','角度')} options={CORNERS.map(d=>({id:String(d),label:`${d}°`}))} value={a} onPick={setA}/></ControlPanel>
+  <div className="u-lesson lp"><Table caption={say('Across is cosine, up is sine','横向是余弦，纵向是正弦')} head={[say('Angle','角度'),say('Across (cos)','横向（cos）'),say('Up (sin)','纵向（sin）')]} rows={CORNERS.map(d=>[`${d}°`,v(at(d).x),v(at(d).y)])} current={CORNERS.indexOf(+a as 30)}/></div>
+  <Note>{say(`Squares added: ${v(c.x**2)} + ${v(c.y**2)} = ${v(c.x**2+c.y**2)}. It is 1 for every angle, because the radius is 1.`,`平方相加：${v(c.x**2)} + ${v(c.y**2)} = ${v(c.x**2+c.y**2)}。不管什么角度都等于 1，因为半径是 1。`)}</Note></>;
+}
+const g=guess('double-angle',['At 30° the point is 0.5 high. How high is it at 60°?','在 30° 时，点的高度是 0.5。在 60° 时有多高？'],[[.5,'Still 0.5','还是 0.5'],[.87,'About 0.87','大约 0.87'],[1,'1, twice as high','1，高一倍']],closest(at(60).y,[.5,.87,1]),['Near the top the circle gets flat, so the point rises less and less.','越靠近顶部，圆越平，所以点升高得越来越少。']);
+const half=(p:P)=>Math.abs(at(p.a).y-.5)<.005,b=Math.asin(.6)*180/Math.PI,xs=[at(b).x,at(180-b).x];
+const Q=[T('upper right','右上'),T('upper left','左上'),T('lower left','左下'),T('lower right','右下')],where=(d:number)=>d%90===0?T('on an axis','在坐标轴上'):Q[Math.floor(d/90)%4];
+export const module=simModule<P>({id:'unit-circle',title:T('The circle behind the waves','波背后的圆'),level:'intro',minutes:10,
+ line:T('Read sine and cosine from a point that runs around a circle.','从圆上转动的点读出正弦和余弦。'),
+ intro:T('A light on the rim of a wheel goes up and down as the wheel turns. If you draw its height over time, you get a wave. Sound, tides and alternating current follow this curve.','车轮边上有一盏灯，轮子转动时它上下移动。把它的高度随时间画出来，就是一条波。声音、潮汐和交流电都是这种曲线。'),
+ goals:[T('Read cosine and sine from the circle','从圆上读出余弦和正弦'),T('Say their signs in all four quarters','说出它们在四个区域里的正负'),T('Explain why their squares add up to 1','说明为什么平方和等于 1')],
+ guess:{body:T('A point runs around a circle with radius 1, starting on the right. The angle says how far it has turned.','一个点沿半径为 1 的圆转动，从右边出发。角度表示转了多少。'),q:g.q},
+ look:{title:T('Turn the point','让点转起来'),body:T('Choose an angle and press “Play”. The height of the point draws the wave on the right. Where is the height negative?','选一个角度，点“播放”。点的高度会在右边画出波。哪里的高度是负的？')},
+ why:{title:T('Two sides of a triangle','三角形的两条边'),body:[T('The point has two numbers: how far across, and how far up. Across is called cosine, up is called sine.','点有两个数：横向多远，纵向多高。横向的叫余弦，纵向的叫正弦。'),T('Together with the radius they form a triangle with a right angle. So across² + up² = 1² by the rule of Pythagoras.','它们和半径组成一个直角三角形，所以由勾股定理得：横² + 纵² = 1²。')]},
+ lab:{title:T('Same height twice','两次一样高'),body:[T('Find two different angles at which the point is exactly 0.5 high. The green line shows this height. Record both.','找出两个不同的角度，使点的高度正好是 0.5。绿线标出了这个高度。两个都记录下来。')]},
+ post:[q('across-at-120',['What is the cosine of 120°?','120° 的余弦是多少？'],[-.5,.5,.87],closest(at(120).x,[-.5,.5,.87]),['The point is on the left side, half a radius from the middle.','点在左边，离中间半个半径。'],{'0.5':['That is 60°, on the right side.','那是 60°，在右边。','On which side of the middle is the point?','点在中间的哪一边？'],'0.87':['That is the height, the sine.','那是高度，也就是正弦。','Cosine means across, not up.','余弦是横向，不是纵向。']}),
+  q('six-tenths',['The sine of an angle is 0.6. What can its cosine be?','一个角的正弦是 0.6。它的余弦可能是多少？'],[['plus','Only 0.8','只能是 0.8'],['both','0.8 or −0.8','0.8 或 −0.8'],['rest','0.4','0.4']],Math.abs(xs[0]-.8)<1e-9&&Math.abs(xs[1]+.8)<1e-9?'both':'plus',['0.6² + 0.8² = 1. The point can be on the right or on the left.','0.6² + 0.8² = 1。点可以在右边，也可以在左边。'],{plus:['At the same height there is a second point.','同样的高度还有第二个点。','Draw a level line at 0.6. Where does it meet the circle?','在 0.6 处画一条水平线，它和圆交在哪里？'],rest:['The squares add up to 1, not the numbers.','相加等于 1 的是平方，不是这两个数。','What is 1 − 0.36?','1 − 0.36 是多少？']}),
+  q('radians',['How long is the way along the rim for half a turn, with radius 1?','半径是 1，沿着圆边转半圈，路有多长？'],[[1,'1','1'],[2,'2','2'],[3.14,'π, about 3.14','π，约 3.14']],closest(at(180).angle,[1,2,3.14]),['The angle in radians is this way along the rim.','用弧度表示的角，就是沿圆边走的长度。'],{'1':['That is only the radius.','那只是半径。','The whole rim is 2π long.','整个圆边长 2π。'],'2':['That is the straight way across.','那是直着穿过去的距离。','The whole rim is 2π long.','整个圆边长 2π。']})],
+ recap:[T('On a circle with radius 1, cosine is how far across and sine is how far up.','在半径为 1 的圆上，余弦是横向多远，正弦是纵向多高。'),T('To the left cosine is negative, below the middle sine is negative.','在左边余弦是负的，在下方正弦是负的。'),T('cos² + sin² = 1 for every angle.','任何角度都有 cos² + sin² = 1。')],
+ faq:[
+  f('what-is-sine','intro',['What are sine and cosine?','正弦和余弦是什么？'],['Two numbers for one angle. Turn a point around a circle with radius 1. How far up it is, is the sine. How far across it is, is the cosine.','一个角度对应的两个数。让点沿半径为 1 的圆转动，它有多高就是正弦，横向有多远就是余弦。'],'what does sin mean|what does cos mean|which one is up and which is across|where do sine and cosine come from|how do I keep sine and cosine apart','sin 是什么意思|cos 是什么意思|哪个是纵向哪个是横向|正弦和余弦从哪里来|怎么分清正弦和余弦'),
+  f('why-radius-one','predict',['Why is the radius 1?','为什么半径是 1？'],['Then the two lengths are the sine and cosine themselves. For another radius, multiply both by it.','这样两段长度本身就是正弦和余弦。半径不是 1 时，两个数都乘以半径就行。'],'what is a unit circle|what if the circle is larger|does the size of the circle matter|how do I use it for radius 5|why call it unit circle','什么是单位圆|圆大一些会怎样|圆的大小有关系吗|半径是 5 怎么用|为什么叫单位圆'),
+  f('not-twice','predict',['Why does twice the angle not give twice the height?','为什么角度加倍，高度没有加倍？'],['The point moves along a curve. At first it goes almost straight up, near the top almost sideways. So equal turns do not give equal gains in height.','点沿着弧线走。一开始几乎竖直向上，靠近顶部时几乎是横着走。所以转同样多，升高的高度并不一样。'],'is sine proportional to the angle|why is sin 60 not 1|why does the height grow more slowly|does double the angle double the sine|why is the wave rounded','正弦和角度成正比吗|sin 60 为什么不是 1|高度为什么增长得越来越慢|角度翻倍正弦也翻倍吗|波为什么是圆的',true),
+  f('negative-height','explore',['When are they negative?','什么时候是负的？'],['Sine is negative when the point is below the middle, from 180° to 360°. Cosine is negative on the left side, from 90° to 270°.','点在中间以下时正弦是负的，也就是 180° 到 360°。在左边时余弦是负的，也就是 90° 到 270°。'],'why is the cosine minus here|in which quarter is sine negative|what are the signs at 200 degrees|can a height be below zero|where are both negative','这里余弦为什么是负的|正弦在哪个区域是负的|200 度时正负怎样|高度可以小于零吗|哪里两个都是负的'),
+  f('wave-from-circle','explore',['How does the circle make a wave?','圆怎么变成波？'],['The angle runs to the right, the height of the point stays the same. The dotted line connects the point with its place on the wave. One turn gives one whole wave.','横轴是角度，高度就是点的高度。虚线把圆上的点和波上的位置连起来。转一圈就是一个完整的波。'],'what does the picture on the right show|what is the dotted line|how long is one wave|why is it a wave and not a circle|what draws the orange curve','右边的图表示什么|虚线是什么|一个波有多长|为什么是波而不是圆|橙色曲线是怎么画出来的'),
+  f('squares-one','explain',['Why do the squares add up to 1?','为什么平方加起来等于 1？'],['Across, up and radius form a triangle with a right angle. By the rule of Pythagoras, the squares of the short sides add up to the square of the radius, and 1² is 1.','横向、纵向和半径组成直角三角形。由勾股定理，两条短边的平方加起来等于半径的平方，而 1² 等于 1。'],'what does cos² + sin² = 1 mean|what has Pythagoras to do with it|how do I get cosine from sine|is it true for every angle|where is the triangle','cos² + sin² = 1 是什么意思|和勾股定理有什么关系|怎么由正弦求余弦|每个角度都成立吗|三角形在哪里'),
+  f('what-is-radian','explore',['What is a radian?','弧度是什么？'],['Another unit for angles: the length of the way along the rim of a circle with radius 1. A whole turn is 2π, about 6.28. 180° is π.','角度的另一种单位：在半径为 1 的圆上，沿圆边走的长度。一整圈是 2π，约 6.28。180° 就是 π。'],'how do I change degrees into radians|why is a turn 2π|what does the number with π mean|which unit do computers use for angles|how many degrees is one radian','怎么把度换成弧度|一圈为什么是 2π|带 π 的数是什么意思|计算机用什么角度单位|一弧度是多少度'),
+  f('second-angle','lab',['How do I find the second angle?','怎么找到第二个角度？'],['The circle is the same on the left and on the right. If one angle works, 180° minus this angle has the same height.','圆左右对称。如果一个角度合适，用 180° 减去它，高度也一样。'],'why are there two angles|the green line meets the circle twice|how do I reach height one half|only one record counts|which angles have the same sine','为什么有两个角度|绿线和圆交了两次|怎么达到一半的高度|只有一条记录算数|哪些角度正弦相同'),
+  f('use-of-circle','explain',['What is this good for?','这有什么用？'],['For everything that turns or swings: wheels, sound, alternating current, tides. Computer games use it to turn figures and to aim.','凡是转动和摆动的东西都用得到：轮子、声音、交流电、潮汐。电子游戏用它来转动角色和瞄准。'],'where do I need sine in life|do games use sine|what has this to do with sound|who uses unit circles|why do I have to learn this','生活中哪里用到正弦|游戏里用正弦吗|和声音有什么关系|谁会用单位圆|为什么要学这个'),
+ ],
+ limits:T('Radius 1 and angles from 0° to 360°. Angles beyond a whole turn repeat the same values.','半径为 1，角度从 0° 到 360°。超过一圈以后，数值会重复。'),
+ next:{id:'harmonic-motion',why:T('The same wave describes a block on a spring.','弹簧上的木块，也是这样的波。')},
+ videoFacts:(c=>({angle:c.angle,x:c.x,y:c.y}))(at(45)),start:START,read,problem:()=>null,settled:true,
+ examples:[30,90,135,225,360].map(a=>({id:`a${a}`,name:T(`${a}°`,`${a}°`),p:{a}})),
+ knobs:[{id:'a',name:T('Angle','角度'),unit:'°',min:0,max:360,step:1,get:p=>p.a,put:(p,a)=>({...p,a})}],
+ picture:{label:T('A point on a circle, and its height as a wave.','圆上的一个点，以及它的高度画成的波。'),ratio:.5,minHeight:230,maxHeight:360,legend:s=>[{id:'sin',text:T('Up: sine','纵向：正弦'),color:'var(--warning)'},{id:'cos',text:T('Across: cosine','横向：余弦'),color:'var(--subject-chemistry)'},...(s.has('link')?[{id:'angle',text:T('Angle','角度'),color:'var(--success)'}]:[])]},
+ Scene,Why,shows:[{id:'sin',name:T('Sine as a wave','正弦波')},{id:'cos',name:T('Cosine as a wave','余弦波'),off:true},{id:'link',name:T('Line from the circle to the wave','从圆到波的连线')}],
+ span:p=>p.a,frames:90,pace:45,when:t=>T(`Angle ${v(t)}°`,`角度 ${v(t)}°`),first:1,
+ say:(_,t)=>{const c=at(t),q=where(t);return T(`At ${v(t)}° the point is ${q.en}: ${v(c.x)} across, ${v(c.y)} up.`,`${v(t)}° 时，点${t%90===0?'':'在'}${q['zh-CN']}：横向 ${v(c.x)}，纵向 ${v(c.y)}。`);},
+ readings:(_,t)=>{const c=at(t);return [{id:'sin',label:T('Up (sine)','纵向（正弦）'),value:v(c.y),main:true},{id:'cos',label:T('Across (cosine)','横向（余弦）'),value:v(c.x)},{id:'rad',label:T('Angle in radians','用弧度表示的角'),value:`${v(c.angle)} = ${v(t/180)} π`}];},
+ facts:p=>{const c=at(p.a);return [{id:'angle',label:T('Angle (degrees)','角度（度）'),value:p.a},{id:'rad',label:T('Angle (radians)','角度（弧度）'),value:v(c.angle)},{id:'cos',label:T('Cosine','余弦'),value:v(c.x)},{id:'sin',label:T('Sine','正弦'),value:v(c.y)},{id:'one',label:T('Squares added','平方和'),value:v(c.x**2+c.y**2)}];},
+ trial:{start:{a:90},knobs:['a'],goal:T('Record two different angles with the height 0.5.','记录两个高度都是 0.5 的不同角度。'),columns:[T('Angle','角度'),T('Across (cosine)','横向（余弦）'),T('Up (sine)','纵向（正弦）')],row:p=>[`${v(p.a)}°`,v(at(p.a).x),v(at(p.a).y)],done:r=>new Set(r.filter(half).map(p=>p.a>90)).size===2,
+  say:p=>half(p)?T('Exactly 0.5 high. Record it, then look for the other angle.','高度正好是 0.5。记录下来，再找另一个角度。'):at(p.a).y>.5?T('Too high.','太高了。'):T('Too low.','太低了。')},
+});

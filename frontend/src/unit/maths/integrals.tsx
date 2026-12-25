@@ -1,0 +1,83 @@
+import {useState} from 'react';
+import {convergence,integrate,methods,type Method} from '../../math/core/calculus';
+import {cellRegions} from '../../math/visualization/scene';
+import {closest,Table} from '../../interactive/lessons/parts';
+import {Plot2D} from '../../interactive/primitives/Plot2D';
+import {useSay} from '../../pages/ui';
+import {formatValue} from '../format';
+import {line,Note} from '../labs/draw';
+import {guess} from '../labs/experiment';
+import {faq as f,question as q,T} from '../lessons/write';
+import {once,simModule,type SceneProps} from '../sims/sim';
+import {ControlPanel,Segmented,Slider,type StageSize} from '../ui';
+import {at,BASIC,curveFacts,curveKnobs,curveProblem,CURVE_LIMITS,CURVE_LISTS,drawn,model,old,oldCurve,rule,w,type Curve} from './curve';
+import {named,Plane,view} from './plane';
+
+interface P extends Curve {lo:number;hi:number;n:number;m:Method}
+const read0=named<P>({...BASIC,lo:0,hi:2,n:4,m:'left'},{...CURVE_LIMITS,lo:[-20,20],hi:[-20,20],n:[1,256]},{...CURVE_LISTS,m:methods}),read=(v:unknown)=>{const p=read0(v);return p&&Number.isInteger(p.n)?p:null;},FRESH:P={...BASIC,lo:0,hi:2,n:4,m:'left'};
+const sum=once((p:P)=>integrate(model(p),p.lo,p.hi,p.n,p.m));
+const problem=(p:P)=>curveProblem(p)??(sum(p).valid?null:T('The curve has no value somewhere between these borders. Choose other borders.','曲线在这两个边界之间有的地方没有值，请换别的边界。'));
+const START:P=(m=>{const p=m?read({...oldCurve(m.model),lo:m.lower,hi:m.upper,n:m.subdivisions,m:m.method}):null;return p&&!problem(p)?p:null;})(old())??FRESH;
+const NAME:Record<Method,[string,string]>={left:['Left edge','左边缘'],right:['Right edge','右边缘'],midpoint:['Middle','中点'],trapezoid:['Slanted top','斜顶（梯形）']};
+/** The strips laid so far. At the end this is the engine’s own sum. */
+const soFar=(p:P,t:number)=>{const r=sum(p);return t>=p.n?r.signed!:(p.lo<=p.hi?1:-1)*(p.lo<=p.hi?r.cells.slice(0,t):r.cells.slice(p.n-t)).reduce((s,c)=>s+(c.right-c.left)*(c.heightLeft+c.heightRight)/2,0);};
+function Scene({p,t,show,kept,zoom,width,height}:SceneProps<P>&StageSize){
+ const lo=Math.min(p.lo,p.hi),hi=Math.max(p.lo,p.hi),pad=Math.max(.4,(hi-lo)*.15),ys=Array.from({length:81},(_,i)=>at(p,lo+(hi-lo)*i/80)).filter((y):y is number=>y!==null),y0=Math.min(0,...ys),y1=Math.max(0,...ys),h=Math.max(.5,y1-y0),v=view({x0:lo-pad,x1:hi+pad,y0:y0-h*.12,y1:y1+h*.12},{width,height},zoom,{x:(lo+hi)/2,y:(y0+y1)/2},false),cells=sum(p).cells,laid=p.lo<=p.hi?cells.slice(0,t):cells.slice(p.n-t);
+ return <svg width={width} height={height} aria-hidden="true"><Plane v={v} width={width} height={height}>
+  {show.has('strips')&&laid.flatMap(cellRegions).map((r,i)=><path key={i} d={line(r.points.map(q=>[v.X(q.x),v.Y(q.y)] as const))+'z'} fill={r.negative?'var(--warning)':'var(--subject-math)'} fillOpacity={.28} stroke={r.negative?'var(--warning)':'var(--subject-math)'} strokeWidth={p.n>64?.5:1.3}/>)}
+  {kept&&<path d={drawn(kept,v)} fill="none" stroke="var(--text-muted)" strokeWidth={2} strokeDasharray="8 5"/>}<path d={drawn(p,v)} fill="none" stroke="var(--text)" strokeWidth={2.5}/><path d={`M${v.X(p.lo)} 0V${height}M${v.X(p.hi)} 0V${height}`} stroke="var(--subject-chemistry)" strokeWidth={2} strokeDasharray="6 4"/></Plane></svg>;
+}
+function Graph({p}:{p:P}){
+ const {say,lang}=useSay(),rows=convergence(model(p),p.lo,p.hi,p.m).filter(r=>r.error!==null&&r.error>1e-13);
+ if(rows.length<2)return <Note>{say('Here every number of strips gives the exact result.','这里不管用多少条，结果都是准确的。')}</Note>;
+ const e=rows.map(r=>r.error!),lo=10**Math.floor(Math.log10(Math.min(...e))),hi=10**Math.ceil(Math.log10(Math.max(...e)));
+ return <Plot2D lang={lang} label={say('More strips, smaller error','条数越多，误差越小')} spec={{x:{label:say('Number of strips','条数'),min:2,max:512,scale:'log'},y:{label:say('Error','误差'),min:lo,max:hi>lo?hi:lo*10,scale:'log'},series:[{id:'e',label:say('Error','误差'),kind:'line',points:rows.map(r=>[r.n,r.error!])}]}}/>;
+}
+function Why(){
+ const {say}=useSay(),[n,setN]=useState(4),rows=methods.map(m=>({m,r:sum({...FRESH,hi:1,n,m})}));
+ return <><ControlPanel><Segmented label={say('Number of strips','条数')} options={[2,4,8,16,32].map(k=>({id:String(k),label:String(k)}))} value={String(n)} onPick={k=>setN(+k)}/></ControlPanel>
+  <div className="u-lesson lp"><Table caption={say('Area under y = x² from 0 to 1. Exact: 1/3','y = x² 从 0 到 1 的面积，准确值是 1/3')} head={[say('Height taken at','高度取自'),say('Sum','总和'),say('Error','误差')]} rows={rows.map(({m,r})=>[say(...NAME[m]),formatValue(r.signed!,{digits:4}),formatValue(r.error!,{digits:2})])}/></div>
+  <Note>{say(`With ${n} strips the middle is ${w(rows[0].r.error!/rows[2].r.error!)} times more exact than the left edge.`,`用 ${n} 条时，取中点比取左边缘准确 ${w(rows[0].r.error!/rows[2].r.error!)} 倍。`)}</Note></>;
+}
+const I=(p:Partial<P>)=>sum({...FRESH,...p}),left=I({});
+const g=guess('left-strips',['Cover the area under y = x² from 0 to 2 with four strips. Each strip is as high as the curve at its left edge. What comes out?','用四个长条盖住 y = x² 从 0 到 2 下方的面积。每条的高度取曲线在它左边缘的高度。结果会怎样？'],[['less','Less than the area','比面积小'],['exact','Exactly the area','正好等于面积'],['more','More than the area','比面积大']],left.signed!<left.reference!-1e-9?'less':left.signed!>left.reference!+1e-9?'more':'exact',['The curve rises, so the left edge is the lowest place of each strip.','曲线在上升，所以左边缘是每条里最低的地方。']);
+const near=(p:P)=>sum(p).valid&&sum(p).error!<=.001,few=(p:P)=>p.n<=12;
+const K=curveKnobs<P>();
+export const module=simModule<P>({id:'math-integrals',title:T('An area made of strips','用长条拼出面积'),level:'intro',minutes:14,
+ line:T('Add up thin strips to find an area, and see how exact the sum is.','把细长条加起来求面积，并看看结果有多准。'),
+ intro:T('How much water flowed through a pipe today, if the flow kept changing? Cut the day into short pieces, treat the flow as constant in each, and add up. An integral does this with an area under a curve.','水流一直在变，今天一共流过多少水？把一天切成许多小段，每段里当作不变，再加起来。积分就是这样求曲线下方面积的。'),
+ goals:[T('Estimate an area with strips','用长条估算面积'),T('Say why more strips are more exact','说明为什么条数越多越准'),T('Handle parts below the axis','处理横轴下方的部分')],
+ guess:{body:T('A strip is as wide as all the others. Only its height comes from the curve.','每条一样宽，只有高度来自曲线。'),q:g.q},
+ look:{title:T('Lay the strips','铺上长条'),body:T('“Play” lays one strip after the other. Then use more strips, or take the height at another place of the strip.','点“播放”，长条会一条接一条铺上。然后增加条数，或者换一个地方取高度。')},
+ why:{title:T('Where the error comes from','误差从哪里来'),body:[T('A strip has a flat top, the curve does not. The small pieces between them are the error. Thinner strips leave smaller pieces.','长条的顶是平的，曲线不是。两者之间的小块就是误差，条越细，小块越小。'),T('The integral is the number the sums close in on. In the middle of a strip the pieces too much and too little nearly cancel, so the middle is far better than an edge.','总和越来越接近的那个数就是积分。高度取在中点时，多出来的和缺少的几乎抵消，所以比取边缘好得多。')]},
+ lab:{title:T('Exact with few strips','用很少的条做准'),body:[T('The area under y = x² from 0 to 1 is 1/3. Get within 0.001 of it with at most 12 strips. Record your tries.','y = x² 从 0 到 1 下方的面积是 1/3。用不超过 12 条，让误差不超过 0.001，并记录每次尝试。')]},
+ post:[q('below-zero',['What is the integral of y = x from −1 to 1?','y = x 从 −1 到 1 的积分是多少？'],[-1,0,1],closest(I({f:'linear',lo:-1,hi:1,m:'midpoint'}).signed!,[-1,0,1]),['The part below the axis counts as negative and cancels the part above.','横轴下方的部分算负，正好抵消上方的部分。'],{'-1':['The part above the axis counts too.','横轴上方的部分也要算。','How large are the two triangles?','两个三角形各有多大？'],'1':['That is the painted area. The integral takes the sign into account.','那是涂色的面积。积分要考虑正负。','What sign does the left triangle get?','左边的三角形是什么符号？']}),
+  q('twice-the-strips',['You take the height in the middle and double the number of strips. What happens to the error?','高度取在中点，条数增加一倍。误差会怎样？'],[[2,'It is halved','变成一半'],[4,'It becomes a quarter','变成四分之一'],[1,'It stays the same','不变']],closest(I({n:8,m:'midpoint'}).error!/I({n:16,m:'midpoint'}).error!,[1,2,4]),['Half the width gives a quarter of the error.','宽度减半，误差变成四分之一。'],{'2':['That holds for the left or the right edge.','取左边缘或右边缘时才是这样。','Compare 8 and 16 strips in the picture.','在图里比较 8 条和 16 条。'],'1':['Thinner strips fit the curve better.','条越细，越贴合曲线。','Compare 8 and 16 strips in the picture.','在图里比较 8 条和 16 条。']}),
+  q('swap',['You swap the two borders. What happens to the integral?','把两个边界互换，积分会怎样？'],[['same','It stays the same','不变'],['minus','It changes its sign','符号相反'],['zero','It becomes 0','变成 0']],Math.abs(I({lo:2,hi:0}).signed!+I({n:4,m:'left'}).signed!)<1e-9?'minus':'same',['You walk through the strips the other way round, so every width counts as negative.','等于反方向走过这些条，每个宽度都算负。'],{same:['The painted area stays, the direction does not.','涂色面积不变，但方向变了。','What sign has a step to the left?','向左走一步是什么符号？'],zero:['Then the area would have to vanish.','那样面积就得消失。','What sign has a step to the left?','向左走一步是什么符号？']})],
+ recap:[T('An integral is the number that the sums of strips close in on.','长条总和越来越接近的那个数，就是积分。'),T('Below the axis, strips count as negative.','横轴下方的长条算负。'),T('With the height from the middle, twice as many strips give a quarter of the error.','高度取在中点时，条数加倍，误差变成四分之一。')],
+ faq:[
+  f('what-is-integral','intro',['What is an integral?','什么是积分？'],['The total of something that keeps changing. In the picture it is the area between the curve and the axis, with parts below the axis counted as negative.','一直变化的东西的总量。在图里，就是曲线和横轴之间的面积，下方的部分算负。'],'what does the long S mean|is an integral an area|what does it add up|define integral|what is the result a measure of','那个拉长的 S 是什么意思|积分就是面积吗|它把什么加起来|积分的定义|结果表示什么'),
+  f('what-are-strips','explore',['What are the coloured strips?','彩色的长条是什么？'],['Each one is a rectangle of the same width. Its height is taken from the curve. Blue ones lie above the axis, orange ones below and count as negative.','每条都是一样宽的长方形，高度取自曲线。蓝色的在横轴上方；橙色的在下方，算负。'],'why are some strips orange|how wide is a strip|what do the rectangles show|where does the height come from|what are the dashed borders','为什么有的长条是橙色|一条有多宽|长方形表示什么|高度从哪里来|两条虚线是什么'),
+  f('which-height','explore',['Where should I take the height of a strip?','长条的高度应该取在哪里？'],['The middle is a good choice, and so is a slanted top. Left or right edge is simple, but you need many more strips for the same exactness.','取中点很好，斜顶也不错。取左边缘或右边缘最简单，但要达到同样的准确度，需要多得多的条。'],'which method is best|what is the slanted top|what is the trapezoid|why does the left edge give too little|what is the difference between left and middle','哪种方法最好|斜顶是什么|梯形是什么|为什么取左边缘会偏小|左边缘和中点有什么区别'),
+  f('negative-area','explore',['How can an area be negative?','面积怎么会是负的？'],['An area itself is not negative. The integral counts what lies below the axis as a loss, like money that is spent. In “Compare” you also find the painted area without signs.','面积本身不会是负的。积分把横轴下方的部分当作减少，就像花掉的钱。在“对比”里还能看到不分正负的涂色面积。'],'why is the result minus|what happens below the axis|why do the parts cancel|how do I get the real area|can an integral be zero','结果为什么是负数|横轴下方会怎样|为什么会互相抵消|怎么得到真正的面积|积分可以是零吗',true),
+  f('more-strips','explain',['Why are more strips more exact?','为什么条数越多越准？'],['The flat top of a thin strip stays closer to the curve. The small gaps shrink faster than the number of strips grows, so the total error gets smaller.','细条的平顶更贴近曲线。小空隙缩小得比条数增加得更快，所以总误差变小。'],'do I need infinitely many strips|does the error ever become zero|how many strips are enough|what does the graph of the error show|why does the error shrink','需要无穷多条吗|误差会变成零吗|多少条才够|误差的图表示什么|误差为什么会缩小'),
+  f('exact-value','explain',['Where does the exact value come from?','准确值是怎么来的？'],['From the reverse of a derivative. The derivative of x³/3 is x². Take x³/3 at the right border minus x³/3 at the left one: from 0 to 1 that is 1/3.','来自求导的反过程。x³/3 的导数是 x²。用右边界处的 x³/3 减去左边界处的：从 0 到 1 就是 1/3。'],'how do I calculate it without strips|what is an antiderivative|why is it one third|how are integral and derivative connected|is there a formula for the area','不用长条怎么算|什么是原函数|为什么是三分之一|积分和导数有什么关系|面积有公式吗'),
+  f('no-integral','explore',['Why does it refuse some borders?','为什么有些边界不能用？'],['Between them the curve has a place without a value, such as 1/x at 0. A strip there would have no height, so no sum is shown.','两个边界之间，曲线有的地方没有值，例如 1/x 在 0 处。那里的长条没有高度，所以不显示总和。'],'what does the warning mean|why can I not cross zero with 1/x|can I integrate over a gap|why does ln x not start at 0|what is wrong with my borders','那条提示是什么意思|1/x 为什么不能跨过零|有空缺还能积分吗|ln x 为什么不能从 0 开始|我的边界哪里不对'),
+  f('reach-exact','lab',['How do I get within 0.001?','怎么让误差不超过 0.001？'],['Do not take the left edge: it would need hundreds of strips. Try the middle and raise the number until the error is at most 0.001.','不要取左边缘，那样需要几百条。试试取中点，再增加条数，直到误差不超过 0.001。'],'why are 12 strips not enough|which height should I choose for the goal|where do I see the error|the goal is not reached|how few strips are possible','为什么 12 条不够|要达到目标该选哪种高度|在哪里看误差|目标还没有达到|最少要几条'),
+  f('use-of-integral','explain',['Where are integrals used?','积分用在哪里？'],['Wherever small amounts add up: way from speed, energy from power, water from flow, or the chance of a range in statistics.','凡是把许多小量加起来的地方：由速度求路程，由功率求能量，由流量求水量，或者在统计里求一个范围的概率。'],'how do I get the way from the speed|does anyone use this in practice|what has this to do with statistics|a real example of an integral|why do computers need strips','怎么由速度求路程|实际中有人用吗|和统计有什么关系|积分的真实例子|计算机为什么需要长条'),
+ ],
+ limits:T('One variable and borders between −20 and 20, with at most 256 strips. Curves with a gap between the borders are refused.','只有一个变量，边界在 −20 到 20 之间，最多 256 条。边界之间有空缺的曲线不计算。'),
+ next:{id:'unit-circle',why:T('Next: a point on a circle, and the waves it draws.','接下来：圆上的一个点，以及它画出的波。')},
+ videoFacts:curveFacts,start:START,read,problem,settled:true,
+ examples:[{id:'four',name:T('Four strips','四条'),p:FRESH},{id:'many',name:T('Many strips','很多条'),p:{...FRESH,n:32}},{id:'wave',name:T('One whole wave','一个完整的波'),p:{...FRESH,f:'sin',lo:0,hi:6.25,n:20,m:'midpoint'}},{id:'slant',name:T('Slanted tops','斜顶'),p:{...FRESH,m:'trapezoid'}}],
+ knobs:[{id:'n',name:T('Number of strips','条数'),min:1,max:256,step:1,get:p=>p.n,put:(p,n)=>({...p,n})},{id:'m',name:T('Height taken at','高度取自'),options:methods.map(m=>[m,T(...NAME[m])] as const),pick:p=>p.m,choose:(p,m)=>({...p,m:m as Method})},{id:'lo',name:T('Left border','左边界'),min:-20,max:20,step:.25,get:p=>p.lo,put:(p,lo)=>({...p,lo})},{id:'hi',name:T('Right border','右边界'),min:-20,max:20,step:.25,get:p=>p.hi,put:(p,hi)=>({...p,hi})},K.f,{...K.A,more:true},{...K.k,more:true},{...K.b,more:true},{...K.c,more:true}],
+ picture:{label:T('Strips under a curve.','曲线下方的长条。'),ratio:.66,minHeight:270,maxHeight:400,legend:()=>[{id:'up',text:T('Counts as positive','算正'),color:'var(--subject-math)'},{id:'down',text:T('Counts as negative','算负'),color:'var(--warning)'},{id:'edge',text:T('Borders','边界'),color:'var(--subject-chemistry)'}]},
+ Scene,Graph,Why,shows:[{id:'strips',name:T('Strips','长条')}],
+ span:p=>p.n,whole:true,frames:128,pace:45,when:(t,p)=>T(`${t} of ${p.n} strips`,`${t} / ${p.n} 条`),first:1,
+ say:(p,t)=>T(`${t} strips add up to ${w(soFar(p,t))}.`,`${t} 条加起来是 ${w(soFar(p,t))}。`),
+ readings:(p,t)=>{const r=sum(p);return [{id:'sum',label:T('Sum so far','目前的总和'),value:formatValue(Math.abs(soFar(p,t))<1e-12?0:soFar(p,t),{digits:5}),main:true},{id:'exact',label:T('Exact integral','准确的积分'),value:r.reference===null?'—':formatValue(Math.abs(r.reference)<1e-12?0:r.reference,{digits:5})},{id:'error',label:T('Error with all strips','铺满后的误差'),value:r.error===null?'—':formatValue(r.error,{digits:2})}];},
+ facts:p=>{const r=sum(p);return [{id:'rule',label:T('Formula','公式'),value:rule(p)},{id:'n',label:T('Strips','条数'),value:p.n},{id:'method',label:T('Height taken at','高度取自'),value:T(...NAME[p.m])},{id:'sum',label:T('Sum','总和'),value:w(r.signed)},{id:'painted',label:T('Painted area, without signs','涂色面积（不分正负）'),value:w(r.geometric)},{id:'exact',label:T('Exact integral','准确的积分'),value:w(r.reference)},{id:'error',label:T('Error','误差'),value:r.error===null?'—':formatValue(r.error,{digits:2})}];},
+ trial:{start:{...FRESH,hi:1},knobs:['n','m'],goal:T('Get within 0.001 of the exact area with at most 12 strips.','用不超过 12 条，让误差不超过 0.001。'),columns:[T('Strips','条数'),T('Height taken at','高度取自'),T('Sum','总和'),T('Error','误差')],
+  row:p=>[String(p.n),T(...NAME[p.m]),formatValue(sum(p).signed!,{digits:5}),formatValue(sum(p).error!,{digits:2})],done:r=>r.some(p=>near(p)&&few(p)),
+  say:p=>near(p)?few(p)?T('Exact enough, with few strips. Record it.','够准，条数也少，记录下来吧。'):T('Exact enough, but with too many strips.','够准，但条数太多。'):T(`The error is ${formatValue(sum(p).error!,{digits:2})}. That is still too much.`,`误差是 ${formatValue(sum(p).error!,{digits:2})}，还太大。`)},
+});

@@ -6,7 +6,7 @@ async function login(context:BrowserContext,page:Page,subject='a'){
  await context.route('**/api/auth/google/start**',async route=>{const r=await context.request.get(route.request().url(),{maxRedirects:0});const u=new URL(r.headers().location);u.pathname='/api/__m52_oidc';u.protocol=new URL(base).protocol;u.host=new URL(base).host;u.searchParams.set('test_subject',subject);await route.fulfill({status:302,headers:{...r.headers(),location:u.toString()}});});
  await page.goto(base+'/?view=my-learning');await page.locator('.account-panel summary').click();await page.getByRole('link',{name:/Continue with Google|使用 Google/}).click();await page.waitForURL(u=>u.origin===new URL(base).origin&&u.search!=='?view=my-learning');await page.locator('.account-panel summary').click();await expect(page.getByRole('button',{name:/Sign out|退出登录/,exact:true})).toBeVisible();
 }
-const courseURL=(id:string,lab='ml')=>`/?demo=local&lab=${lab}&topic=${id}&course=${id}`;
+const courseURL=(id:string,lab='ml')=>`/?demo=local&lab=${lab}&topic=${id}&course=${id}&open=lab`;
 async function settled(page:Page){await expect(page.getByTestId('account-sync-status')).toHaveAttribute('data-sync-state','server-acknowledged');}
 async function advance(page:Page){await page.getByRole('button',{name:/Continue course|继续课程/,exact:true}).click();await settled(page);}
 test('PostgreSQL backed journey, second browser resume, offline retry, isolation and deletion',async({browser})=>{
@@ -76,7 +76,7 @@ test('actual local backend server restart retains database history and session',
  }finally{await context.close();}
 });
 
- test('mobile account controls remain reachable without shifting the learning stage',async({browser})=>{const c=await browser.newContext({viewport:{width:390,height:844}}),p=await c.newPage();try{await p.goto(base+'/?demo=local&lab=math&topic=math-derivatives');await expect(p.locator('.math-lab')).toBeVisible();await p.locator('.account-panel summary').click();await expect(p.getByRole('link',{name:'Continue with Google'})).toBeVisible();expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await p.screenshot({path:'/tmp/vibelearning-m52-account-mobile.png'});}finally{await c.close();}});
+ test('mobile account controls remain reachable without shifting the learning stage',async({browser})=>{const c=await browser.newContext({viewport:{width:390,height:844}}),p=await c.newPage();try{await p.goto(base+'/?demo=local&lab=math&topic=math-derivatives&open=lab');await expect(p.locator('.math-lab')).toBeVisible();await p.locator('.account-panel summary').click();await expect(p.getByRole('link',{name:'Continue with Google'})).toBeVisible();expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await p.screenshot({path:'/tmp/vibelearning-m52-account-mobile.png'});}finally{await c.close();}});
 
 test('logout aborts an in-flight sync without acknowledging or losing the old account queue',async({browser})=>{
  const c=await browser.newContext(),p=await c.newPage();let release:()=>void=()=>{},held=false;

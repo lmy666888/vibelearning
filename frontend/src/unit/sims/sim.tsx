@@ -23,7 +23,7 @@ export interface SimSpec<P> extends ExperimentText {
  Scene:ComponentType<SceneProps<P>&StageSize>;shows:readonly {id:string;name:Localized;off?:boolean}[];
  /** Length of the playback and how to write a moment of it. */span:(p:P)=>number;frames?:number;pace?:number|((p:P)=>number);when:(t:number,p:P)=>Localized;whole?:boolean;/** A moment worth jumping to. */jump?:(p:P)=>{t:number;name:Localized}|null;
  say:(p:P,t:number)=>Localized;readings:(p:P,t:number)=>Reading[];/** What “Compare” lists. */facts:(p:P)=>Reading[];
- /** Extra controls, such as the editor of the field regions. */Editor?:ComponentType<{p:P;change:(p:P)=>void}>;Graph?:ComponentType<{p:P;t:number}>;Why:ComponentType;/** A steady picture for the first page. */first:number;/** The list of videos only accepts a complete set of numbers. */videoFacts?:Record<string,number>;
+ /** Extra controls, such as the editor of the field regions. */Editor?:ComponentType<{p:P;change:(p:P)=>void}>;Graph?:ComponentType<{p:P;t:number;change:(p:P)=>void}>;/** The picture starts at its end, with everything in place; “Play” shows how it came about. */settled?:boolean;/** Points in the picture can be picked. */direct?:boolean;Why:ComponentType;/** A steady picture for the first page. */first:number;/** The list of videos only accepts a complete set of numbers. */videoFacts?:UnitModule['videoFacts'];
  trial:{start:P;knobs:readonly string[];goal:Localized;columns:readonly Localized[];row:(p:P)=>(string|Localized)[];done:(rows:readonly P[])=>boolean;say:(p:P)=>Localized};
 }
 const isText=(v:unknown):v is Localized=>!!v&&typeof v==='object'&&'en' in v;
@@ -33,8 +33,8 @@ function Knobs<P>({list,p,change}:{list:readonly Knob<P>[];p:P;change:(p:P)=>voi
  return <ControlPanel>{list.map(k=>k.options?<Segmented key={k.id} label={loc(k.name)} options={k.options.map(([id,n])=>({id,label:loc(n)}))} value={k.pick(p)} onPick={v=>change(k.choose(p,v))}/>:<Slider key={k.id} label={loc(k.name)} value={Number(k.get(p).toPrecision(10))} min={k.min} max={k.max} step={k.step} format={{unit:k.unit,digits:4}} onChange={v=>change(k.put(p,v))}/>)}</ControlPanel>;
 }
 function usePlay<P>(spec:SimSpec<P>,p:P,onUse?:()=>void){
- const n=spec.frames??120,[frame,setFrame]=useState(0),span=spec.span(p),t=spec.whole?Math.round(span*frame/n):span*frame/n,go=useCallback((f:number)=>{setFrame(f);onUse?.();},[onUse]);
- return {t,frame,n,go,seek:(at:number)=>go(Math.min(n,Math.ceil(at/span*n-1e-9))),rewind:()=>setFrame(0)};
+ const n=spec.frames??120,rest=spec.settled?n:0,[frame,setFrame]=useState(rest),span=spec.span(p),t=spec.whole?Math.round(span*frame/n):span*frame/n,go=useCallback((f:number)=>{setFrame(f);onUse?.();},[onUse]);
+ return {t,frame,n,go,seek:(at:number)=>go(Math.min(n,Math.ceil(at/span*n-1e-9))),rewind:()=>setFrame(rest)};
 }
 function Picture<P>({spec,text,...scene}:{spec:SimSpec<P>;/** The same in words. */text?:Localized}&SceneProps<P>){
  const {loc}=useSay(),{picture,Scene}=spec;
@@ -61,14 +61,14 @@ export function simModule<P extends object>(spec:SimSpec<P>):UnitModule{
   const change=(x:P)=>{const bad=spec.problem(x);setWrong(bad);if(bad)return;set.set(x);touch();},changeLab=(x:P)=>{const bad=spec.problem(x);setWrongLab(bad);if(!bad)trial.set({...l,setup:x});};
   const alert=(m:Localized|null)=>m&&<p role="alert">{loc(m)}</p>,front=spec.knobs.filter(k=>!k.more),behind=spec.knobs.filter(k=>k.more);
   const table=useMemo(()=>kept&&!same(kept,p)?spec.facts(kept).map((a,i)=>[a,spec.facts(p)[i]] as const):null,[kept,p]);
-  const bench=<div className="u-split"><div><Watch spec={spec} play={play} p={p} show={show} kept={kept} zoom={+zoom} lab={false} change={spec.Editor?change:undefined}/>{spec.Graph&&<div className="u-lesson lp"><spec.Graph p={p} t={play.t}/></div>}</div>
+  const bench=<div className="u-split"><div><Watch spec={spec} play={play} p={p} show={show} kept={kept} zoom={+zoom} lab={false} change={spec.Editor||spec.direct?change:undefined}/>{spec.Graph&&<div className="u-lesson lp"><spec.Graph p={p} t={play.t} change={change}/></div>}</div>
    <div><div className="u-row" role="group" aria-label={say('Examples','例子')}>{spec.examples.map(e=><button key={e.id} className="u-button" aria-pressed={same(p,e.p)} onClick={()=>{change(e.p);play.rewind();}}>{loc(e.name)}</button>)}</div>
     <Knobs list={front} p={p} change={change}/>{alert(wrong)}<Readout items={words(spec.readings(p,play.t))}/>{spec.Editor&&<spec.Editor p={p} change={change}/>}
     <div className="u-row"><button className="u-button" disabled={!set.canUndo} onClick={set.undo}>{say('Undo','撤销')}</button><button className="u-button" disabled={!set.canRedo} onClick={set.redo}>{say('Redo','重做')}</button><button className="u-button" onClick={()=>{change(spec.start);play.rewind();}}>{say('Back to the start','恢复最初的设置')}</button></div>
     {behind.length>0&&<details className="u-more"><summary>{say('More settings','更多设置')}</summary><Knobs list={behind} p={p} change={change}/></details>}
     <Panels label={say('More tools','更多工具')} panels={[{id:'view',name:say('What to show','显示什么'),node:<><fieldset className="u-checks"><legend>{say('Show','显示')}</legend>{spec.shows.map(s=><label key={s.id}><input type="checkbox" checked={show.has(s.id)} onChange={()=>{const n=new Set(show);if(!n.delete(s.id))n.add(s.id);setShow(n);}}/><span>{loc(s.name)}</span></label>)}</fieldset><Segmented label={say('Zoom','放大')} options={[{id:'1',label:say('Everything','全部')},{id:'2',label:'2×'},{id:'4',label:'4×'}]} value={zoom} onPick={setZoom}/></>},
      {id:'compare',name:say('Compare','对比'),node:<><div className="u-row"><button className="u-button" onClick={()=>setKept(p)}>{say('Keep this one','保留这一次')}</button>{kept&&<button className="u-button" onClick={()=>setKept(null)}>{say('Clear','清除')}</button>}</div>{table?<table className="u-table"><thead><tr><th scope="col">{say('What','项目')}</th><th scope="col">{say('Kept','保留的')}</th><th scope="col">{say('Now','现在')}</th></tr></thead><tbody>{table.map(([a,b])=>{const x=written(a,loc),y=written(b,loc);return <tr key={a.id} data-changed={x!==y||undefined}><td>{loc(a.label)}</td><td>{x}</td><td>{y}</td></tr>;})}</tbody></table>:<p>{kept?say('Now change something and see both together.','现在改一样东西，就能同时看到两次。'):say('Keep one, change something, and see both together.','先保留一次，再改一样东西，就能同时看到两次。')}</p>}</>}]}/></div></div>;
-  const lab=<LabWorkbench goal={loc(spec.trial.goal)} done={spec.trial.done(l.rows)} bench={<Watch spec={spec} play={shot} p={l.setup} show={shown} kept={null} zoom={1} lab change={spec.Editor?changeLab:undefined}/>}
+  const lab=<LabWorkbench goal={loc(spec.trial.goal)} done={spec.trial.done(l.rows)} bench={<Watch spec={spec} play={shot} p={l.setup} show={shown} kept={null} zoom={1} lab change={spec.Editor||spec.direct?changeLab:undefined}/>}
    controls={<><Knobs list={spec.knobs.filter(k=>spec.trial.knobs.includes(k.id))} p={l.setup} change={changeLab}/>{alert(wrongLab)}{spec.Editor&&<spec.Editor p={l.setup} change={changeLab}/>}</>} readings={<><Readout items={words(spec.readings(l.setup,shot.t))}/><p data-say aria-live="polite">{loc(spec.trial.say(l.setup))}</p></>}
    onRecord={()=>{trial.set({...l,rows:[...l.rows,l.setup].slice(-20)});touch();}} columns={spec.trial.columns.map(loc)} rows={l.rows.map((r,i)=>({id:String(i),cells:spec.trial.row(r).map(c=>isText(c)?loc(c):c)}))} conclusion={l.note} onConclusion={note=>trial.set({...l,note})} history={trial}/>;
   const first=<Picture spec={spec} p={spec.start} t={spec.first*spec.span(spec.start)} show={shown} kept={null} zoom={1} lab={false}/>,why=<Used onUse={touch} box={box}><Why/></Used>;
@@ -79,7 +79,7 @@ export function simModule<P extends object>(spec:SimSpec<P>):UnitModule{
    free:():ReactNode=><>{bench}{why}{lab}</>,
    reasons:{explore:{en:'Press “Play” or change something first.','zh-CN':'先点“播放”，或者改一样东西。'},lab:{en:'Record a reading first.','zh-CN':'先记录一次读数。'}}};
  }
- return {unit,useView,next:spec.next,videoFacts:spec.videoFacts,wide:['explore','explain','lab'],original:`/?demo=local&lab=physics&course=${spec.id}&topic=${spec.id}${spec.id==='harmonic-motion'?'&module=harmonic-motion':''}&open=lab`};
+ return {unit,useView,next:spec.next,videoFacts:spec.videoFacts,wide:['explore','explain','lab'],original:`/?demo=local&lab=${unit.subject}&course=${spec.id}&topic=${spec.id}${spec.id==='harmonic-motion'?'&module=harmonic-motion':''}&open=lab`};
 }
 /** Remembers the last results of a costly calculation, by the settings object itself. */
 export function once<P extends object,R>(f:(p:P)=>R):(p:P)=>R{const seen=new WeakMap<P,{r:R}>();return p=>{let v=seen.get(p);if(!v){v={r:f(p)};seen.set(p,v);}return v.r;};}
