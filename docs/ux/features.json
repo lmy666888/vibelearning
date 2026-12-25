@@ -932,7 +932,7 @@
     "visualize",
     "explore"
    ],
-   "component": "图像适配器、Timeline",
+   "component": "等高线地图（点图选起点）、网络图、Timeline、损失曲线；可选的三维损失曲面在“原来的实验页”",
    "sources": [
     "src/machineLearning/MLLab.tsx",
     "src/machineLearning/NetworkView.tsx"
@@ -949,7 +949,7 @@
     "visualize",
     "explore"
    ],
-   "component": "图像适配器、ControlPanel",
+   "component": "八个单元各自的新图（src/unit/ml）、Slider、可直接填写的数字格、Readout",
    "sources": [
     "src/machineLearning/advanced/AdvancedLab.tsx"
    ]
