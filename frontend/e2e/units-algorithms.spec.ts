@@ -6,7 +6,7 @@ test.beforeEach(()=>tried.clear());
 for(const id of ids)test(`${id} can be finished on a small phone`,async({page})=>{
  test.setTimeout(60000);const errors=watch(page);await page.setViewportSize({width:375,height:667});await page.goto('/interactive/'+id);await finish(page);
  // The last one leads on to a lesson that still uses the older page.
- await page.locator(primary).click();await expect(page).not.toHaveURL(new RegExp(id));await expect(page.getByRole('heading',{level:1})).toBeVisible();expect(errors).toEqual([]);
+ await page.locator(primary).click();await expect(page).not.toHaveURL(new RegExp(id));await expect(page.getByRole('heading',{level:1}).first()).toBeVisible();expect(errors).toEqual([]);
 });
 test('an older record opens at what is still missing, even if the older lesson had another order',async({page})=>{
  const saved=JSON.stringify({v:1,lessons:{'alg-sat-reduction':{step:2,done:false,answers:{}},'os-tlb':{step:2,done:false,answers:{}},'perf-cache':{step:4,done:true,answers:{}}}});

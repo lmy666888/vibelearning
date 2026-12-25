@@ -16,7 +16,7 @@ const longest=Math.max(...STRATEGIES.map(s=>squareRuns[s].steps.length));
 
 function Compare({runs,param,current,lang,caption}:{runs:Record<Strategy,RunResult>;param:string;current?:Strategy;lang:StageProps['lang'];caption:string}){
  const zh=lang==='zh-CN';
- return <table className="lp-table" data-testid="strategy-compare"><caption style={{textAlign:'left',fontWeight:600}}>{caption}</caption><thead><tr><th>{zh?'策略':'Strategy'}</th><th>{zh?'参数求值次数':'Argument evaluations'}</th><th>{zh?'创建的 thunk':'Thunks created'}</th><th>{zh?'缓存命中':'Cache hits'}</th><th>{zh?'结果':'Result'}</th></tr></thead>
+ return <table className="lp-table" data-testid="strategy-compare"><caption style={{textAlign:'left',fontWeight:600}}>{caption}</caption><thead><tr><th>{zh?'策略':'Strategy'}</th><th>{zh?'参数求值次数':'Argument evalu\u00ADations'}</th><th>{zh?'创建的 thunk':'Thunks created'}</th><th>{zh?'缓存命中':'Cache hits'}</th><th>{zh?'结果':'Result'}</th></tr></thead>
   <tbody>{STRATEGIES.map(s=><tr key={s} aria-current={s===current} data-strategy={s}><th scope="row">{NAMES[s][zh?1:0]}</th><td data-testid={`evals-${s}`}>{runs[s].stats.byParam[param]??0}</td><td>{runs[s].stats.thunksCreated}</td><td>{runs[s].stats.thunkHits}</td><td>{runs[s].display}</td></tr>)}</tbody></table>;
 }
 function PredictStage({lang}:StageProps){return <Visual><Source code={SQUARE} label={lang==='zh-CN'?'程序':'Program'}/></Visual>;}
