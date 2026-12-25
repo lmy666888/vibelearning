@@ -10,14 +10,14 @@ test('a cancelled panel drag cannot retain window listeners after leaving Physic
  expect(await page.evaluate(()=>(window as unknown as {pendingDrags:()=>number}).pendingDrags())).toBe(initial);await page.mouse.up();
 });
 test('anonymous learning survives analytics withdrawal, offline recovery, rotation and large text',async({page})=>{
- await page.goto('/?demo=local&lab=math&topic=math-derivatives');await page.getByRole('spinbutton',{name:'Secant interval h',exact:true}).fill('.01');
+ await page.goto('/?demo=local&lab=math&topic=math-derivatives&open=lab');await page.getByRole('spinbutton',{name:'Secant interval h',exact:true}).fill('.01');
  await page.getByText('Optional analytics preferences',{exact:true}).click();await page.getByRole('button',{name:'Allow optional analytics preference',exact:true}).click();await expect(page.getByText(/Allowed for this tab; collection still disabled/)).toBeVisible();await page.getByRole('button',{name:'Withdraw analytics preference',exact:true}).click();await expect(page.getByTestId('math-secant')).toHaveText('2.01');
  for(const viewport of [{width:320,height:844},{width:844,height:390},{width:768,height:1024}]){await page.setViewportSize(viewport);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.context().setOffline(true);await expect(page.getByTestId('math-secant')).toHaveText('2.01');await page.context().setOffline(false);await page.reload();await expect(page.getByRole('spinbutton',{name:'Secant interval h',exact:true})).toHaveValue('0.01');
 });
 test('learning-loop store subscriptions return to baseline after closing the tutor',async({page})=>{
- await page.goto('/?demo=local&lab=math&topic=math-derivatives');
+ await page.goto('/?demo=local&lab=math&topic=math-derivatives&open=lab');
  await page.evaluate(async()=>{const paths=['/src/intelligence/evidence.ts','/src/intelligence/reassessment.ts'];const counts=[0,0];for(let i=0;i<paths.length;i++){const m=await import(paths[i]),store=i===0?m.evidence.store:m.reassessment.store,subscribe=store.subscribe;store.subscribe=(...args:unknown[])=>{counts[i]++;const stop=subscribe(...args);return()=>{counts[i]--;stop();};};}(window as unknown as {subscriptionCounts:()=>number[]}).subscriptionCounts=()=>[...counts];});
  const before=await page.evaluate(()=>(window as unknown as {subscriptionCounts:()=>number[]}).subscriptionCounts());
  const a=page.getByRole('region',{name:'Learning Assistant',exact:true});

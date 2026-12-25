@@ -20,7 +20,7 @@ for(const lab of ['math','physics','cs'] as const)test(`${lab}: review disclosur
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.postData()??'');});
  // Mock navigation destination only: no external video or educational review is claimed here.
  await context.route('https://www.youtube.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>Mock navigation destination only</p>'}));
- await page.goto(lab==='math'?'/?demo=local&lab=math&topic=math-derivatives':lab==='cs'?'/?demo=local&lab=cs&open=lab':'/?demo=local&lab=physics&open=lab');
+ await page.goto(lab==='math'?'/?demo=local&lab=math&topic=math-derivatives&open=lab':lab==='cs'?'/?demo=local&lab=cs&open=lab':'/?demo=local&lab=physics&open=lab');
  if(lab==='math')await derivativeError(page);
  if(lab==='physics'){await page.locator('#plugin-charge').fill('2');await page.locator('#plugin-charge').fill('-2');}
  if(lab==='cs'){
@@ -56,7 +56,7 @@ for(const lab of ['math','physics','cs'] as const)test(`${lab}: review disclosur
 });
 test('cold route, history and Chinese question retain actual state and lazy workspace boundaries',async({page})=>{
  const imports:string[]=[];page.on('request',r=>{const path=new URL(r.url()).pathname;if(path.includes('/components/'))imports.push(path);});
- await page.goto('/?demo=local&lab=math&topic=math-derivatives');await page.getByRole('spinbutton',{name:'Secant interval h',exact:true}).fill('0.02');
+ await page.goto('/?demo=local&lab=math&topic=math-derivatives&open=lab');await page.getByRole('spinbutton',{name:'Secant interval h',exact:true}).fill('0.02');
  expect(imports.some(path=>path.includes('PhysicsLab')||path.includes('CSWorkspace'))).toBe(false);
  await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('zh-CN');const a=page.getByRole('region',{name:'学习助手',exact:true});
  await a.getByRole('button',{name:'学习助手',exact:true}).click();await a.getByRole('textbox').fill('为什么有限割线斜率和导数不同？');
@@ -67,7 +67,7 @@ test('cold route, history and Chinese question retain actual state and lazy work
 });
 test('backend outage and pending review preserve genuinely supported local activities',async({page})=>{
  const calls:string[]=[];await page.route('**/api/**',r=>{calls.push(r.request().method());return r.abort();});
- await page.goto('/?demo=local&lab=math&topic=math-derivatives');const a=await ask(page);
+ await page.goto('/?demo=local&lab=math&topic=math-derivatives&open=lab');const a=await ask(page);
  await a.getByRole('checkbox',{name:'Only human-reviewed resources',exact:true}).check();await expect(a).toContainText('No suitable reviewed resource');
  await expect(a.getByRole('button',{name:'Expand video learning',exact:true})).toHaveCount(0);await a.getByRole('button',{name:'Go to existing lesson',exact:true}).click();
  await expect(journey(page).getByRole('radio',{name:'2',exact:true})).toBeVisible();expect(calls.every(method=>method==='GET')).toBe(true);

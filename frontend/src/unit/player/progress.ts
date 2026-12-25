@@ -4,7 +4,9 @@ import {startLadder,type Ladder} from '../ladder';
 import {restore,startPath,type PathState} from '../path';
 
 /** Names under which the older pages keep their records. A test compares them with the originals, which are too large to load here. */
-export const COURSE_PROGRESS_KEY='vibelearning.course-progress.v1',LAB_RUNS_KEY='vibelearning.lab-runs.v1';
+export const COURSE_PROGRESS_KEY='vibelearning.course-progress.v1',LAB_RUNS_KEY='vibelearning.lab-runs.v1',JOURNEY_KEY='vibelearning.learning-progress.v1';
+/** The first maths pages kept their seven stages in a record of their own. */
+const JOURNEY:Record<string,string>={'math-functions':'mathFunctions','math-derivatives':'mathDerivatives','math-integrals':'mathIntegrals'};
 /** Where a learner is in each unit. Kept in this browser, separately for each account. */
 export const UNIT_PROGRESS_KEY='vibelearning.unit-progress.v1';
 export const progressKey=(scope:string)=>scope==='anonymous'?UNIT_PROGRESS_KEY:`${UNIT_PROGRESS_KEY}:${scope}`;
@@ -36,9 +38,11 @@ export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'co
 /** Names of the steps finished in the page a unit had before. Those records are read, never changed. */
 export function oldSteps(id:string,read:(key:string)=>string|null=get):{done:string[];complete:boolean}{
  const none={done:[],complete:false},json=(k:string)=>{try{return JSON.parse(read(k)??'null') as unknown;}catch{return null;}};
- const courses=json(COURSE_PROGRESS_KEY),c=obj(courses)&&obj(courses.courses)?courses.courses[id]:null;
+ const courses=json(COURSE_PROGRESS_KEY),c=obj(courses)&&obj(courses.courses)?courses.courses[id]:null,seven=(n:number,all:boolean)=>({done:Array.from({length:all?7:n},(_,i)=>`stage-${i+1}`),complete:all});
  // The old course counted stages from 0. At stage n, stages 1 to n are behind the learner.
- if(obj(c)&&count(c.stage,6)&&((c.stage as number)>0||c.completed===true)){const all=c.completed===true;return {done:Array.from({length:all?7:c.stage as number},(_,i)=>`stage-${i+1}`),complete:all};}
+ if(obj(c)&&count(c.stage,6)&&((c.stage as number)>0||c.completed===true))return seven(c.stage as number,c.completed===true);
+ const journey=JOURNEY[id]?json(JOURNEY_KEY):null,j=obj(journey)&&obj(journey.lessons)?journey.lessons[JOURNEY[id]]:null;
+ if(obj(j)&&count(j.step,6)&&((j.step as number)>0||j.completed===true))return seven(j.step as number,j.completed===true);
  const lesson=parseProgress(read(LESSON_PROGRESS_KEY))[id];
  if(lesson&&(lesson.step>0||lesson.done)){
   // Where the older lesson had another order, only what is finished without a gap in the new order counts.

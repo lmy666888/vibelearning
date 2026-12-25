@@ -1027,3 +1027,93 @@ dm-colouring/d-plus-one | how many slots are guaranteed to be enough | why add o
 dm-colouring/why-hard | why can the best plan not be found quickly | could one try all the plans || 最好的安排为什么不能很快找到 | 能不能把所有安排都试一遍
 dm-colouring/how-to-use-slots | how do I put an exam into slot 3 | what happens when I press an exam || 怎么把考试放进时段 3 | 按一下考试会怎样
 dm-colouring/other-colouring | what else is planned with colours | is a seating plan the same problem || 还有什么用颜色来安排 | 排座位是同样的问题吗
+math-functions/what-is-function | what exactly do you call a function | is a function something like a machine || 到底什么叫函数 | 函数像一台机器吗
+math-functions/minus-right | why does (x − 2)² sit at 2 and not at −2 | subtracting should go left, shouldn't it || (x − 2)² 为什么在 2 而不在 −2 | 减法不是应该往左吗
+math-functions/four-numbers | which slider makes the curve taller | what does each of the numbers change || 哪个滑块让曲线变高 | 每个数各改变什么
+math-functions/what-is-zero | where does the curve cross the horizontal axis | can a curve have no zero at all || 曲线在哪里穿过横轴 | 曲线可以一个零点都没有吗
+math-functions/no-value | what happens at x = 0 with one over x | why does it say that there is no value || x 分之一在 x = 0 时怎样 | 为什么说这里没有值
+math-functions/order-of-moves | would the result differ if I moved before stretching | in which order are the changes made || 先移动再拉伸，结果会不同吗 | 这些改变按什么顺序进行
+math-functions/inside-outside | why do numbers inside act the other way round | does the number after the bracket move it up || 括号里的数为什么作用相反 | 括号后面的数是让它上移吗
+math-functions/read-formula | how do I hit the target curve | where do I start to find the numbers of the green curve || 怎么对准目标曲线 | 找绿色曲线的数该从哪里开始
+math-functions/use-of-shifts | why should I learn to shift curves | where do I meet shifted waves || 我为什么要学移动曲线 | 哪里会碰到移动过的波
+math-derivatives/what-is-slope | is slope just rise divided by run | what does a slope of −2 look like || 斜率就是上升除以前进吗 | 斜率是负数时直线往哪边倾斜
+math-derivatives/what-is-derivative | define the derivative for me | is the derivative the slope at a single point || 给我说说导数的定义 | 导数就是一个点的斜率吗
+math-derivatives/two-lines | which line is the tangent and which is the secant | why are there two straight lines || 哪条是切线，哪条是割线 | 为什么有两条直线
+math-derivatives/why-not-zero | why can't I set h to zero | isn't zero over zero just zero || 为什么不能把 h 设成零 | 零除以零不就是零吗
+math-derivatives/no-slope | why is there no slope at the tip of the absolute value | can a curve have no derivative || 绝对值的尖点为什么没有斜率 | 曲线可以没有导数吗
+math-derivatives/read-second-graph | what is plotted in the second graph | why is the lower graph a straight line || 第二张图画的是什么 | 下面那张图为什么是直线
+math-derivatives/two-a | why is the slope of x² equal to 2a | where does the 2 in 2a come from || x² 的斜率为什么是 2a | 2a 里的 2 从哪来
+math-derivatives/find-three | how do I get a slope of exactly 3 | my place is right but the goal is still open || 怎么得到刚好 3 的斜率 | 位置对了，目标却没完成
+math-derivatives/use-of-slope | has a speedometer got something to do with derivatives | why do people need derivatives || 车速表和导数有关系吗 | 人们为什么需要导数
+math-integrals/what-is-integral | explain integration in simple words | do I get an area when I integrate || 用简单的话解释积分 | 求积分得到的是面积吗
+math-integrals/what-are-strips | why is the area cut into strips | what are the rectangles for || 为什么把面积切成长条 | 这些长方形是做什么的
+math-integrals/which-height | should I take the left edge or the middle | why is the middle better than the edges || 该取左边还是中间 | 中间为什么比边缘好
+math-integrals/negative-area | why is there a minus in front of the area | what happens to the part below the axis || 面积前面为什么有负号 | 轴下面的部分怎么算
+math-integrals/more-strips | what changes if I take twice as many strips | do thinner strips help || 长条加倍会怎样 | 长条更细有帮助吗
+math-integrals/exact-value | how do you know the true value | is there a formula that gives the area at once || 准确值从哪里来 | 原函数是什么
+math-integrals/no-integral | why is there no result for 1/x across zero | why does it refuse my borders || 1/x 跨过零为什么没有结果 | 为什么不接受我的边界
+math-integrals/reach-exact | how do I get close enough with 12 strips | what should I change to reach the goal || 用 12 条怎样才够接近 | 要达到目标该改什么
+math-integrals/use-of-integral | do people use integrals to get a distance from speed | what are integrals good for || 能用积分从速度求路程吗 | 积分有什么用
+unit-circle/what-is-sine | is sine the height of the point | which is across, sine or cosine || 正弦就是点的高度吗 | 横向的是正弦还是余弦
+unit-circle/why-radius-one | why must the radius be 1 | would another radius work too || 半径为什么一定是 1 | 换别的半径行吗
+unit-circle/not-twice | if I double the angle, does the height double | why is sin 60° less than twice sin 30° || 角度加倍，高度也加倍吗 | sin 60° 为什么不到 sin 30° 的两倍
+unit-circle/negative-height | when is sine below zero | why do I get a minus sign for 200° || 正弦什么时候小于零 | 200° 为什么得到负号
+unit-circle/wave-from-circle | where does the wave come from | why does the curve repeat after 360° || 波是从哪里来的 | 曲线为什么 360° 后重复
+unit-circle/squares-one | why is sin² plus cos² always 1 | do both squares add up to one everywhere || sin² 加 cos² 为什么总是 1 | 两个平方加起来到处都是一吗
+unit-circle/what-is-radian | how is one radian defined | why is 180° the same as π || 什么是弧度 | 180° 为什么等于 π
+unit-circle/second-angle | which other angle has the same sine | where else is the height the same || 还有哪个角的正弦一样 | 还有哪里高度相同
+unit-circle/use-of-circle | where do sine waves show up in the real world | why do I have to know sine and cosine || 现实中哪里有正弦波 | 我为什么要懂正弦和余弦
+math-surfaces/read-map | what are the rings on the map | what does it mean if the lines are close together || 地图上的圈是什么 | 线靠得很近是什么意思
+math-surfaces/what-is-gradient | explain the gradient | what does the orange arrow point to || 给我讲讲梯度 | 橙色箭头指向哪里
+math-surfaces/partial-slope | explain partial derivatives | what does ∂z/∂x mean || 偏导数是什么 | ∂z/∂x 是什么意思
+math-surfaces/level-direction | how can I walk without going up or down | what does the pink line show || 怎么走才不升也不降 | 粉色的线表示什么
+math-surfaces/tangent-plane | why do the two lines in the height chart drift apart | how good is the flat approximation || 虚线为什么离开真实高度 | 用平面近似有多准
+math-surfaces/saddle | what does a saddle look like | why is the middle of the saddle neither top nor bottom || 什么是马鞍形 | 马鞍中间为什么既不是顶也不是底
+math-surfaces/turn-view | can I see the hill from the side | how do I turn the picture || 能从侧面看这座山吗 | 怎么转动图片
+math-surfaces/find-directions | which direction do I have to record | how do I find the level direction in the lab || 我要记录哪个方向 | 实验里怎么找水平方向
+math-surfaces/use-of-gradient | who uses gradients | why do computers go against the gradient || 谁会用梯度 | 计算机为什么沿梯度反方向走
+math-curvature/what-is-bend | what does bending upwards mean | what does a bend of 4 tell me || 向上弯是什么意思 | 弯曲是 4 说明什么
+math-curvature/what-is-hessian | what is a Hessian matrix | which numbers belong in the matrix of second derivatives || 海森矩阵是个什么东西 | 二阶导数的矩阵里放哪些数
+math-curvature/what-does-b-do | what is the mixed part of the formula good for | what does the slider b change || x · y 这一项有什么用 | 滑块 b 改变什么
+math-curvature/cut-colours | why does the line turn orange | which colour stands for bending down || 线为什么变成橙色 | 哪种颜色表示向下弯
+math-curvature/why-determinant | why does 4ac − b² decide the shape | how do I know that it is a valley || 4ac − b² 为什么能决定形状 | 我怎么知道它是谷
+math-curvature/zero-case | what if the number is exactly zero | what is a gutter || 如果这个数刚好是零呢 | 什么是槽形
+math-curvature/what-is-jacobian | what is the Jacobian | what does the Jacobian tell about areas || 讲讲雅可比矩阵 | 雅可比矩阵和面积有什么关系
+math-curvature/saddle-with-positive | can it be a saddle although a and c are positive | how big must b be for a saddle || a 和 c 都是正的也能是鞍形吗 | b 要多大才是鞍形
+math-curvature/use-of-hessian | who needs the Hessian | why do people check the curvature || 谁需要海森矩阵 | 人们为什么要检查弯曲
+math-eigensystem/what-is-eigenvector | tell me about eigenvectors | is every arrow an eigenvector || 讲讲特征向量 | 每支箭头都是特征向量吗
+math-eigensystem/what-is-eigenvalue | please define eigenvalue | what does an eigenvalue of 3 tell me || 特征值的定义是什么 | 特征值是 3 说明什么
+math-eigensystem/two-arrows | what is the difference between the blue and the orange arrow | why is the orange shape an ellipse || 蓝色箭头和橙色箭头有什么区别 | 橙色的形状为什么是椭圆
+math-eigensystem/how-matrix-works | how does the matrix change the arrow | how do I calculate the orange arrow || 矩阵怎么改变箭头 | 橙色箭头怎么算
+math-eigensystem/negative-eigenvalue | can an eigenvalue be negative | why has the arrow turned right round || 特征值可以是负的吗 | 箭头为什么指向相反方向
+math-eigensystem/always-two | are there always two such directions | does every matrix have eigenvectors || 总是有两个这样的方向吗 | 每个矩阵都有特征向量吗
+math-eigensystem/sum-and-product | how do I find the eigenvalues without a picture | why do the eigenvalues add up to a + c || 不看图怎么求特征值 | 特征值加起来为什么是 a + c
+math-eigensystem/build-matrix | which matrix has the eigenvalues 3 and 1 | what should I set b to || 怎么凑出特征值 3 和 1 | b 应该设成多少
+math-eigensystem/use-of-eigen | in which fields do people need eigenvectors | why are eigenvalues important || 哪些地方要用特征向量 | 特征值为什么重要
+math-constrained-optimization/what-is-constraint | what does the line x + y = c stand for | why do I have to stay on the road || x + y = c 这条线代表什么 | 为什么必须待在路上
+math-constrained-optimization/why-squared | why do we use the squared distance | is the cost the same as the distance || 为什么用距离的平方 | 费用和距离一样吗
+math-constrained-optimization/what-are-circles | why are circles drawn around the house | why does the best circle only touch the road || 这些圆是什么意思 | 最好的圆为什么只碰到路
+math-constrained-optimization/right-angle | why is the shortest connection perpendicular to the road | what does the right angle have to do with the best point || 最短的连接为什么和路垂直 | 直角和最佳点有什么关系
+math-constrained-optimization/what-is-lambda | what is the Lagrange multiplier | what does λ tell me || 拉格朗日乘数是什么 | λ 这个数有什么含义
+math-constrained-optimization/off-road | may the point be next to the road | why can't I record this point || 点可以在路旁边吗 | 为什么不能记录这个点
+math-constrained-optimization/calculate-best | show me the calculation of the best place | why are x and y equal at the best point || 最佳点怎么计算 | 最佳点处 x 和 y 为什么相等
+math-constrained-optimization/two-roads | what do I need to do with the second road | how do I compare two roads || 第二条路要做什么 | 怎么比较两条路
+math-constrained-optimization/use-of-constrained | who has to solve problems with a constraint | is this used for budgets || 谁需要解决带约束的问题 | 做预算时会用到吗
+math-vectors/what-is-vector | how would you describe a vector | what do the two numbers of an arrow say || 向量该怎么描述 | 箭头的两个数表示什么
+math-vectors/what-is-dot | how is the dot product calculated | what does a dot product of 6 mean || 点积怎么算 | 点积是 6 是什么意思
+math-vectors/violet-part | what is the pink line on arrow 2 | how long is the shadow || 箭头 2 上粉色的线是什么 | 影子有多长
+math-vectors/matrix-does | what does the matrix do to the plane | why does the grid move || 矩阵对平面做了什么 | 网格为什么会动
+math-vectors/row-times-arrow | how do I multiply a matrix by an arrow | why row times column || 矩阵怎么乘箭头 | 为什么是行乘列
+math-vectors/what-is-det | what do I learn from the determinant | why is the determinant negative for a mirror || 从行列式能看出什么 | 镜像的行列式为什么是负的
+math-vectors/right-angle-test | how can I tell whether two arrows form a right angle | what does a dot product of zero mean || 怎么判断两支箭头成直角 | 点积为零是什么意思
+math-vectors/find-square | how do I find an arrow at a right angle to the first | give me a hint for the right angle experiment || 怎么找和第一支成直角的箭头 | 直角实验给点提示
+math-vectors/turning-keeps | does turning change the dot product | why does rotating keep lengths and angles || 转动会改变点积吗 | 旋转为什么保持长度和角度
+math-probability/what-is-mean | is the mean the same as the average | why is the triangle where the line balances || 平均数和平均值是一回事吗 | 三角形为什么在平衡的地方
+math-probability/what-is-variance | what is variance | why do we square the distances || 方差该怎么理解 | 距离为什么要先平方再取平均
+math-probability/standard-deviation | how should I picture the standard deviation | why take the square root of the variance || 标准差在图上是哪一段 | 为什么要对方差开平方
+math-probability/outlier | what happens when one number is far away | why does the mean move so much || 有一个数离得很远会怎样 | 平均数为什么移动这么多
+math-probability/n-minus-one | why divide by n − 1 | when do I use which variance || 为什么除以 n − 1 | 什么时候用哪种方差
+math-probability/two-tries | how likely is it to succeed twice | why is the middle bar the tallest || 两次都成功的可能性多大 | 中间的柱子为什么最高
+math-probability/own-numbers | can I use my own data | how many numbers can I enter || 可以用我自己的数据吗 | 最多能输入几个数
+math-probability/find-four | how do I find four numbers with mean 5 | what must the numbers add up to || 怎么找平均数是 5 的四个数 | 这些数加起来要是多少
+math-probability/small-sample | how many measurements do I need | is four numbers enough to know the truth || 我需要多少个测量值 | 四个数足够知道真相吗

@@ -1560,6 +1560,96 @@
    "level": "core",
    "minutes": 12,
    "tags": []
+  },
+  "math-functions": {
+   "line": {
+    "en": "Read from a formula where its curve lies and how it is stretched.",
+    "zh-CN": "从公式看出曲线在哪里、被拉伸了多少。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "math-derivatives": {
+   "line": {
+    "en": "Find the slope at a single point by letting two points come together.",
+    "zh-CN": "让两个点靠到一起，求出一个点上的斜率。"
+   },
+   "level": "intro",
+   "minutes": 14,
+   "tags": []
+  },
+  "math-integrals": {
+   "line": {
+    "en": "Add up thin strips to find an area, and see how exact the sum is.",
+    "zh-CN": "把细长条加起来求面积，并看看结果有多准。"
+   },
+   "level": "intro",
+   "minutes": 14,
+   "tags": []
+  },
+  "unit-circle": {
+   "line": {
+    "en": "Read sine and cosine from a point that runs around a circle.",
+    "zh-CN": "从圆上转动的点读出正弦和余弦。"
+   },
+   "level": "intro",
+   "minutes": 10,
+   "tags": []
+  },
+  "math-surfaces": {
+   "line": {
+    "en": "Find the steepest direction on a landscape, and the direction that stays level.",
+    "zh-CN": "在地形上找到最陡的方向，以及保持水平的方向。"
+   },
+   "level": "core",
+   "minutes": 14,
+   "tags": []
+  },
+  "math-curvature": {
+   "line": {
+    "en": "Tell from four numbers how the ground bends at a level place.",
+    "zh-CN": "用四个数判断平地周围怎样弯曲。"
+   },
+   "level": "core",
+   "minutes": 15,
+   "tags": []
+  },
+  "math-eigensystem": {
+   "line": {
+    "en": "Find the arrows that a matrix only makes longer or shorter.",
+    "zh-CN": "找出矩阵只会拉长或缩短的箭头。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "math-constrained-optimization": {
+   "line": {
+    "en": "Find the best solution when you must stay on a given line.",
+    "zh-CN": "在必须留在一条线上的条件下，找出最佳解。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "math-vectors": {
+   "line": {
+    "en": "Multiply arrows with each other, and move the whole plane with a matrix.",
+    "zh-CN": "让箭头相乘，并用矩阵移动整个平面。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
+  },
+  "math-probability": {
+   "line": {
+    "en": "Describe a handful of numbers by their mean and variance, and calculate a simple chance.",
+    "zh-CN": "用平均数和方差描述一组数，并计算简单的概率。"
+   },
+   "level": "intro",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

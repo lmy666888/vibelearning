@@ -1,0 +1,4 @@
+/* Pictures of the maths units. */
+.m-word{font-size:14px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.m-turn{cursor:grab;touch-action:pan-y}.m-pick{cursor:crosshair}
+.m-hill{display:grid;gap:var(--sp-3);min-width:0}
