@@ -4,7 +4,7 @@ import {ParamSim} from '../primitives/ParamSim';
 import {Plot2D} from '../primitives/Plot2D';
 import type {LessonDef,StageProps} from '../player/types';
 import {Controls,L,Visual,choice,ensureChoice} from './common';
-import {Note,Range,Table,isZh,no,span} from './parts';
+import {Note,Range,Table,isZh,no,small,span} from './parts';
 
 const NX=700,DX=.08,EDGE=350,FRAMES=20;
 /** Femtoseconds between stored moments: the packet travels about 24 nm in all, so it never reaches the ends of the line. */
@@ -13,14 +13,14 @@ export const pace=(E:number)=>Math.max(.5,Math.round(24/(2*K*Math.sqrt(E/K)/HBAR
 export function film(E:number,w:number){const cells=Math.max(1,Math.round(w/DX)),V=Array.from({length:NX},(_,i)=>i>=EDGE&&i<EDGE+cells?1:0);return evolve(packet(NX,DX,17,2.2,E),V,DX,.1,Math.round(pace(E)*10)*FRAMES,Math.round(pace(E)*10)).map(density);}
 export const past=(d:readonly number[],w:number)=>d.slice(EDGE+Math.max(1,Math.round(w/DX))).reduce((a,b)=>a+b,0)*DX;
 export const thin=transmission(.5,1,.3),drop=transmission(.5,1,1)/transmission(.5,1,2);
-const pct=(x:number)=>x>=.001?`${(100*x).toFixed(1)}%`:`${(100*x).toExponential(1)}%`;
+const pct=(x:number)=>x>=.001?`${(100*x).toFixed(1)}%`:`${small(100*x)}%`;
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[E,setE]=useState(.6),[w,setW]=useState(.4),[f,setF]=useState(0),frames=useMemo(()=>film(E,w),[E,w]),d=frames[f],fs=pace(E),end=EDGE*DX+Math.max(1,Math.round(w/DX))*DX;
  return <><Visual><Plot2D lang={lang} label={zh?'在哪里找到电子':'Where the electron is'} spec={{x:{label:zh?'位置':'Position',unit:'nm',min:0,max:NX*DX},y:{label:zh?'概率密度':'Probability per nm',min:0,max:.4},series:[{id:'d',label:zh?'电子':'Electron',kind:'line',points:d.map((v,i)=>[i*DX,v])},{id:'b',label:zh?'势垒（1 eV 高）':'Barrier (1 eV high)',kind:'line',points:[[EDGE*DX,0],[EDGE*DX,.38],[end,.38],[end,0]]}]}}/>
   <ParamSim lang={lang} label={zh?'穿透概率':'Chance of passing'} onChange={(id,v)=>id==='e'?setE(v):setW(v)} spec={{params:[{id:'e',label:zh?'电子能量':'Electron energy',min:.2,max:1.6,step:.05,value:E,unit:'eV'},{id:'w',label:zh?'势垒宽度':'Barrier width',min:.08,max:1.6,step:.08,value:w,unit:'nm'}],readouts:[{label:zh?'单一能量时的穿透概率':'Chance of passing at exactly this energy',value:transmission(E,1,w)}],plot:{x:{label:zh?'电子能量':'Electron energy',unit:'eV',min:.05,max:1.6},y:{label:zh?'穿透概率':'Chance of passing',min:0,max:1},series:[{id:'t',label:zh?'穿透概率':'Chance of passing',kind:'line',points:span(.05,1.6,155).map(x=>[x,transmission(x,1,w)])}],markers:[{x:E,y:transmission(E,1,w),label:zh?'现在':'now'}]}}}/></Visual>
   <Controls label={zh?'时间':'Time'}><Range label={zh?'时间':'Time'} value={f*fs} min={0} max={FRAMES*fs} step={fs} unit="fs" onChange={v=>setF(Math.round(v/fs))}/><div className="lp-segmented"><button disabled={f>=FRAMES} onClick={()=>setF(f+1)}>{zh?`前进 ${fs} fs`:`${fs} fs later`}</button><button onClick={()=>setF(0)}>{zh?'回到开始':'Back to the start'}</button></div><Note id="tunnel-note">{zh?`在势垒后面找到它的概率：${pct(past(d,w))}；总概率 ${(d.reduce((a,b)=>a+b,0)*DX).toFixed(4)}。`:`Chance to find it behind the barrier: ${pct(past(d,w))}. Total probability ${(d.reduce((a,b)=>a+b,0)*DX).toFixed(4)}.`}</Note></Controls></>;
 }
-function Widths({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'0.5 eV 的电子，1 eV 高的势垒':'Electron of 0.5 eV, barrier of 1 eV'} head={[zh?'宽度 (nm)':'Width (nm)',zh?'穿透概率':'Chance of passing']} rows={[.1,.3,.5,1,2].map(w=>[w,transmission(.5,1,w).toPrecision(2)])}/></Visual>;}
+export function Widths({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'0.5 eV 的电子，1 eV 高的势垒':'Electron of 0.5 eV, barrier of 1 eV'} head={[zh?'宽度 (nm)':'Width (nm)',zh?'穿透概率':'Chance of passing']} rows={[.1,.3,.5,1,2].map(w=>[w,small(transmission(.5,1,w))])}/></Visual>;}
 const c1=[choice('never','Never: it always bounces back','从不：总是弹回'),choice('some','Sometimes','有时会'),choice('always','Always','总是会')],c2=[choice('half','It halves','减半'),choice('quarter','It falls to a quarter','降为四分之一'),choice('tiny','It falls to less than a thousandth','降到不足千分之一')];
 export const lesson:LessonDef={id:'qm-tunnelling',title:L('Through the wall','穿墙而过'),lead:L('Send an electron at a barrier it cannot climb, and solve the Schrödinger equation to see what happens.','让电子射向它翻不过的势垒，求解薛定谔方程，看看会发生什么。'),steps:[
  {id:'predict',kind:'predict',title:L('Predict','先预测'),body:L('An electron with 0.5 eV meets a barrier that is 1 eV high and 0.3 nm wide, about the width of an atom. A ball with too little energy for a hill always rolls back.','一个 0.5 eV 的电子遇到高 1 eV、宽 0.3 nm（约一个原子大小）的势垒。能量不足以翻过小山的球总会滚回来。'),

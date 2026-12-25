@@ -29,16 +29,19 @@ export function convert(id:string,q:Question,level?:2):UnitQuestion{
 }
 export function lessonModule(lesson:LessonDef,spec:LessonSpec):UnitModule{
  const entry=contentById(lesson.id)!,path=pathFor(entry),old=(k:StepDef['kind'])=>{const s=lesson.steps.find(x=>x.kind===k);if(!s)throw Error(`${lesson.id}: no ${k} step`);return s;};
- const guess=old('predict'),look=old('explore'),explain=old('explain'),practice=old('practice'),sum=old('summary'),solo=templates[path].steps.includes('explore');
+ const guess=old('predict'),look=old('explore'),explain=old('explain'),practice=old('practice'),sum=old('summary'),kinds=templates[path].steps,solo=kinds.includes('visualize')&&kinds.includes('explore');
+ const widget=[{widget:'lesson-stage',source:lesson.id}];
+ /** The step with the picture of the older lesson; the path of derivations has only “Try it”. */
+ const looking:StepKind=kinds.includes('visualize')?'visualize':'explore',seen={body:[...paragraphs(look.body),...(solo?[]:[spec.task.body])],widgets:widget,gate:{needs:'interaction' as const}};
  const suggestions=(k:StepKind):AiSuggestion[]=>{const own=spec.faq.filter(f=>f.step===k),near=spec.faq.filter(f=>f.step==='explain'||f.step==='intro'),all=[...own,...near.filter(f=>!own.includes(f))].map(f=>({text:f.question,faq:f.id}));return ['visualize','explore'].includes(k)?[now,...all.slice(0,2)]:all.slice(0,3);};
- const widget=[{widget:'lesson-stage',source:lesson.id}],make=(kind:StepKind,title:Localized,rest:Partial<Step>):Step=>({id:kind,kind,title,widgets:[],aiContext:{facts:[],suggestions:suggestions(kind)},...rest});
+ const make=(kind:StepKind,title:Localized,rest:Partial<Step>):Step=>({id:kind,kind,title,widgets:[],aiContext:{facts:[],suggestions:suggestions(kind)},...rest});
  const all:Partial<Record<StepKind,Step>>={
   intro:make('intro',lesson.lead,{body:[spec.intro]}),
-  predict:make('predict',{en:'What do you expect?','zh-CN':'你觉得会怎样？'},{body:paragraphs(guess.body),questions:[{...convert('guess',guess.question!),hints:undefined,solution:undefined}],gate:{needs:'answer',fastTrack:true,remedy:'visualize'}}),
-  visualize:make('visualize',look.title,{body:[...paragraphs(look.body),...(solo?[]:[spec.task.body])],widgets:widget,gate:{needs:'interaction'}}),
-  explore:make('explore',spec.task.title,{body:[spec.task.body],widgets:widget,gate:{needs:'interaction'}}),
+  predict:make('predict',{en:'What do you expect?','zh-CN':'你觉得会怎样？'},{body:paragraphs(guess.body),questions:[{...convert('guess',guess.question!),hints:undefined,solution:undefined}],gate:{needs:'answer',fastTrack:true,remedy:looking}}),
+  visualize:make('visualize',look.title,seen),
+  explore:looking==='explore'?make('explore',look.title,seen):make('explore',spec.task.title,{body:[spec.task.body],widgets:widget,gate:{needs:'interaction'}}),
   explain:make('explain',explain.title,{body:paragraphs(explain.body),widgets:widget}),
-  practice:make('practice',{en:'Three questions, one step harder each time','zh-CN':'三道题，一道比一道难'},{widgets:widget,questions:[{...spec.warm.q,level:1},convert('core',practice.question!,2),{...spec.hard.q,level:3}],gate:{needs:'answer',remedy:'visualize'}}),
+  practice:make('practice',{en:'Three questions, one step harder each time','zh-CN':'三道题，一道比一道难'},{widgets:widget,questions:[{...spec.warm.q,level:1},convert('core',practice.question!,2),{...spec.hard.q,level:3}],gate:{needs:'answer',remedy:looking}}),
   posttest:make('posttest',{en:'Check what stayed','zh-CN':'看看记住了多少'},{widgets:widget,questions:spec.post.map(p=>p.q),gate:{needs:'answer'}}),
   recap:make('recap',{en:'What to keep','zh-CN':'记住这几点'},{body:paragraphs(sum.body)}),
  };

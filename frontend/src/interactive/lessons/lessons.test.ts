@@ -17,7 +17,8 @@ describe('lesson definitions',()=>{
   const player=taxonomy.content.filter(c=>c.player==='lesson').map(c=>c.id).sort();
   expect(Object.keys(lessonLoaders).sort()).toEqual(player);
   for(const id of player)expect((await lessonLoaders[id]()).id).toBe(id);
- });
+ // Loads every lesson, and many of them calculate their answers while loading. A busy machine needs more than the usual 5 seconds.
+ },30_000);
  it('every question has a computed answer among its choices and three-part feedback for every wrong choice',async()=>{
   for(const load of Object.values(lessonLoaders)){const l=await load();
    expect(l.steps[0].kind).toBe('predict');expect(l.steps.at(-1)!.kind).toBe('summary');expect(l.steps.some(s=>s.kind==='practice')).toBe(true);

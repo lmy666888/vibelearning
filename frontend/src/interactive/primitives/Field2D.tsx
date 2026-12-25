@@ -37,7 +37,7 @@ export function Field2D({spec:raw,lang,label}:PrimitiveProps<Field2DSpec>){
  const every=Math.max(1,Math.ceil(spec.nx/(PW/24))),everyY=Math.max(1,Math.ceil(spec.ny/(PH/24))),vec=spec.vectors,longest=vec?Math.max(1e-300,...vec.u.map((u,i)=>Math.hypot(u,vec.v[i]))):1,arrows:number[]=[];
  if(vec)for(let r=everyY>>1;r<spec.ny;r+=everyY)for(let c=every>>1;c<spec.nx;c+=every)arrows.push(r*spec.nx+c);
  return <Figure label={label} summary={text} className="ip-field"><div ref={ref}><div className="ip-field-box" style={{width:L+PW+R,height:T+PH+B}}>
-  <canvas ref={canvas} width={spec.nx} height={spec.ny} aria-hidden="true" style={{left:L,top:T,width:PW,height:PH}}/>
+  <canvas ref={canvas} data-labels="[]" width={spec.nx} height={spec.ny} aria-hidden="true" style={{left:L,top:T,width:PW,height:PH}}/>
   <svg width={L+PW+R} height={T+PH+B} role="img" aria-label={text} onPointerMove={hover} onPointerLeave={()=>setAt(null)}>
    {ticks(spec.x,4).map(t=><g key={t}><line className="ip-axis" x1={X(t)} x2={X(t)} y1={T+PH} y2={T+PH+4}/><text className="ip-tick" x={X(t)} y={T+PH+17} textAnchor="middle">{fmt(t)}</text></g>)}
    {ticks(spec.y,4).map(t=><g key={t}><line className="ip-axis" x1={L-4} x2={L} y1={Y(t)} y2={Y(t)}/><text className="ip-tick" x={L-7} y={Y(t)+4} textAnchor="end">{fmt(t)}</text></g>)}

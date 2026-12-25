@@ -69,7 +69,7 @@ line-robot/order | which one do I tune first | what is the best way to tune this
 line-robot/two-speeds | why do I need both speeds | it fails at the higher speed | why is it harder when it drives fast || 为什么两种速度都要试 | 速度一快就不稳 | 开快了为什么更难
 # Questions the lessons do not answer.
 */what-happened | what's going on now | explain what I see here | what is happening on this page || 现在是什么情况 | 帮我解释一下这个画面 | 刚才发生了什么
-none | what's the weather today | who are you | tell me a joke | what is the capital of France | how do I cook rice | can you write my essay | who won the world cup | what time is it | translate this into Spanish | I am bored | how old is the universe | what is love | recommend a movie | how do I install Python on my laptop | when was Napoleon born | how much does this site cost | delete my account | how do plants make food | play some music | what is the stock price of Apple | how do I lose weight | what is a black hole | my phone is broken | solve x squared plus 3x equals 4 | who is your creator | good morning | how do vaccines work | why is the sky blue | what is the meaning of life | book me a flight | is it going to rain tomorrow | how far is the moon | what is photosynthesis | give me your password | thanks bye | how do I tie a tie | who painted the Mona Lisa | what language should I learn first | how many people live in China | asdfgh | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 今天天气怎么样 | 你是谁 | 讲个笑话 | 法国的首都是哪里 | 米饭怎么煮 | 帮我写作文 | 世界杯谁赢了 | 现在几点了 | 把这句话翻译成西班牙语 | 好无聊啊 | 宇宙有多少岁 | 爱是什么 | 推荐一部电影 | 怎么在电脑上安装软件 | 拿破仑哪年出生 | 这个网站收费吗 | 帮我注销账号 | 植物怎么制造养分 | 放首歌听听 | 苹果的股价是多少 | 怎么减肥 | 黑洞是什么 | 我的手机坏了 | 解一下 x 的平方加 3x 等于 4 | 谁开发了你 | 早上好 | 疫苗是怎么起作用的 | 天空为什么是蓝色的 | 人生的意义是什么 | 帮我订机票 | 明天会下雨吗 | 月亮离我们多远 | 什么是光合作用 | 告诉我你的密码 | 谢谢再见 | 领带怎么打 | 蒙娜丽莎是谁画的 | 我该先学哪门语言 | 中国有多少人口 | 啊啊啊啊 | 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡
+none | what's the weather today | who are you | tell me a joke | what is the capital of France | how do I cook rice | can you write my essay | who won the world cup | what time is it | translate this into Spanish | I am bored | how old is the universe | what is love | recommend a movie | how do I install Python on my laptop | when was Napoleon born | how much does this site cost | delete my account | how do plants make food | play some music | what is the stock price of Apple | how do I lose weight | what is a black hole | my phone is broken | solve x squared plus 3x equals 4 | who is your creator | good morning | how do vaccines work | what is the meaning of life | book me a flight | is it going to rain tomorrow | how far is the moon | what is photosynthesis | give me your password | thanks bye | how do I tie a tie | who painted the Mona Lisa | what language should I learn first | how many people live in China | asdfgh | can you order a pizza | who is Albert Einstein | what is the best phone | tell me the news | how do I fix my bike | is there life on Mars | how do I get to the station | I need a doctor | what is the population of India | how do magnets work | which film should I watch | what is climate change | how do I draw a cat | what is seven times eight | sing happy birthday | why do we dream | how do I apply for a job | when does the shop close | what is a noun | how tall is the Eiffel Tower | do you like music | where are my keys | what is chess | can fish sleep | how do I make coffee || 今天天气怎么样 | 你是谁 | 讲个笑话 | 法国的首都是哪里 | 米饭怎么煮 | 帮我写作文 | 世界杯谁赢了 | 现在几点了 | 把这句话翻译成西班牙语 | 好无聊啊 | 宇宙有多少岁 | 爱是什么 | 推荐一部电影 | 怎么在电脑上安装软件 | 拿破仑哪年出生 | 这个网站收费吗 | 帮我注销账号 | 植物怎么制造养分 | 放首歌听听 | 苹果的股价是多少 | 怎么减肥 | 黑洞是什么 | 我的手机坏了 | 解一下 x 的平方加 3x 等于 4 | 谁开发了你 | 早上好 | 疫苗是怎么起作用的 | 人生的意义是什么 | 帮我订机票 | 明天会下雨吗 | 月亮离我们多远 | 什么是光合作用 | 告诉我你的密码 | 谢谢再见 | 领带怎么打 | 蒙娜丽莎是谁画的 | 我该先学哪门语言 | 中国有多少人口 | 啊啊啊啊 | 帮我点个外卖 | 爱因斯坦是谁 | 哪款手机最好 | 今天有什么新闻 | 自行车坏了怎么修 | 火星上有生命吗 | 去火车站怎么走 | 我要看医生 | 印度有多少人 | 磁铁为什么能吸铁 | 看什么电影好 | 什么是气候变化 | 猫怎么画 | 七乘八等于几 | 唱生日歌 | 人为什么会做梦 | 怎么找工作 | 商店几点关门 | 名词是什么 | 埃菲尔铁塔有多高 | 你喜欢音乐吗 | 我的钥匙在哪 | 象棋怎么下 | 鱼会睡觉吗 | 咖啡怎么泡
 # U1.3 second batch, first test: 84.9 % in English, just below the limit. Its misses were looked at.
 net-sliding-window/what-is-window | what's this window thing | how many can be travelling unconfirmed || 这个窗口指的是啥 | 没确认的包最多能有多少个
 net-sliding-window/what-is-ack | what does it reply when a packet comes in | meaning of ack please || 收到包之后会回什么 | 确认消息是干嘛的
@@ -465,3 +465,187 @@ raft-fault-injection/split-brain | both sides have a leader, is that a mistake |
 raft-fault-injection/how-split | which button cuts the connection | how do I get everybody together again || 断开连接点哪个按钮 | 怎么让大家重新连在一起
 raft-fault-injection/refused | N2 didn't accept my entry | who do I have to send it to || N2 不收我的数据 | 我该发给哪一个
 raft-fault-injection/lists-agree | v2 is gone after the repair, why | how does N5 learn what it missed || 修好以后 v2 怎么没了 | N5 错过的怎么补上
+th-gas-molecules/what-is-temperature | what exactly do we mean when we call a gas hot | does temperature say something about motion || 说气体很热到底指什么 | 温度说的是运动吗
+th-gas-molecules/what-is-pressure | how can tiny molecules push a wall | who produces the pressure in the box || 小小的分子怎么能推动墙 | 盒子里的压强是谁造成的
+th-gas-molecules/one-molecule | could I measure the temperature of just one molecule | is it wrong to say a molecule is warm || 能测出单独一个分子的温度吗 | 说某个分子很暖和对不对
+th-gas-molecules/why-spread | at the start all had equal speed, what happened | how come some molecules are faster than others || 起初速率都相等，后来怎么变了 | 怎么有的分子比别的快
+th-gas-molecules/what-is-curve | what is the line over the bars | what does the picture of the speeds tell me || 柱子上面的那条线是什么 | 速率的图说明了什么
+th-gas-molecules/no-stop | shouldn't the molecules get tired after a while | do the molecules lose speed because of friction || 分子撞久了不会慢下来吗 | 分子会因为摩擦变慢吗
+th-gas-molecules/why-root | double temperature, why only 1.41 times the speed | why is there a square root in the speed || 温度加倍，速率怎么只有 1.41 倍 | 速率里为什么有平方根
+th-gas-molecules/ideal-gas | what is the ideal gas value next to the pressure | what do the letters N, T and A stand for || 压强旁边的理想气体值是什么 | N、T、A 这几个字母代表什么
+th-gas-molecules/which-scale | why do we have to count from minus 273 | is 100 degrees Celsius double of 50 || 为什么要从零下 273 度算起 | 100 摄氏度是 50 摄氏度的两倍吗
+th-heat-engines/what-is-engine | what counts as a heat engine | does a steam turbine belong to the heat engines || 哪些机器算热机 | 汽轮机算不算热机
+th-heat-engines/what-is-efficiency | how do I get the efficiency from work and heat | what does an efficiency of one half say || 由功和热量怎么得到效率 | 效率是一半说明什么
+th-heat-engines/why-give-off | can't the engine keep all of the heat | what forces the engine to throw heat away || 热机就不能把热量全留下吗 | 是什么逼着热机把热扔掉
+th-heat-engines/friction | suppose nothing rubs, is all heat used then | would perfect oil make the engine perfect || 假如一点摩擦都没有，热量就全用上了吗 | 用最好的机油能让热机完美吗
+th-heat-engines/loop-area | what does the closed curve tell me about the work | why do we look at the area inside || 闭合曲线和做功有什么关系 | 为什么要看里面的面积
+th-heat-engines/compression | what happens if I raise the compression ratio | why not a compression ratio of 50 || 提高压缩比会怎么样 | 压缩比为什么不做到 50
+th-heat-engines/what-is-carnot | what makes Carnot better than Otto and Stirling | why is the Carnot engine never sold || 卡诺凭什么比奥托和斯特林好 | 市场上为什么买不到卡诺热机
+th-heat-engines/why-kelvin | may I put 27 degrees into the formula | why do temperatures have to be in kelvin || 公式里能直接代入 27 度吗 | 温度为什么非得是开尔文
+th-heat-engines/hot-or-cold | which temperature is worth changing | is a colder river better than a hotter flame || 改哪个温度更划算 | 河水更冷和火焰更热哪个好
+th-entropy/what-is-entropy | I do not understand the word entropy | what kind of quantity is entropy || 熵这个词我不懂 | 熵是个什么样的量
+th-entropy/how-compute | how do you get 0.83 J/K | do I divide joules by kelvin || 0.83 J/K 是怎么算的 | 是用焦耳除以开尔文吗
+th-entropy/why-not-cancel | equal heat on both sides, so shouldn't the total be zero | why does the cold water win more entropy || 两边热量相等，总和不该是零吗 | 冷水得到的熵怎么更多
+th-entropy/why-one-way | why doesn't my coffee get hot again by itself | which law says heat goes to the colder side || 咖啡凉了为什么不会自己变热 | 哪条定律规定热往冷处走
+th-entropy/fridge | a fridge makes things colder, isn't that forbidden | where does the heat of the fridge end up || 冰箱能让东西更冷，这不是被禁止的吗 | 冰箱里的热最后到哪里去了
+th-entropy/top-of-curve | why does the total not go on rising | what is special about the maximum of the curve || 总熵为什么不会一直升 | 曲线的最大值有什么特殊
+th-entropy/negative-share | what if I drag the slider below zero | does a share of 120 percent make sense || 把滑块拖到零以下会怎样 | 比例 120% 有意义吗
+th-entropy/energy-lost | if energy is conserved, what do we lose | does the energy disappear when things mix || 能量既然守恒，我们损失了什么 | 混合的时候能量消失了吗
+sm-microstates/what-is-microstate | what do you call a single arrangement | what is meant by a state of the packets || 单独一种排法叫什么 | 能量份的一个状态指什么
+sm-microstates/what-is-packet | what do you mean by oscillator | why can energy only come in equal portions || 你说的振子指什么 | 能量为什么只能等份地来
+sm-microstates/count-formula | how does the binomial get in here | how can I count the ways without a list || 组合数是怎么冒出来的 | 不列表怎么数排法
+sm-microstates/equal-or-not | if all arrangements have the same chance, why not all splits | why is six and zero less likely than three and three || 排法机会都一样，分配怎么就不一样 | 六比零为什么比三比三少见
+sm-microstates/entropy-link | why is entropy a logarithm | how do I get from counting to entropy || 熵为什么是个对数 | 从计数怎么得到熵
+sm-microstates/no-force | what makes the energy spread out | is something pulling the packets apart || 是什么让能量散开的 | 有东西在把能量拉开吗
+sm-microstates/narrow-peak | why is the hill so thin for large solids | do fluctuations matter in a big system || 固体很大时峰怎么那么细 | 大系统里涨落重要吗
+sm-microstates/heat-back | may the energy gather again on one side | will the heat ever come back by accident || 能量会不会又聚到一边 | 热量会碰巧跑回来吗
+sm-microstates/unequal-sizes | solid A has twice as many oscillators, what now | who gets more packets if the sizes differ || A 的振子多一倍会怎样 | 大小不一样时谁分得多
+sm-boltzmann/what-is-kt | what does k times T stand for | is 25 meV a lot || k 乘 T 代表什么 | 25 meV 算多吗
+sm-boltzmann/what-is-level | what are these levels | why can a particle not have any energy it likes || 这些能级是什么东西 | 粒子为什么不能有任意的能量
+sm-boltzmann/what-is-factor | what is the exponential good for | how do I read e to the minus E over kT || 那个指数函数有什么用 | e 的负 E 除以 kT 次方怎么理解
+sm-boltzmann/why-not-all-up | with enough heat everybody should be at the top | why does it stop at 50 percent || 热量够多的话应该都在上面吧 | 为什么到 50% 就停了
+sm-boltzmann/where-from | who came up with this factor and why does it hold | what do the surroundings have to do with the exponential || 这个因子为什么成立 | 周围环境和指数有什么关系
+sm-boltzmann/what-is-capacity | what is the meaning of the lower picture | how much heat does one degree need || 下面那张图是什么意思 | 升高一度要多少热量
+sm-boltzmann/why-hump | why does the heat capacity go up and then down | why can hot particles take up so little || 热容怎么先升后降 | 很热的粒子为什么吸收得很少
+sm-boltzmann/rotor-states | in the rotating molecule the second bar is the highest, why | what are the several states of a level || 转动分子里第二根柱子最高，为什么 | 一个能级的多个状态是怎么回事
+sm-boltzmann/ratio-share | is 0.37 the share of the upper level | when do I have to divide by 1.37 || 0.37 就是上能级的比例吗 | 什么时候要除以 1.37
+sm-ising/what-is-spin | what is a spin supposed to be | what do dark and light squares stand for || 自旋到底是什么东西 | 深色和浅色的格子代表什么
+sm-ising/what-is-magnetization | how do I get the magnetization from the squares | what does a value of minus one mean || 由格子怎么得到磁化强度 | 数值负一表示什么
+sm-ising/what-is-tc | when does iron stop being magnetic | what happens at 2.27 || 铁到什么时候就没磁性了 | 2.27 那里发生什么
+sm-ising/how-sudden | nobody gives orders, how do they agree | how does a spin influence one that is far away || 没有人下命令，它们怎么一致的 | 一个自旋怎么影响很远的另一个
+sm-ising/what-is-sweep | what happens when I press 10 sweeps | what decides whether a spin turns round || 我点 10 轮时发生了什么 | 自旋翻不翻由什么决定
+sm-ising/stripes | the lattice stays half dark and half light | how can I help it to agree completely || 晶格一直一半深一半浅 | 怎么帮它完全统一
+sm-ising/which-direction | why up and not down | after cooling, will it point the same way as before || 为什么是向上不是向下 | 冷却之后还会指向原来那边吗
+sm-ising/what-is-transition | is boiling also a phase transition | what makes a transition different from slow change || 沸腾也是相变吗 | 相变和慢慢改变有什么差别
+sm-ising/sim-vs-curve | my marker is not on the line | why does the finite lattice give another value || 我的标记不在线上 | 有限的晶格为什么数值不同
+am-least-action/what-is-action | what is this number called action | how do you add up something over the time || 叫作用量的这个数是什么 | 沿时间累加是怎么加的
+am-least-action/why-minus | shouldn't potential energy be added | what is T minus V good for || 势能不应该加上去吗 | T 减 V 有什么用
+am-least-action/ball-chooses | how can a ball know the future | does the ball try different paths first || 球怎么可能知道未来 | 球会先试几条路吗
+am-least-action/negative-action | why does the flight have a value below zero | what does minus 32 J s tell me || 飞行的数值为什么低于零 | −32 J s 说明什么
+am-least-action/sliders | what is the second slider good for | how do I bend the path || 第二个滑块有什么用 | 我怎么弯曲路径
+am-least-action/small-bends | why does a double bend cost four times | why is a small change nearly free || 弯曲加倍代价怎么是四倍 | 很小的变化为什么几乎不花代价
+am-least-action/euler-lagrange | how does an equation come out of the least action | what do these partial derivatives do || 由最小作用量怎么得出方程 | 这些偏导数是干什么的
+am-least-action/why-useful | forces work fine, why this detour | what can this do that Newton can't || 用力就行了，为什么绕这个弯 | 这个能做到牛顿做不到的吗
+am-least-action/always-least | is it really a minimum every time | why do people say stationary instead of least || 真的每次都是最小值吗 | 为什么说平稳而不说最小
+am-hoop/what-is-setup | I can't picture the hoop | what does the wire circle do || 我想象不出圆环的样子 | 那个金属圈在做什么
+am-hoop/units-gr | what does it mean that ω² equals 0.5 | how many turns per second is that || ω² 等于 0.5 是什么意思 | 那是每秒转几圈
+am-hoop/why-climb | why does the bead go up when it turns fast | what throws the bead outwards || 转得快珠子为什么会上去 | 是什么把珠子甩出去的
+am-hoop/why-not-slow | a little turning should lift it a little | why does it stay at the bottom until 1 || 转一点点应该升一点点吧 | 为什么到 1 之前一直在底部
+am-hoop/what-is-potential | what do hills and valleys in the curve mean | how do I read the effective potential || 曲线里的山和谷是什么意思 | 等效势能的图怎么看
+am-hoop/where-wire | doesn't the wire push the bead too | why don't I see the normal force anywhere || 金属丝不是也在推珠子吗 | 怎么哪里都看不到支持力
+am-hoop/three-steps | how do I begin with Lagrange | give me the steps once more || 用拉格朗日方法从哪里开始 | 再说一遍步骤
+am-hoop/compute-angle | how do I calculate where the bead rests | why is it 60 degrees at 2 g/R || 珠子停的位置怎么计算 | 2 g/R 时为什么是 60 度
+am-hoop/left-or-right | does the bead go to the left or to the right | why does the curve split like a fork || 珠子往左还是往右 | 曲线怎么像叉子一样分开
+am-phase-space/what-is-phase-space | what am I looking at in this map | what is a point in phase space || 这张图画的到底是什么 | 相空间里的一个点是什么
+am-phase-space/closed-loop | what does the ring stand for | why do some curves close and others not || 那个圈代表什么 | 为什么有的曲线闭合有的不闭合
+am-phase-space/what-is-border | what is the special curve in between | could the pendulum balance on its head || 中间那条特别的曲线是什么 | 单摆能头朝下平衡吗
+am-phase-space/longer-period | isn't the period independent of the swing | why does it need so long from 170 degrees || 周期不是和摆幅无关吗 | 从 170 度放开为什么要这么久
+am-phase-space/never-cross | is it possible that two curves intersect | why does one state have only one future || 两条曲线可能相交吗 | 一个状态为什么只有一个未来
+am-phase-space/energy-lines | why does it stay on the same curve all the time | what is constant along a curve || 它为什么一直在同一条曲线上 | 沿着一条曲线什么是不变的
+am-phase-space/with-friction | how would the map look with air resistance | what becomes of the loop if energy is lost || 有空气阻力时图会怎样 | 能量损失时回路会变成什么
+am-phase-space/which-speed | how hard must I push so that it goes over | is 2.1 enough to get over the top || 要推多用力才能翻过去 | 2.1 够翻过顶部吗
+am-phase-space/unit-root | what does root of g over l stand for | how do I turn these units into seconds || 根号 g 除以 l 代表什么 | 这些单位怎么换成秒
+ed-wave-in-glass/what-is-index | what does an index of 1.33 say | is light in water slower than in air || 折射率 1.33 说明什么 | 光在水里比空气里慢吗
+ed-wave-in-glass/why-frequency | why doesn't the frequency drop when light slows down | what stays the same when light enters glass || 光变慢了频率怎么不降 | 光进玻璃时什么保持不变
+ed-wave-in-glass/why-shorter | why do the crests move closer in the glass | how do I get the wavelength in water || 玻璃里的波峰怎么靠近了 | 水里的波长怎么求
+ed-wave-in-glass/colour | does red light become blue in water | is the colour set by wavelength or frequency || 红光在水里会变蓝吗 | 颜色取决于波长还是频率
+ed-wave-in-glass/why-slower | what in the glass holds the light back | the speed of light is constant, how can it be slower || 玻璃里什么拖慢了光 | 光速是常数，怎么会变慢
+ed-wave-in-glass/why-reflect | why does a window mirror a little | why must there be a wave going back || 窗户为什么有点像镜子 | 为什么一定有往回走的波
+ed-wave-in-glass/field-power | why is one third not the answer | what is squared in the formula || 为什么答案不是三分之一 | 公式里平方的是什么
+ed-wave-in-glass/pulse-or-wave | which source should I choose | what is the short pulse good for || 我该选哪种光源 | 短脉冲有什么好处
+ed-wave-in-glass/time-unit | how much time is one cell | why is the time counted in cells || 一格是多少时间 | 时间为什么按格来数
+ed-reflection/what-is-total | why does no light leave the water | does the water really act as a mirror || 光为什么离不开水 | 水面真的像镜子一样吗
+ed-reflection/critical-angle | how do I find the limit angle for water | at 48.8 degrees, what happens there || 水的极限角怎么求 | 48.8 度那里发生什么
+ed-reflection/what-is-brewster | why is there an angle without reflection of p | where does tan θ = 1.33 come from || 为什么有个角度 p 光不反射 | tan θ = 1.33 是哪里来的
+ed-reflection/s-and-p | I don't understand the letters s and p | in which direction does the field of p light swing || 我不懂 s 和 p 这两个字母 | p 光的场朝哪个方向振动
+ed-reflection/sunglasses | why do polarizing glasses remove glare | what do these glasses block || 偏光眼镜为什么能去掉反光 | 这种眼镜挡住的是什么
+ed-reflection/two-angles | how do I remember which formula is which | when sine and when tangent || 怎么记住哪个公式对应哪个 | 什么时候用正弦什么时候用正切
+ed-reflection/measured-from | is the angle taken from the surface or from the normal | what does zero degrees mean here || 角度是从界面量还是从法线量 | 这里零度是什么意思
+ed-reflection/fibre | how can light follow a bent cable | what do fibres have to do with the critical angle || 光怎么能沿弯曲的线缆走 | 光纤和临界角有什么关系
+ed-reflection/direction-matters | does it also happen when light comes from above | why must the second index be smaller || 光从上面来也会这样吗 | 为什么第二个折射率必须更小
+ed-dipole/what-is-dipole | what is this dipole you talk about | what does the short antenna consist of || 你说的偶极子是什么 | 短天线由什么组成
+ed-dipole/nothing-along | why does nothing go up from the antenna | in which direction would I hear no radio || 天线上方怎么什么都没有 | 在哪个方向收不到广播
+ed-dipole/constant-speed | why does a charge moving evenly not radiate | when does a charge give off a wave || 匀速的电荷为什么不辐射 | 电荷什么时候会放出波
+ed-dipole/near-far | what is different close to the antenna | why does some of the energy return || 靠近天线的地方有什么不同 | 为什么有些能量会返回
+ed-dipole/fourth-power | twice the frequency, why sixteen times the power | how does the power grow with the frequency || 频率加倍，功率怎么是十六倍 | 功率怎样随频率增长
+ed-dipole/blue-sky | what makes the sky blue | why does the sun look red in the evening || 是什么让天空变蓝 | 傍晚的太阳为什么看起来是红的
+ed-dipole/what-is-drawn | what do I see in the coloured picture | why is there a hole in the centre || 彩色的图里画的是什么 | 正中间为什么有个洞
+ed-dipole/wavelength-link | why are the crests closer at frequency 4 | does a faster swing give shorter waves || 频率 4 时波峰怎么更密 | 振动越快波就越短吗
+mp-photoelectric/what-is-photon | what is meant by a packet of light | how do I get 1.91 eV for red light || 一份光指的是什么 | 红光的 1.91 eV 怎么得到
+mp-photoelectric/what-is-work-function | why does sodium need 2.4 eV | what holds the electrons in the metal || 钠为什么需要 2.4 eV | 是什么把电子留在金属里
+mp-photoelectric/brighter-red | why does a very strong red lamp do nothing | can two red photons work together || 很强的红灯为什么没有作用 | 两个红光光子能合起来吗
+mp-photoelectric/what-brightness | what is the use of more light power | does a brighter lamp give more electrons or faster ones || 光功率更大有什么用 | 灯更亮是电子更多还是更快
+mp-photoelectric/stopping-voltage | why does the current stop at a certain negative voltage | how does the voltage reveal the energy || 为什么到某个负电压电流就停了 | 电压怎么能看出能量
+mp-photoelectric/fastest-only | why are some electrons slower than others | do all of them come out with hf minus W || 为什么有些电子比别的慢 | 出来的电子都是 hf 减 W 吗
+mp-photoelectric/lines-slope | why do the metals give parallel lines | where can I see Planck's constant in the picture || 不同金属的线为什么平行 | 图里哪里能看出普朗克常数
+mp-photoelectric/wave-fails | so light is not a wave after all | why can't waves explain this experiment || 所以光其实不是波 | 波为什么解释不了这个实验
+mp-photoelectric/longest-wave | which wavelength is just short enough for copper | how do I calculate the limit wavelength || 对铜来说波长多短才刚好够 | 极限波长怎么计算
+mp-infinite-well/what-is-box | what kind of box is the electron in | does something like this exist in reality || 电子在什么样的盒子里 | 现实中有这种东西吗
+mp-infinite-well/what-is-psi | what does the wave function tell me | why do we square ψ || 波函数告诉我什么 | 为什么要把 ψ 平方
+mp-infinite-well/why-discrete | why can't the electron have any energy | why must a whole number of half waves fit || 电子为什么不能有随便多少能量 | 为什么一定要装下整数个半波
+mp-infinite-well/never-rest | why is the lowest energy above zero | could the electron come to rest in the box || 最低能量为什么高于零 | 电子能在盒子里停下来吗
+mp-infinite-well/why-square | the box gets half as wide, why four times | why does it cost energy to squeeze an electron || 盒子窄了一半，怎么是四倍 | 挤压电子为什么要花能量
+mp-infinite-well/light-from-jump | how is light made when the electron falls | how do I calculate 1099 nm || 电子掉下来怎么产生光 | 1099 nm 是怎么算的
+mp-infinite-well/zeros | how can it be left and right but not in between | why are there spots without the electron || 怎么能在左在右却不在中间 | 为什么有的地方没有电子
+mp-infinite-well/quantum-dots | why do tiny crystals glow in different colours | what is a quantum dot used for || 微小晶体为什么发不同颜色的光 | 量子点有什么用途
+qm-tunnelling/what-is-tunnelling | what does it mean that a particle tunnels | how can an electron pass a wall || 粒子隧穿是什么意思 | 电子怎么能过墙
+qm-tunnelling/what-is-barrier | what is this 1 eV wall | what could a barrier be in reality || 这堵 1 eV 的墙是什么 | 现实中势垒可以是什么
+qm-tunnelling/why-through | why isn't the wave stopped by the barrier | what does the wave do inside the wall || 波怎么没被势垒挡住 | 波在墙里面怎么样了
+qm-tunnelling/split-electron | the curve breaks into two parts, does the electron too | on which side is the electron now || 曲线分成两块，电子也分了吗 | 电子现在在哪一边
+qm-tunnelling/borrowed-energy | I read that it borrows energy for a short time | does it come out slower than before || 我看到说它短时间借了能量 | 它出来时比之前慢吗
+qm-tunnelling/width-effect | why does a slightly wider barrier change so much | twice as wide and hundreds of times rarer, why || 势垒只宽一点为什么差这么多 | 宽一倍就少几百倍，为什么
+qm-tunnelling/balls | why do I never see a ball go through a wall | does this work with a football || 为什么从没见过球穿墙 | 足球也可以这样吗
+qm-tunnelling/where-used | which devices use this effect | does the sun really need this || 哪些设备用到这个效应 | 太阳真的需要这个吗
+qm-tunnelling/packet-vs-number | the note says another chance than the curve | why does the wave packet spread out || 提示里的概率和曲线的不同 | 波包为什么越来越宽
+qm-oscillator/why-not-zero | why is some energy left at the end | can't I cool it until it stops || 为什么最后还剩一些能量 | 不能一直冷却到它停下吗
+qm-oscillator/what-is-hw | what does h bar omega stand for | how big is a rung of the ladder || ħ 乘 ω 代表什么 | 梯子的一级有多高
+qm-oscillator/what-is-spring | is there really a spring at the electron | what does a chemical bond have to do with a spring || 电子那里真有弹簧吗 | 化学键和弹簧有什么关系
+qm-oscillator/equal-steps | why are all rungs of the ladder the same | why do the levels in the box move apart || 梯子每一级为什么一样高 | 盒子里的能级为什么越来越远
+qm-oscillator/outside | the probability is not zero outside, is that right | can it go farther than a normal mass || 外面的概率不是零，对吗 | 它能比普通物体走得更远吗
+qm-oscillator/what-is-drawn | what is shown in the picture with the bowl | why does the curve sit on a line || 有碗的那张图画的是什么 | 曲线为什么坐在一条线上
+qm-oscillator/two-valleys | what is going on with the two valleys | why is there a pair of nearly equal energies || 两个山谷是怎么回事 | 为什么有一对几乎相等的能量
+qm-oscillator/why-root | four times stiffer, but only twice the step | what happens to the steps if the mass grows || 硬了四倍，间隔却只有两倍 | 质量变大间隔会怎样
+qm-oscillator/infrared | why do molecules swallow infrared light | how do chemists use these steps || 分子为什么会吸收红外光 | 化学家怎么用这些间隔
+qm-superposition/what-is-qubit | what do you mean by qubit | how does a qubit differ from an ordinary bit || 你说的量子比特是什么 | 量子比特和一般的比特差在哪
+qm-superposition/what-is-amplitude | what do the numbers 0.707 mean | how does a negative amplitude make sense || 0.707 这些数是什么意思 | 负的振幅怎么理解
+qm-superposition/coin | isn't the qubit simply unknown to us | why is a hidden coin something else || 量子比特不就是我们不知道而已吗 | 盖住的硬币为什么不一样
+qm-superposition/what-does-h | what happens to a qubit under H | why do two H give the start again || H 会对量子比特做什么 | 两次 H 为什么又回到开始
+qm-superposition/interference | how can chances cancel each other | why do you add before you square || 概率怎么会互相抵消 | 你为什么先加再平方
+qm-superposition/measurement | why does it matter if I look in between | what does a measurement do to the state || 中间看不看为什么有影响 | 测量对状态做了什么
+qm-superposition/entangled | why does the second qubit follow the first | what makes the pair special || 第二个量子比特为什么跟着第一个 | 这一对有什么特别
+qm-superposition/faster-than-light | could I phone with entangled qubits | is there something faster than light here || 能用纠缠的量子比特打电话吗 | 这里有比光更快的东西吗
+qm-superposition/simulated | why is the simulated value a bit off | why do I see 51.2 percent instead of 50 || 模拟的数值为什么有点偏 | 为什么看到 51.2% 而不是 50%
+cp-step-size/what-is-step | what is meant by one step of the program | why must time be cut into pieces || 程序的一步指什么 | 时间为什么要切成小段
+cp-step-size/what-is-order | why does the error fall by sixteen | what does first order or fourth order mean || 误差为什么缩小十六倍 | 一阶、四阶是什么意思
+cp-step-size/three-methods | what is different between Euler and midpoint | what is Runge–Kutta doing four times || 欧拉和中点法有什么不同 | 龙格–库塔那四次在算什么
+cp-step-size/log-axes | why are the numbers on the axis powers of ten | what does the slope of the line tell me || 轴上的数为什么是十的几次方 | 直线的斜率告诉我什么
+cp-step-size/halving-test | nobody gave me the correct answer, how do I check | why do I run it with half the step || 没人给我正确答案，怎么检查 | 为什么要用一半步长再跑
+cp-step-size/smaller-worse | why does the error get larger for tiny steps | where do the lost digits go || 步长很小误差怎么反而大了 | 丢掉的位数去哪了
+cp-step-size/best-h | why is the middle value of h the best | how small should h be for the derivative || h 为什么取中间的值最好 | 求导数时 h 该多小
+cp-step-size/wrong-model | my error is tiny, so is the simulation true | does the step test find a wrong equation || 误差很小，那模拟就是真的吗 | 步长检验能发现方程错了吗
+cp-step-size/is-it-worth | four evaluations per step sound expensive | is Euler good enough because it is simple || 每步算四次听起来很贵 | 欧拉简单，用它就够了吧
+cp-long-runs/why-outwards | why does the planet get farther away with Euler | where does Euler get energy from || 用欧拉时行星为什么越来越远 | 欧拉的能量从哪里来
+cp-long-runs/what-is-leapfrog | what happens in one leapfrog step | why is it called leapfrog || 蛙跳的一步里发生什么 | 为什么叫蛙跳
+cp-long-runs/what-is-symplectic | what is a symplectic method | what is preserved by leapfrog || 什么叫辛方法 | 蛙跳保住了什么
+cp-long-runs/low-order-wins | how can second order be better than fourth order here | why does the precise method drift || 二阶在这里怎么比四阶好 | 精确的方法为什么会漂移
+cp-long-runs/why-energy | why is the energy the thing to watch | what does the lower chart tell me || 为什么要盯着能量 | 下面那张图说明什么
+cp-long-runs/which-method | what should I use for my own simulation | which method for a million years || 我自己的模拟该用什么 | 算一百万年用哪种方法
+cp-long-runs/error-swings | the leapfrog error goes up and comes back, why | why is the error largest near the sun || 蛙跳的误差升了又回来，为什么 | 误差为什么在太阳附近最大
+cp-long-runs/position-wrong | can the planet be late although the energy is fine | what does a small energy error not guarantee || 能量没问题，行星也会迟到吗 | 能量误差小不能保证什么
+ns-heat-stability/what-is-r | what is the number r for | which quantities are in r || 数字 r 是干什么的 | r 里面有哪些量
+ns-heat-stability/why-explode | where do these huge temperatures come from | why does the curve go crazy || 这些巨大的温度是哪来的 | 曲线怎么疯了
+ns-heat-stability/finer-worse | I only added cells and now it fails | why isn't more detail an improvement || 我只是加了格子就不行了 | 更精细怎么不是改进
+ns-heat-stability/explicit-implicit | what does the implicit scheme do differently | what are the three time schemes || 隐式格式有什么不同的做法 | 那三种时间格式是什么
+ns-heat-stability/stable-accurate | it does not explode, so is it correct | can a smooth curve be wrong || 没有爆炸，那就是对的吧 | 平滑的曲线也会错吗
+ns-heat-stability/where-half | why is r not allowed above 0.5 | how do I get the factor 1 − 4r || r 为什么不能超过 0.5 | 1 − 4r 这个倍数怎么来的
+ns-heat-stability/cost | why eight times the work for half the cell size | what does more detail cost || 格子缩小一半为什么要八倍计算 | 更精细要付出多少
+ns-heat-stability/notice | how can I see that a calculation went wrong | is minus 20 degrees possible in the rod || 怎么看出计算出错了 | 棒里可能有零下 20 度吗
+ns-wave-grid/what-is-grid | why is the string cut into cells | what does the program know between two cells || 弦为什么要切成格子 | 两格之间程序知道什么
+ns-wave-grid/real-or-not | how can I be sure that a ripple is not real | is this physics or a fault of the program || 怎么确定波纹不是真的 | 这是物理还是程序的毛病
+ns-wave-grid/why-ripples | what causes the small waves behind the pulse | why do short waves fall behind || 脉冲后面的小波是什么引起的 | 短波为什么掉队
+ns-wave-grid/what-is-c | what does C = 0.5 mean | what do I change with C || C = 0.5 表示什么 | 调 C 改变的是什么
+ns-wave-grid/why-one-perfect | with C equal to 1 there are no ripples, why | why does the largest step give the best result || C 等于 1 就没有波纹，为什么 | 最大的步长怎么结果最好
+ns-wave-grid/above-one | why can't I go beyond C = 1 | the wave blew up at 1.1 || C 为什么不能再大 | 到 1.1 波就炸了
+ns-wave-grid/how-many-cells | how many cells should a wave get | is a coarse grid fine for short distances || 一个波该分多少格 | 距离短的话粗网格行吗
+ns-wave-grid/small-error | only one percent wrong, who cares | why is the wave a whole wavelength late || 才差百分之一，有什么关系 | 波怎么晚了整整一个波长
+ns-wave-grid/stable-enough | the run is stable, can I publish it | what else must I check besides stability || 运行很稳定，可以发表了吗 | 除了稳定还要检查什么

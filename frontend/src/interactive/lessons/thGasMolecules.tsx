@@ -16,7 +16,7 @@ function Box({s,lang}:{s:MolecularGas;lang:StageProps['lang']}){const zh=isZh(la
 const history=(gases:MolecularGas[])=>gases.flatMap(speeds);
 function Speeds({gases,T,lang}:{gases:MolecularGas[];T:number;lang:StageProps['lang']}){const zh=isZh(lang),v=history(gases),h=histogram(v,0,8,20);
  return <Plot2D lang={lang} label={zh?'速率分布':'Distribution of speeds'} spec={{x:{label:zh?'速率':'Speed',min:0,max:8},y:{label:zh?'所占比例密度':'Share per unit of speed',min:0,max:Math.max(.7,...h.counts.map(c=>c/v.length/h.width))},series:[{id:'sim',label:zh?'模拟':'Simulation',kind:'bars',points:h.counts.map((c,i)=>[(i+.5)*h.width,c/v.length/h.width])},{id:'law',label:zh?'麦克斯韦分布':'Maxwell’s law',kind:'line',points:span(0,8,80).map(x=>[x,speedDensity(x,T)])}]}}/>;}
-function Start({lang}:StageProps){return <Visual><Box s={useMemo(()=>setup(2),[])} lang={lang}/></Visual>;}
+export function Start({lang}:StageProps){return <Visual><Box s={useMemo(()=>setup(2),[])} lang={lang}/></Visual>;}
 function Explore({lang}:StageProps){
  const zh=isZh(lang),[T,setT]=useState(2),[run,setRun]=useState(()=>({now:setup(2),past:[setup(2)]})),go=(steps:number)=>setRun(r=>{let s=r.now;const past=[...r.past];for(let i=0;i<5;i++){s=stepGas(s,DT,steps/5);past.push(s);}return {now:s,past:past.slice(-20)};}),{now}=run;
  const heat=(t:number)=>{setT(t);setRun(r=>{const s=resetMeter(heatTo(r.now,t));return {now:s,past:[s]};});};
@@ -25,7 +25,7 @@ function Explore({lang}:StageProps){
   <Note id="gas-note">{zh?`时间 ${now.t.toFixed(1)}，撞墙 ${now.hits} 次。总能量不变：每个分子平均 ${temperature(now).toFixed(3)}。`:`Time ${now.t.toFixed(1)}, ${now.hits} hits on the walls. The energy stays the same: ${temperature(now).toFixed(3)} per molecule on average.`}</Note>
   <Note>{now.t-now.since>5?(zh?`墙上测得的压强 ${pressure(now).toFixed(3)}；理想气体 NT/A = ${(N*T/freeArea(now)).toFixed(3)}。`:`Pressure measured at the walls ${pressure(now).toFixed(3)}; ideal gas NT/A = ${(N*T/freeArea(now)).toFixed(3)}.`):(zh?'再运行一会儿，才能测出压强。':'Run longer to measure the pressure.')}</Note></Controls></>;
 }
-function Settled({lang}:StageProps){const gases=useMemo(()=>{let s=settled;return Array.from({length:20},()=>s=stepGas(s,DT,60));},[]);return <Visual><Speeds gases={gases} T={2} lang={lang}/></Visual>;}
+export function Settled({lang}:StageProps){const gases=useMemo(()=>{let s=settled;return Array.from({length:20},()=>s=stepGas(s,DT,60));},[]);return <Visual><Speeds gases={gases} T={2} lang={lang}/></Visual>;}
 const c1=[choice('equal','They all still have the same speed','仍然都一样快'),choice('spread','Some are slow, some fast, in a fixed proportion','有慢有快，比例固定'),choice('stop','They have slowed down and nearly stopped','都变慢，几乎停下')],ks=[1,1.41,2,4],c2=values(ks,x=>`${x} times`,x=>`${x} 倍`);
 export const lesson:LessonDef={id:'th-gas-molecules',title:L('What temperature and pressure are made of','温度和压强从何而来'),lead:L('Follow a hundred colliding molecules and measure the gas they form.','跟踪一百个相互碰撞的分子，测量它们组成的气体。'),steps:[
  {id:'predict',kind:'predict',title:L('Predict','先预测'),Stage:Start,body:L('A hundred molecules start with exactly the same speed, each in its own direction. They bounce off each other and off the walls without losing energy.','一百个分子以完全相同的速率出发，方向各不相同。它们彼此碰撞，也撞墙，但不损失能量。'),
