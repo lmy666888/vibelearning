@@ -1,9 +1,9 @@
 /** Trains the small matcher for each unit's questions. Run: node scripts/tutor/train.mjs. Reads extra.txt and seen.txt, never eval.txt except to refuse shared sentences. */
 import fs from 'node:fs';import {read,withSite} from './lib.mjs';
-const more=[read('extra.txt'),read('seen.txt')],extra=Object.fromEntries([...new Set(more.flatMap(Object.keys))].map(k=>[k,{en:more.flatMap(m=>m[k]?.en??[]),'zh-CN':more.flatMap(m=>m[k]?.['zh-CN']??[])}])),held=read('eval.txt'),norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,''),ROUNDS=400,RATE=4,DECAY=5e-4;
-/** The answers hold words learners use as well. Each sentence counts a little less than a question. */
-const FROM_ANSWER=.7,sentences=(t,lang)=>t.replace(/\{[a-z0-9-]+\}/g,' ').split(lang==='en'?/(?<=[.!?:])\s+/:/(?<=[。！？：；])/).filter(x=>x.length>3);
-export function fit(rows,classes,pieces,lang){
+const more=[read('extra.txt'),read('seen.txt')],extra=Object.fromEntries([...new Set(more.flatMap(Object.keys))].map(k=>[k,{en:more.flatMap(m=>m[k]?.en??[]),'zh-CN':more.flatMap(m=>m[k]?.['zh-CN']??[])}])),held=read('eval.txt'),norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,''),ROUNDS=400,RATE=4;
+/** The answers hold words learners use as well. Unrelated questions count half, so that an unusual wording is not taken for one. */
+const FROM_ANSWER=1,OFF_TOPIC=.5,sentences=(t,lang)=>t.replace(/\{[a-z0-9-]+\}/g,' ').split(lang==='en'?/(?<=[.!?:])\s+/:/(?<=[。！？：；])/).filter(x=>x.length>3);
+export function fit(rows,classes,pieces,lang,DECAY=5e-4){
  const docs=rows.map(r=>({x:pieces(r.text,lang),y:classes.indexOf(r.id),n:r.n??1})),df=new Map();for(const d of docs)for(const p of d.x)df.set(p,(df.get(p)??0)+1);
  // Pieces seen once add size, not knowledge, unless they are short.
  const vocab=[...df.keys()].filter(p=>df.get(p)>1||!p.startsWith('~')&&p.length<=(lang==='en'?14:2)).sort(),at=new Map(vocab.map((p,i)=>[p,i])),K=classes.length,idf=vocab.map(p=>Math.max(1,Math.min(127,Math.round(16*Math.log(1+docs.length/df.get(p)))))),w=new Float64Array(vocab.length*K),b=new Float64Array(K);
@@ -20,7 +20,7 @@ export function rowsFor(unit,units,lang){
  for(const f of unit.faq)for(const text of [f.question[lang],...f.variants[lang],...(extra[`${unit.id}/${f.id}`]?.[lang]??[])])rows.push({text,id:f.id});
  for(const f of unit.faq)for(const text of sentences(f.answer[lang],lang))rows.push({text,id:f.id,n:FROM_ANSWER});
  for(const text of [...state[lang],...extra['*/what-happened'][lang]])rows.push({text,id:'what-happened'});
- for(const text of extra.none[lang])rows.push({text,id:'none'});
+ for(const text of extra.none[lang])rows.push({text,id:'none',n:OFF_TOPIC});
  return rows;
 }
 if(import.meta.url===`file://${process.argv[1]}`)await withSite(async({units,load})=>{

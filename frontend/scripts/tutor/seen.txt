@@ -215,3 +215,93 @@ syssec-access-control/whose-rights | what does checking the caller do | differen
 syssec-access-control/least-privilege | define least privilege | why should I remove unused rights || 最小权限怎么定义 | 用不到的权限为什么要删
 syssec-access-control/deny-default | define deny by default | nothing is written about it, allowed or not || 默认拒绝怎么定义 | 没写明的算允许吗
 syssec-access-control/real-examples | an example from real life | does this occur on real websites || 现实生活中的例子 | 真实网站会遇到吗
+os-scheduling/what-is-scheduler | which part of the computer picks the next program | what is this scheduling thing about || 电脑里是谁挑选下一个程序 | 调度到底是干什么的
+os-scheduling/what-is-waiting | how did you get the waiting time of B | does the time it runs count as waiting || B 的等待时间怎么得到的 | 运行的时间也算等待吗
+os-scheduling/wait-vs-response | isn't response the same thing as waiting | what is measured by first response || 响应和等待不是一回事吗 | 首次响应量的是什么
+os-scheduling/same-work | the processor has just as much to do, so why is it better | how come everybody waits less in total || 处理器要做的一样多，怎么会更好 | 为什么大家加起来等得更少
+os-scheduling/what-is-slice | how long may a job run in one go | what does round robin mean || 一个作业一次能运行多久 | 轮转具体是怎么回事
+os-scheduling/sjf-vs-srtf | do both shortest policies interrupt jobs | what does remaining change compared with shortest job || 两种最短策略都会打断作业吗 | 加上“剩余”两个字有什么不同
+os-scheduling/starvation | is it possible that job A never gets finished | is shortest first cruel to big jobs || 作业 A 有没有可能一直做不完 | 最短优先对大作业是不是太狠了
+os-scheduling/know-length | but nobody knows beforehand how long a program runs | where does the scheduler get the duration || 可是没人事先知道程序要跑多久 | 调度器从哪得到时长
+os-scheduling/slice-size | would a tiny slice be ideal | which slice length is good || 时间片特别小是不是最理想 | 时间片多长合适
+os-tlb/what-is-tlb | what job does the TLB have | is the TLB a piece of hardware || TLB 负责什么 | TLB 是硬件吗
+os-tlb/what-is-virtual | why does a program not see the real memory | what is virtual about the memory || 程序为什么看不到真实内存 | 内存“虚拟”在哪里
+os-tlb/what-is-page | what do you call a page here | how big is one of these pages || 这里说的页指什么 | 这样一页有多少字节
+os-tlb/page-table | what is looked up when there is a miss | why four extra reads || 没命中时要去查什么 | 为什么多读四次
+os-tlb/same-elements | I read every element once either way, so where is the difference | why do columns cause so many misses || 反正每个元素都读一次，差别在哪 | 逐列为什么有这么多未命中
+os-tlb/sudden-drop | why do extra entries do nothing at first | what happens exactly at 128 entries || 为什么一开始增加条目没有用 | 正好 128 个条目时发生了什么
+os-tlb/what-is-reach | what is meant by reach | how many KiB can 64 entries handle || 覆盖范围指的是什么 | 64 个条目能管多少 KiB
+os-tlb/huge-pages | what speaks against huge pages | should I switch on 2 MiB pages everywhere || 大页有什么坏处 | 要不要全部改成 2 MiB 的页
+os-tlb/tlb-vs-cache | how does the TLB differ from a normal cache | is this not just another cache || TLB 和普通缓存哪里不同 | 这不就是另一个缓存吗
+par-race/what-is-thread | what exactly is a thread | why would a program have two threads || 线程到底是什么 | 一个程序为什么要有两个线程
+par-race/why-three-steps | I wrote only one instruction, why are there three | why can't it add directly in memory || 我只写了一条语句，怎么变成三步 | 为什么不能直接在内存里加
+par-race/what-is-race | what went wrong with the counter | when is it called a data race || 计数器出了什么问题 | 什么时候才叫数据竞争
+par-race/what-is-lock | what good does a lock do | why is the button for thread 2 disabled || 锁能起什么作用 | 线程 2 的按钮为什么点不了
+par-race/what-is-cas | what does the thread compare | why did it say retry || 线程比较的是什么 | 为什么显示重试
+par-race/which-repair | which of the three is recommended | should I rather take a lock or an atomic add || 三种里推荐哪一种 | 我该用锁还是原子加
+par-race/why-rare | I have never had this problem | why does the error appear only now and then || 我从来没遇到过这个问题 | 为什么错误只是偶尔出现
+par-race/orders-count | why exactly twenty | what do the numbers in brackets behind the results mean || 为什么正好二十种 | 结果后面括号里的数是什么
+par-race/worse-than-one | is it worse with ten threads | how low can the counter go || 十个线程会不会更严重 | 计数器最低能到多少
+par-amdahl/what-is-core | what do you mean by a core | does my laptop have several cores || 你说的核心指什么 | 我的笔记本有好几个核心吗
+par-amdahl/what-is-serial | which things can't be done at the same time | what is the 10 % that remains || 哪些事不能同时做 | 剩下的 10% 是什么
+par-amdahl/why-not-1000 | I expected it to be a thousand times faster | why are the extra cores no use || 我以为会快一千倍 | 多出来的核心为什么没用
+par-amdahl/what-is-speedup | what does 9.9 times mean | how do I read the speed-up || 9.9 倍是什么意思 | 加速比怎么理解
+par-amdahl/efficiency | why is the efficiency only 1 percent | what does the percentage per core tell me || 效率为什么只有 1% | 每个核心的百分比说明什么
+par-amdahl/log-axes | why is the distance from 1 to 10 the same as from 10 to 100 | the chart confuses me || 为什么 1 到 10 和 10 到 100 一样宽 | 这张图我看不懂
+par-amdahl/the-formula | what does each part of the formula mean | how do you calculate it with p and n || 公式里每一项是什么意思 | 用 p 和 n 怎么算
+par-amdahl/gustafson | what happens when the problem gets larger | why does Gustafson get a better number || 问题变大时会怎样 | Gustafson 的结果为什么更好
+par-amdahl/what-to-improve | where is my effort best spent | is it worth paying for more cores || 力气该花在哪里 | 花钱买更多核心值得吗
+perf-cache/what-is-cache | what does a cache do | why is there an extra memory in the processor || 缓存是做什么用的 | 处理器里为什么还有一块内存
+perf-cache/what-is-line | what is meant by a line here | why do eight numbers arrive together || 这里的“行”是什么意思 | 为什么八个数一起来
+perf-cache/hit-miss | what does miss mean here | is a hit good || 这里的未命中是什么 | 命中是好事吗
+perf-cache/same-sum | both loops add the same 256 numbers | why should going down the columns be worse || 两种循环加的都是这 256 个数 | 竖着走为什么会更差
+perf-cache/thrown-out | why is a line no longer there when I need it | who decides which line has to go || 要用的时候那一行怎么不见了 | 由谁决定哪一行要走
+perf-cache/why-blocks | what is the point of the 8 × 8 squares | why is a transpose better in pieces || 8 × 8 的小方块有什么意义 | 转置为什么分开做更好
+perf-cache/what-are-ways | what does 4-way mean | what happens when I set the lines per set to 1 || 4 路是什么意思 | 每组行数设成 1 会怎样
+perf-cache/how-to-code | what should I change in my program | which index belongs in the inner loop || 我的程序该改哪里 | 内层循环该用哪个下标
+perf-cache/locality | what is the difference between spatial and temporal | why is the second pass free || 空间和时间局部性有什么区别 | 第二遍为什么不花代价
+perf-pipeline/what-is-pipeline | what is the idea of a pipeline | why start the next one before the first is done || 流水线的思路是什么 | 为什么前一条没做完就开始下一条
+perf-pipeline/stage-names | what do the short names stand for | what happens during ID || 这些简写代表什么 | ID 的时候在做什么
+perf-pipeline/what-is-stall | what is the round mark in the row | why does nothing happen in that cycle || 那一行里的圆点是什么 | 那个周期为什么什么都没做
+perf-pipeline/why-not-8 | why does forwarding not help completely | what is the delay after loading || 转发为什么没有完全解决 | 读取后面的延迟是怎么回事
+perf-pipeline/what-is-forwarding | what do I gain by forwarding | how does a value skip the register || 转发能带来什么好处 | 数值怎么跳过寄存器
+perf-pipeline/may-reorder | do I get a different answer if the order changes | who is allowed to rearrange the instructions || 顺序变了答案会不同吗 | 谁可以重新排列指令
+perf-pipeline/why-guess | why does the processor not know where to go next | what if it guessed wrong || 处理器为什么不知道下一步去哪 | 要是猜错了呢
+perf-pipeline/two-bit | what does a counter value of 3 say | how does this predictor change its opinion || 计数器是 3 说明什么 | 这个预测器怎么改变看法
+perf-pipeline/last-time-twice | why does the simple predictor fail at the restart | which one makes fewer mistakes with loops || 简单的预测器为什么在重新开始时出错 | 遇到循环哪个错得少
+alg-edit-distance/what-is-edit-distance | how do you measure how different two words are | which operations count || 怎么衡量两个词差多少 | 哪些操作算数
+alg-edit-distance/what-is-dp | what is this technique called and how does it work | why is it good to write down answers || 这个技巧叫什么，怎么做 | 把答案记下来有什么好处
+alg-edit-distance/what-is-cell | what does the 3 in this cell say | where can I see the result || 这一格的 3 说明什么 | 在哪里能看到结果
+alg-edit-distance/three-neighbours | which cells do I need for the next one | why the minimum of three numbers || 填下一格需要看哪几格 | 为什么是三个数里最小的
+alg-edit-distance/first-row | why are the edges of the table filled with counting numbers | what is the blank word at the start || 表的边上为什么是连续的数 | 开头的空词是什么
+alg-edit-distance/letter-by-letter | why isn't it enough to compare each position | I counted four differences || 每个位置比一下为什么不够 | 我数出来有四处不同
+alg-edit-distance/read-back | how do I see what was inserted or deleted | what does the highlighted route mean || 怎么看出插入或删除了什么 | 高亮的路线是什么意思
+alg-edit-distance/why-so-many-calls | why millions of calls for such short words | what makes the simple recursion slow || 这么短的词为什么要调用几千万次 | 简单的递归慢在哪里
+alg-edit-distance/long-texts | could I use this on a whole essay | what if the words have thousands of letters || 能用在整篇文章上吗 | 如果有几千个字母呢
+alg-max-flow/what-is-flow | what is moving through this network | what do the letters s and t stand for || 网络里走的是什么 | 字母 s 和 t 代表什么
+alg-max-flow/read-numbers | what does 4/7 tell me | why are there two numbers on each arrow || 4/7 说明什么 | 每个箭头上为什么有两个数
+alg-max-flow/what-is-augmenting | what does the algorithm do in one step | how does it find a path with room || 算法一步做什么 | 怎么找到有余量的路径
+alg-max-flow/send-back | is the flow really going in reverse | what does the setting for sending back do || 流量真的反着走吗 | “允许退回流量”有什么用
+alg-max-flow/greedy-fails | isn't it full when no path is left | why did the simple way end with 1 || 没有路径不就是满了吗 | 简单的办法为什么只得到 1
+alg-max-flow/what-is-cut | what does it mean that pipes are cut | why are the nodes split into two sides || 管道被割开是什么意思 | 节点为什么分成两边
+alg-max-flow/flow-equals-cut | why can the flow not be larger than the cut | is it always the same number || 流为什么不能比割大 | 总是同一个数吗
+alg-max-flow/which-to-widen | which pipe is worth the money | I made a pipe bigger and nothing changed || 把钱花在哪条管道上值得 | 我加宽了管道却没有变化
+alg-max-flow/other-uses | what do people use this for | can it plan who does which job || 人们用它做什么 | 能安排谁做哪份工作吗
+alg-sat-reduction/what-is-np | what kind of problems are in NP | what is the P versus NP question || NP 里有哪些问题 | P 和 NP 的问题说的是什么
+alg-sat-reduction/what-is-npc | why are these called the hardest | what if somebody finds a fast way for one of them || 为什么说它们最难 | 要是有人找到其中一个的快速解法呢
+alg-sat-reduction/what-is-sat | what does the formula say | what does the hook in front of x mean || 这个公式说的是什么 | x 前面的钩是什么
+alg-sat-reduction/try-all | surely a computer can test all cases | how long does testing everything take || 电脑总能把所有情况测一遍吧 | 全部测完要多长时间
+alg-sat-reduction/the-links | why is there a line between these two | what is the difference between solid and dashed lines || 这两个之间为什么有线 | 实线和虚线有什么区别
+alg-sat-reduction/independent-set | what does independent mean for nodes | which ones can I pick together || 节点独立是什么意思 | 哪些可以一起选
+alg-sat-reduction/read-solution | I have three nodes, what are x, y and z now | how does my choice solve the formula || 我选好了三个节点，x、y、z 是多少 | 我的选择怎么解出公式
+alg-sat-reduction/what-is-reduction | what is the purpose of turning it into a graph | how does a translation prove hardness || 把它变成图是为了什么 | 翻译怎么能证明很难
+alg-sat-reduction/hard-in-practice | how do companies handle such problems | is a nearly best solution good enough || 公司怎么处理这类问题 | 接近最好的答案够用吗
+alg-random-min-cut/what-is-random-algorithm | why does the algorithm use luck | what makes an algorithm randomized || 算法为什么靠运气 | 怎样的算法算随机化
+alg-random-min-cut/what-is-min-cut | what is the smallest cut of this network | why do we want few links || 这个网络的最小割是什么 | 为什么要连线少
+alg-random-min-cut/what-is-merging | what does it do with two nodes that are merged | how does a single run work || 合并后的两个节点怎么处理 | 单次运行是怎么做的
+alg-random-min-cut/why-wrong | why does it not always find 3 | what makes a run unlucky || 为什么不是每次都找到 3 | 怎样算运气不好
+alg-random-min-cut/wrong-useful | what use is an answer that may be wrong | why would anyone accept mistakes || 可能出错的答案有什么用 | 为什么能接受出错
+alg-random-min-cut/how-sure | after ten runs, can I trust it | how certain can I get || 运行十次后能相信吗 | 最多能有多大把握
+alg-random-min-cut/multiply-failures | why is it one minus p to the power k | shouldn't two tries double the chance || 为什么是 1 减 p 的 k 次方 | 试两次概率不就翻倍吗
+alg-random-min-cut/the-guarantee | what is the lower line in the chart | why does theory promise so little || 图里较低的那条线是什么 | 理论为什么只保证这么一点
+alg-random-min-cut/fixed-seed | I went back and saw the same result | are the choices truly by chance || 我往回看，结果一模一样 | 这些选择真的是随机的吗

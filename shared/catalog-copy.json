@@ -818,6 +818,96 @@
    "level": "core",
    "minutes": 12,
    "tags": []
+  },
+  "os-scheduling": {
+   "line": {
+    "en": "Many programs, one processor: who goes first?",
+    "zh-CN": "程序很多，处理器只有一个：谁先来？"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "os-tlb": {
+   "line": {
+    "en": "Why reading the same numbers in another order can be much slower.",
+    "zh-CN": "同样的数，换个顺序读，为什么会慢很多。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
+  },
+  "par-race": {
+   "line": {
+    "en": "Two threads add one each, and the result is 1.",
+    "zh-CN": "两个线程各加一次，结果却是 1。"
+   },
+   "level": "core",
+   "minutes": 14,
+   "tags": []
+  },
+  "par-amdahl": {
+   "line": {
+    "en": "Why more processors soon stop helping.",
+    "zh-CN": "为什么处理器再多，很快也帮不上忙。"
+   },
+   "level": "core",
+   "minutes": 11,
+   "tags": []
+  },
+  "perf-cache": {
+   "line": {
+    "en": "Swap two lines of code and wait eight times less for memory.",
+    "zh-CN": "交换两行代码，等内存的次数就少到八分之一。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "perf-pipeline": {
+   "line": {
+    "en": "A processor works like an assembly line, and sometimes the line stops.",
+    "zh-CN": "处理器像一条装配线，有时这条线会停下来。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "alg-edit-distance": {
+   "line": {
+    "en": "How a spell checker finds the word you meant.",
+    "zh-CN": "拼写检查怎么猜出你想写的词。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "alg-max-flow": {
+   "line": {
+    "en": "How much fits through a network, and which pipe holds it back?",
+    "zh-CN": "一个网络最多能通过多少？是哪条管道卡住了它？"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "alg-sat-reduction": {
+   "line": {
+    "en": "Show that a problem is hard by disguising another one.",
+    "zh-CN": "把一个难题换个样子，说明另一个也难。"
+   },
+   "level": "advanced",
+   "minutes": 15,
+   "tags": []
+  },
+  "alg-random-min-cut": {
+   "line": {
+    "en": "Let chance decide, repeat, and become almost certain.",
+    "zh-CN": "让运气来决定，多试几次，就几乎不会错。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
   }
  }
 }

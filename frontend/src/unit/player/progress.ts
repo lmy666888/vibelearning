@@ -32,7 +32,7 @@ export function saveUnit(scope:string,id:string,r:UnitRecord|null){try{const all
 
 const LESSON=['predict','explore','explain','practice'],PRACTICE_FIRST=['predict','explore','practice','explain'],EXPLAIN_FIRST=['predict','explain','explore','practice'];
 /** Older lessons whose steps came in another order. A test compares them with the lessons, which are too large to load here. */
-export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'cons-linearizability':PRACTICE_FIRST,'db-isolation':PRACTICE_FIRST,'sec-hash-mac':PRACTICE_FIRST,'syssec-stack-overflow':PRACTICE_FIRST,'net-dns':EXPLAIN_FIRST};
+export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'cons-linearizability':PRACTICE_FIRST,'db-isolation':PRACTICE_FIRST,'sec-hash-mac':PRACTICE_FIRST,'syssec-stack-overflow':PRACTICE_FIRST,'net-dns':EXPLAIN_FIRST,'alg-sat-reduction':EXPLAIN_FIRST};
 /** Names of the steps finished in the page a unit had before. Those records are read, never changed. */
 export function oldSteps(id:string,read:(key:string)=>string|null=get):{done:string[];complete:boolean}{
  const none={done:[],complete:false},json=(k:string)=>{try{return JSON.parse(read(k)??'null') as unknown;}catch{return null;}};
