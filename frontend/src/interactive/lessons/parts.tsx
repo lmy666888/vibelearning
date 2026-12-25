@@ -6,6 +6,8 @@ import '../primitives/stem.css';
 import './parts.css';
 
 /** Small building blocks shared by the lesson stages. */
+/** A number for a table: very small ones as 4.5 × 10⁻⁵ instead of a row of zeros. */
+export const small=(x:number,digits=2)=>{if(x===0||Math.abs(x)>=.001)return x.toPrecision(digits);const [m,e]=x.toExponential(digits-1).split('e');return `${m} × 10${[...String(Number(e))].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')}`;};
 export const isZh=(lang:Lang)=>lang==='zh-CN';
 /** Feedback as three pairs: what is wrong, why, what to try next. */
 export const no=(what:[string,string],why:[string,string],next:[string,string])=>fb(L(...what),L(...why),L(...next));

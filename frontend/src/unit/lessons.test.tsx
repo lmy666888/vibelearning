@@ -28,6 +28,10 @@ describe('units made from lessons',()=>{
   expect(at('net-routing',3)).toBe('explain');expect(at('net-routing',4)).toBe('posttest');
   // Here the explanation came first, and the picture is still missing.
   expect(at('net-dns',2)).toBe('visualize');expect(at('net-dns',3)).toBe('practice');
+  // Mechanics explains before it lets people try. Whoever has not read the explanation starts there.
+  for(const id of ['am-hoop','am-least-action','am-phase-space']){expect(at(id,2),id).toBe('explain');expect(at(id,3),id).toBe('practice');}
+  // The same place, but here the explanation was read first and the picture is still missing.
+  expect(at('sm-microstates',2)).toBe('visualize');
  });
  it.each(modules)('%s carries the old place over and leaves the old record alone',(id,{unit})=>{
   // The old lesson had predict, explore, explain, practice, summary. The new page opens at the matching step.

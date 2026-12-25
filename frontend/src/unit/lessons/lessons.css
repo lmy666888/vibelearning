@@ -11,6 +11,7 @@
 .u-lesson .lp-segmented button{min-height:44px;min-width:44px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:.9375rem;cursor:pointer}
 .u-lesson .lp-segmented button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:650}.u-lesson .lp-segmented button:disabled{opacity:.5;cursor:default}
 .u-shell .u-lesson.lp :is(label,div,p) input[type=range],.u-shell .u-lesson input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.u-lesson .ip-params button{min-height:44px}
 .u-lesson summary{display:flex;align-items:center;min-height:44px;min-width:44px;cursor:pointer}
 .u-lesson .lp-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.u-lesson .lp-table :is(th,td){text-align:start;padding:var(--sp-2);border-bottom:1px solid var(--border);overflow-wrap:anywhere;vertical-align:top}.u-lesson .lp-table caption{padding-bottom:var(--sp-2);color:var(--text)}
 /* Words and numbers stay whole; the columns share the width accordingly. Only code may break anywhere. */

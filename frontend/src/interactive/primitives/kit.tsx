@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {useEffect,useMemo,useRef,useState,type ReactNode,useLayoutEffect} from 'react';
 import type {Lang} from '../player/types';
 import {num,obj,str} from './schema';
 import './stem.css';
@@ -41,7 +41,8 @@ export const tickText=(x:number)=>fmt(x).replace(/^(−?)1×/,'$1');
 /** Rendered width, so SVG text keeps its size on a phone instead of shrinking with the drawing. */
 export function useWidth(fallback=640,max=760){
  const ref=useRef<HTMLDivElement>(null),[width,setWidth]=useState(fallback);
- useEffect(()=>{const el=ref.current;if(!el||typeof ResizeObserver==='undefined')return;const measure=()=>{const w=el.clientWidth;if(w>0)setWidth(Math.max(260,Math.min(max,Math.floor(w))));};measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect();},[max]);
+ // Measured before the first paint, so a phone never shows the picture at the fallback width.
+ useLayoutEffect(()=>{const el=ref.current;if(!el||typeof ResizeObserver==='undefined')return;const measure=()=>{const w=el.clientWidth;if(w>0)setWidth(Math.max(260,Math.min(max,Math.floor(w))));};measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect();},[max]);
  return {ref,width};
 }
 /** A slider that reads values off a drawing: the keyboard, touch and screen-reader counterpart of hovering. */

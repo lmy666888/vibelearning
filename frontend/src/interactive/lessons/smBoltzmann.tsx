@@ -4,7 +4,7 @@ import {ParamSim} from '../primitives/ParamSim';
 import {Plot2D} from '../primitives/Plot2D';
 import type {LessonDef,StageProps} from '../player/types';
 import {Controls,L,Visual,ensureChoice} from './common';
-import {Pick,Table,closest,isZh,no,span,values} from './parts';
+import {Pick,Table,closest,isZh,no,small,span,values} from './parts';
 
 export type System='two'|'ladder'|'rotor';
 export const levels=(s:System,gap:number)=>s==='two'?[{E:0},{E:gap}]:s==='ladder'?Array.from({length:9},(_,i)=>({E:i*gap})):Array.from({length:7},(_,j)=>({E:gap*j*(j+1)/2,g:2*j+1}));
@@ -16,7 +16,7 @@ function Explore({lang}:StageProps){
    <Plot2D lang={lang} label={zh?'热容随温度的变化':'Heat capacity against temperature'} spec={{x:{label:'kT',unit:'meV',min:1,max:200,scale:'log'},y:{label:zh?'热容 / k':'Heat capacity / k',min:0,max:1.6},series:[{id:'c',label:zh?'热容':'Heat capacity',kind:'line',points:span(0,1,120).map(x=>{const t=200**x;return [t,populations(ls,t).C];})}],markers:[{x:kT,y:r.C,label:zh?'现在':'now'}]}}/></Visual>
   <Controls label={zh?'系统':'System'}><Pick label={zh?'能级':'Levels'} value={sys} options={[['two',zh?'两个能级':'two levels'],['ladder',zh?'九级等距阶梯':'ladder of nine'],['rotor',zh?'转动分子（7 级）':'rotating molecule (7 levels)']]} onChange={setSys}/></Controls></>;
 }
-function Ratios({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两个能级，间隔 ΔE':'Two levels with gap ΔE'} head={['kT / ΔE',zh?'上能级 / 下能级':'Upper per lower',zh?'上能级的比例':'Share in the upper level']} rows={[.1,.5,1,3,100].map(t=>[t,Math.exp(-1/t).toPrecision(3),`${(100*upper(1,t)).toFixed(1)}%`])}/></Visual>;}
+export function Ratios({lang}:StageProps){const zh=isZh(lang);return <Visual><Table caption={zh?'两个能级，间隔 ΔE':'Two levels with gap ΔE'} head={['kT / ΔE',zh?'上能级 / 下能级':'Upper per lower',zh?'上能级的比例':'Share in the upper level']} rows={[.1,.5,1,3,100].map(t=>[t,small(Math.exp(-1/t),3),`${(100*upper(1,t)).toFixed(1)}%`])}/></Visual>;}
 const ps=[0,50,100],c1=values(ps,x=>`About ${x} %`,x=>`约 ${x}%`),rs=[.14,.37,.5,1],c2=values(rs);
 export const hotShare=100*upper(1,1e6),perLower=populations(levels('two',1),1);
 export const lesson:LessonDef={id:'sm-boltzmann',title:L('Who gets the energy?','能量归谁？'),lead:L('One exponential decides how particles spread over energy levels.','一个指数函数决定粒子如何分布在能级上。'),steps:[

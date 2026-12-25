@@ -32,7 +32,7 @@ export function saveUnit(scope:string,id:string,r:UnitRecord|null){try{const all
 
 const LESSON=['predict','explore','explain','practice'],PRACTICE_FIRST=['predict','explore','practice','explain'],EXPLAIN_FIRST=['predict','explain','explore','practice'];
 /** Older lessons whose steps came in another order. A test compares them with the lessons, which are too large to load here. */
-export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'cons-linearizability':PRACTICE_FIRST,'db-isolation':PRACTICE_FIRST,'sec-hash-mac':PRACTICE_FIRST,'syssec-stack-overflow':PRACTICE_FIRST,'net-dns':EXPLAIN_FIRST,'alg-sat-reduction':EXPLAIN_FIRST};
+export const OLD_ORDER:Record<string,string[]>={'net-routing':PRACTICE_FIRST,'cons-linearizability':PRACTICE_FIRST,'db-isolation':PRACTICE_FIRST,'sec-hash-mac':PRACTICE_FIRST,'syssec-stack-overflow':PRACTICE_FIRST,'net-dns':EXPLAIN_FIRST,'alg-sat-reduction':EXPLAIN_FIRST,'sm-microstates':EXPLAIN_FIRST};
 /** Names of the steps finished in the page a unit had before. Those records are read, never changed. */
 export function oldSteps(id:string,read:(key:string)=>string|null=get):{done:string[];complete:boolean}{
  const none={done:[],complete:false},json=(k:string)=>{try{return JSON.parse(read(k)??'null') as unknown;}catch{return null;}};
@@ -55,7 +55,9 @@ export function openRecord(unit:Pick<Unit,'id'|'steps'>,scope:string):UnitRecord
  const known=loadUnits(scope)[unit.id],has=(id:string)=>unit.steps.some(s=>s.id===id);
  if(known)return has(known.at)?known:{...known,at:unit.steps[0].id};
  const old=oldSteps(unit.id),fresh=blank(unit.steps[0].id);if(!old.done.length)return fresh;
- const p=restore(startPath(unit.steps),old.done);return {...fresh,at:p.steps[p.index].id,visited:p.visited,done:old.complete};
+ // Where a path explains before it lets people try, whoever has not read the explanation starts there.
+ const steps=startPath(unit.steps),kinds=unit.steps.map(s=>s.kind),early=kinds.includes('explain')&&kinds.indexOf('explain')<kinds.indexOf('explore')&&!old.done.includes('explain')&&!old.done.some(d=>d.startsWith('stage-'));
+ const p=restore(steps,early?old.done.filter(d=>d!=='explore'):old.done);return {...fresh,at:p.steps[p.index].id,visited:p.visited,done:old.complete};
 }
 /** An inserted easier example is not stored: reopening leads back to the question it was for. */
 export function toPath(steps:readonly Step[],r:UnitRecord):PathState{

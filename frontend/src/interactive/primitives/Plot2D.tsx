@@ -16,7 +16,9 @@ export const checkPlot2D=(s:Plot2DSpec)=>checkShape('plot-2d',schema,s,v=>[...ax
 export function summarizePlot(s:Plot2DSpec,lang:Lang):string{
  const say=sayer(lang),parts=[say(`${axisTitle(s.y)} against ${axisTitle(s.x)}.`,`横轴为${axisTitle(s.x)}，纵轴为${axisTitle(s.y)}。`)];
  for(const x of s.series){const p=x.points.filter((q):q is [number,number]=>q[1]!==null);if(!p.length)continue;
-  const first=p[0],last=p.at(-1)!,hi=p.reduce((a,b)=>b[1]>a[1]?b:a),lo=p.reduce((a,b)=>b[1]<a[1]?b:a),X=(v:number)=>withUnit(v,s.x.unit,3),Y=(v:number)=>withUnit(v,s.y.unit,3);
+  const first=p[0],last=p.at(-1)!,hi=p.reduce((a,b)=>b[1]>a[1]?b:a),lo=p.reduce((a,b)=>b[1]<a[1]?b:a),X=(v:number)=>withUnit(v,s.x.unit,3),
+   // On a linear axis a value far below the drawing's own resolution reads as zero, not as 2×10⁻²¹⁸.
+   floor=s.y.scale==='log'?0:1e-5*Math.max(Math.abs(hi[1]),Math.abs(lo[1])),Y=(v:number)=>withUnit(Math.abs(v)<floor?0:v,s.y.unit,3);
   parts.push(p.length===1?say(`${x.label}: ${Y(first[1])} at ${X(first[0])}.`,`${x.label}：在 ${X(first[0])} 处为 ${Y(first[1])}。`)
    :say(`${x.label}: from ${Y(first[1])} to ${Y(last[1])}; highest ${Y(hi[1])} at ${X(hi[0])}, lowest ${Y(lo[1])} at ${X(lo[0])}.`,`${x.label}：从 ${Y(first[1])} 到 ${Y(last[1])}；最高 ${Y(hi[1])}（在 ${X(hi[0])}），最低 ${Y(lo[1])}（在 ${X(lo[0])}）。`));}
  if(s.arrows?.length)parts.push(say(`${s.arrows.length} arrows show direction.`,`${s.arrows.length} 个箭头表示方向。`));
@@ -41,9 +43,11 @@ export function Plot2D({spec:raw,lang,label,inspect=true,summary}:PrimitiveProps
  const readout=atX===null?'':near.filter(n=>n.p).map(n=>`${n.s.label}: (${withUnit(n.p![0],spec.x.unit,3)}, ${withUnit(n.p![1],spec.y.unit,3)})`).join(' · ');
  const hover=(e:PointerEvent<SVGSVGElement>)=>{const b=e.currentTarget.getBoundingClientRect(),p=((e.clientX-b.left)*W/b.width-L)/PW;setAt(p>=0&&p<=1?Math.round(p*STEPS):null);};
  const probing=inspect&&spec.series.length>0,longest=Math.max(1e-300,...(spec.arrows??[]).map(a=>Math.hypot(a.dx,a.dy))),clip=`ip-clip-${W}-${Math.round(H)}`;
- // Marker labels: flip inwards at the right edge, and below the mark when an earlier label is in the way.
- const boxes:[number,number,number][]=[],marks=(spec.markers??[]).map(m=>{const x=X(m.x),y=Y(m.y),w=[...m.label].reduce((n,c)=>n+(c.charCodeAt(0)>0x2e80?13:7.5),4),left=x+8+w>L+PW,from=left?x-8-w:x+8;
-  const free=(v:number)=>boxes.every(([a,b,u])=>from>b||from+w<a||Math.abs(u-v)>15),below=y<T+22||!free(y-8)&&free(y+18);boxes.push([from,from+w,below?y+18:y-8]);return {m,x,y,left,below};});
+ // A marker's name goes right of it and above; if that place is taken, or outside the picture, the next free corner is used.
+ const boxes:[number,number,number][]=[],marks=(spec.markers??[]).map(m=>{const x=X(m.x),y=Y(m.y),w=[...m.label].reduce((n,c)=>n+(c.charCodeAt(0)>0x2e80?13:7.5),4);
+  const place=(left:boolean,below:boolean,up=0)=>{const from=left?x-8-w:x+8,v=(below?y+18:y-8)-up;return {left,from,v,inside:from>=0&&from+w<=L+PW&&v>=T+14&&v<=T+PH,free:boxes.every(([a,b,u])=>from>b||from+w<a||Math.abs(u-v)>15)};};
+  const all=[place(false,false),place(false,true),place(true,false),place(true,true),place(false,false,16),place(true,false,16)],best=all.find(p=>p.inside&&p.free)??all.find(p=>p.inside)??all.find(p=>p.free)??all[0];
+  boxes.push([best.from,best.from+w,best.v]);return {m,x,y,left:best.left,v:best.v};});
  return <Figure label={label} summary={text} className="ip-plot"><div ref={ref}>
   <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={text} onPointerMove={probing?hover:undefined} onPointerLeave={probing?()=>setAt(null):undefined}>
    <defs><clipPath id={clip}><rect x={L} y={T} width={PW} height={PH}/></clipPath></defs>
@@ -60,7 +64,7 @@ export function Plot2D({spec:raw,lang,label,inspect=true,summary}:PrimitiveProps
     {atX!==null&&<line className="ip-cursor" x1={X(atX)} x2={X(atX)} y1={T} y2={T+PH}/>}
     {near.map(n=>n.p&&<g key={n.s.id} className="ip-dots ip-near" data-slot={n.i}><Dot slot={n.i} x={X(n.p[0])} y={Y(n.p[1])}/></g>)}
    </g>
-   {marks.map(({m,x,y,left,below},i)=>{return <g key={i} className="ip-marker"><path d={`M${x-5},${y}H${x+5}M${x},${y-5}V${y+5}`}/><text x={left?x-8:x+8} y={below?y+18:y-8} textAnchor={left?'end':'start'}>{m.label}</text></g>;})}
+   {marks.map(({m,x,y,left,v},i)=>{return <g key={i} className="ip-marker"><path d={`M${x-5},${y}H${x+5}M${x},${y-5}V${y+5}`}/><text x={left?x-8:x+8} y={v} textAnchor={left?'end':'start'}>{m.label}</text></g>;})}
   </svg></div>
   {spec.series.length>1&&<ul className="ip-legend">{spec.series.map((s,i)=><li key={s.id}><svg width="30" height="12" aria-hidden="true">{s.kind==='line'?<path className="ip-line" data-slot={i} d="M1,6H29"/>:<g className={s.kind==='bars'?'ip-bars':'ip-dots'} data-slot={i}>{s.kind==='bars'?<rect x="9" y="1" width="12" height="10" rx="2"/>:<Dot slot={i} x={15} y={6}/>}</g>}</svg>{s.label}</li>)}</ul>}
   {probing&&<div className="ip-inspect"><Probe label={say(`Read values along ${spec.x.label}`,`沿${spec.x.label}读数`)} max={STEPS} value={at??0} onChange={setAt} text={readout||say('not started','尚未开始')}/><output>{readout||say('Move along the chart to read exact values.','在图上移动可读取精确数值。')}</output></div>}

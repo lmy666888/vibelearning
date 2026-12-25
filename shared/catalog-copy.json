@@ -1074,6 +1074,195 @@
    "level": "core",
    "minutes": 12,
    "tags": []
+  },
+  "th-gas-molecules": {
+   "line": {
+    "en": "Follow a hundred molecules and watch temperature and pressure appear.",
+    "zh-CN": "跟踪一百个分子，看温度和压强从哪里来。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "th-heat-engines": {
+   "line": {
+    "en": "Try to beat the limit that holds for every engine.",
+    "zh-CN": "试着超过所有热机都逃不开的上限。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "th-entropy": {
+   "line": {
+    "en": "Energy allows both directions. Entropy picks one.",
+    "zh-CN": "能量允许两个方向，熵只选其中一个。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "sm-microstates": {
+   "line": {
+    "en": "Energy spreads out because there are more ways to do it.",
+    "zh-CN": "能量会分散，只因为那样的排法更多。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "sm-boltzmann": {
+   "line": {
+    "en": "One simple rule decides who gets energy and who does not.",
+    "zh-CN": "一条简单的规则，决定谁得到能量、谁得不到。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "sm-ising": {
+   "line": {
+    "en": "Cool a lattice of tiny magnets until they suddenly agree.",
+    "zh-CN": "给一片小磁针降温，直到它们突然一致。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "am-least-action": {
+   "line": {
+    "en": "Bend the path of a ball and see why nature takes the real one.",
+    "zh-CN": "弯曲球的路径，看自然为什么选真实的那条。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "am-hoop": {
+   "line": {
+    "en": "Spin a hoop until its bead leaves the bottom.",
+    "zh-CN": "转动圆环，直到珠子离开最低点。"
+   },
+   "level": "advanced",
+   "minutes": 14,
+   "tags": []
+  },
+  "am-phase-space": {
+   "line": {
+    "en": "Every swing, spin and border case of a pendulum in one picture.",
+    "zh-CN": "一张图，装下单摆所有的摆动和转圈。"
+   },
+   "level": "advanced",
+   "minutes": 13,
+   "tags": []
+  },
+  "ed-wave-in-glass": {
+   "line": {
+    "en": "Send light into glass and see what changes and what does not.",
+    "zh-CN": "让光进入玻璃，看什么变了，什么没变。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "ed-reflection": {
+   "line": {
+    "en": "Tilt a ray until the surface becomes a perfect mirror.",
+    "zh-CN": "倾斜光线，直到水面变成完美的镜子。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "ed-dipole": {
+   "line": {
+    "en": "Watch waves leave an antenna, and find out why the sky is blue.",
+    "zh-CN": "看波离开天线，弄清天空为什么是蓝的。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
+  },
+  "mp-photoelectric": {
+   "line": {
+    "en": "Find out why faint violet light does what bright red light cannot.",
+    "zh-CN": "弄清为什么微弱的紫光能做到亮红光做不到的事。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "mp-infinite-well": {
+   "line": {
+    "en": "Lock up an electron and see why only certain energies remain.",
+    "zh-CN": "关住一个电子，看为什么只剩下某些能量。"
+   },
+   "level": "core",
+   "minutes": 12,
+   "tags": []
+  },
+  "qm-tunnelling": {
+   "line": {
+    "en": "Send an electron at a wall it cannot climb, and find it behind.",
+    "zh-CN": "让电子射向翻不过的墙，却在墙后找到它。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "qm-oscillator": {
+   "line": {
+    "en": "Take away all the energy you can. The spring still moves.",
+    "zh-CN": "把能取走的能量全取走，弹簧仍然在动。"
+   },
+   "level": "advanced",
+   "minutes": 13,
+   "tags": []
+  },
+  "qm-superposition": {
+   "line": {
+    "en": "Mix a qubit twice and it is back in order. No coin can do that.",
+    "zh-CN": "把量子比特打乱两次，它又恢复原样。硬币做不到。"
+   },
+   "level": "advanced",
+   "minutes": 13,
+   "tags": []
+  },
+  "cp-step-size": {
+   "line": {
+    "en": "Halve the step and find out how far to trust a simulation.",
+    "zh-CN": "把步长减半，看模拟能信到什么程度。"
+   },
+   "level": "core",
+   "minutes": 13,
+   "tags": []
+  },
+  "cp-long-runs": {
+   "line": {
+    "en": "Follow a planet for 400 turns and see which method stays honest.",
+    "zh-CN": "跟踪行星 400 圈，看哪种方法靠得住。"
+   },
+   "level": "advanced",
+   "minutes": 13,
+   "tags": []
+  },
+  "ns-heat-stability": {
+   "line": {
+    "en": "Refine a simulation and watch it explode. Then find the rule.",
+    "zh-CN": "把模拟加密，看它爆炸，再找出规律。"
+   },
+   "level": "advanced",
+   "minutes": 13,
+   "tags": []
+  },
+  "ns-wave-grid": {
+   "line": {
+    "en": "Find out which ripples are real and which the grid made up.",
+    "zh-CN": "弄清哪些波纹是真的，哪些是网格编出来的。"
+   },
+   "level": "advanced",
+   "minutes": 12,
+   "tags": []
   }
  }
 }
