@@ -1,29 +1,22 @@
-import {useEffect,useId,useRef,type ReactNode} from 'react';
-import type {Localized} from '../../platform/domain/contracts';
-import type {ExperimentDefinition} from '../engine/types';
+import {useContext,useEffect,useId,useRef} from 'react';
 import {useSay} from '../../pages/ui';
 import {ReviewStatus} from '../../pages/ReviewStatus';
 import {contentById} from '../../catalog/taxonomy';
 import {motionReduced} from '../../settings/motion';
 import {recordLabEvent} from './events';
 import {downloadText,reportMarkdown} from './report';
-import type {RunApi} from './useRun';
+import {BenchShell,type BenchProps} from './shell';
 import './bench.css';
 
 const typing=(t:EventTarget|null)=>t instanceof HTMLElement&&(t.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(t.tagName));
-export interface NotebookData {
- hypothesisPrompt:Localized;hypothesisControl?:ReactNode;hypothesisDone?:boolean;
- table:{columns:string[];rows:(string|number)[][];caption:string};chart?:ReactNode;
- results:{label:string;value:string}[];
-}
+export type {NotebookData} from './shell';
+/** The bench inside whatever frame the page provides. */
+export function LabBench<S,A>(props:BenchProps<S,A>){const Shell=useContext(BenchShell);return Shell?<Shell {...props}/>:<BenchPage {...props}/>;}
 /**
  * Lab Bench: apparatus → workbench → instruments, with the lab notebook below
  * (hypothesis → steps → data table → chart → conclusion → checks → export).
  */
-export function LabBench<S,A>({def,api,apparatus,bench,instruments,notebook,steps,lead,extraActions}:{
- def:ExperimentDefinition<S,A>;api:RunApi<S,A>;apparatus:ReactNode;bench:ReactNode;instruments:ReactNode;notebook:NotebookData;
- steps:Localized[];lead:Localized;extraActions?:ReactNode;
-}){
+function BenchPage<S,A>({def,api,apparatus,bench,instruments,notebook,steps,lead,extraActions}:BenchProps<S,A>){
  const {say,lang,loc}=useSay(),hid=useId(),cid=useId(),hyp=useRef<HTMLLIElement>(null);
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{if(!(e.metaKey||e.ctrlKey)||typing(e.target))return;const k=e.key.toLowerCase();

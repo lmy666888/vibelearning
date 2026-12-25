@@ -12,8 +12,8 @@ test('every available activity is reachable from home in at most 3 clicks',async
  await page.locator('main a[href="/catalog/physics"]').click(); // click 2
  for(const c of available.filter(c=>c.subject==='physics'))await expect(page.getByTestId(`content-${c.id}`).getByRole('link')).toHaveCount(1);
  await page.getByTestId('content-kepler-orbital-mechanics').getByRole('link').click(); // click 3
- await expect(page).toHaveURL(/lab=physics&course=kepler-orbital-mechanics/);
- await expect(page.locator('.u-nav')).toBeVisible();
+ await expect(page).toHaveURL(/\/experiment\/kepler-orbital-mechanics$/);
+ await expect(page.locator('.u-card')).toBeVisible();
 });
 
 test('every subject page lists all of its units',async({page})=>{
